@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>秦祉霈 ZHIPEI QIN — Data Scientist</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --fg:#F0F0F0; --accent:#B03A2E; --accent-soft:rgba(176,58,46,.35);
+  }
+  *{cursor:none}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:"Inter","Noto Sans SC",system-ui,sans-serif;overflow-x:hidden}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* ── noise overlay ─────────────────────────────── */
+  .noise::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── liquid void blobs ─────────────────────────── */
+  .blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;will-change:transform}
+  .blob-a{width:55vw;height:55vw;background:radial-gradient(circle,#3a120d 0%,transparent 65%)}
+  .blob-b{width:40vw;height:40vw;background:radial-gradient(circle,#1a1a24 0%,transparent 65%)}
+  .blob-c{width:34vw;height:34vw;background:radial-gradient(circle,#4a1810 0%,transparent 60%)}
+
+  /* ── custom cursor ─────────────────────────────── */
+  #cursor{
+    position:fixed;top:0;left:0;width:22px;height:22px;border-radius:50%;
+    background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);transition:width .25s,height .25s;
+  }
+  #cursor.grow{width:64px;height:64px}
+
+  /* ── glass ─────────────────────────────────────── */
+  .glass{
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-radius:1.25rem;
+    transition:border-color .4s, transform .4s;
+  }
+  .glass:hover{border-color:var(--accent-soft)}
+
+  /* ── hero type ─────────────────────────────────── */
+  .hero-name{font-weight:800;line-height:.95;letter-spacing:-.03em}
+  .hero-name .ch{display:inline-block;transform:translateY(120%);will-change:transform}
+  .outline-text{-webkit-text-stroke:1px rgba(240,240,240,.35);color:transparent}
+
+  /* ── timeline ──────────────────────────────────── */
+  .timeline{position:relative}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,transparent,rgba(240,240,240,.25),transparent)}
+  .titem{transition:opacity .45s ease}
+  .timeline:hover .titem{opacity:.25}
+  .timeline:hover .titem:hover{opacity:1}
+  .tdot{position:absolute;left:0;top:10px;width:15px;height:15px;border-radius:50%;border:1px solid rgba(240,240,240,.4);background:var(--bg);transition:.4s}
+  .titem:hover .tdot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px var(--accent-soft)}
+
+  /* ── marquee ───────────────────────────────────── */
+  .marquee{display:flex;overflow:hidden;user-select:none;gap:0}
+  .marquee-track{display:flex;flex-shrink:0;min-width:100%;justify-content:space-around;gap:3rem;padding-right:3rem;animation:scroll 32s linear infinite}
+  .marquee.reverse .marquee-track{animation-direction:reverse}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  .mq-item{font-size:clamp(1.6rem,3.5vw,3rem);font-weight:700;white-space:nowrap;letter-spacing:-.02em;color:rgba(240,240,240,.85)}
+  .mq-item.ghost{-webkit-text-stroke:1px rgba(240,240,240,.3);color:transparent}
+  .mq-dot{color:var(--accent);margin:0 .4em}
+
+  /* ── footer big link ───────────────────────────── */
+  .contact-big{font-weight:800;letter-spacing:-.03em;line-height:1;transition:color .4s}
+  .contact-big:hover{color:var(--accent)}
+
+  .fade-up{opacity:0;transform:translateY(48px);will-change:transform,opacity}
+  a{color:inherit}
+  .accent{color:var(--accent)}
+  .tag{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.25rem .8rem;font-size:.75rem;color:rgba(240,240,240,.7)}
+  @media (pointer:coarse){#cursor{display:none} *{cursor:auto}}
+</style>
+</head>
+<body class="noise">
+<div id="app">
+  <div id="cursor"></div>
+
+  <!-- background blobs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden">
+    <div class="blob blob-a" style="top:-18%;left:-12%"></div>
+    <div class="blob blob-b" style="top:34%;right:-14%"></div>
+    <div class="blob blob-c" style="bottom:-16%;left:22%"></div>
+  </div>
+
+  <!-- nav -->
+  <nav class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 text-sm mix-blend-difference">
+    <span class="font-bold tracking-widest">ZQ.</span>
+    <div class="hidden md:flex gap-8 text-[#F0F0F0]/70">
+      <a v-for="n in nav" :key="n.id" :href="'#'+n.id" class="magnetic hover:text-[#F0F0F0] transition-colors">{{ n.label }}</a>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero" class="min-h-screen flex flex-col justify-center px-6 md:px-12 relative">
+    <p class="hero-sub fade-up text-sm md:text-base tracking-[.35em] uppercase text-[#F0F0F0]/50 mb-6">{{ p.tagline }}</p>
+    <h1 class="hero-name text-[16vw] md:text-[11vw] select-none" aria-label="秦祉霈">
+      <span v-for="(c,i) in p.name" :key="'n'+i" class="ch">{{ c }}</span>
+    </h1>
+    <h1 class="hero-name outline-text text-[10vw] md:text-[7vw] mt-1 select-none" aria-label="ZHIPEI QIN">
+      <span v-for="(c,i) in p.nameEn" :key="'e'+i" class="ch" v-html="c === ' ' ? '&nbsp;' : c"></span>
+    </h1>
+    <div class="mt-10 flex flex-wrap items-center gap-4 fade-up hero-sub">
+      <span class="text-lg md:text-2xl text-[#F0F0F0]/85">{{ p.role }}</span>
+      <span class="hidden md:inline text-[#F0F0F0]/30">/</span>
+      <span class="text-[#F0F0F0]/50">{{ p.location }}</span>
+    </div>
+    <a href="#about" class="magnetic absolute bottom-10 left-1/2 -translate-x-1/2 text-[#F0F0F0]/40 text-xs tracking-[.3em] uppercase">Scroll ↓</a>
+  </section>
+
+  <!-- ══ ABOUT · BENTO ══ -->
+  <section id="about" class="px-6 md:px-12 py-28 max-w-7xl mx-auto">
+    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-12">01 — 关于我</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[minmax(120px,auto)] gap-4">
+      <div class="glass reveal col-span-2 md:col-span-2 md:row-span-2 p-8 flex flex-col justify-between">
+        <p class="text-[#F0F0F0]/80 leading-relaxed text-sm md:text-base">{{ p.about }}</p>
+        <div class="flex flex-wrap gap-2 mt-6">
+          <span v-for="t in p.aboutTags" :key="t" class="tag">{{ t }}</span>
+        </div>
+      </div>
+      <div class="glass reveal p-6 flex flex-col justify-between">
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">经验</span>
+        <div><span class="text-5xl font-extrabold accent">{{ p.years }}</span><span class="text-[#F0F0F0]/60 text-sm ml-1">年+</span></div>
+      </div>
+      <div class="glass reveal p-6 flex flex-col justify-between">
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">学历</span>
+        <div class="text-xl font-bold leading-snug">双硕士<div class="text-xs font-normal text-[#F0F0F0]/50 mt-1">莱顿大学 · 曼彻斯特大学</div></div>
+      </div>
+      <div class="glass reveal p-6 flex flex-col justify-between">
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">坐标</span>
+        <div class="text-xl font-bold">{{ p.city }}<div class="text-xs font-normal text-[#F0F0F0]/50 mt-1">{{ p.cityNote }}</div></div>
+      </div>
+      <div class="glass reveal p-6 flex flex-col justify-between">
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">论文</span>
+        <div class="text-sm leading-snug text-[#F0F0F0]/80">GAT-MDN 薪资预测<div class="text-xs text-[#F0F0F0]/50 mt-1">Submitted to CIKM 2026 · <a class="accent magnetic" :href="p.paperUrl" target="_blank">arXiv:2606.11663</a></div></div>
+      </div>
+      <div class="glass reveal col-span-2 p-6 flex flex-col justify-between">
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">认证</span>
+        <p class="text-sm text-[#F0F0F0]/75 leading-relaxed mt-2">{{ p.certs.join('　·　') }}</p>
+      </div>
+      <div class="glass reveal col-span-2 p-6 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">语言</span>
+          <p class="text-sm text-[#F0F0F0]/75 mt-2">{{ p.languages }}</p>
+        </div>
+        <span class="text-4xl">🌍</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCE ══ -->
+  <section id="experience" class="px-6 md:px-12 py-28 max-w-5xl mx-auto">
+    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-12">02 — 经历</h2>
+    <div class="timeline pl-10 flex flex-col gap-14">
+      <div v-for="(e,i) in p.experience" :key="i" class="titem reveal relative">
+        <span class="tdot" style="left:-40px"></span>
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h3 class="text-xl md:text-2xl font-bold">{{ e.role }}</h3>
+          <span class="accent font-semibold">{{ e.org }}</span>
+        </div>
+        <div class="text-xs text-[#F0F0F0]/40 mt-1 tracking-wider">{{ e.place }} · {{ e.period }}</div>
+        <p class="text-sm md:text-base text-[#F0F0F0]/70 leading-relaxed mt-3 max-w-3xl">{{ e.desc }}</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span v-for="t in e.tags" :key="t" class="tag">{{ t }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS · MARQUEE ══ -->
+  <section id="skills" class="py-28 overflow-hidden">
+    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-14 px-6 md:px-12">03 — 技能</h2>
+    <div class="marquee mb-6">
+      <div class="marquee-track" v-for="r in 2" :key="'a'+r" aria-hidden="true">
+        <span v-for="s in p.skillsRow1" :key="s" class="mq-item">{{ s }}<span class="mq-dot">●</span></span>
+      </div>
+    </div>
+    <div class="marquee reverse">
+      <div class="marquee-track" v-for="r in 2" :key="'b'+r" aria-hidden="true">
+        <span v-for="s in p.skillsRow2" :key="s" class="mq-item ghost">{{ s }}<span class="mq-dot" style="-webkit-text-stroke:0;color:var(--accent)">●</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer id="contact" class="min-h-[60vh] flex flex-col justify-center px-6 md:px-12 border-t border-white/5 relative">
+    <span class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-8">04 — 联系我</span>
+    <a :href="'mailto:'+p.email" class="magnetic contact-big reveal text-[9vw] md:text-[6.5vw] break-all">{{ p.email }}</a>
+    <div class="reveal flex flex-wrap gap-8 mt-12 text-sm text-[#F0F0F0]/60">
+      <a class="magnetic hover:text-[#F0F0F0] transition-colors" :href="p.github" target="_blank">GitHub ↗</a>
+      <a class="magnetic hover:text-[#F0F0F0] transition-colors" :href="p.linkedin" target="_blank">LinkedIn ↗</a>
+      <span>{{ p.phoneNl }}</span>
+      <span>{{ p.phoneCn }}</span>
+    </div>
+    <div class="reveal mt-16 pb-8 text-xs text-[#F0F0F0]/30 flex justify-between flex-wrap gap-2">
+      <span>© 2026 {{ p.nameEn }}</span>
+      <span>Designed in the Liquid Void</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ▼▼▼ 在这里修改你的个人信息（非技术人员只改这一段即可） ▼▼▼
+   ═══════════════════════════════════════════════════════════ */
+const profileData = {
+  name: "秦祉霈",
+  nameEn: "ZHIPEI QIN",
+  tagline: "Data Science · Machine Learning · AI Agent",
+  role: "Data Scientist",
+  location: "北京 / 阿姆斯特丹",
+  city: "北京",
+  cityNote: "曾驻阿姆斯特丹",
+  years: 3,
+  about: "数据科学、机器学习与人工智能方向双硕士，三年相关工作经验。擅长设计融合异构数据流（文本嵌入、图结构特征与数值指标）的深度学习模型，构建将图神经网络与大语言模型深度融合的实时 AI Agent 系统，覆盖从大规模噪声数据处理、高级特征工程到 MLOps 训练、评估与稳健部署的完整数据科学生命周期。",
+  aboutTags: ["GNN / GAT", "LLM · RAG · Agent", "MLOps · GCP", "统计建模"],
+  languages: "中文母语 · 英语流利（雅思 7.5）· 荷兰语 A2",
+  email: "zhipeiqin17@gmail.com",
+  phoneNl: "+31 647 584 216",
+  phoneCn: "+86 156 5189 2820",
+  github: "https://github.com/ZhipeiQin",
+  linkedin: "https://linkedin.com/in/zhipeiqin",
+  paperUrl: "https://arxiv.org/abs/2606.11663",
+  certs: [
+    "Google Cloud Professional Data Engineer",
+    "Databricks Certified Data Engineer Associate",
+    "Databricks Spark Developer Associate",
+    "Microsoft Fabric Analytics Engineer"
+  ],
+  experience: [
+    {
+      role: "Data Science Researcher",
+      org: "Randstad N.V.",
+      place: "荷兰 · 阿姆斯特丹",
+      period: "2025/1 – 2026/7",
+      desc: "基于 104 万条真实招聘数据训练薪资预测概率图神经网络（GAT-MDN）：以层级边与语义相似性边构建地理、行业、职位三类子图，GAT 多头注意力编码跨模态嵌入，MDN 输出多峰薪资分布。在 GCP 上搭建端到端 MLOps 流水线（Vertex Pipelines 编排 · 灰度发布 · 漂移监控自动重训练），产出 FastAPI 实时预测后端与 Power BI 自助仪表板。研究成果已投稿 CIKM 2026。",
+      tags: ["PyTorch", "GAT · MDN", "Vertex AI", "BigQuery", "FastAPI"]
+    },
+    {
+      role: "机器学习算法工程师",
+      org: "北京易华录",
+      place: "中国 · 北京",
+      period: "2022/6 – 2023/3",
+      desc: "基于 CRM 多模态招聘数据构建内容型职位推荐系统：60 维结构化＋深度语义特征空间，LambdaMART（XGBRanker）在留出集达 NDCG@all = 0.8657；以 LIME 解析单点预测保证透明决策，并用华为云 MRS + Spark 构建自动化数据流水线。",
+      tags: ["LambdaMART", "XGBoost", "LIME", "Spark"]
+    },
+    {
+      role: "数据分析师",
+      org: "北京洛斯达",
+      place: "中国 · 北京",
+      period: "2022/1 – 2022/6",
+      desc: "以 ARIMA 时间序列与多元分析预测电力项目营收趋势；清洗整合多源电网传感器数据，解决 20%+ 数据不一致问题，预测准确率 95%+，成果经 Fine BI 仪表板定期交付。",
+      tags: ["ARIMA", "Pandas", "Fine BI", "Axure"]
+    },
+    {
+      role: "计算机科学硕士 & 统计学硕士",
+      org: "莱顿大学 · 曼彻斯特大学",
+      place: "荷兰 / 英国",
+      period: "2020 – 2025",
+      desc: "莱顿大学计算机科学硕士（7.5/10），曼彻斯特大学统计学硕士（一等学位）；本科毕业于南京理工大学应用统计学（211）。",
+      tags: ["Computer Science", "Statistics"]
+    }
+  ],
+  skillsRow1: ["Python", "PyTorch", "Graph Neural Networks", "GAT", "GraphSAGE", "Mixture Density Network", "LLM · RAG", "LangChain", "AI Agent"],
+  skillsRow2: ["Vertex AI", "BigQuery", "GCP", "Databricks", "PySpark", "SQL", "Docker", "FastAPI", "Power BI", "MLOps"]
+};
+/* ═══════════════ ▲▲▲ 配置区结束 ▲▲▲ ═══════════════ */
+
+const { createApp } = Vue;
+createApp({
+  data(){
+    return {
+      p: profileData,
+      nav: [
+        {id:"about", label:"关于"},
+        {id:"experience", label:"经历"},
+        {id:"skills", label:"技能"},
+        {id:"contact", label:"联系"}
+      ]
+    };
+  },
+  mounted(){
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ── 自定义光标 + 磁吸 ── */
+    const cursor = document.getElementById("cursor");
+    let cx = innerWidth/2, cy = innerHeight/2, tx = cx, ty = cy;
+    addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; });
+    gsap.ticker.add(() => {
+      cx += (tx - cx) * .18; cy += (ty - cy) * .18;
+      cursor.style.left = cx + "px"; cursor.style.top = cy + "px";
+    });
+    document.querySelectorAll("a, .magnetic").forEach(el => {
+      el.addEventListener("mouseenter", () => cursor.classList.add("grow"));
+      el.addEventListener("mouseleave", () => cursor.classList.remove("grow"));
+    });
+    document.querySelectorAll(".magnetic").forEach(el => {
+      el.addEventListener("mousemove", e => {
+        const r = el.getBoundingClientRect();
+        gsap.to(el, {x:(e.clientX-r.left-r.width/2)*.3, y:(e.clientY-r.top-r.height/2)*.3, duration:.4, ease:"power3.out"});
+      });
+      el.addEventListener("mouseleave", () => gsap.to(el, {x:0, y:0, duration:.6, ease:"elastic.out(1,.4)"}));
+    });
+
+    /* ── Hero 入场 ── */
+    const tl = gsap.timeline({defaults:{ease:"power4.out"}});
+    tl.to(".hero-name .ch", {y:0, duration:1.1, stagger:.045}, .2)
+      .to(".hero-sub", {opacity:1, y:0, duration:.9, stagger:.15}, "-=.6");
+
+    /* ── 滚动渐显 ── */
+    document.querySelectorAll(".reveal").forEach(el => {
+      el.classList.add("fade-up");
+      gsap.to(el, {
+        opacity:1, y:0, duration:1, ease:"power3.out",
+        scrollTrigger:{trigger:el, start:"top 88%"}
+      });
+    });
+
+    /* ── 背景 blob 漂移 ── */
+    gsap.to(".blob-a", {x:80, y:60, duration:16, yoyo:true, repeat:-1, ease:"sine.inOut"});
+    gsap.to(".blob-b", {x:-70, y:-50, duration:20, yoyo:true, repeat:-1, ease:"sine.inOut"});
+    gsap.to(".blob-c", {x:50, y:-70, duration:18, yoyo:true, repeat:-1, ease:"sine.inOut"});
+  }
+}).mount("#app");
+</script>
+</body>
+</html>
