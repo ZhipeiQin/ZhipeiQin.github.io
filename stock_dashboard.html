@@ -1150,19 +1150,7 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
       </label>
       <button type="button" id="sd-cal-date-clear" hidden>全部日期</button>
     </div>
-    <div class="sd-card" id="sd-cal-events-card" style="margin-bottom: var(--cds-gap-md)">
-      <h3 id="sd-cal-events-title">日历日程与已出结果（近3个月）</h3>
-      <p class="sd-note" id="sd-cal-events-empty" hidden style="margin:0"></p>
-      <table class="sd-table sd-cards sd-cal" id="sd-cal-events-tbl" data-source="calendar" data-row-key="key">
-        <thead><tr><th data-field="date_label">日期</th><th data-field="status">状态</th><th data-field="tickers">相关</th><th data-field="event">事件</th><th data-field="watch">盯什么</th><th data-field="good">利好</th><th data-field="bad">利空</th><th data-field="actual_result">实际结果</th></tr></thead>
-        <tbody data-draw="calall"></tbody>
-      </table>
-      <div style="margin-top: var(--cds-gap-sm); text-align: center">
-        <button type="button" id="sd-cal-events-more" hidden style="padding:6px 16px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer;font:inherit">展开全部日程</button>
-      </div>
-    </div>
-    </div>
-    <div class="sd-card" id="sd-cal-news-card">
+    <div class="sd-card" id="sd-cal-news-card" style="margin-bottom: var(--cds-gap-md)">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--cds-gap-xs);margin-bottom:var(--cds-gap-sm)">
         <h3 id="sd-cal-news-title" style="margin:0">最新消息与当日全量信息（近3个月）</h3>
         <span class="sd-note" id="sd-cal-news-meta" style="margin:0"></span>
@@ -1182,6 +1170,17 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
       </div>
       <div style="margin-top: var(--cds-gap-sm); text-align: center">
         <button type="button" id="sd-cal-news-more" hidden style="padding:6px 16px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer;font:inherit">展开全部消息</button>
+      </div>
+    </div>
+    <div class="sd-card" id="sd-cal-events-card">
+      <h3 id="sd-cal-events-title">日历日程与已出结果（近3个月）</h3>
+      <p class="sd-note" id="sd-cal-events-empty" hidden style="margin:0"></p>
+      <table class="sd-table sd-cards sd-cal" id="sd-cal-events-tbl" data-source="calendar" data-row-key="key">
+        <thead><tr><th data-field="date_label">日期</th><th data-field="status">状态</th><th data-field="tickers">相关</th><th data-field="event">事件</th><th data-field="watch">盯什么</th><th data-field="good">利好</th><th data-field="bad">利空</th><th data-field="actual_result">实际结果</th></tr></thead>
+        <tbody data-draw="calall"></tbody>
+      </table>
+      <div style="margin-top: var(--cds-gap-sm); text-align: center">
+        <button type="button" id="sd-cal-events-more" hidden style="padding:6px 16px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer;font:inherit">展开全部日程</button>
       </div>
     </div>
   </section>
