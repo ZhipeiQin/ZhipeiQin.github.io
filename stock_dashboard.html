@@ -493,6 +493,7 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
 [data-dash-source-state=refreshing] { opacity: .5; }
 .sd-perf-tbl td:nth-child(n+3) { white-space: nowrap; }
 #tbl-hold th, #tbl-hold td, #tbl-closed th, #tbl-closed td { white-space: nowrap; }
+#tbl-hold th, #tbl-hold td { padding-left: 7px !important; padding-right: 7px !important; font-size: 15px !important; }
 .sd-perf .sd-tile .sd-n { font-size: var(--cds-font-size-heading); }
 /* 本月新钱分配交互区、彩色加减仓胶囊与实盘下单确认面板样式 */
 .sd-plan-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); }
@@ -527,7 +528,7 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
 <div class="sd">
   <header class="sd-head">
     <h1>Stock Dashboard</h1>
-    <p class="sd-note" id="sd-updated">最近数据：12-02 16:38</p>
+    <p class="sd-note" id="sd-updated">最近数据：12-02 16:40</p>
   </header>
 
   <nav class="sd-tabs" role="tablist" aria-label="看板分页">
@@ -2304,16 +2305,17 @@ dash.draw('sigp', (el) => {
 })();
 
 /* Holdings table */
-dash.draw('hold', (tb) => {
+  dash.draw('hold', (tb) => {
   const rows = SD.rowsOf('pnl');
   if (!rows) { tb.replaceChildren(); return; }
+  const shortHoldName = { AVGO: '博通', GOOGL: '谷歌', VRT: 'Vertiv', ANT: 'Anthropic', IB01: '0-1年美债 ETF', SXRV: '纳指100 ETF', VWCE: '全球股票 ETF' };
   tb.replaceChildren(...rows.map((r) => {
     const tr = document.createElement('tr');
     tr.dataset.key = r.ticker;
     const tone = (v) => 'sd-num ' + (v > 0 ? 'sd-pos' : v < 0 ? 'sd-neg' : '');
     tr.append(
       SD.cell(r.ticker),
-      SD.cell(r.name || r.ticker),
+      SD.cell(shortHoldName[r.ticker] || r.name || r.ticker),
       SD.cell(SD.fmt(r.value_eur, 'eur'), 'sd-num'),
       SD.cell(SD.fmt(r.return_eur, 'eur_s'), tone(r.return_eur)),
       SD.cell(SD.fmt(r.return_pct_eur, 'pp_s'), tone(r.return_pct_eur)),
