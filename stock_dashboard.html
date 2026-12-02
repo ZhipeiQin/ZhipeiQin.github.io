@@ -205,8 +205,160 @@ window.d3 = {
   });
 })();
 </script>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+<style id="universal-wps-editor-css">
+:root{--red:#E60012;--ink:#111111;}
+body:not(.pres-mode){padding-top:84px!important}
+body:not(.pres-mode) .deck-nav{top:84px!important}
+#studio-bar{position:fixed;left:0;right:0;top:0;height:auto;background:#111111;color:#FFFFFF;border-bottom:2px solid #E60012;display:flex;flex-direction:column;gap:6px;padding:6px 16px;z-index:9999;font-size:12px;font-weight:700;white-space:nowrap;font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif}
+.st-row{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap;min-height:30px}
+.st-brand{color:#FF4D5E;font-weight:900;letter-spacing:.06em;margin-right:4px}
+.st-sep{width:1px;height:20px;background:#3a3a3a;flex:none;margin:0 2px}
+.st-btn{background:#222222;color:#FFFFFF;border:1px solid #4a4a4a;height:28px;padding:0 10px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:inherit}
+.st-btn:hover{background:#E60012;border-color:#E60012}
+.st-btn.green{border-color:#10B981;color:#10B981}
+.st-btn.green:hover{background:#10B981;color:#111}
+.st-btn.warn{border-color:#F59E0B;color:#FCD34D}
+.st-btn.warn:hover{background:#F59E0B;color:#111}
+.st-btn.mode{background:#E60012;border-color:#FF4D5E}
+.st-select,.st-input{background:#1b1b1b;color:#FFFFFF;border:1px solid #555;height:28px;padding:0 8px;font-size:11.5px;font-weight:700;outline:none;font-family:inherit}
+.st-input{width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.st-dot{width:18px;height:18px;border:2px solid #fff;cursor:pointer;display:inline-block;flex:none}
+.st-dot:hover{transform:scale(1.15)}
+.st-color{width:22px;height:22px;border:none;background:transparent;cursor:pointer;padding:0;flex:none}
+#save-pill{font-size:11.5px;font-weight:800;color:#10B981;margin-left:auto;padding-left:8px}
+#save-pill.saving{color:#F59E0B}
+[contenteditable="true"]{outline:none;transition:box-shadow .12s,background-color .12s;cursor:text}
+[contenteditable="true"]:hover{box-shadow:0 0 0 2px rgba(230,0,18,.35)}
+[contenteditable="true"]:focus{background-color:rgba(230,0,18,.06);box-shadow:0 0 0 3px #E60012}
+svg text,svg rect,svg circle,svg line,svg path{cursor:pointer;transition:filter .12s}
+svg text:hover,svg rect:hover,svg circle:hover,svg line:hover{filter:drop-shadow(0 0 5px rgba(230,0,18,.7))}
+.svg-selected{outline:2px dashed #E60012;outline-offset:3px}
+#svg-pop{position:fixed;display:none;z-index:10000;background:#111111;color:#FFFFFF;border:2px solid #E60012;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.5);font-size:12px;font-weight:700;min-width:300px;gap:8px;flex-direction:column;font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif}
+#svg-pop.show{display:flex}
+.sp-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sp-title{color:#FF4D5E;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.sp-close{background:none;border:none;color:#aaa;font-size:15px;font-weight:900;cursor:pointer;padding:0 4px}
+.sp-close:hover{color:#fff}
+.sp-inp{background:#222;color:#fff;border:1px solid #555;padding:4px 8px;font-size:12.5px;font-weight:700;outline:none;font-family:inherit;width:100%}
+.sp-inp:focus{border-color:#E60012}
+.sp-num{width:68px;text-align:center;font-variant-numeric:tabular-nums}
+.sp-range{flex:1;accent-color:#E60012;cursor:pointer}
+.st-img-box{position:absolute;z-index:35;cursor:grab;user-select:none;-webkit-user-select:none;box-sizing:border-box;display:inline-block}
+.st-img-box:active{cursor:grabbing}
+.st-img-box img.st-img-el{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.st-img-box:hover{outline:2px dashed rgba(230,0,18,.65);outline-offset:2px}
+.st-img-box.svg-selected{outline:3px solid #E60012;outline-offset:2px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.st-img-box.has-frame{border:3px solid #111111;background:#fff;padding:6px}
+.img-hdl{position:absolute;width:16px;height:16px;background:#FFFFFF;border:3px solid #E60012;z-index:40;display:none;box-sizing:border-box}
+.st-img-box.svg-selected .img-hdl{display:block}
+.img-hdl.nw{left:-9px;top:-9px;cursor:nwse-resize}
+.img-hdl.n{left:calc(50% - 8px);top:-9px;cursor:ns-resize}
+.img-hdl.ne{right:-9px;top:-9px;cursor:nesw-resize}
+.img-hdl.e{right:-9px;top:calc(50% - 8px);cursor:ew-resize}
+.img-hdl.se{right:-9px;bottom:-9px;cursor:nwse-resize}
+.img-hdl.s{left:calc(50% - 8px);bottom:-9px;cursor:ns-resize}
+.img-hdl.sw{left:-9px;bottom:-9px;cursor:nesw-resize}
+.img-hdl.w{left:-9px;top:calc(50% - 8px);cursor:ew-resize}
+#edit-fab{position:fixed;left:14px;bottom:14px;z-index:9999;background:#111;color:#fff;border:2px solid #E60012;font:800 13px/1 "Helvetica Neue",Arial,"PingFang SC",sans-serif;padding:9px 12px;cursor:pointer;opacity:.22;display:none}
+body.pres-mode #edit-fab{display:block}
+#edit-fab:hover{opacity:1}
+.st-txt-box{position:absolute;z-index:36;min-width:60px}
+.st-txt-inner{font-size:28px;line-height:1.35;color:#111;min-height:1.35em;word-break:break-word;outline:none}
+body:not(.pres-mode) .st-txt-box{outline:1px dashed rgba(17,17,17,.45);outline-offset:4px}
+body:not(.pres-mode) .st-txt-box:focus-within{outline:2px solid #E60012}
+.st-txt-drag{position:absolute;left:-6px;top:-30px;height:26px;padding:0 10px;background:#E60012;color:#fff;font:800 13px/26px "Helvetica Neue",Arial,"PingFang SC",sans-serif;cursor:move;user-select:none;-webkit-user-select:none;display:none;white-space:nowrap}
+.st-txt-rs{position:absolute;right:-14px;top:calc(50% - 11px);width:12px;height:22px;background:#fff;border:3px solid #E60012;cursor:ew-resize;display:none}
+body:not(.pres-mode) .st-txt-box:hover .st-txt-drag,body:not(.pres-mode) .st-txt-box:focus-within .st-txt-drag,
+body:not(.pres-mode) .st-txt-box:hover .st-txt-rs,body:not(.pres-mode) .st-txt-box:focus-within .st-txt-rs{display:block}
+body.pres-mode #studio-bar,body.pres-mode #svg-pop,body.pres-mode .img-hdl{display:none!important}
+body.pres-mode [contenteditable="true"]{cursor:default!important}
+body.pres-mode [contenteditable="true"]:hover,body.pres-mode [contenteditable="true"]:focus{box-shadow:none!important;background-color:transparent!important}
+body.pres-mode svg text,body.pres-mode svg rect,body.pres-mode svg circle,body.pres-mode svg line,body.pres-mode svg path{cursor:default!important;filter:none!important}
+body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-shadow:none!important}
+@media print{#studio-bar,#edit-fab,#svg-pop,.img-hdl,.st-txt-drag,.st-txt-rs{display:none!important}.st-txt-box,.st-img-box{outline:none!important;box-shadow:none!important}}
+</style>
 </head>
-<body>
+<body class="pres-mode">
+<div id="studio-bar" onmousedown="preserveSel(event)">
+  <div class="st-row">
+  <span class="st-brand">编辑模式</span>
+  <button class="st-btn mode" onclick="toggleEditMode()" title="切回演示模式（⌘E）">▶ 演示 (⌘E)</button>
+  <button class="st-btn" style="background:#E60012;border-color:#FF4D5E;color:#FFFFFF;font-size:12.5px;padding:0 12px" onclick="triggerInsertImage()" title="点击选择本地图片插入当前页（也支持直接 Cmd+V 粘贴截图或拖入图片），插入后可自由拖动与任意放大缩小">🖼 + 插入图片</button>
+  <input type="file" id="imgFileInput" accept="image/*" multiple="" style="display:none" onchange="handleImageFiles(this.files)">
+  <div class="st-sep"></div>
+  <select class="st-select" id="fontSel" onchange="applyFontScoped(this.value)" title="字体：先在右边选范围，再选字体"><option value="__ph" selected="">字体…</option><option value="">默认字体（Helvetica Neue / 苹方）</option><option value="'Helvetica Neue', Helvetica, Arial, sans-serif">Helvetica Neue</option><option value="Arial, Helvetica, sans-serif">Arial</option><option value="'Avenir Next', Avenir, sans-serif">Avenir Next</option><option value="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif">SF Pro（苹果系统字体）</option><option value="Georgia, serif">Georgia</option><option value="'Times New Roman', Times, serif">Times New Roman</option><option value="Menlo, 'SF Mono', Consolas, monospace">Menlo（等宽）</option><option value="'PingFang SC', sans-serif">苹方 PingFang SC</option><option value="'Hiragino Sans GB', sans-serif">冬青黑体</option><option value="'Microsoft YaHei', '微软雅黑', sans-serif">微软雅黑</option><option value="'Source Han Sans SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" disabled="">思源黑体（本机未安装）</option><option value="'Songti SC', SimSun, '宋体', serif">宋体</option><option value="'Kaiti SC', STKaiti, KaiTi, '楷体', serif" disabled="">楷体（本机未安装）</option><option value="STFangsong, FangSong, '仿宋', serif" disabled="">仿宋（本机未安装）</option><option value="__custom">自定义字体…</option></select>
+  <select class="st-select" id="fontScope" title="字体应用范围"><option value="sel">范围：选中文字</option><option value="slide">范围：本页全部</option><option value="all">范围：全篇全部</option></select>
+  <button class="st-btn" onclick="stepFont(-2)" title="字号减小">A-</button>
+  <input type="number" class="st-input" id="sizeInp" value="28" min="10" max="200" onchange="setFontPx(this.value)" title="字号(px)">
+  <button class="st-btn" onclick="stepFont(2)" title="字号增大">A+</button>
+  <button class="st-btn" onclick="toggleWeight()" title="加粗/常规"><b>B</b></button>
+  <button class="st-btn" onclick="toggleItalic()" title="斜体"><i>I</i></button>
+  <button class="st-btn" onclick="toggleUnderline()" title="下划线"><u>U</u></button>
+  <button class="st-btn" onclick="setAlign('left')" title="左对齐">左</button>
+  <button class="st-btn" onclick="setAlign('center')" title="居中">中</button>
+  <button class="st-btn" onclick="setAlign('right')" title="右对齐">右</button>
+  <span class="st-dot" style="background:#111111" onclick="setColor('#111111')" title="黑"></span>
+  <span class="st-dot" style="background:#E60012" onclick="setColor('#E60012')" title="红"></span>
+  <span class="st-dot" style="background:#555555" onclick="setColor('#555555')" title="灰"></span>
+  <span class="st-dot" style="background:#FFFFFF" onclick="setColor('#FFFFFF')" title="白"></span>
+  <input type="color" class="st-color" id="colorInp" value="#E60012" onchange="setColor(this.value)" title="自定义颜色">
+  </div>
+  <div class="st-row">
+  <button class="st-btn green" onclick="insertTextBox()" title="插入可自由拖动、可拉宽的文本框（像 WPS 一样）">+ 文本框</button>
+  <button class="st-btn green" onclick="addTextBlock()" title="在当前选中位置下方新增一行可编辑文字">+ 文字行</button>
+  <button class="st-btn green" onclick="duplicateCard()" title="复制并新增当前选中的卡片/步骤框">+ 卡片框</button>
+  <button class="st-btn green" onclick="triggerInsertImage()" title="插入本地图片（也支持直接 Cmd+V 粘贴截图或拖入图片文件），插入后可自由拖动与任意放大缩小">+ 插入图片</button>
+  <button class="st-btn green" onclick="addTableRow()" title="在当前页表格新增一行">+ 表格行</button>
+  <button class="st-btn warn" onclick="delTableRow()" title="删除当前选中的表格行">- 删行</button>
+  <button class="st-btn warn" onclick="deleteSelectedBlock()" title="删除当前选中的文字块或卡片">删选中块</button>
+  <button class="st-btn green" onclick="cloneCurrentSlide()" title="复制当前幻灯片新增一页">+ 复制本页</button>
+  <div class="st-sep"></div>
+  <button class="st-btn" onclick="undoEdit()" title="撤销上一步修改">↶ 撤销</button>
+  <button class="st-btn" onclick="saveHTMLFile()" title="快捷键 Cmd+S 导出/覆盖 HTML 源文件">保存 HTML (⌘S)</button>
+  <button class="st-btn" onclick="resetAllEdits()" title="恢复为初始基准版本">重置</button>
+  <span id="save-pill" class="saving">● 正在保存...</span>
+  </div>
+</div>
+<div id="edit-fab" onclick="toggleEditMode()" title="进入编辑模式（⌘E）">✎ 编辑 (⌘E)</div>
+
 <div id="dash-root">
 <meta name="dash-one-writer">
 <style>
@@ -5166,5 +5318,1298 @@ dash.draw('src', (tb) => {
 </script>
 
 </div>
+
+<div id="svg-pop" onmousedown="event.stopPropagation()" class="" style="left: 640.091431px; top: 792.342876px;"></div>
+<script>
+const STORAGE_KEY = 'wps_live_edit_' + (location.pathname.split('/').pop() || 'dashboard');
+const stageEl = document.getElementById('stage') || document.body;
+const savePill = document.getElementById('save-pill');
+const svgPop = document.getElementById('svg-pop');
+const DEFAULT_STAGE_HTML = stageEl.innerHTML;
+let historyStack = [];
+
+function pushUndoState() {
+  historyStack.push(stageEl.innerHTML);
+  if (historyStack.length > 30) historyStack.shift();
+}
+
+function __fp(s){ var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); }
+const FILE_FP = __fp(DEFAULT_STAGE_HTML);
+(function(){
+  // 只有当 HTML 文件本身没被外部改过时，才恢复浏览器里的本地编辑缓存（文件更新优先）
+  var raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  try { var o = JSON.parse(raw); if (o && o.fp === FILE_FP && o.html) stageEl.innerHTML = o.html; } catch (e) {}
+})();
+
+var slides = [];
+var N = 7, cur = 1;
+let activeEl = null;
+let savedRange = null;
+
+const EDIT_SELECTORS = [
+  '.tag', '.num', '.title', '.sub', '.k', '.big', '.mid',
+  '.txt', '.txt > div', '.txt-s', '.verdict', '.mk', '.mt', '.go',
+  '.sn', '.st', '.sd', 'table th', 'table td',
+  '.foot span:not(.home)', '.chip',
+  'h1', 'h2', 'h3', 'h4', 'p', 'li', '.kpi-val', '.kpi-label', '.badge'
+].join(',');
+function collectAllEditableElements(root) {
+  const set = new Set(root.querySelectorAll(EDIT_SELECTORS));
+  const BLOCK_TAGS = new Set(["DIV","TABLE","THEAD","TBODY","TR","UL","OL","SECTION","ARTICLE","MAIN","HEADER","FOOTER","NAV","ASIDE","SVG","P","H1","H2","H3","H4","H5","H6"]);
+  root.querySelectorAll("div, span, label, caption, td, th, p, h1, h2, h3, h4, h5, h6, li, blockquote, summary").forEach(function(el) {
+    if (el.closest("#studio-bar, #svg-pop, svg, script, style, .st-txt-box, .st-img-box")) return;
+    if (el.querySelector("input, select, textarea, button, svg, table")) return;
+    let hasDirectText = false;
+    let hasBlockChild = false;
+    for (let i = 0; i < el.childNodes.length; i++) {
+      const n = el.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim().length > 0) hasDirectText = true;
+      else if (n.nodeType === 1 && BLOCK_TAGS.has(n.tagName)) hasBlockChild = true;
+    }
+    if (!hasBlockChild && (hasDirectText || (el.textContent && el.textContent.trim().length > 0 && el.children.length > 0 && !el.querySelector("div, p, table, ul, ol, section")))) {
+      set.add(el);
+    }
+  });
+  return Array.from(set);
+}
+
+function refreshSlidesList() {
+  slides = [].slice.call(document.querySelectorAll('.slide'));
+  slides.sort(function(a,b){return (+a.dataset.n)-(+b.dataset.n)});
+  slides.forEach(function(el, idx){ el.dataset.n = String(idx + 1); });
+  N = slides.length;
+}
+
+function fit() {
+  var st = document.getElementById('stage');
+  if (!st) return;
+  var isPres = document.body.classList.contains('pres-mode');
+  var availH = isPres ? window.innerHeight : (window.innerHeight - 84);
+  var s = Math.min(window.innerWidth / 1920, availH / 1080);
+  st.style.transform = 'scale(' + s + ')';
+}
+
+function closeSvgPop() {
+  svgPop.classList.remove('show');
+  stageEl.querySelectorAll('.svg-selected').forEach(function(el){ el.classList.remove('svg-selected'); });
+}
+
+function go(n) {
+  refreshSlidesList();
+  if (!slides.length) return;
+  closeSvgPop();
+  refreshSlidesList();
+  n = Math.max(1, Math.min(N, n));
+  cur = n;
+  slides.forEach(function(el){ el.classList.toggle('active', +el.dataset.n === n); });
+  document.getElementById('pg').textContent = (n<10?'0':'')+n+' / '+(N<10?'0':'')+N;
+  document.getElementById('bar').style.width = (n/N*100)+'%';
+  try { history.replaceState(null,'','#'+n); } catch(e){}
+}
+
+function syncInspector(el) {
+  if (!el) return;
+  activeEl = el;
+  const comp = window.getComputedStyle(el);
+  const px = Math.round(parseFloat(comp.fontSize) || 28);
+  document.getElementById('sizeInp').value = px;
+}
+
+document.addEventListener('selectionchange', function() {
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0) {
+    const r = sel.getRangeAt(0);
+    const node = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement;
+    if (node && stageEl.contains(node)) {
+      savedRange = r.cloneRange();
+      const host = node.closest('[contenteditable="true"]');
+      if (host) syncInspector(host);
+    }
+  }
+});
+
+function preserveSel(e) {
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+  e.preventDefault();
+}
+
+function isDonutSvg(svg) {
+  return svg && svg.getAttribute('viewBox') === '0 0 200 200';
+}
+
+function getDonutParts(svg) {
+  const circles = svg.querySelectorAll('circle');
+  const centerTxt = svg.querySelector('text');
+  const card = svg.closest('.card');
+  const legendRows = card ? card.querySelectorAll('.txt > div') : [];
+  return { bgCircle: circles[0], c1: circles[1], c2: circles[2], centerTxt: centerTxt, legendRows: legendRows };
+}
+
+function readDonutPercentages(svg) {
+  const parts = getDonutParts(svg);
+  const C = 502.65;
+  let p1 = 60.4, p2 = 20.8;
+  if (parts.c1 && parts.c1.getAttribute('stroke-dasharray')) {
+    p1 = +(parseFloat(parts.c1.getAttribute('stroke-dasharray').split(/[\s,]+/)[0]) / C * 100).toFixed(1);
+  }
+  if (parts.c2 && parts.c2.getAttribute('stroke-dasharray')) {
+    p2 = +(parseFloat(parts.c2.getAttribute('stroke-dasharray').split(/[\s,]+/)[0]) / C * 100).toFixed(1);
+  }
+  return { p1: p1, p2: p2 };
+}
+
+function updateDonutChart(svg, p1, p2, updateLegendText) {
+  const parts = getDonutParts(svg);
+  const C = 502.65;
+  p1 = Math.max(0, Math.min(100, parseFloat(p1) || 0));
+  p2 = Math.max(0, Math.min(100 - p1, parseFloat(p2) || 0));
+  const p3 = Math.max(0, +(100 - p1 - p2).toFixed(1));
+  const len1 = +(p1 / 100 * C).toFixed(2);
+  const len2 = +(p2 / 100 * C).toFixed(2);
+  if (parts.c1) parts.c1.setAttribute('stroke-dasharray', len1 + ' ' + C);
+  if (parts.c2) {
+    parts.c2.setAttribute('stroke-dasharray', len2 + ' ' + C);
+    parts.c2.setAttribute('stroke-dashoffset', String(-len1));
+  }
+  if (parts.centerTxt) parts.centerTxt.textContent = (p1 + p2).toFixed(1) + '%';
+  if (updateLegendText && parts.legendRows.length >= 3) {
+    parts.legendRows[0].innerHTML = parts.legendRows[0].innerHTML.replace(/\d+(\.\d+)?%/, p1.toFixed(1) + '%');
+    parts.legendRows[1].innerHTML = parts.legendRows[1].innerHTML.replace(/\d+(\.\d+)?%/, p2.toFixed(1) + '%');
+    parts.legendRows[2].innerHTML = parts.legendRows[2].innerHTML.replace(/\d+(\.\d+)?%/, p3.toFixed(1) + '%');
+  }
+  autoSave();
+}
+
+function syncDonutFromLegend(card) {
+  const svg = card.querySelector('svg[viewBox="0 0 200 200"]');
+  if (!svg) return;
+  const rows = card.querySelectorAll('.txt > div');
+  if (rows.length >= 2) {
+    const m1 = rows[0].textContent.match(/(\d+(\.\d+)?)%/);
+    const m2 = rows[1].textContent.match(/(\d+(\.\d+)?)%/);
+    if (m1 && m2) {
+      updateDonutChart(svg, parseFloat(m1[1]), parseFloat(m2[1]), false);
+      if (rows[2]) {
+        const p3 = Math.max(0, +(100 - parseFloat(m1[1]) - parseFloat(m2[1])).toFixed(1));
+        rows[2].innerHTML = rows[2].innerHTML.replace(/\d+(\.\d+)?%/, p3.toFixed(1) + '%');
+      }
+    }
+  }
+}
+
+function positionPopNear(el) {
+  const rect = el.getBoundingClientRect();
+  svgPop.classList.add('show');
+  const popW = 320, popH = 190;
+  let left = Math.min(window.innerWidth - popW - 16, Math.max(16, rect.left));
+  let top = rect.bottom + 10;
+  if (top + popH > window.innerHeight - 16) top = Math.max(54, rect.top - popH - 10);
+  svgPop.style.left = left + 'px';
+  svgPop.style.top = top + 'px';
+}
+
+function openSvgEditor(el) {
+  stageEl.querySelectorAll('.svg-selected').forEach(function(n){ n.classList.remove('svg-selected'); });
+  el.classList.add('svg-selected');
+  syncInspector(el);
+  const svg = el.closest('svg');
+  const tag = el.tagName.toLowerCase();
+
+  if (isDonutSvg(svg)) {
+    const vals = readDonutPercentages(svg);
+    const parts = getDonutParts(svg);
+    const centerStr = parts.centerTxt ? parts.centerTxt.textContent : '81.3%';
+    svgPop.innerHTML =
+      '<div class="sp-row"><span class="sp-title">DONUT CHART // 环形图实时修改</span><button class="sp-close" onclick="closeSvgPop()">✕</button></div>' +
+      '<div class="sp-row"><span style="width:95px">红圈占比 (%):</span><input type="range" class="sp-range" min="0" max="100" step="0.1" id="dnR1" value="'+vals.p1+'"><input type="number" step="0.1" class="sp-inp sp-num" id="dnN1" value="'+vals.p1+'"></div>' +
+      '<div class="sp-row"><span style="width:95px">黑圈占比 (%):</span><input type="range" class="sp-range" min="0" max="100" step="0.1" id="dnR2" value="'+vals.p2+'"><input type="number" step="0.1" class="sp-inp sp-num" id="dnN2" value="'+vals.p2+'"></div>' +
+      '<div class="sp-row"><span style="width:95px">中心大字:</span><input type="text" class="sp-inp" id="dnCenter" value="'+centerStr+'"></div>';
+    positionPopNear(svg);
+    const r1 = document.getElementById('dnR1'), n1 = document.getElementById('dnN1');
+    const r2 = document.getElementById('dnR2'), n2 = document.getElementById('dnN2');
+    const cInp = document.getElementById('dnCenter');
+    function onDonutChange() {
+      pushUndoState();
+      updateDonutChart(svg, n1.value, n2.value, true);
+      if (parts.centerTxt) cInp.value = parts.centerTxt.textContent;
+    }
+    r1.addEventListener('input', function(){ n1.value = r1.value; onDonutChange(); });
+    n1.addEventListener('input', function(){ r1.value = n1.value; onDonutChange(); });
+    r2.addEventListener('input', function(){ n2.value = r2.value; onDonutChange(); });
+    n2.addEventListener('input', function(){ r2.value = n2.value; onDonutChange(); });
+    cInp.addEventListener('input', function(){
+      if (parts.centerTxt) { parts.centerTxt.textContent = cInp.value; autoSave(); }
+    });
+    return;
+  }
+
+  if (tag === 'text') {
+    const curTxt = el.textContent || '';
+    const fz = parseInt(el.getAttribute('font-size') || window.getComputedStyle(el).fontSize || 24, 10);
+    const xVal = parseFloat(el.getAttribute('x') || 0);
+    const yVal = parseFloat(el.getAttribute('y') || 0);
+    svgPop.innerHTML =
+      '<div class="sp-row"><span class="sp-title">CHART TEXT // 图表文字修改</span><button class="sp-close" onclick="closeSvgPop()">✕</button></div>' +
+      '<input type="text" class="sp-inp" id="svgTxtInp" value="' + curTxt.replace(/"/g, '&quot;') + '" placeholder="输入图表文字...">' +
+      '<div class="sp-row">' +
+        '<span>字号:</span><input type="number" class="sp-inp sp-num" id="svgFzInp" value="'+fz+'">' +
+        '<span>X:</span><input type="number" class="sp-inp sp-num" id="svgXInp" value="'+xVal+'">' +
+        '<span>Y:</span><input type="number" class="sp-inp sp-num" id="svgYInp" value="'+yVal+'">' +
+      '</div>' +
+      '<div class="sp-row"><button class="st-btn green" onclick="cloneSvgEl()">+ 复制文字</button><button class="st-btn warn" onclick="removeSvgEl()">删除文字</button></div>';
+    positionPopNear(el);
+    const tInp = document.getElementById('svgTxtInp');
+    tInp.focus(); tInp.select();
+    tInp.addEventListener('input', function(){ el.textContent = tInp.value; autoSave(); });
+    document.getElementById('svgFzInp').addEventListener('input', function(e){
+      el.setAttribute('font-size', e.target.value); el.style.fontSize = e.target.value + 'px'; autoSave();
+    });
+    document.getElementById('svgXInp').addEventListener('input', function(e){ el.setAttribute('x', e.target.value); autoSave(); });
+    document.getElementById('svgYInp').addEventListener('input', function(e){ el.setAttribute('y', e.target.value); autoSave(); });
+    return;
+  }
+
+  if (tag === 'rect') {
+    const wVal = Math.round(parseFloat(el.getAttribute('width') || 100));
+    const hVal = Math.round(parseFloat(el.getAttribute('height') || 40));
+    const xVal = Math.round(parseFloat(el.getAttribute('x') || 0));
+    const yVal = Math.round(parseFloat(el.getAttribute('y') || 0));
+    const bottomAnchor = yVal + hVal;
+    const isVertBar = hVal > 60 && wVal >= 120 && wVal <= 220;
+    svgPop.innerHTML =
+      '<div class="sp-row"><span class="sp-title">BAR / RECT // 柱状图尺寸与位置</span><button class="sp-close" onclick="closeSvgPop()">✕</button></div>' +
+      '<div class="sp-row"><span style="width:72px">长度/宽 W:</span><input type="range" class="sp-range" min="4" max="900" id="rectWR" value="'+wVal+'"><input type="number" class="sp-inp sp-num" id="rectWN" value="'+wVal+'"></div>' +
+      '<div class="sp-row"><span style="width:72px">高度 H:</span><input type="range" class="sp-range" min="4" max="450" id="rectHR" value="'+hVal+'"><input type="number" class="sp-inp sp-num" id="rectHN" value="'+hVal+'"></div>' +
+      '<div class="sp-row"><span>X:</span><input type="number" class="sp-inp sp-num" id="rectXN" value="'+xVal+'"><span>Y:</span><input type="number" class="sp-inp sp-num" id="rectYN" value="'+yVal+'">' +
+      '<button class="st-btn green" onclick="cloneSvgEl()">+复制</button><button class="st-btn warn" onclick="removeSvgEl()">删除</button></div>';
+    positionPopNear(el);
+    const wr = document.getElementById('rectWR'), wn = document.getElementById('rectWN');
+    const hr = document.getElementById('rectHR'), hn = document.getElementById('rectHN');
+    const xn = document.getElementById('rectXN'), yn = document.getElementById('rectYN');
+    function setW(v){ el.setAttribute('width', v); wr.value = v; wn.value = v; autoSave(); }
+    function setH(v){
+      const nh = Math.max(2, parseFloat(v) || 0);
+      el.setAttribute('height', nh);
+      if (isVertBar) { const ny = Math.round(bottomAnchor - nh); el.setAttribute('y', ny); yn.value = ny; }
+      hr.value = nh; hn.value = nh; autoSave();
+    }
+    wr.addEventListener('input', function(){ setW(wr.value); });
+    wn.addEventListener('input', function(){ setW(wn.value); });
+    hr.addEventListener('input', function(){ setH(hr.value); });
+    hn.addEventListener('input', function(){ setH(hn.value); });
+    xn.addEventListener('input', function(){ el.setAttribute('x', xn.value); autoSave(); });
+    yn.addEventListener('input', function(){ el.setAttribute('y', yn.value); autoSave(); });
+    return;
+  }
+
+  if (tag === 'circle') {
+    const cx = Math.round(parseFloat(el.getAttribute('cx') || 0));
+    const cy = Math.round(parseFloat(el.getAttribute('cy') || 0));
+    const r = Math.round(parseFloat(el.getAttribute('r') || 12));
+    svgPop.innerHTML =
+      '<div class="sp-row"><span class="sp-title">CHART DOT // 数据圆点调节</span><button class="sp-close" onclick="closeSvgPop()">✕</button></div>' +
+      '<div class="sp-row"><span>横坐标 CX:</span><input type="range" class="sp-range" min="0" max="950" id="cirCXR" value="'+cx+'"><input type="number" class="sp-inp sp-num" id="cirCXN" value="'+cx+'"></div>' +
+      '<div class="sp-row"><span>纵坐标 CY:</span><input type="range" class="sp-range" min="0" max="450" id="cirCYR" value="'+cy+'"><input type="number" class="sp-inp sp-num" id="cirCYN" value="'+cy+'"></div>' +
+      '<div class="sp-row"><span>半径 R:</span><input type="number" class="sp-inp sp-num" id="cirRN" value="'+r+'"><button class="st-btn green" onclick="cloneSvgEl()">+复制点</button><button class="st-btn warn" onclick="removeSvgEl()">删除</button></div>';
+    positionPopNear(el);
+    const cxr = document.getElementById('cirCXR'), cxn = document.getElementById('cirCXN');
+    const cyr = document.getElementById('cirCYR'), cyn = document.getElementById('cirCYN');
+    cxr.addEventListener('input', function(){ cxn.value = cxr.value; el.setAttribute('cx', cxr.value); autoSave(); });
+    cxn.addEventListener('input', function(){ cxr.value = cxn.value; el.setAttribute('cx', cxn.value); autoSave(); });
+    cyr.addEventListener('input', function(){ cyn.value = cyr.value; el.setAttribute('cy', cyr.value); autoSave(); });
+    cyn.addEventListener('input', function(){ cyr.value = cyn.value; el.setAttribute('cy', cyn.value); autoSave(); });
+    document.getElementById('cirRN').addEventListener('input', function(e){ el.setAttribute('r', e.target.value); autoSave(); });
+  }
+}
+
+function getStageScale() {
+  const st = document.getElementById('stage');
+  if (!st) return 1;
+  const r = st.getBoundingClientRect();
+  return (r && r.width > 0) ? (r.width / 1920) : 1;
+}
+
+let replaceTargetBox = null;
+function triggerInsertImage(replaceBox) {
+  replaceTargetBox = replaceBox || null;
+  const inp = document.getElementById('imgFileInput');
+  if (inp) { inp.value = ''; inp.click(); }
+}
+
+function handleImageFiles(files, dropPos) {
+  if (!files || !files.length) return;
+  Array.from(files).forEach(function(file, idx) {
+    if (!file.type || file.type.indexOf('image/') !== 0) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const dataUrl = ev.target.result;
+      const probe = new Image();
+      probe.onload = function() {
+        const nw = probe.naturalWidth || 640;
+        const nh = probe.naturalHeight || 420;
+        if (replaceTargetBox && stageEl.contains(replaceTargetBox)) {
+          pushUndoState();
+          const imgEl = replaceTargetBox.querySelector('img.st-img-el');
+          if (imgEl) imgEl.src = dataUrl;
+          replaceTargetBox.dataset.natW = String(nw);
+          replaceTargetBox.dataset.natH = String(nh);
+          const curW = parseFloat(replaceTargetBox.style.width) || 480;
+          const newH = Math.max(24, Math.round(curW * (nh / nw)));
+          replaceTargetBox.style.height = newH + 'px';
+          openImageEditor(replaceTargetBox);
+          replaceTargetBox = null;
+          autoSave();
+          return;
+        }
+        const offsetPos = dropPos ? { x: dropPos.x + idx * 36, y: dropPos.y + idx * 36 } : null;
+        insertImageBox(dataUrl, nw, nh, offsetPos);
+      };
+      probe.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function ensureImgBoxHandles(box) {
+  ['nw','n','ne','e','se','s','sw','w'].forEach(function(dir) {
+    if (!box.querySelector('.img-hdl.' + dir)) {
+      const h = document.createElement('div');
+      h.className = 'img-hdl ' + dir;
+      h.dataset.dir = dir;
+      box.appendChild(h);
+    }
+  });
+}
+
+function insertImageBox(src, natW, natH, pos) {
+  pushUndoState();
+  const s = getActiveSlide();
+  const maxW = 760, maxH = 540;
+  let w = natW || 600, h = natH || 400;
+  const ratio = Math.min(maxW / w, maxH / h, 1);
+  w = Math.max(60, Math.round(w * ratio));
+  h = Math.max(60, Math.round(h * ratio));
+  const left = pos ? Math.round(pos.x - w / 2) : Math.round((1920 - w) / 2);
+  const top = pos ? Math.round(pos.y - h / 2) : Math.round((1080 - h) / 2);
+
+  const box = document.createElement('div');
+  box.className = 'st-img-box';
+  box.style.left = Math.max(0, Math.min(1920 - 60, left)) + 'px';
+  box.style.top = Math.max(0, Math.min(1080 - 60, top)) + 'px';
+  box.style.width = w + 'px';
+  box.style.height = h + 'px';
+  box.style.zIndex = '35';
+  box.dataset.natW = String(natW || w);
+  box.dataset.natH = String(natH || h);
+  box.dataset.baseW = String(w);
+  box.dataset.baseH = String(h);
+  box.dataset.lockAspect = '1';
+
+  const img = document.createElement('img');
+  img.className = 'st-img-el';
+  img.src = src;
+  img.alt = 'Slide Image';
+  box.appendChild(img);
+  ensureImgBoxHandles(box);
+  s.appendChild(box);
+
+  initEditable();
+  if (!document.body.classList.contains('pres-mode')) openImageEditor(box);
+  autoSave();
+}
+
+function syncImagePopInputs(box) {
+  if (!svgPop.classList.contains('show') || activeEl !== box) return;
+  const w = Math.round(parseFloat(box.style.width) || 300);
+  const h = Math.round(parseFloat(box.style.height) || 200);
+  const x = Math.round(parseFloat(box.style.left) || 0);
+  const y = Math.round(parseFloat(box.style.top) || 0);
+  const baseW = parseFloat(box.dataset.baseW || box.dataset.natW || w) || w;
+  const pct = Math.max(5, Math.min(500, Math.round((w / baseW) * 100)));
+  const elSR = document.getElementById('imgScaleR');
+  const elSN = document.getElementById('imgScaleN');
+  const elW = document.getElementById('imgWN');
+  const elH = document.getElementById('imgHN');
+  const elX = document.getElementById('imgXN');
+  const elY = document.getElementById('imgYN');
+  if (elSR) elSR.value = Math.min(300, pct);
+  if (elSN) elSN.value = pct;
+  if (elW) elW.value = w;
+  if (elH) elH.value = h;
+  if (elX) elX.value = x;
+  if (elY) elY.value = y;
+}
+
+function openImageEditor(box) {
+  stageEl.querySelectorAll('.svg-selected').forEach(function(n){ n.classList.remove('svg-selected'); });
+  box.classList.add('svg-selected');
+  activeEl = box;
+  const w = Math.round(parseFloat(box.style.width) || box.offsetWidth || 400);
+  const h = Math.round(parseFloat(box.style.height) || box.offsetHeight || 300);
+  const x = Math.round(parseFloat(box.style.left) || 0);
+  const y = Math.round(parseFloat(box.style.top) || 0);
+  if (!box.dataset.baseW) box.dataset.baseW = String(w);
+  if (!box.dataset.baseH) box.dataset.baseH = String(h);
+  const baseW = parseFloat(box.dataset.baseW) || w;
+  const baseH = parseFloat(box.dataset.baseH) || h;
+  const pct = Math.max(5, Math.min(500, Math.round((w / baseW) * 100)));
+  const locked = box.dataset.lockAspect !== '0';
+
+  svgPop.innerHTML =
+    '<div class="sp-row"><span class="sp-title">IMAGE STUDIO // 图片自由拖动与缩放</span><button class="sp-close" onclick="closeSvgPop()">✕</button></div>' +
+    '<div class="sp-row"><span style="width:78px">缩放 (%):</span><input type="range" class="sp-range" min="10" max="300" step="1" id="imgScaleR" value="'+Math.min(300, pct)+'"><input type="number" class="sp-inp sp-num" id="imgScaleN" value="'+pct+'"><button class="st-btn" id="imgReset100" title="恢复插入时100%大小">1:1</button></div>' +
+    '<div class="sp-row"><span>宽 W:</span><input type="number" class="sp-inp sp-num" id="imgWN" value="'+w+'"><span>高 H:</span><input type="number" class="sp-inp sp-num" id="imgHN" value="'+h+'"><label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="imgLockChk" '+(locked?'checked':'')+'>锁比例</label></div>' +
+    '<div class="sp-row"><span>X:</span><input type="number" class="sp-inp sp-num" id="imgXN" value="'+x+'"><span>Y:</span><input type="number" class="sp-inp sp-num" id="imgYN" value="'+y+'"><button class="st-btn" id="imgZUp" title="置于顶层">顶层</button><button class="st-btn" id="imgZDn" title="置于底层">底层</button><button class="st-btn" id="imgFrameBtn" title="切换画框边框">边框</button></div>' +
+    '<div class="sp-row"><button class="st-btn" onclick="triggerInsertImage(activeEl)">更换图片</button><button class="st-btn green" onclick="cloneImgBox()">+ 复制图片</button><button class="st-btn warn" onclick="removeSvgEl()">删除图片</button></div>';
+
+  positionPopNear(box);
+
+  const sr = document.getElementById('imgScaleR'), sn = document.getElementById('imgScaleN');
+  const wn = document.getElementById('imgWN'), hn = document.getElementById('imgHN');
+  const xn = document.getElementById('imgXN'), yn = document.getElementById('imgYN');
+  const lockChk = document.getElementById('imgLockChk');
+
+  lockChk.addEventListener('change', function() {
+    box.dataset.lockAspect = lockChk.checked ? '1' : '0';
+  });
+
+  function applyScalePct(newPct) {
+    const p = Math.max(5, Math.min(500, parseFloat(newPct) || 100));
+    const curW = parseFloat(box.style.width) || w;
+    const curH = parseFloat(box.style.height) || h;
+    const curX = parseFloat(box.style.left) || 0;
+    const curY = parseFloat(box.style.top) || 0;
+    const aspect = curW / Math.max(1, curH);
+    const nw = Math.max(24, Math.round(baseW * (p / 100)));
+    const nh = Math.max(24, Math.round(lockChk.checked ? (nw / aspect) : (baseH * (p / 100))));
+    const nx = Math.round(curX + (curW - nw) / 2);
+    const ny = Math.round(curY + (curH - nh) / 2);
+    box.style.width = nw + 'px';
+    box.style.height = nh + 'px';
+    box.style.left = nx + 'px';
+    box.style.top = ny + 'px';
+    syncImagePopInputs(box);
+    autoSave();
+  }
+
+  sr.addEventListener('input', function(){ applyScalePct(sr.value); });
+  sn.addEventListener('input', function(){ applyScalePct(sn.value); });
+  document.getElementById('imgReset100').addEventListener('click', function(){
+    pushUndoState();
+    applyScalePct(100);
+  });
+
+  wn.addEventListener('input', function() {
+    const curW = parseFloat(box.style.width) || w;
+    const curH = parseFloat(box.style.height) || h;
+    const aspect = curW / Math.max(1, curH);
+    const nw = Math.max(24, Math.round(parseFloat(wn.value) || 24));
+    box.style.width = nw + 'px';
+    if (lockChk.checked) {
+      const nh = Math.max(24, Math.round(nw / aspect));
+      box.style.height = nh + 'px';
+      hn.value = nh;
+    }
+    autoSave();
+  });
+
+  hn.addEventListener('input', function() {
+    const curW = parseFloat(box.style.width) || w;
+    const curH = parseFloat(box.style.height) || h;
+    const aspect = curW / Math.max(1, curH);
+    const nh = Math.max(24, Math.round(parseFloat(hn.value) || 24));
+    box.style.height = nh + 'px';
+    if (lockChk.checked) {
+      const nw = Math.max(24, Math.round(nh * aspect));
+      box.style.width = nw + 'px';
+      wn.value = nw;
+    }
+    autoSave();
+  });
+
+  xn.addEventListener('input', function(){ box.style.left = (parseFloat(xn.value) || 0) + 'px'; autoSave(); });
+  yn.addEventListener('input', function(){ box.style.top = (parseFloat(yn.value) || 0) + 'px'; autoSave(); });
+
+  document.getElementById('imgZUp').addEventListener('click', function(){
+    pushUndoState();
+    const curZ = parseInt(box.style.zIndex || 35, 10);
+    box.style.zIndex = String(Math.min(90, curZ + 10));
+    autoSave();
+  });
+  document.getElementById('imgZDn').addEventListener('click', function(){
+    pushUndoState();
+    const curZ = parseInt(box.style.zIndex || 35, 10);
+    box.style.zIndex = String(Math.max(1, curZ - 10));
+    autoSave();
+  });
+  document.getElementById('imgFrameBtn').addEventListener('click', function(){
+    pushUndoState();
+    box.classList.toggle('has-frame');
+    autoSave();
+  });
+}
+
+function cloneImgBox() {
+  if (!activeEl || !activeEl.classList.contains('st-img-box')) return;
+  pushUndoState();
+  const c = activeEl.cloneNode(true);
+  c.__boundImgBox = false;
+  c.style.left = (parseFloat(activeEl.style.left || 0) + 40) + 'px';
+  c.style.top = (parseFloat(activeEl.style.top || 0) + 40) + 'px';
+  activeEl.parentNode.appendChild(c);
+  initEditable();
+  openImageEditor(c);
+  autoSave();
+}
+
+function cloneSvgEl() {
+  if (!activeEl) return;
+  pushUndoState();
+  const c = activeEl.cloneNode(true);
+  c.__boundSvg = false;
+  if (c.hasAttribute('x')) c.setAttribute('x', parseFloat(c.getAttribute('x')) + 20);
+  if (c.hasAttribute('y')) c.setAttribute('y', parseFloat(c.getAttribute('y')) + 25);
+  if (c.hasAttribute('cx')) c.setAttribute('cx', parseFloat(c.getAttribute('cx')) + 25);
+  activeEl.parentNode.appendChild(c);
+  initEditable();
+  openSvgEditor(c);
+  autoSave();
+}
+
+function removeSvgEl() {
+  if (!activeEl) return;
+  pushUndoState();
+  const toDel = activeEl;
+  closeSvgPop();
+  toDel.remove();
+  activeEl = null;
+  autoSave();
+}
+
+// 使用 JS 内存属性 __boundFocus / __boundSvg 代替 HTML data-* 属性，防止保存 HTML 后重开失效
+function initEditable() {
+  refreshSlidesList();
+  collectAllEditableElements(stageEl).forEach(function(el) {
+    el.setAttribute('contenteditable', document.body.classList.contains('pres-mode') ? 'false' : 'true');
+    el.setAttribute('spellcheck', 'false');
+    if (!el.__boundFocus) {
+      el.__boundFocus = true;
+      el.addEventListener('focus', function(){ syncInspector(el); });
+      el.addEventListener('click', function(e){
+        closeSvgPop();
+        syncInspector(el);
+        if (el.closest('.mod') && !el.classList.contains('go')) e.stopPropagation();
+      });
+      el.addEventListener('input', function() {
+        const card = el.closest('.card');
+        if (card && card.querySelector('svg[viewBox="0 0 200 200"]')) syncDonutFromLegend(card);
+      });
+    }
+  });
+
+  stageEl.querySelectorAll('svg text, svg rect, svg circle').forEach(function(svgItem) {
+    if (svgItem.__boundSvg) return;
+    svgItem.__boundSvg = true;
+    svgItem.addEventListener('click', function(e) {
+      e.stopPropagation();
+      savedRange = null;
+      if (!document.body.classList.contains('pres-mode')) openSvgEditor(svgItem);
+    });
+    svgItem.addEventListener('mousedown', function(e) {
+      const svg = svgItem.closest('svg');
+      if (document.body.classList.contains('pres-mode') || !svg || isDonutSvg(svg) || e.button !== 0) return;
+      const tag = svgItem.tagName.toLowerCase();
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX; pt.y = e.clientY;
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return;
+      const startP = pt.matrixTransform(ctm.inverse());
+      const origX = parseFloat(svgItem.getAttribute(tag === 'circle' ? 'cx' : 'x') || 0);
+      const origY = parseFloat(svgItem.getAttribute(tag === 'circle' ? 'cy' : 'y') || 0);
+      let moved = false;
+      function onMove(ev) {
+        pt.x = ev.clientX; pt.y = ev.clientY;
+        const curP = pt.matrixTransform(ctm.inverse());
+        const dx = curP.x - startP.x, dy = curP.y - startP.y;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+        if (!moved) return;
+        if (tag === 'circle') {
+          svgItem.setAttribute('cx', Math.round(origX + dx));
+          svgItem.setAttribute('cy', Math.round(origY + dy));
+        } else {
+          svgItem.setAttribute('x', Math.round(origX + dx));
+          svgItem.setAttribute('y', Math.round(origY + dy));
+        }
+      }
+      function onUp() {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        if (moved) { if (!document.body.classList.contains('pres-mode')) openSvgEditor(svgItem); autoSave(); }
+      }
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+  });
+
+  stageEl.querySelectorAll('.sw').forEach(function(sw) {
+    if (sw.__boundSw) return;
+    sw.__boundSw = true;
+    sw.style.cursor = 'pointer';
+    sw.title = '点击切换图例颜色';
+    sw.addEventListener('click', function(e) {
+      e.stopPropagation();
+      activeEl = sw;
+      document.getElementById('colorInp').click();
+    });
+  });
+
+  // 自动将任何裸 <img> 升级为可自由拖动与缩放的 .st-img-box
+  stageEl.querySelectorAll('.slide img:not(.st-img-el)').forEach(function(rawImg) {
+    const sl = rawImg.closest('.slide');
+    if (!sl) return;
+    const rect = rawImg.getBoundingClientRect();
+    const sRect = sl.getBoundingClientRect();
+    const scale = getStageScale();
+    const w = Math.max(80, Math.round((rect.width / scale) || rawImg.naturalWidth || 420));
+    const h = Math.max(60, Math.round((rect.height / scale) || rawImg.naturalHeight || 300));
+    const l = Math.max(20, Math.min(1800, Math.round(((rect.left - sRect.left) / scale) || 560)));
+    const t = Math.max(20, Math.min(960, Math.round(((rect.top - sRect.top) / scale) || 260)));
+    const box = document.createElement('div');
+    box.className = 'st-img-box';
+    box.style.left = l + 'px';
+    box.style.top = t + 'px';
+    box.style.width = w + 'px';
+    box.style.height = h + 'px';
+    box.style.zIndex = '35';
+    box.dataset.natW = String(rawImg.naturalWidth || w);
+    box.dataset.natH = String(rawImg.naturalHeight || h);
+    box.dataset.baseW = String(w);
+    box.dataset.baseH = String(h);
+    box.dataset.lockAspect = '1';
+    rawImg.className = 'st-img-el';
+    rawImg.removeAttribute('style');
+    rawImg.removeAttribute('width');
+    rawImg.removeAttribute('height');
+    box.appendChild(rawImg);
+    ensureImgBoxHandles(box);
+    sl.appendChild(box);
+  });
+
+  stageEl.querySelectorAll('.st-img-box').forEach(function(box) {
+    ensureImgBoxHandles(box);
+    if (box.__boundImgBox) return;
+    box.__boundImgBox = true;
+
+    box.addEventListener('click', function(e) {
+      e.stopPropagation();
+      savedRange = null;
+      if (!document.body.classList.contains('pres-mode')) openImageEditor(box);
+    });
+
+    box.addEventListener('mousedown', function(e) {
+      if (document.body.classList.contains('pres-mode') || e.button !== 0 || e.target.classList.contains('img-hdl')) return;
+      e.stopPropagation();
+      e.preventDefault();
+      if (!document.body.classList.contains('pres-mode')) openImageEditor(box);
+      const scale = getStageScale();
+      const startX = e.clientX, startY = e.clientY;
+      const origL = parseFloat(box.style.left) || 0;
+      const origT = parseFloat(box.style.top) || 0;
+      let moved = false;
+      function onMove(ev) {
+        const dx = (ev.clientX - startX) / scale;
+        const dy = (ev.clientY - startY) / scale;
+        if (!moved && (Math.abs(dx) > 2 || Math.abs(dy) > 2)) {
+          moved = true;
+          pushUndoState();
+        }
+        if (!moved) return;
+        box.style.left = Math.round(origL + dx) + 'px';
+        box.style.top = Math.round(origT + dy) + 'px';
+        syncImagePopInputs(box);
+      }
+      function onUp() {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        if (moved) {
+          positionPopNear(box);
+          autoSave();
+        }
+      }
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+
+    box.querySelectorAll('.img-hdl').forEach(function(hdl) {
+      hdl.addEventListener('mousedown', function(e) {
+        if (e.button !== 0) return;
+        e.stopPropagation();
+        e.preventDefault();
+        if (!document.body.classList.contains('pres-mode')) openImageEditor(box);
+        const dir = hdl.dataset.dir || 'se';
+        const scale = getStageScale();
+        const startX = e.clientX, startY = e.clientY;
+        const origL = parseFloat(box.style.left) || 0;
+        const origT = parseFloat(box.style.top) || 0;
+        const origW = parseFloat(box.style.width) || box.offsetWidth || 300;
+        const origH = parseFloat(box.style.height) || box.offsetHeight || 200;
+        const aspect = origW / Math.max(1, origH);
+        const isCorner = dir.length === 2;
+        let resized = false;
+
+        function onMove(ev) {
+          const dx = (ev.clientX - startX) / scale;
+          const dy = (ev.clientY - startY) / scale;
+          if (!resized && (Math.abs(dx) > 1 || Math.abs(dy) > 1)) {
+            resized = true;
+            pushUndoState();
+          }
+          if (!resized) return;
+
+          let newL = origL, newT = origT, newW = origW, newH = origH;
+          const lockRatio = isCorner && (box.dataset.lockAspect !== '0') && !ev.shiftKey;
+
+          if (dir.indexOf('e') > -1) newW = Math.max(24, origW + dx);
+          if (dir.indexOf('w') > -1) {
+            newW = Math.max(24, origW - dx);
+            newL = origL + (origW - newW);
+          }
+          if (dir.indexOf('s') > -1) newH = Math.max(24, origH + dy);
+          if (dir.indexOf('n') > -1) {
+            newH = Math.max(24, origH - dy);
+            newT = origT + (origH - newH);
+          }
+
+          if (lockRatio) {
+            if (Math.abs(dx) >= Math.abs(dy)) {
+              newH = Math.max(24, newW / aspect);
+              if (dir.indexOf('n') > -1) newT = origT + (origH - newH);
+            } else {
+              newW = Math.max(24, newH * aspect);
+              if (dir.indexOf('w') > -1) newL = origL + (origW - newW);
+            }
+          }
+
+          box.style.left = Math.round(newL) + 'px';
+          box.style.top = Math.round(newT) + 'px';
+          box.style.width = Math.round(newW) + 'px';
+          box.style.height = Math.round(newH) + 'px';
+          syncImagePopInputs(box);
+        }
+
+        function onUp() {
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          if (resized) {
+            positionPopNear(box);
+            autoSave();
+          }
+        }
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
+    });
+
+    box.addEventListener('wheel', function(e) {
+      if (document.body.classList.contains('pres-mode')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (activeEl !== box) if (!document.body.classList.contains('pres-mode')) openImageEditor(box);
+      const factor = e.deltaY < 0 ? 1.06 : 0.94;
+      const curW = parseFloat(box.style.width) || 300;
+      const curH = parseFloat(box.style.height) || 200;
+      const curL = parseFloat(box.style.left) || 0;
+      const curT = parseFloat(box.style.top) || 0;
+      const aspect = curW / Math.max(1, curH);
+      const newW = Math.max(30, Math.min(2400, Math.round(curW * factor)));
+      const newH = Math.max(24, Math.round(newW / aspect));
+      const newL = Math.round(curL + (curW - newW) / 2);
+      const newT = Math.round(curT + (curH - newH) / 2);
+      box.style.width = newW + 'px';
+      box.style.height = newH + 'px';
+      box.style.left = newL + 'px';
+      box.style.top = newT + 'px';
+      syncImagePopInputs(box);
+      autoSave();
+    }, { passive: false });
+  });
+}
+
+document.addEventListener('click', function(e) {
+  if (!svgPop.contains(e.target) && !e.target.closest('svg') && !e.target.closest('.st-img-box')) closeSvgPop();
+});
+
+document.addEventListener('paste', function(e) {
+  const cd = e.clipboardData;
+  if (!cd || !cd.items) return;
+  const imgFiles = [];
+  for (let i = 0; i < cd.items.length; i++) {
+    const it = cd.items[i];
+    if (it.type && it.type.indexOf('image/') === 0) {
+      const f = it.getAsFile();
+      if (f) imgFiles.push(f);
+    }
+  }
+  if (imgFiles.length > 0) {
+    e.preventDefault();
+    handleImageFiles(imgFiles);
+  }
+});
+
+const viewportEl = document.getElementById('viewport') || document.body;
+viewportEl.addEventListener('dragover', function(e) {
+  if (e.dataTransfer && e.dataTransfer.types && Array.from(e.dataTransfer.types).indexOf('Files') > -1) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  }
+});
+viewportEl.addEventListener('drop', function(e) {
+  if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+  const hasImg = Array.from(e.dataTransfer.files).some(function(f){ return f.type && f.type.indexOf('image/') === 0; });
+  if (!hasImg) return;
+  e.preventDefault();
+  const sRect = stageEl.getBoundingClientRect();
+  const scale = getStageScale();
+  const dropPos = {
+    x: Math.round((e.clientX - sRect.left) / scale),
+    y: Math.round((e.clientY - sRect.top) / scale)
+  };
+  handleImageFiles(e.dataTransfer.files, dropPos);
+});
+
+let saveTimer = null;
+function autoSave() {
+  if (savePill) { savePill.textContent = '● 正在保存...'; savePill.classList.add('saving'); }
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ fp: FILE_FP, html: stageEl.innerHTML })); } catch (e) { if (savePill) { savePill.textContent = '● 浏览器缓存已满，请按 ⌘S 保存文件'; } return; }
+    if (savePill) {
+      const d = new Date();
+      const ts = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
+      savePill.textContent = '✓ 已自动保存 (' + ts + ')';
+      savePill.classList.remove('saving');
+    }
+  }, 150);
+}
+
+stageEl.addEventListener('input', autoSave);
+
+function applyStyle(prop, val, svgAttr) {
+  pushUndoState();
+  const sel = window.getSelection();
+  if (savedRange && !savedRange.collapsed && (!activeEl || activeEl.tagName.toLowerCase() !== 'text')) {
+    sel.removeAllRanges(); sel.addRange(savedRange);
+    const span = document.createElement('span');
+    span.style[prop] = val;
+    try {
+      span.appendChild(savedRange.extractContents());
+      savedRange.insertNode(span);
+      sel.removeAllRanges();
+      const nr = document.createRange();
+      nr.selectNodeContents(span);
+      sel.addRange(nr);
+      savedRange = nr.cloneRange();
+      syncInspector(span);
+      autoSave();
+      return;
+    } catch (e) {}
+  }
+  if (activeEl) {
+    if (activeEl.tagName.toLowerCase() === 'text' && svgAttr) activeEl.setAttribute(svgAttr, val);
+    activeEl.style[prop] = val;
+    syncInspector(activeEl);
+    autoSave();
+  }
+}
+
+function applyFont(f) { applyStyle('fontFamily', f, 'font-family'); }
+function setFontPx(px) {
+  const n = parseInt(px, 10);
+  if (!n || n < 6) return;
+  if (activeEl && activeEl.tagName.toLowerCase() === 'text') {
+    pushUndoState();
+    activeEl.setAttribute('font-size', String(n));
+    activeEl.style.fontSize = n + 'px';
+    syncInspector(activeEl);
+    autoSave();
+    return;
+  }
+  applyStyle('fontSize', n + 'px', 'font-size');
+}
+function stepFont(delta) {
+  const inp = document.getElementById('sizeInp');
+  const next = Math.max(8, Math.min(200, (parseInt(inp.value, 10) || 28) + delta));
+  inp.value = next;
+  setFontPx(next);
+}
+function toggleWeight() {
+  if (!activeEl) return;
+  const w = window.getComputedStyle(activeEl).fontWeight;
+  const bold = parseInt(w, 10) >= 700 || w === 'bold';
+  applyStyle('fontWeight', bold ? '400' : '800', 'font-weight');
+}
+function toggleItalic() {
+  if (!activeEl) return;
+  const it = window.getComputedStyle(activeEl).fontStyle === 'italic';
+  applyStyle('fontStyle', it ? 'normal' : 'italic', 'font-style');
+}
+function setColor(hex) {
+  document.getElementById('colorInp').value = hex;
+  if (activeEl && activeEl.classList && activeEl.classList.contains('sw')) {
+    pushUndoState(); activeEl.style.background = hex; autoSave(); return;
+  }
+  if (activeEl && ['text', 'rect', 'circle'].indexOf(activeEl.tagName.toLowerCase()) > -1) {
+    pushUndoState();
+    if (activeEl.getAttribute('stroke') && activeEl.getAttribute('fill') === 'none') {
+      activeEl.setAttribute('stroke', hex);
+    } else {
+      activeEl.setAttribute('fill', hex); activeEl.style.fill = hex;
+    }
+    autoSave();
+    return;
+  }
+  applyStyle('color', hex, 'fill');
+}
+
+function getActiveSlide() { return document.querySelector('.slide.active') || slides[cur - 1] || stageEl || document.body; }
+
+function addTextBlock() {
+  pushUndoState();
+  const p = document.createElement('div');
+  p.className = 'txt'; p.style.marginTop = '10px';
+  p.textContent = 'New editable text (click to type)...';
+  if (activeEl && stageEl.contains(activeEl) && ['text','td','th'].indexOf(activeEl.tagName.toLowerCase()) === -1) {
+    activeEl.insertAdjacentElement('afterend', p);
+  } else {
+    const s = getActiveSlide();
+    (s.querySelector('.card') || s.querySelector('.body') || s).appendChild(p);
+  }
+  initEditable(); p.focus(); autoSave();
+}
+
+function duplicateCard() {
+  pushUndoState();
+  const s = getActiveSlide();
+  let targetCard = (activeEl && activeEl.closest('.card, .story-card, .lead-box, .kpi-cell, .kpi-box, .step, .mod, .sec')) || s.querySelector('.card, .story-card, .lead-box, .step, .mod');
+  if (!targetCard) return;
+  const clone = targetCard.cloneNode(true);
+  targetCard.insertAdjacentElement('afterend', clone);
+  initEditable(); autoSave();
+}
+
+function addTableRow() {
+  const s = getActiveSlide();
+  let tr = activeEl && activeEl.closest('tr');
+  let tbl = (tr && tr.closest('table')) || s.querySelector('table');
+  if (!tbl) return;
+  pushUndoState();
+  const refRow = (tr && tr.querySelector('td')) ? tr : tbl.querySelector('tr:last-child');
+  const newRow = refRow.cloneNode(true);
+  refRow.insertAdjacentElement('afterend', newRow);
+  initEditable(); autoSave();
+}
+
+function delTableRow() {
+  let tr = activeEl && activeEl.closest('tr');
+  if (!tr || tr.querySelector('th')) return;
+  pushUndoState(); tr.remove(); activeEl = null; autoSave();
+}
+
+function deleteSelectedBlock() {
+  if (!activeEl || !stageEl.contains(activeEl)) return;
+  pushUndoState();
+  closeSvgPop();
+  activeEl.remove();
+  activeEl = null;
+  autoSave();
+}
+
+function cloneCurrentSlide() {
+  pushUndoState();
+  const s = getActiveSlide();
+  const clone = s.cloneNode(true);
+  clone.classList.remove('active');
+  s.insertAdjacentElement('afterend', clone);
+  refreshSlidesList();
+  slides.forEach(function(sl, idx) {
+    const numBox = sl.querySelector('.num');
+    if (numBox) numBox.textContent = String(idx + 1).padStart(2, '0');
+  });
+  initEditable(); go(cur + 1); autoSave();
+}
+
+function undoEdit() {
+  if (historyStack.length === 0) return;
+  closeSvgPop();
+  stageEl.innerHTML = historyStack.pop();
+  initEditable(); go(Math.min(cur, N)); autoSave();
+}
+
+async function saveHTMLFile() {
+  closeSvgPop();
+  autoSave();
+  const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: 'APEC_Shenzhen_Uplift_EN-5.html',
+        types: [{ description: 'HTML File', accept: { 'text/html': ['.html'] } }]
+      });
+      const w = await handle.createWritable();
+      await w.write(fullHtml);
+      await w.close();
+      if (savePill) savePill.textContent = '✓ 已写入 HTML 源文件';
+      return;
+    } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'APEC_Shenzhen_Uplift_EN-5.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  if (savePill) savePill.textContent = '✓ 已导出 HTML 文件';
+}
+
+function resetAllEdits() {
+  if (!confirm('确定要恢复为初始基准版本吗？')) return;
+  pushUndoState();
+  localStorage.removeItem(STORAGE_KEY);
+  stageEl.innerHTML = DEFAULT_STAGE_HTML;
+  initEditable(); go(cur);
+  if (savePill) savePill.textContent = '● 已恢复初始基准版';
+}
+
+document.addEventListener('keydown', function(e) {
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'e' || e.key === 'E')) { e.preventDefault(); document.body.classList.toggle('pres-mode'); closeSvgPop(); initEditable(); fit(); return; }
+  if ((e.metaKey || e.ctrlKey) && (e.key === 's' || e.key === 'S')) {
+    e.preventDefault(); saveHTMLFile(); return;
+  }
+  const act = document.activeElement;
+  const isEditing = act && (act.isContentEditable || act.tagName === 'INPUT' || act.tagName === 'TEXTAREA' || act.tagName === 'SELECT');
+  if (isEditing) {
+    if (e.key === 'Escape') { act.blur(); closeSvgPop(); }
+    return;
+  }
+  if (activeEl && activeEl.classList && activeEl.classList.contains('st-img-box') && activeEl.classList.contains('svg-selected')) {
+    if (e.key === 'Escape') { e.preventDefault(); closeSvgPop(); return; }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelectedBlock(); return; }
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key) > -1) {
+      e.preventDefault();
+      const step = e.shiftKey ? 10 : 2;
+      const curL = parseFloat(activeEl.style.left) || 0;
+      const curT = parseFloat(activeEl.style.top) || 0;
+      if (e.key === 'ArrowLeft') activeEl.style.left = (curL - step) + 'px';
+      if (e.key === 'ArrowRight') activeEl.style.left = (curL + step) + 'px';
+      if (e.key === 'ArrowUp') activeEl.style.top = (curT - step) + 'px';
+      if (e.key === 'ArrowDown') activeEl.style.top = (curT + step) + 'px';
+      syncImagePopInputs(activeEl);
+      autoSave();
+      return;
+    }
+  }
+  if (['ArrowRight','PageDown',' ','Enter'].indexOf(e.key) > -1) { e.preventDefault(); go(cur+1); }
+  else if (['ArrowLeft','PageUp','Backspace'].indexOf(e.key) > -1) { e.preventDefault(); go(cur-1); }
+  else if (e.key === 'Home') { go(1); }
+  else if (e.key === 'End') { go(N); }
+  else if (/^[1-9]$/.test(e.key)) { go(+e.key); }
+});
+
+window.addEventListener('resize', fit);
+initEditable();
+fit();
+var h = parseInt((location.hash || '').slice(1), 10);
+go(h > 0 ? h : 1);
+</script>
+
+
+<script id="wps-editor-plus-js">
+(function(){
+var FONTS = [
+  ['默认字体（Helvetica Neue / 苹方）', ''],
+  ['Helvetica Neue', "'Helvetica Neue', Helvetica, Arial, sans-serif"],
+  ['Arial', 'Arial, Helvetica, sans-serif'],
+  ['Avenir Next', "'Avenir Next', Avenir, sans-serif"],
+  ['SF Pro（苹果系统字体）', "-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif"],
+  ['Georgia', 'Georgia, serif'],
+  ['Times New Roman', "'Times New Roman', Times, serif"],
+  ['Menlo（等宽）', "Menlo, 'SF Mono', Consolas, monospace"],
+  ['苹方 PingFang SC', "'PingFang SC', sans-serif"],
+  ['冬青黑体', "'Hiragino Sans GB', sans-serif"],
+  ['微软雅黑', "'Microsoft YaHei', '微软雅黑', sans-serif"],
+  ['思源黑体', "'Source Han Sans SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif"],
+  ['宋体', "'Songti SC', SimSun, '宋体', serif"],
+  ['楷体', "'Kaiti SC', STKaiti, KaiTi, '楷体', serif"],
+  ['仿宋', "STFangsong, FangSong, '仿宋', serif"]
+];
+var GENERIC = ['serif', 'sans-serif', 'monospace'];
+function fontInstalled(stack) {
+  if (!stack) return true;
+  var names = stack.split(',').map(function(s){ return s.trim().replace(/['"]/g, ''); });
+  var ctx = document.createElement('canvas').getContext('2d');
+  var t = '汉字测试 WwMmIl 0123';
+  var base = {};
+  GENERIC.forEach(function(g){ ctx.font = '72px ' + g; base[g] = ctx.measureText(t).width; });
+  return names.some(function(f){
+    if (f === '-apple-system' || f === 'BlinkMacSystemFont') return /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    if (GENERIC.indexOf(f) > -1) return false;
+    return GENERIC.some(function(g){ ctx.font = '72px "' + f + '", ' + g; return ctx.measureText(t).width !== base[g]; });
+  });
+}
+function buildFontSelect() {
+  var sel = document.getElementById('fontSel');
+  if (!sel) return;
+  var html = '<option value="__ph" selected>字体…</option>';
+  FONTS.forEach(function(f){
+    var ok = fontInstalled(f[1]);
+    html += '<option value="' + f[1].replace(/"/g, '&quot;') + '"' + (ok ? '' : ' disabled') + '>' + f[0] + (ok ? '' : '（本机未安装）') + '</option>';
+  });
+  html += '<option value="__custom">自定义字体…</option>';
+  sel.innerHTML = html;
+}
+function clearFonts(root) {
+  root.querySelectorAll('[style*="font-family"]').forEach(function(e){ e.style.fontFamily = ''; });
+  root.querySelectorAll('svg text[font-family]').forEach(function(e){ e.removeAttribute('font-family'); });
+}
+window.applyFontScoped = function(v) {
+  var sel = document.getElementById('fontSel');
+  if (v === '__ph') return;
+  if (v === '__custom') {
+    var name = prompt('输入字体名称（需本机已安装），例如：方正兰亭黑_GBK');
+    if (!name) { sel.value = '__ph'; return; }
+    v = "'" + name.replace(/'/g, '') + "', sans-serif";
+  }
+  var scope = document.getElementById('fontScope').value;
+  if (scope === 'sel') {
+    if (!activeEl && !(savedRange && !savedRange.collapsed)) { if (savePill) savePill.textContent = '● 先点一下要改的文字，或把范围切到「本页 / 全篇」'; sel.value = '__ph'; return; }
+    applyFont(v);
+  } else {
+    pushUndoState();
+    var targets = scope === 'slide' ? [getActiveSlide()] : [].slice.call(stageEl.querySelectorAll('.slide'));
+    targets.forEach(function(s){ clearFonts(s); s.style.fontFamily = v; });
+    autoSave();
+  }
+  sel.value = '__ph';
+};
+window.toggleUnderline = function() {
+  if (!activeEl && !(savedRange && !savedRange.collapsed)) return;
+  var el = activeEl || document.body;
+  var on = (window.getComputedStyle(el).textDecorationLine || '').indexOf('underline') > -1;
+  applyStyle('textDecoration', on ? 'none' : 'underline', 'text-decoration');
+};
+window.setAlign = function(a) {
+  if (!activeEl) return;
+  pushUndoState();
+  if (activeEl.tagName.toLowerCase() === 'text') {
+    activeEl.setAttribute('text-anchor', a === 'left' ? 'start' : a === 'center' ? 'middle' : 'end');
+  } else {
+    var host = (activeEl.closest && activeEl.closest('[contenteditable="true"]')) || activeEl;
+    host.style.textAlign = a;
+  }
+  autoSave();
+};
+window.toggleEditMode = function() {
+  document.body.classList.toggle('pres-mode');
+  closeSvgPop(); initEditable(); fit();
+};
+
+/* ---------- 自由文本框 ---------- */
+function bindTextBoxes() {
+  var pres = document.body.classList.contains('pres-mode');
+  stageEl.querySelectorAll('.st-txt-box').forEach(function(box){
+    var inner = box.querySelector('.st-txt-inner');
+    if (!inner) return;
+    inner.setAttribute('contenteditable', pres ? 'false' : 'true');
+    inner.setAttribute('spellcheck', 'false');
+    if (box.__bound) return;
+    box.__bound = true;
+    inner.addEventListener('focus', function(){ syncInspector(inner); });
+    inner.addEventListener('click', function(){ closeSvgPop(); syncInspector(inner); });
+    function startDrag(e, mode) {
+      if (document.body.classList.contains('pres-mode') || e.button !== 0) return;
+      e.preventDefault(); e.stopPropagation();
+      pushUndoState();
+      var sc = getStageScale();
+      var x0 = e.clientX, y0 = e.clientY;
+      var l0 = parseFloat(box.style.left) || 0, t0 = parseFloat(box.style.top) || 0, w0 = box.offsetWidth;
+      function mv(ev) {
+        var dx = (ev.clientX - x0) / sc, dy = (ev.clientY - y0) / sc;
+        if (mode === 'move') { box.style.left = Math.round(l0 + dx) + 'px'; box.style.top = Math.round(t0 + dy) + 'px'; }
+        else { box.style.width = Math.max(60, Math.round(w0 + dx)) + 'px'; }
+      }
+      function up() { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); autoSave(); }
+      document.addEventListener('mousemove', mv);
+      document.addEventListener('mouseup', up);
+    }
+    var dh = box.querySelector('.st-txt-drag'), rh = box.querySelector('.st-txt-rs');
+    if (dh) dh.addEventListener('mousedown', function(e){ startDrag(e, 'move'); });
+    if (rh) rh.addEventListener('mousedown', function(e){ startDrag(e, 'resize'); });
+  });
+}
+window.bindTextBoxes = bindTextBoxes;
+window.insertTextBox = function() {
+  if (document.body.classList.contains('pres-mode')) toggleEditMode();
+  pushUndoState();
+  var s = getActiveSlide();
+  var box = document.createElement('div');
+  box.className = 'st-txt-box';
+  box.style.left = '760px'; box.style.top = '480px'; box.style.width = '420px';
+  box.innerHTML = '<div class="st-txt-drag" title="按住拖动位置">⠿ 拖动</div><div class="st-txt-inner">在这里输入文字</div><div class="st-txt-rs" title="拖动调整宽度"></div>';
+  s.appendChild(box);
+  bindTextBoxes();
+  var inner = box.querySelector('.st-txt-inner');
+  inner.focus();
+  var r = document.createRange(); r.selectNodeContents(inner);
+  var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  autoSave();
+};
+
+/* ---------- 挂到原有函数上 ---------- */
+var _init = initEditable;
+let _mutLock = false;
+initEditable = function(){ _mutLock = true; _init(); bindTextBoxes(); setTimeout(function(){ _mutLock = false; }, 50); };
+let _mutTimer = null;
+const _domObs = new MutationObserver(function(){
+  if (_mutLock || document.body.classList.contains("pres-mode")) return;
+  clearTimeout(_mutTimer);
+  _mutTimer = setTimeout(function(){ initEditable(); }, 120);
+});
+_domObs.observe(stageEl, { childList: true, subtree: true });
+var _del = deleteSelectedBlock;
+deleteSelectedBlock = function(){
+  if (activeEl && activeEl.closest && activeEl.closest('.st-txt-box')) activeEl = activeEl.closest('.st-txt-box');
+  _del();
+};
+saveHTMLFile = async function() {
+  closeSvgPop();
+  autoSave();
+  var clone = document.documentElement.cloneNode(true);
+  clone.querySelector('body').classList.add('pres-mode');
+  clone.querySelectorAll('[contenteditable="true"]').forEach(function(e){ e.setAttribute('contenteditable', 'false'); });
+  clone.querySelectorAll('.svg-selected').forEach(function(e){ e.classList.remove('svg-selected'); });
+  var pop = clone.querySelector('#svg-pop'); if (pop) { pop.classList.remove('show'); pop.innerHTML = ''; }
+  var fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+  var name = decodeURIComponent(location.pathname.split('/').pop() || '') || 'APEC_Shenzhen_Uplift_EN.html';
+  if (window.showSaveFilePicker) {
+    try {
+      var handle = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML File', accept: { 'text/html': ['.html'] } }] });
+      var w = await handle.createWritable(); await w.write(fullHtml); await w.close();
+      if (savePill) savePill.textContent = '✓ 已写入 ' + handle.name;
+      return;
+    } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([fullHtml], { type: 'text/html;charset=utf-8' }));
+  a.download = name; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  if (savePill) savePill.textContent = '✓ 已下载到「下载」文件夹：' + name;
+};
+
+buildFontSelect();
+bindTextBoxes();
+})();
+</script>
+
 </body>
 </html>
