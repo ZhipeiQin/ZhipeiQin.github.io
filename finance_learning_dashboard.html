@@ -113,9 +113,9 @@ html, body {
 .sd-neg { color: var(--color-bad); }
 .sd-warn { color: var(--color-warn); }
 
-.fl-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 15px; margin-bottom: 18px; }
-.fl-box { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 20px 22px; min-width: 0; }
-.fl-box h2, .fl-box h3 { font-size: 17.5px; font-weight: 500; margin: 0 0 10px; }
+.fl-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.fl-box { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 22px 24px; min-width: 0; }
+.fl-box h2, .fl-box h3 { font-size: 18px; font-weight: 500; margin: 0 0 14px; }
 
 .fl-pill {
   display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
@@ -142,30 +142,30 @@ html, body {
 }
 .fl-search:focus { border-color: var(--color-fg); }
 
-.fl-concept-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 14px; }
+.fl-concept-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .fl-concept {
   background: var(--color-panel); border: 1px solid var(--color-border-line);
-  border-radius: var(--cds-radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
+  border-radius: var(--cds-radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;
 }
 .fl-c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.fl-c-title { font-size: 17px; font-weight: 500; line-height: 1.35; }
+.fl-c-title { font-size: 17.5px; font-weight: 500; line-height: 1.35; }
 .fl-c-en { font-size: 13px; color: var(--color-fg-muted); display: block; margin-top: 2px; }
 .fl-formula {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.8px;
-  padding: 7px 11px; background: var(--cds-gray-20); border-left: 3px solid var(--color-fg);
+  padding: 8px 12px; background: var(--cds-gray-20); border-left: 3px solid var(--color-fg);
   border-radius: 3px; overflow-x: auto; white-space: nowrap;
 }
 .fl-live-box {
-  padding: 10px 12px; background: #f3f7fb; border: 1px solid rgba(29, 78, 137, 0.18);
-  border-radius: 6px; font-size: 14.5px; line-height: 1.65;
+  padding: 12px 14px; background: #f4f7fa; border: 1px solid rgba(29, 78, 137, 0.16);
+  border-radius: 6px; font-size: 14.8px; line-height: 1.72;
 }
 .fl-act-box {
-  padding: 9px 12px; background: var(--cds-gray-10); border-left: 3px solid var(--color-ok);
-  font-size: 14px; line-height: 1.62;
+  padding: 14px 16px; background: var(--cds-gray-10); border-left: 3px solid var(--color-ok);
+  border-radius: 4px; font-size: 15px; line-height: 1.72;
 }
 .fl-act-box.warn { border-left-color: var(--color-warn); }
 .fl-act-box.bad { border-left-color: var(--color-bad); }
-.fl-trap { font-size: 13.5px; color: var(--color-fg-muted); }
+.fl-trap { font-size: 13.8px; color: var(--color-fg-muted); line-height: 1.65; }
 .fl-c-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(20,20,19,0.07); }
 
 .fl-btn-sm {
@@ -192,6 +192,9 @@ html, body {
 .fl-opt-btn.correct { background: rgba(45, 106, 79, 0.14); border-color: var(--color-ok); font-weight: 500; }
 .fl-opt-btn.wrong { background: rgba(168, 74, 82, 0.14); border-color: var(--color-bad); }
 
+@media (max-width: 820px) {
+  .fl-grid-2, .fl-concept-list { grid-template-columns: 1fr; }
+}
 @media (max-width: 680px) {
   #dash-root { padding: 14px 12px 54px; }
   .sd-head h1 { font-size: 22px; }
@@ -368,7 +371,7 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
     <div>
       <h1>Finance Knowledge &amp; Portfolio Lab</h1>
       <div class="sd-tz-line">
-        <p class="sd-note" id="fl-updated">实盘快照：2026/12/08 11:37</p>
+        <p class="sd-note" id="fl-updated">实盘快照：2026/12/08 11:49</p>
         <span class="sd-tz-chip">北京时间</span>
         <span class="sd-tz-chip" id="fl-sync-status">与 Trading 212 持仓实时联动</span>
       </div>
@@ -387,11 +390,11 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
   </header>
 
   <nav class="sd-tabs" role="tablist" aria-label="金融学习模块切换">
-    <button type="button" role="tab" aria-selected="true" data-fl-tab="diag">实盘诊断导学</button>
-    <button type="button" role="tab" aria-selected="false" data-fl-tab="dict">双维词库与持仓算例</button>
-    <button type="button" role="tab" aria-selected="false" data-fl-tab="sim">调仓沙盘试算</button>
-    <button type="button" role="tab" aria-selected="false" data-fl-tab="quiz">手机闪卡与真数快测</button>
-    <button type="button" role="tab" aria-selected="false" data-fl-tab="check">调仓前五步核对</button>
+    <button type="button" role="tab" aria-selected="true" data-fl-tab="diag">今天该看什么</button>
+    <button type="button" role="tab" aria-selected="false" data-fl-tab="dict">词典与持仓算例</button>
+    <button type="button" role="tab" aria-selected="false" data-fl-tab="sim">拉滑块算仓位</button>
+    <button type="button" role="tab" aria-selected="false" data-fl-tab="quiz">闪卡与真题</button>
+    <button type="button" role="tab" aria-selected="false" data-fl-tab="check">买卖前五问</button>
   </nav>
 
   <div class="fl-ticker-bar" id="fl-ticker-bar" aria-label="选择联动持仓标的"></div>
@@ -404,17 +407,16 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
 </div>
 
 </div>
-<script>window.__FL_BOOT_DATA__ = {"ctx": {"updated_at": "2026/12/08 11:37", "eurusd": 1.0822, "eurcny": 7.218, "summary": {"total_acct_eur": 2900.99, "acct_ret_eur": 78.65, "acct_ret_cny": 576.98, "sum_pos_eur": 2472.79, "free_cash_eur": 277.03, "blocked_cash_eur": 155.57, "holdings_count": 10, "open_orders_count": 3, "usd_exposure_pct": 44.8, "eur_zero_fx_pct": 55.2, "weighted_vol_pct": 32.5, "weighted_beta": 1.36, "total_fees_eur": -5.78}, "holdings": [{"ticker": "VWCE", "name": "全球股票 ETF VWCE", "account_type": "equity", "role": "index_core", "ccy": "EUR", "shares": 5.577375, "avg_price": 167.11, "price": 166.24, "cost_eur": 932.01, "value_eur": 927.18, "unreal_pnl_eur": -4.83, "unreal_pnl_pct": -0.52, "realized_eur": 0.0, "total_pnl_eur": -4.83, "fee_eur": 0.0, "add_count": 3, "trim_count": 0, "fx_fee_rate_pct": 0.0, "cur_pe": 21.2, "fwd_pe": 18.3, "pe_hist": 17.5, "eps_ttm": 7.86, "eps_next": 9.1, "eps_growth_pct": 15.8, "peg": 1.16, "yield_ttm_pct": null, "target_price": null, "upside_pct": null, "beta": 1.0, "alpha_pct": 0.0, "a_beta_pct": 0.0, "a_mom_pct": 0.0, "a_tgt_pct": 0.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 13.0, "vol_drag_pct": 0.85, "geom_median_pct": -0.85, "kelly_target_pct": null, "kelly_lo_pct": null, "kelly_hi_pct": null, "suggested_buy_price": 162.69, "suggested_order_type": "LIMIT", "corr_vwce": 1.0, "corr_nvda": 0.57, "garch": {"n_days": 252, "ann_vol_pct": 13.49, "rv5_ann_pct": 14.66, "garch_omega": 0.0361, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 1.835, "garch_eps_last": -0.055, "garch_sigma2_now": 1.5046, "garch_cond_daily_pct": 1.23, "garch_cond_ann_pct": 19.47, "vol_cluster_ratio": 1.44, "sq_autocorr": 0.352, "var95_daily_pct": 1.29, "cvar95_daily_pct": 1.82, "max_dd_hist_pct": -8.55}, "weight_pos_pct": 37.5, "weight_acct_pct": 31.96, "kelly_gap_pct": null, "var95_eur": 11.96, "cvar95_eur": 16.87}, {"ticker": "BTC", "name": "比特币 Bitcoin", "account_type": "crypto", "role": "alpha_stock", "ccy": "EUR", "shares": 0.006819, "avg_price": 43992.2, "price": 43074.58, "cost_eur": 300.0, "value_eur": 293.74, "unreal_pnl_eur": -6.26, "unreal_pnl_pct": -2.09, "realized_eur": 0.0, "total_pnl_eur": -6.26, "fee_eur": 0.0, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.0, "cur_pe": null, "fwd_pe": null, "pe_hist": null, "eps_ttm": null, "eps_next": null, "eps_growth_pct": null, "peg": null, "yield_ttm_pct": null, "target_price": null, "upside_pct": null, "beta": 0.68, "alpha_pct": -2.1, "a_beta_pct": -0.9, "a_mom_pct": -1.2, "a_tgt_pct": 0.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 47.9, "vol_drag_pct": 11.47, "geom_median_pct": -13.57, "kelly_target_pct": 0.0, "kelly_lo_pct": 0.0, "kelly_hi_pct": 7.6, "suggested_buy_price": 43074.4, "suggested_order_type": "MARKET", "corr_vwce": 0.33, "corr_nvda": 0.42, "garch": {"n_days": 252, "ann_vol_pct": 45.23, "rv5_ann_pct": 132.24, "garch_omega": 0.406, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 50.9215, "garch_eps_last": 3.02, "garch_sigma2_now": 42.5117, "garch_cond_daily_pct": 6.52, "garch_cond_ann_pct": 103.5, "vol_cluster_ratio": 2.29, "sq_autocorr": 0.377, "var95_daily_pct": 4.2, "cvar95_daily_pct": 7.24, "max_dd_hist_pct": -49.69}, "weight_pos_pct": 11.88, "weight_acct_pct": 10.13, "kelly_gap_pct": 11.88, "var95_eur": 12.34, "cvar95_eur": 21.27}, {"ticker": "AVGO", "name": "博通 Broadcom", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 0.812759, "avg_price": 346.98, "price": 313.75, "cost_eur": 248.93, "value_eur": 235.63, "unreal_pnl_eur": -13.3, "unreal_pnl_pct": -5.34, "realized_eur": 0.0, "total_pnl_eur": -14.25, "fee_eur": -0.37, "add_count": 2, "trim_count": 0, "fx_fee_rate_pct": 0.15, "cur_pe": 26.2, "fwd_pe": 16.1, "pe_hist": 22.0, "eps_ttm": 11.95, "eps_next": 19.43, "eps_growth_pct": 62.6, "peg": 0.26, "yield_ttm_pct": null, "target_price": 508.48, "upside_pct": 62.1, "beta": 2.17, "alpha_pct": 6.8, "a_beta_pct": 3.5, "a_mom_pct": -0.2, "a_tgt_pct": 3.0, "a_evt_pct": 0.8, "a_fee_pct": -0.3, "vol_pct": 46.4, "vol_drag_pct": 10.76, "geom_median_pct": -3.96, "kelly_target_pct": 15.1, "kelly_lo_pct": 0.0, "kelly_hi_pct": 30.8, "suggested_buy_price": 313.75, "suggested_order_type": "MARKET", "corr_vwce": 0.48, "corr_nvda": 0.51, "garch": {"n_days": 252, "ann_vol_pct": 50.69, "rv5_ann_pct": 60.06, "garch_omega": 0.5099, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 18.5485, "garch_eps_last": 0.83, "garch_sigma2_now": 15.4521, "garch_cond_daily_pct": 3.93, "garch_cond_ann_pct": 62.4, "vol_cluster_ratio": 1.23, "sq_autocorr": 0.06, "var95_daily_pct": 4.89, "cvar95_daily_pct": 8.03, "max_dd_hist_pct": -39.46}, "weight_pos_pct": 9.53, "weight_acct_pct": 8.12, "kelly_gap_pct": -5.57, "var95_eur": 11.52, "cvar95_eur": 18.92}, {"ticker": "GOOGL", "name": "谷歌 Alphabet", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 0.79264, "avg_price": 282.41, "price": 288.0, "cost_eur": 199.72, "value_eur": 210.94, "unreal_pnl_eur": 11.22, "unreal_pnl_pct": 5.62, "realized_eur": 8.78, "total_pnl_eur": 19.15, "fee_eur": -2.02, "add_count": 0, "trim_count": 1, "fx_fee_rate_pct": 0.15, "cur_pe": 25.1, "fwd_pe": 19.8, "pe_hist": 24.0, "eps_ttm": 11.48, "eps_next": 14.56, "eps_growth_pct": 26.8, "peg": 0.74, "yield_ttm_pct": null, "target_price": 399.12, "upside_pct": 38.6, "beta": 1.36, "alpha_pct": 3.4, "a_beta_pct": 1.1, "a_mom_pct": 0.0, "a_tgt_pct": 2.4, "a_evt_pct": 0.3, "a_fee_pct": -0.3, "vol_pct": 33.2, "vol_drag_pct": 5.51, "geom_median_pct": -2.11, "kelly_target_pct": 17.4, "kelly_lo_pct": 0.0, "kelly_hi_pct": 48.3, "suggested_buy_price": 278.81, "suggested_order_type": "LIMIT", "corr_vwce": 0.42, "corr_nvda": 0.31, "garch": {"n_days": 252, "ann_vol_pct": 34.64, "rv5_ann_pct": 25.71, "garch_omega": 0.2381, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 6.6278, "garch_eps_last": 0.141, "garch_sigma2_now": 5.5433, "garch_cond_daily_pct": 2.35, "garch_cond_ann_pct": 37.38, "vol_cluster_ratio": 1.08, "sq_autocorr": -0.027, "var95_daily_pct": 3.27, "cvar95_daily_pct": 4.98, "max_dd_hist_pct": -34.11}, "weight_pos_pct": 8.53, "weight_acct_pct": 7.27, "kelly_gap_pct": -8.87, "var95_eur": 6.9, "cvar95_eur": 10.5}, {"ticker": "VRT", "name": "Vertiv", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 1.241698, "avg_price": 229.81, "price": 178.44, "cost_eur": 249.61, "value_eur": 204.74, "unreal_pnl_eur": -44.87, "unreal_pnl_pct": -17.98, "realized_eur": 48.46, "total_pnl_eur": 2.76, "fee_eur": -0.8, "add_count": 2, "trim_count": 0, "fx_fee_rate_pct": 0.15, "cur_pe": 26.7, "fwd_pe": 18.9, "pe_hist": 27.0, "eps_ttm": 6.68, "eps_next": 9.45, "eps_growth_pct": 41.5, "peg": 0.46, "yield_ttm_pct": null, "target_price": 300.76, "upside_pct": 68.5, "beta": 2.9, "alpha_pct": 7.7, "a_beta_pct": 4.5, "a_mom_pct": 0.1, "a_tgt_pct": 3.0, "a_evt_pct": 0.5, "a_fee_pct": -0.3, "vol_pct": 66.4, "vol_drag_pct": 22.04, "geom_median_pct": -14.34, "kelly_target_pct": 6.3, "kelly_lo_pct": 0.0, "kelly_hi_pct": 13.2, "suggested_buy_price": 178.44, "suggested_order_type": "MARKET", "corr_vwce": 0.48, "corr_nvda": 0.54, "garch": {"n_days": 252, "ann_vol_pct": 73.82, "rv5_ann_pct": 83.59, "garch_omega": 1.0812, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 36.6968, "garch_eps_last": 2.0, "garch_sigma2_now": 31.0389, "garch_cond_daily_pct": 5.57, "garch_cond_ann_pct": 88.44, "vol_cluster_ratio": 1.2, "sq_autocorr": 0.076, "var95_daily_pct": 7.5, "cvar95_daily_pct": 10.86, "max_dd_hist_pct": -55.81}, "weight_pos_pct": 8.28, "weight_acct_pct": 7.06, "kelly_gap_pct": 1.98, "var95_eur": 15.36, "cvar95_eur": 22.23}, {"ticker": "NVDA", "name": "英伟达 NVIDIA", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 1.5793, "avg_price": 137.0, "price": 133.45, "cost_eur": 199.67, "value_eur": 194.75, "unreal_pnl_eur": -4.92, "unreal_pnl_pct": -2.46, "realized_eur": 0.0, "total_pnl_eur": -5.71, "fee_eur": -0.3, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.15, "cur_pe": 44.6, "fwd_pe": 29.2, "pe_hist": 35.0, "eps_ttm": 2.98, "eps_next": 4.55, "eps_growth_pct": 52.7, "peg": 0.55, "yield_ttm_pct": null, "target_price": 229.74, "upside_pct": 72.2, "beta": 2.31, "alpha_pct": 5.9, "a_beta_pct": 3.9, "a_mom_pct": 0.0, "a_tgt_pct": 3.0, "a_evt_pct": -0.7, "a_fee_pct": -0.3, "vol_pct": 45.9, "vol_drag_pct": 10.53, "geom_median_pct": -4.63, "kelly_target_pct": 12.3, "kelly_lo_pct": 0.0, "kelly_hi_pct": 29.0, "suggested_buy_price": 133.45, "suggested_order_type": "MARKET", "corr_vwce": 0.57, "corr_nvda": 1.0, "garch": {"n_days": 252, "ann_vol_pct": 51.25, "rv5_ann_pct": 74.56, "garch_omega": 0.5212, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 37.6015, "garch_eps_last": 1.74, "garch_sigma2_now": 31.0564, "garch_cond_daily_pct": 5.57, "garch_cond_ann_pct": 88.47, "vol_cluster_ratio": 1.73, "sq_autocorr": 0.289, "var95_daily_pct": 4.5, "cvar95_daily_pct": 6.62, "max_dd_hist_pct": -47.53}, "weight_pos_pct": 7.88, "weight_acct_pct": 6.71, "kelly_gap_pct": -4.42, "var95_eur": 8.76, "cvar95_eur": 12.89}, {"ticker": "ANT", "name": "Anthropic", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 1.473382, "avg_price": 98.92, "price": 116.93, "cost_eur": 132.74, "value_eur": 159.2, "unreal_pnl_eur": 26.46, "unreal_pnl_pct": 19.93, "realized_eur": 112.65, "total_pnl_eur": 138.46, "fee_eur": -2.14, "add_count": 5, "trim_count": 4, "fx_fee_rate_pct": 0.15, "cur_pe": null, "fwd_pe": null, "pe_hist": null, "eps_ttm": null, "eps_next": null, "eps_growth_pct": null, "peg": null, "yield_ttm_pct": null, "target_price": 143.12, "upside_pct": 22.4, "beta": 1.48, "alpha_pct": 3.8, "a_beta_pct": 1.4, "a_mom_pct": 0.7, "a_tgt_pct": 0.7, "a_evt_pct": 1.1, "a_fee_pct": -0.3, "vol_pct": 63.8, "vol_drag_pct": 20.35, "geom_median_pct": -16.55, "kelly_target_pct": 3.9, "kelly_lo_pct": 0.0, "kelly_hi_pct": 10.6, "suggested_buy_price": 108.74, "suggested_order_type": "LIMIT", "corr_vwce": 0.59, "corr_nvda": 0.23, "garch": {"n_days": 12, "ann_vol_pct": 116.77, "rv5_ann_pct": 86.95, "garch_omega": 2.7055, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 52.6637, "garch_eps_last": -0.813, "garch_sigma2_now": 44.9357, "garch_cond_daily_pct": 6.7, "garch_cond_ann_pct": 106.41, "vol_cluster_ratio": 0.91, "sq_autocorr": -0.257, "var95_daily_pct": 8.88, "cvar95_daily_pct": 8.88, "max_dd_hist_pct": -15.7}, "weight_pos_pct": 6.44, "weight_acct_pct": 5.49, "kelly_gap_pct": 2.54, "var95_eur": 14.14, "cvar95_eur": 14.14}, {"ticker": "IB01", "name": "0-1年美债 ETF IB01", "account_type": "equity", "role": "cash_pool", "ccy": "USD", "shares": 0.895004, "avg_price": 122.7, "price": 122.9, "cost_eur": 99.85, "value_eur": 101.64, "unreal_pnl_eur": 1.79, "unreal_pnl_pct": 1.79, "realized_eur": 0.0, "total_pnl_eur": 1.38, "fee_eur": -0.15, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.15, "cur_pe": null, "fwd_pe": null, "pe_hist": null, "eps_ttm": null, "eps_next": null, "eps_growth_pct": null, "peg": null, "yield_ttm_pct": 4.95, "target_price": 128.26, "upside_pct": null, "beta": 0.1, "alpha_pct": -4.3, "a_beta_pct": -2.7, "a_mom_pct": -1.6, "a_tgt_pct": 0.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 6.0, "vol_drag_pct": 0.18, "geom_median_pct": -4.48, "kelly_target_pct": null, "kelly_lo_pct": null, "kelly_hi_pct": null, "suggested_buy_price": 121.06, "suggested_order_type": "LIMIT", "corr_vwce": -0.02, "corr_nvda": 0.08, "garch": {"n_days": 252, "ann_vol_pct": 0.33, "rv5_ann_pct": 0.23, "garch_omega": 0.0, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 0.0003, "garch_eps_last": -0.014, "garch_sigma2_now": 0.0003, "garch_cond_daily_pct": 0.02, "garch_cond_ann_pct": 0.27, "vol_cluster_ratio": 0.81, "sq_autocorr": 0.008, "var95_daily_pct": 0.02, "cvar95_daily_pct": 0.02, "max_dd_hist_pct": -0.03}, "weight_pos_pct": 4.11, "weight_acct_pct": 3.5, "kelly_gap_pct": null, "var95_eur": 0.02, "cvar95_eur": 0.02}, {"ticker": "SXRV", "name": "纳指100 ETF SXRV", "account_type": "equity", "role": "index_core", "ccy": "EUR", "shares": 0.067889, "avg_price": 1473.0, "price": 1397.4, "cost_eur": 100.0, "value_eur": 94.87, "unreal_pnl_eur": -5.13, "unreal_pnl_pct": -5.13, "realized_eur": 4.78, "total_pnl_eur": -0.35, "fee_eur": 0.0, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.0, "cur_pe": 33.1, "fwd_pe": 26.2, "pe_hist": 25.0, "eps_ttm": 42.2, "eps_next": 53.3, "eps_growth_pct": 26.3, "peg": 1.0, "yield_ttm_pct": null, "target_price": null, "upside_pct": null, "beta": 1.38, "alpha_pct": 1.3, "a_beta_pct": 1.1, "a_mom_pct": 0.2, "a_tgt_pct": 0.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 19.8, "vol_drag_pct": 1.96, "geom_median_pct": -0.66, "kelly_target_pct": null, "kelly_lo_pct": null, "kelly_hi_pct": null, "suggested_buy_price": 1397.4, "suggested_order_type": "MARKET", "corr_vwce": 0.92, "corr_nvda": 0.61, "garch": {"n_days": 252, "ann_vol_pct": 21.35, "rv5_ann_pct": 27.84, "garch_omega": 0.0904, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 5.1192, "garch_eps_last": -0.039, "garch_sigma2_now": 4.186, "garch_cond_daily_pct": 2.05, "garch_cond_ann_pct": 32.48, "vol_cluster_ratio": 1.52, "sq_autocorr": 0.357, "var95_daily_pct": 2.3, "cvar95_daily_pct": 3.12, "max_dd_hist_pct": -17.73}, "weight_pos_pct": 3.84, "weight_acct_pct": 3.27, "kelly_gap_pct": null, "var95_eur": 2.18, "cvar95_eur": 2.96}, {"ticker": "DTE", "name": "Deutsche Telekom", "account_type": "equity", "role": "alpha_stock", "ccy": "EUR", "shares": 1.829, "avg_price": 27.2, "price": 27.39, "cost_eur": 49.75, "value_eur": 50.1, "unreal_pnl_eur": 0.35, "unreal_pnl_pct": 0.7, "realized_eur": 0.0, "total_pnl_eur": 0.35, "fee_eur": 0.0, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.0, "cur_pe": 14.1, "fwd_pe": 12.6, "pe_hist": 13.5, "eps_ttm": 1.94, "eps_next": 2.18, "eps_growth_pct": 12.4, "peg": 1.02, "yield_ttm_pct": null, "target_price": 145.35, "upside_pct": 430.7, "beta": 0.24, "alpha_pct": -0.7, "a_beta_pct": -2.3, "a_mom_pct": -1.5, "a_tgt_pct": 3.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 22.9, "vol_drag_pct": 2.62, "geom_median_pct": -3.32, "kelly_target_pct": 4.5, "kelly_lo_pct": 0.0, "kelly_hi_pct": 45.4, "suggested_buy_price": 26.48, "suggested_order_type": "LIMIT", "corr_vwce": 0.02, "corr_nvda": -0.15, "garch": {"n_days": 252, "ann_vol_pct": 29.04, "rv5_ann_pct": 12.72, "garch_omega": 0.1674, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 1.5949, "garch_eps_last": -0.008, "garch_sigma2_now": 1.4433, "garch_cond_daily_pct": 1.2, "garch_cond_ann_pct": 19.07, "vol_cluster_ratio": 0.66, "sq_autocorr": -0.029, "var95_daily_pct": 2.96, "cvar95_daily_pct": 4.34, "max_dd_hist_pct": -30.04}, "weight_pos_pct": 2.03, "weight_acct_pct": 1.73, "kelly_gap_pct": -2.47, "var95_eur": 1.48, "cvar95_eur": 2.17}], "open_orders": [{"order_id": "61563384143", "ticker": "AVGO", "name": "博通", "side": "BUY", "order_type": "LIMIT", "type_label": "买入限价单", "ccy": "USD", "quantity": 0.125, "order_price": 312.25, "current_price": 313.75, "gap_pct": -0.48, "value_eur": 36.07, "validity_label": "撤单前有效", "created_hm": "2026/12/08 11:00", "created_sort": "2026-12-08T05:00:17.200+02:00"}, {"order_id": "61412404952", "ticker": "VWCE", "name": "全球股票 ETF", "side": "BUY", "order_type": "LIMIT", "type_label": "买入限价单", "ccy": "EUR", "quantity": 0.4242, "order_price": 165.0, "current_price": 166.24, "gap_pct": -0.75, "value_eur": 69.99, "validity_label": "撤单前有效", "created_hm": "2026/12/05 05:02", "created_sort": "2026-12-04T23:02:28.000+02:00"}, {"order_id": "61410045111", "ticker": "SPGI", "name": "标普全球 S&P Global", "side": "BUY", "order_type": "LIMIT", "type_label": "买入限价单", "ccy": "USD", "quantity": 0.118, "order_price": 458.24, "current_price": 469.16, "gap_pct": -2.33, "value_eur": 49.97, "validity_label": "撤单前有效", "created_hm": "2026/12/05 04:06", "created_sort": "2026-12-04T22:06:46.000+02:00"}], "dividend_sample": {"ticker": "AVGO", "name": "Broadcom", "quantity": 0.4682, "gross_per_share_usd": 0.65, "gross_total_usd": 0.3043, "net_received_eur": 0.23, "paid_date": "2026/09/30"}, "backtest_summary": null}, "scenarios": ["买前看估值", "下单算磨损", "调仓控风险", "宏观与固收", "复盘算绩效"], "essences": ["现金流与倍数定价", "分布方差与尾部风险", "复利几何与最优下注", "交易机制与税费摩擦", "利率汇率与跨资产传导"], "concepts": [{"id": "garch_effect", "zh": "GARCH 效应与条件异方差", "en": "GARCH(1,1) Volatility Clustering", "scenario": "调仓控风险", "essence": "分布方差与尾部风险", "stage": 2, "formula": "σₜ² = ω + α×εₜ₋₁² + β×σₜ₋₁²", "plain_def": "真实市场里波动幅度不是固定常数，大涨大跌后面往往连续多天跟着大幅震荡。今天的预期波动方差同时取决于昨天实际偏离平方和昨天原本的高波动基数。", "trap_note": "标准 GARCH 用残差平方计算，默认暴跌和急涨对后续波动放大程度完全对称，下跌行情里容易低估恐慌放大效应，且参数之和 α+β 必须小于 1 才能收敛。", "jump_tab": "rebalance", "jump_label": "去持仓调整页控仓位", "default_role": "max_garch"}, {"id": "vol_drag", "zh": "波动率复利拖累", "en": "Volatility Drag (Variance Drain)", "scenario": "调仓控风险", "essence": "复利几何与最优下注", "stage": 2, "formula": "g ≈ μ - 0.5×σ²", "plain_def": "先跌 50% 再涨 50% 净值只剩 75%，算术平均收益是 0% 但真实复利亏了 25%。只要资产价格上下震荡，长期几何复利增长率就会比算术平均收益率少掉一半的方差。", "trap_note": "高波动成长股或加密资产哪怕算术预期收益为正，一旦年化波动率超过 60%，仅波动率拖累就会吃掉约 18% 的年化复利，绝不能满仓单吊。", "jump_tab": "rebalance", "jump_label": "去持仓调整页看拖累项", "default_role": "max_vol"}, {"id": "half_kelly", "zh": "分层半凯利仓位", "en": "Fractional Half-Kelly Sizing", "scenario": "调仓控风险", "essence": "复利几何与最优下注", "stage": 3, "formula": "f_half = 0.5 × (α ÷ σ_ex²)", "plain_def": "用预期超额收益率除以超额方差算出最大化长期对数净值的理论仓位，再主动打对折只下一半。打对折只牺牲四分之一的理论复利增速，却把爆仓与深幅回撤概率砍掉大半。", "trap_note": "凯利公式对预期收益率 α 的估计误差非常敏感，若高估了未来涨幅还按全凯利重仓，净值反而会因为越过最优顶点进入负复利区间。", "jump_tab": "rebalance", "jump_label": "去持仓调整页核对偏离", "default_role": "max_kelly_gap"}, {"id": "bayes_shrinkage", "zh": "小样本方差经验贝叶斯收缩", "en": "Empirical Bayes Variance Shrinkage", "scenario": "调仓控风险", "essence": "分布方差与尾部风险", "stage": 4, "formula": "σ²_shrunk = w×σ²_sample + (1-w)×σ²_peer, w = min(1, n/60)", "plain_def": "刚上市或建仓不满 60 个交易日的新股样本太少，直接算历史方差容易被头几天换手放大或压低。按样本天数比例把个股方差向同类成熟股票均值拉拢，能让仓位计算更稳健。", "trap_note": "同业先验池必须选风险属性接近的进攻型个股，如果把低波动短债或宽基指数混进先验池，会人为压低新股风险估计。", "jump_tab": "ant", "jump_label": "查看新股实盘收缩信号", "default_role": "min_days"}, {"id": "pe_ttm", "zh": "静态与滚动市盈率", "en": "Trailing P/E Ratio (TTM)", "scenario": "买前看估值", "essence": "现金流与倍数定价", "stage": 1, "formula": "P/E_TTM = Price / EPS_TTM", "plain_def": "用当前每股价格除以过去连续 12 个月已经赚到手的每股净利润。数值代表如果以后每年利润保持不变，光靠公司赚的利润需要多少年才能收回买股本金。", "trap_note": "周期股在行业景气最高点利润最厚，算出来的静态市盈率反而最低，这时买入往往买在周期顶点；亏损或微利公司市盈率无意义。", "jump_tab": "valuation", "jump_label": "去估值模块横向对比", "default_role": "has_pe"}, {"id": "forward_pe", "zh": "远期市盈率", "en": "Forward P/E Ratio", "scenario": "买前看估值", "essence": "现金流与倍数定价", "stage": 1, "formula": "Forward P/E = Price / EPS_Next12M", "plain_def": "用当前股价除以分析师预计未来 12 个月或下一财年的每股净利润。高增长科技股当前市盈率看起来贵，但如果明年利润大幅增长，远期市盈率会明显降下来。", "trap_note": "分母是华尔街预测出来的数字而不是已经到账的现金，一旦下季度财报指引下调，远期市盈率会在一天之内被动抬高，形成杀估值与杀业绩双杀。", "jump_tab": "valuation", "jump_label": "去估值模块切换远期视图", "default_role": "has_fpe"}, {"id": "peg_ratio", "zh": "市盈率相对盈利增长比率", "en": "PEG Ratio", "scenario": "买前看估值", "essence": "现金流与倍数定价", "stage": 2, "formula": "PEG = Forward P/E ÷ (EPS Growth %)", "plain_def": "把远期市盈率再除以预期每股收益增长率的百分比数值，用来衡量你为每 1 个百分点的利润增长付出了多少倍估值。通常小于 1 代表增长速度能消化当前估值。", "trap_note": "只适用于盈利高速增长的成长股；对于低增长高分红的电信公用事业股（靠股息回报）或利润基数极低导致增速虚高的公司不适用。", "jump_tab": "valuation", "jump_label": "去估值模块查盈利增速", "default_role": "has_peg"}, {"id": "consensus_beat", "zh": "一致预期与财报预期差", "en": "Consensus Estimate & Earnings Surprise", "scenario": "买前看估值", "essence": "现金流与倍数定价", "stage": 1, "formula": "Surprise % = (Actual EPS - Consensus EPS) / |Consensus EPS|", "plain_def": "多家投行对公司下季度营收利润预测的平均值叫一致预期，当前股价已经提前把这个平均值算进去了。财报夜涨跌不看利润绝对增长多少，只看实际结果和下季指引有没有超过一致预期。", "trap_note": "热门 AI 股在财报前常有更高的买方暗默预期（Whisper Number），即便小幅超过卖方公开一致预期，若下季度指引没继续上调仍可能大跌。", "jump_tab": "calendar", "jump_label": "去日历提醒看财报窗口", "default_role": "has_target"}, {"id": "sellside_target", "zh": "卖方目标价与安全边际", "en": "Sell-side Target & Margin of Safety", "scenario": "买前看估值", "essence": "现金流与倍数定价", "stage": 1, "formula": "Upside % = (Target_Mean - Price) / Price", "plain_def": "投行分析师给出的未来 12 个月估值中枢均值与现价的差距百分比。实战中不能单看一家最高目标价，而要看多家机构均值和最低目标价相对现价有没有缓冲垫。", "trap_note": "投行与上市公司有承销发债业务往来，目标价整体偏乐观且往往在股价大跌后才滞后下调，必须重点盯住机构近期是在上调还是下调前值。", "jump_tab": "valuation", "jump_label": "去估值模块看投行调价表", "default_role": "has_target"}, {"id": "erp_yield_gap", "zh": "盈利收益率与无风险利差", "en": "Equity Risk Premium (Earnings Yield Gap)", "scenario": "买前看估值", "essence": "利率汇率与跨资产传导", "stage": 3, "formula": "ERP_proxy = (1 / Forward_PE) - Yield_TBill", "plain_def": "把远期市盈率倒过来就是股票的预期盈利收益率，再减去 0 到 1 年短债无风险收益率。差值越大说明冒股市波动风险拿到的补偿越丰厚，差值为负说明股票相对现金偏贵。", "trap_note": "高成长龙头因为未来几年自由现金流还会扩张，当期盈利收益率低于短债利率并不必然下跌，但一旦增长放缓估值回调幅度会很大。", "jump_tab": "valuation", "jump_label": "对比股票与短债收益差", "default_role": "has_fpe"}, {"id": "limit_vs_market", "zh": "限价单与市价单机制", "en": "Limit Order vs Market Order", "scenario": "下单算磨损", "essence": "交易机制与税费摩擦", "stage": 1, "formula": "Gap % = (Limit_Price - Spot_Price) / Spot_Price", "plain_def": "市价单按对手盘当前最优报价立刻成交，保证买得到但不管成交价高低；限价单锁死你愿意接受的最高买入价，只有市场回调触及该价格才成交，未成交期间资金处于冻结状态。", "trap_note": "Trading 212 在美股盘前或流动性较差时段直接下市价单容易遭遇跳空高开滑点；当现价高于模型建议买入价时一律改挂限价单。", "jump_tab": "pospnl", "jump_label": "去持仓盈亏页看未成交挂单", "default_role": "open_order"}, {"id": "fx_fee_drag", "zh": "跨币种换汇手续费磨损", "en": "FX Conversion Fee Drag", "scenario": "下单算磨损", "essence": "交易机制与税费摩擦", "stage": 1, "formula": "RoundTrip_FX_Cost = 2 × 0.15% = 0.30%", "plain_def": "用欧元主账户买卖美元计价股票时，券商每次买入换汇收 0.15%，卖出换回欧元再收 0.15%，一买一卖直接扣掉 0.30% 本金。直接买法兰克福或阿姆斯特丹交易所的欧元计价标的则换汇费为 0%。", "trap_note": "频繁短线倒手美元个股会让累计换汇费不断蚕食净值；买宽基指数时优先选欧元计价版本（如 VWCE 和 SXRV）可直接省下全部换汇成本。", "jump_tab": "newpicks", "jump_label": "去建仓建议看零换汇费标的", "default_role": "usd_fee"}, {"id": "spread_slippage", "zh": "买卖价差与成交滑点", "en": "Bid-Ask Spread & Slippage", "scenario": "下单算磨损", "essence": "交易机制与税费摩擦", "stage": 2, "formula": "Spread_bps = (Ask - Bid) / Mid_Price × 10000", "plain_def": "盘口最低卖价（你立刻买进的价格）永远高于最高买价（你立刻卖出的价格），中间这道差价就是隐性交易成本。订单金额大或盘前夜盘挂单稀薄时，实际成交均价偏离看到的最新价叫滑点。", "trap_note": "免佣金券商不收显性佣金，但小盘股、冷门 ETF 或加密资产的买卖价差往往比换汇费还高，尽量在欧洲与美股正盘重叠的高流动性时段下单。", "jump_tab": "pospnl", "jump_label": "去持仓盈亏页核对成本", "default_role": "crypto_or_etf"}, {"id": "ucits_acc_dist", "zh": "累积型与派息型 UCITS ETF", "en": "Accumulating vs Distributing ETF", "scenario": "下单算磨损", "essence": "交易机制与税费摩擦", "stage": 2, "formula": "NAV_Acc(t) = NAV(t-1) × (1 + r_price + r_net_div)", "plain_def": "欧洲居民常买的爱尔兰注册 UCITS 基金分两种，派息型把收到的成分股分红打进你现金账户，累积型由基金内部直接把分红自动买成更多基金份额滚入净值，免去手动复投的零头闲置和换汇摩擦。", "trap_note": "在荷兰 Box 3 按年初总净资产估算税基的制度下，派息与否不影响年度资产税基，但累积型省去了每次收美元现金再手动买入的二次磨损。", "jump_tab": "vwce", "jump_label": "查看 VWCE 指数底仓详情", "default_role": "vwce_core"}, {"id": "withholding_tax", "zh": "跨境股息预扣税", "en": "Dividend Withholding Tax (W-8BEN)", "scenario": "下单算磨损", "essence": "交易机制与税费摩擦", "stage": 2, "formula": "Net_Div = Gross_Div × (1 - Tax_Rate)", "plain_def": "非美国税务居民买美股收到现金分红时，美国国税局默认扣走 30% 税款；签过 W-8BEN 税收协定表后通常降到 15%，到账金额永远少于公司公告的税前分红。", "trap_note": "纯靠高股息选美股会持续损失 15% 预扣税，而美股科技公司用利润回购注销自家股票推高股价时，非美国居民通常无需为资本利得向美国交预扣税。", "jump_tab": "pospnl", "jump_label": "去持仓盈亏页看已落袋分红", "default_role": "dividend_stock"}, {"id": "beta_elasticity", "zh": "Beta 系统性大盘弹性", "en": "Market Beta (Systematic Sensitivity)", "scenario": "调仓控风险", "essence": "分布方差与尾部风险", "stage": 1, "formula": "βᵢ = Cov(rᵢ, r_mkt) / Var(r_mkt)", "plain_def": "衡量全球大盘涨跌 1% 时，你手里这只标的通常跟着同向涨跌多少倍。Beta 大于 1.5 的AI硬件股在牛市涨得猛，但在大盘回调时跌幅也会按同样倍数放大。", "trap_note": "很多新手把牛市里靠高 Beta 放大出来的涨幅误当成自己的选股超额能力 Alpha，等大盘转跌时组合回撤远超预期。", "jump_tab": "valuation", "jump_label": "去估值与因子表看 Beta", "default_role": "max_beta"}, {"id": "corr_diversification", "zh": "相关系数与组合真分散", "en": "Return Correlation & Diversification", "scenario": "调仓控风险", "essence": "分布方差与尾部风险", "stage": 2, "formula": "σ_p² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂×ρ₁₂×σ₁σ₂", "plain_def": "买十只名字不同的半导体和算力股不叫分散，因为它们的相关系数 ρ 接近 0.8，遇到行业利空会一起大跌。只有把相关系数低甚至接近 0 的短债、欧洲电信或宽基搭配在一起，组合总方差才会真正降下来。", "trap_note": "平时相关性不高的风险资产（如美股科技与加密资产）在流动性危机或美联储急刹车时相关性会向 1 靠拢，只有超短美债或现金能提供硬缓冲。", "jump_tab": "rebalance", "jump_label": "去持仓调整页优化结构", "default_role": "low_corr"}, {"id": "max_drawdown", "zh": "最大回撤与回本不对称", "en": "Maximum Drawdown & Recovery Asymmetry", "scenario": "调仓控风险", "essence": "复利几何与最优下注", "stage": 1, "formula": "MDD = min((NAV_t - Peak_t) / Peak_t), 回本需涨 = MDD / (1 - |MDD|)", "plain_def": "从历史阶段最高点往下跌到最低谷的最大亏损百分比。亏损和回本是不对称的，跌 20% 只需要涨 25% 回本，跌 50% 必须翻倍涨 100% 才能回本。", "trap_note": "只看年化收益率不看最大回撤毫无实战意义，一旦回撤超过个人心理承受极限在谷底割肉，后面所有的均值回归都与你无关。", "jump_tab": "overview", "jump_label": "去总览看组合回撤曲线", "default_role": "max_dd"}, {"id": "var_cvar", "zh": "在险价值与尾部期望亏损", "en": "95% Daily VaR & CVaR (Expected Shortfall)", "scenario": "调仓控风险", "essence": "分布方差与尾部风险", "stage": 3, "formula": "VaR_95 = -Quantile_5%(r), CVaR_95 = E[-r | r ≤ -VaR_95]", "plain_def": "95% 单日 VaR 告诉你正常 20 个交易日里最差那天大概至少亏多少欧元；CVaR 则进一步算出一旦跌破这道门槛、真正撞上最惨那 5% 极端行情时，平均一天会亏掉多少欧元。", "trap_note": "VaR 只管分位点门槛不管门槛外有多深，遇到财报暴雷这类厚尾分布容易给人虚假安全感，风控必须同时盯住 CVaR 金额。", "jump_tab": "rebalance", "jump_label": "按尾部亏损额核对仓位", "default_role": "max_cvar"}, {"id": "duration_tbill", "zh": "债券久期与超短债现金池", "en": "Duration & T-Bill Cash Parking", "scenario": "宏观与固收", "essence": "利率汇率与跨资产传导", "stage": 2, "formula": "ΔP / P ≈ -Duration × Δy", "plain_def": "久期衡量市场利率每变动 1 个百分点时债券价格反向跌涨多少百分比。0 到 1 年超短期美债（如 IB01）久期不到半年，几乎不受加息杀跌影响，适合用来停泊等待抄底的备用金。", "trap_note": "注意区分债券本身波动与计价币种波动，欧元投资者持有美元短债 ETF 时，虽然美元净值稳步向上，但若美元兑欧元贬值仍会产生欧元折算浮亏。", "jump_tab": "ib01", "jump_label": "查看 IB01 短债持仓表现", "default_role": "ib01_bond"}, {"id": "real_yield_cpi", "zh": "实际利率与通胀预期差", "en": "Real Yield & CPI Surprise Transmission", "scenario": "宏观与固收", "essence": "利率汇率与跨资产传导", "stage": 3, "formula": "Real_Yield ≈ Nominal_10Y_Yield - Breakeven_Inflation", "plain_def": "名义国债收益率减去市场隐含通胀预期就是实际利率，它是全球科技股和比特币远期现金流折现的分母锚。每月美国 CPI 若高于预期，市场推迟降息预期推升实际利率，高估值成长股和 BTC 往往同步承压。", "trap_note": "如果 CPI 显著低于预期是因为经济衰退失速而非供给改善，虽然利率下行利好估值分母，但企业盈利分子也会随后下修。", "jump_tab": "poly_cpi", "jump_label": "联动打开 CPI 分档预测看板", "default_role": "max_beta"}, {"id": "fx_translation", "zh": "多币种持仓汇率折算敞口", "en": "FX Translation Exposure (EUR / USD / CNY)", "scenario": "宏观与固收", "essence": "利率汇率与跨资产传导", "stage": 2, "formula": "1 + r_EUR = (1 + r_USD) ÷ (1 + ΔEUR/USD)", "plain_def": "你在欧洲用欧元记账、同时看人民币总盈亏，手里买的美股即便美元股价涨了 5%，如果同期欧元兑美元升值 5%（美元变毛了），折算回欧元你的真实收益就是 0%。", "trap_note": "复盘跨国资产盈亏时必须按每笔订单成交当天的真实历史汇率锁死本金，不能拿今天最新汇率去倒乘三个月前的旧买单，否则会把汇率涨跌和股票涨跌混成一团。", "jump_tab": "overview", "jump_label": "去总览核对欧元与人民币盈亏", "default_role": "usd_fee"}, {"id": "cagr_annualized", "zh": "复合年化收益率", "en": "CAGR (Compound Annual Growth Rate)", "scenario": "复盘算绩效", "essence": "复利几何与最优下注", "stage": 1, "formula": "CAGR = (Ending_Value / Beginning_Value)^(365 / Days) - 1", "plain_def": "把你在不同天数里赚到的总收益率折算成每年复利滚存的统一速度，方便拿持仓三个月的股票策略和年化 4% 的货币基金直接比高低。", "trap_note": "持仓不满一个月时直接做 365 天幂次年化会把短期偶然涨跌放大成几百倍的虚高数字，短期样本必须结合区间绝对盈亏一起看。", "jump_tab": "overview", "jump_label": "去总览看年化收益双轴图", "default_role": "portfolio"}, {"id": "alpha_walk_forward", "zh": "超额收益拆解与无未来函数回测", "en": "Alpha Decomposition & Walk-Forward Backtest", "scenario": "复盘算绩效", "essence": "复利几何与最优下注", "stage": 4, "formula": "α_net = α_beta + α_mom + α_target + α_event - FX_Drag", "plain_def": "把单只股票的预期超额收益拆成大盘弹性、趋势动量、机构目标价空间、近期多空事件和换汇磨损五项之和；并在历史每一天只允许用当天之前已公开的数据做滚动回测，验证策略真伪。", "trap_note": "回测里只要不小心用到了当天收盘后才发的财报或未来才调入指数的成分股名单，回测曲线再漂亮放到实盘也会立刻亏钱。", "jump_tab": "backtest", "jump_label": "去模型回测页看滚动账本", "default_role": "max_alpha"}]};</script>
+<script>window.__FL_BOOT_DATA__ = {"ctx": {"updated_at": "2026/12/08 11:49", "eurusd": 1.0822, "eurcny": 7.218, "summary": {"total_acct_eur": 2900.99, "acct_ret_eur": 78.65, "acct_ret_cny": 576.98, "sum_pos_eur": 2472.79, "free_cash_eur": 277.03, "blocked_cash_eur": 155.57, "holdings_count": 10, "open_orders_count": 3, "usd_exposure_pct": 44.8, "eur_zero_fx_pct": 55.2, "weighted_vol_pct": 32.5, "weighted_beta": 1.36, "total_fees_eur": -5.78}, "holdings": [{"ticker": "VWCE", "name": "全球股票 ETF VWCE", "account_type": "equity", "role": "index_core", "ccy": "EUR", "shares": 5.577375, "avg_price": 167.11, "price": 166.24, "cost_eur": 932.01, "value_eur": 927.18, "unreal_pnl_eur": -4.83, "unreal_pnl_pct": -0.52, "realized_eur": 0.0, "total_pnl_eur": -4.83, "fee_eur": 0.0, "add_count": 3, "trim_count": 0, "fx_fee_rate_pct": 0.0, "cur_pe": 21.2, "fwd_pe": 18.3, "pe_hist": 17.5, "eps_ttm": 7.86, "eps_next": 9.1, "eps_growth_pct": 15.8, "peg": 1.16, "yield_ttm_pct": null, "target_price": null, "upside_pct": null, "beta": 1.0, "alpha_pct": 0.0, "a_beta_pct": 0.0, "a_mom_pct": 0.0, "a_tgt_pct": 0.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 13.0, "vol_drag_pct": 0.85, "geom_median_pct": -0.85, "kelly_target_pct": null, "kelly_lo_pct": null, "kelly_hi_pct": null, "suggested_buy_price": 162.69, "suggested_order_type": "LIMIT", "corr_vwce": 1.0, "corr_nvda": 0.57, "garch": {"n_days": 252, "ann_vol_pct": 13.49, "rv5_ann_pct": 14.66, "garch_omega": 0.0361, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 1.835, "garch_eps_last": -0.055, "garch_sigma2_now": 1.5046, "garch_cond_daily_pct": 1.23, "garch_cond_ann_pct": 19.47, "vol_cluster_ratio": 1.44, "sq_autocorr": 0.352, "var95_daily_pct": 1.29, "cvar95_daily_pct": 1.82, "max_dd_hist_pct": -8.55}, "weight_pos_pct": 37.5, "weight_acct_pct": 31.96, "kelly_gap_pct": null, "var95_eur": 11.96, "cvar95_eur": 16.87}, {"ticker": "BTC", "name": "比特币 Bitcoin", "account_type": "crypto", "role": "alpha_stock", "ccy": "EUR", "shares": 0.006819, "avg_price": 43992.2, "price": 43074.58, "cost_eur": 300.0, "value_eur": 293.74, "unreal_pnl_eur": -6.26, "unreal_pnl_pct": -2.09, "realized_eur": 0.0, "total_pnl_eur": -6.26, "fee_eur": 0.0, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.0, "cur_pe": null, "fwd_pe": null, "pe_hist": null, "eps_ttm": null, "eps_next": null, "eps_growth_pct": null, "peg": null, "yield_ttm_pct": null, "target_price": null, "upside_pct": null, "beta": 0.68, "alpha_pct": -2.1, "a_beta_pct": -0.9, "a_mom_pct": -1.2, "a_tgt_pct": 0.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 47.9, "vol_drag_pct": 11.47, "geom_median_pct": -13.57, "kelly_target_pct": 0.0, "kelly_lo_pct": 0.0, "kelly_hi_pct": 7.6, "suggested_buy_price": 43074.4, "suggested_order_type": "MARKET", "corr_vwce": 0.33, "corr_nvda": 0.42, "garch": {"n_days": 252, "ann_vol_pct": 45.23, "rv5_ann_pct": 132.24, "garch_omega": 0.406, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 50.9215, "garch_eps_last": 3.02, "garch_sigma2_now": 42.5117, "garch_cond_daily_pct": 6.52, "garch_cond_ann_pct": 103.5, "vol_cluster_ratio": 2.29, "sq_autocorr": 0.377, "var95_daily_pct": 4.2, "cvar95_daily_pct": 7.24, "max_dd_hist_pct": -49.69}, "weight_pos_pct": 11.88, "weight_acct_pct": 10.13, "kelly_gap_pct": 11.88, "var95_eur": 12.34, "cvar95_eur": 21.27}, {"ticker": "AVGO", "name": "博通 Broadcom", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 0.812759, "avg_price": 346.98, "price": 313.75, "cost_eur": 248.93, "value_eur": 235.63, "unreal_pnl_eur": -13.3, "unreal_pnl_pct": -5.34, "realized_eur": 0.0, "total_pnl_eur": -14.25, "fee_eur": -0.37, "add_count": 2, "trim_count": 0, "fx_fee_rate_pct": 0.15, "cur_pe": 26.2, "fwd_pe": 16.1, "pe_hist": 22.0, "eps_ttm": 11.95, "eps_next": 19.43, "eps_growth_pct": 62.6, "peg": 0.26, "yield_ttm_pct": null, "target_price": 508.48, "upside_pct": 62.1, "beta": 2.17, "alpha_pct": 6.8, "a_beta_pct": 3.5, "a_mom_pct": -0.2, "a_tgt_pct": 3.0, "a_evt_pct": 0.8, "a_fee_pct": -0.3, "vol_pct": 46.4, "vol_drag_pct": 10.76, "geom_median_pct": -3.96, "kelly_target_pct": 15.1, "kelly_lo_pct": 0.0, "kelly_hi_pct": 30.8, "suggested_buy_price": 313.75, "suggested_order_type": "MARKET", "corr_vwce": 0.48, "corr_nvda": 0.51, "garch": {"n_days": 252, "ann_vol_pct": 50.69, "rv5_ann_pct": 60.06, "garch_omega": 0.5099, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 18.5485, "garch_eps_last": 0.83, "garch_sigma2_now": 15.4521, "garch_cond_daily_pct": 3.93, "garch_cond_ann_pct": 62.4, "vol_cluster_ratio": 1.23, "sq_autocorr": 0.06, "var95_daily_pct": 4.89, "cvar95_daily_pct": 8.03, "max_dd_hist_pct": -39.46}, "weight_pos_pct": 9.53, "weight_acct_pct": 8.12, "kelly_gap_pct": -5.57, "var95_eur": 11.52, "cvar95_eur": 18.92}, {"ticker": "GOOGL", "name": "谷歌 Alphabet", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 0.79264, "avg_price": 282.41, "price": 288.0, "cost_eur": 199.72, "value_eur": 210.94, "unreal_pnl_eur": 11.22, "unreal_pnl_pct": 5.62, "realized_eur": 8.78, "total_pnl_eur": 19.15, "fee_eur": -2.02, "add_count": 0, "trim_count": 1, "fx_fee_rate_pct": 0.15, "cur_pe": 25.1, "fwd_pe": 19.8, "pe_hist": 24.0, "eps_ttm": 11.48, "eps_next": 14.56, "eps_growth_pct": 26.8, "peg": 0.74, "yield_ttm_pct": null, "target_price": 399.12, "upside_pct": 38.6, "beta": 1.36, "alpha_pct": 3.4, "a_beta_pct": 1.1, "a_mom_pct": 0.0, "a_tgt_pct": 2.4, "a_evt_pct": 0.3, "a_fee_pct": -0.3, "vol_pct": 33.2, "vol_drag_pct": 5.51, "geom_median_pct": -2.11, "kelly_target_pct": 17.4, "kelly_lo_pct": 0.0, "kelly_hi_pct": 48.3, "suggested_buy_price": 278.81, "suggested_order_type": "LIMIT", "corr_vwce": 0.42, "corr_nvda": 0.31, "garch": {"n_days": 252, "ann_vol_pct": 34.64, "rv5_ann_pct": 25.71, "garch_omega": 0.2381, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 6.6278, "garch_eps_last": 0.141, "garch_sigma2_now": 5.5433, "garch_cond_daily_pct": 2.35, "garch_cond_ann_pct": 37.38, "vol_cluster_ratio": 1.08, "sq_autocorr": -0.027, "var95_daily_pct": 3.27, "cvar95_daily_pct": 4.98, "max_dd_hist_pct": -34.11}, "weight_pos_pct": 8.53, "weight_acct_pct": 7.27, "kelly_gap_pct": -8.87, "var95_eur": 6.9, "cvar95_eur": 10.5}, {"ticker": "VRT", "name": "Vertiv", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 1.241698, "avg_price": 229.81, "price": 178.44, "cost_eur": 249.61, "value_eur": 204.74, "unreal_pnl_eur": -44.87, "unreal_pnl_pct": -17.98, "realized_eur": 48.46, "total_pnl_eur": 2.76, "fee_eur": -0.8, "add_count": 2, "trim_count": 0, "fx_fee_rate_pct": 0.15, "cur_pe": 26.7, "fwd_pe": 18.9, "pe_hist": 27.0, "eps_ttm": 6.68, "eps_next": 9.45, "eps_growth_pct": 41.5, "peg": 0.46, "yield_ttm_pct": null, "target_price": 300.76, "upside_pct": 68.5, "beta": 2.9, "alpha_pct": 7.7, "a_beta_pct": 4.5, "a_mom_pct": 0.1, "a_tgt_pct": 3.0, "a_evt_pct": 0.5, "a_fee_pct": -0.3, "vol_pct": 66.4, "vol_drag_pct": 22.04, "geom_median_pct": -14.34, "kelly_target_pct": 6.3, "kelly_lo_pct": 0.0, "kelly_hi_pct": 13.2, "suggested_buy_price": 178.44, "suggested_order_type": "MARKET", "corr_vwce": 0.48, "corr_nvda": 0.54, "garch": {"n_days": 252, "ann_vol_pct": 73.82, "rv5_ann_pct": 83.59, "garch_omega": 1.0812, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 36.6968, "garch_eps_last": 2.0, "garch_sigma2_now": 31.0389, "garch_cond_daily_pct": 5.57, "garch_cond_ann_pct": 88.44, "vol_cluster_ratio": 1.2, "sq_autocorr": 0.076, "var95_daily_pct": 7.5, "cvar95_daily_pct": 10.86, "max_dd_hist_pct": -55.81}, "weight_pos_pct": 8.28, "weight_acct_pct": 7.06, "kelly_gap_pct": 1.98, "var95_eur": 15.36, "cvar95_eur": 22.23}, {"ticker": "NVDA", "name": "英伟达 NVIDIA", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 1.5793, "avg_price": 137.0, "price": 133.45, "cost_eur": 199.67, "value_eur": 194.75, "unreal_pnl_eur": -4.92, "unreal_pnl_pct": -2.46, "realized_eur": 0.0, "total_pnl_eur": -5.71, "fee_eur": -0.3, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.15, "cur_pe": 44.6, "fwd_pe": 29.2, "pe_hist": 35.0, "eps_ttm": 2.98, "eps_next": 4.55, "eps_growth_pct": 52.7, "peg": 0.55, "yield_ttm_pct": null, "target_price": 229.74, "upside_pct": 72.2, "beta": 2.31, "alpha_pct": 5.9, "a_beta_pct": 3.9, "a_mom_pct": 0.0, "a_tgt_pct": 3.0, "a_evt_pct": -0.7, "a_fee_pct": -0.3, "vol_pct": 45.9, "vol_drag_pct": 10.53, "geom_median_pct": -4.63, "kelly_target_pct": 12.3, "kelly_lo_pct": 0.0, "kelly_hi_pct": 29.0, "suggested_buy_price": 133.45, "suggested_order_type": "MARKET", "corr_vwce": 0.57, "corr_nvda": 1.0, "garch": {"n_days": 252, "ann_vol_pct": 51.25, "rv5_ann_pct": 74.56, "garch_omega": 0.5212, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 37.6015, "garch_eps_last": 1.74, "garch_sigma2_now": 31.0564, "garch_cond_daily_pct": 5.57, "garch_cond_ann_pct": 88.47, "vol_cluster_ratio": 1.73, "sq_autocorr": 0.289, "var95_daily_pct": 4.5, "cvar95_daily_pct": 6.62, "max_dd_hist_pct": -47.53}, "weight_pos_pct": 7.88, "weight_acct_pct": 6.71, "kelly_gap_pct": -4.42, "var95_eur": 8.76, "cvar95_eur": 12.89}, {"ticker": "ANT", "name": "Anthropic", "account_type": "equity", "role": "alpha_stock", "ccy": "USD", "shares": 1.473382, "avg_price": 98.92, "price": 116.93, "cost_eur": 132.74, "value_eur": 159.2, "unreal_pnl_eur": 26.46, "unreal_pnl_pct": 19.93, "realized_eur": 112.65, "total_pnl_eur": 138.46, "fee_eur": -2.14, "add_count": 5, "trim_count": 4, "fx_fee_rate_pct": 0.15, "cur_pe": null, "fwd_pe": null, "pe_hist": null, "eps_ttm": null, "eps_next": null, "eps_growth_pct": null, "peg": null, "yield_ttm_pct": null, "target_price": 143.12, "upside_pct": 22.4, "beta": 1.48, "alpha_pct": 3.8, "a_beta_pct": 1.4, "a_mom_pct": 0.7, "a_tgt_pct": 0.7, "a_evt_pct": 1.1, "a_fee_pct": -0.3, "vol_pct": 63.8, "vol_drag_pct": 20.35, "geom_median_pct": -16.55, "kelly_target_pct": 3.9, "kelly_lo_pct": 0.0, "kelly_hi_pct": 10.6, "suggested_buy_price": 108.74, "suggested_order_type": "LIMIT", "corr_vwce": 0.59, "corr_nvda": 0.23, "garch": {"n_days": 12, "ann_vol_pct": 116.77, "rv5_ann_pct": 86.95, "garch_omega": 2.7055, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 52.6637, "garch_eps_last": -0.813, "garch_sigma2_now": 44.9357, "garch_cond_daily_pct": 6.7, "garch_cond_ann_pct": 106.41, "vol_cluster_ratio": 0.91, "sq_autocorr": -0.257, "var95_daily_pct": 8.88, "cvar95_daily_pct": 8.88, "max_dd_hist_pct": -15.7}, "weight_pos_pct": 6.44, "weight_acct_pct": 5.49, "kelly_gap_pct": 2.54, "var95_eur": 14.14, "cvar95_eur": 14.14}, {"ticker": "IB01", "name": "0-1年美债 ETF IB01", "account_type": "equity", "role": "cash_pool", "ccy": "USD", "shares": 0.895004, "avg_price": 122.7, "price": 122.9, "cost_eur": 99.85, "value_eur": 101.64, "unreal_pnl_eur": 1.79, "unreal_pnl_pct": 1.79, "realized_eur": 0.0, "total_pnl_eur": 1.38, "fee_eur": -0.15, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.15, "cur_pe": null, "fwd_pe": null, "pe_hist": null, "eps_ttm": null, "eps_next": null, "eps_growth_pct": null, "peg": null, "yield_ttm_pct": 4.95, "target_price": 128.26, "upside_pct": null, "beta": 0.1, "alpha_pct": -4.3, "a_beta_pct": -2.7, "a_mom_pct": -1.6, "a_tgt_pct": 0.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 6.0, "vol_drag_pct": 0.18, "geom_median_pct": -4.48, "kelly_target_pct": null, "kelly_lo_pct": null, "kelly_hi_pct": null, "suggested_buy_price": 121.06, "suggested_order_type": "LIMIT", "corr_vwce": -0.02, "corr_nvda": 0.08, "garch": {"n_days": 252, "ann_vol_pct": 0.33, "rv5_ann_pct": 0.23, "garch_omega": 0.0, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 0.0003, "garch_eps_last": -0.014, "garch_sigma2_now": 0.0003, "garch_cond_daily_pct": 0.02, "garch_cond_ann_pct": 0.27, "vol_cluster_ratio": 0.81, "sq_autocorr": 0.008, "var95_daily_pct": 0.02, "cvar95_daily_pct": 0.02, "max_dd_hist_pct": -0.03}, "weight_pos_pct": 4.11, "weight_acct_pct": 3.5, "kelly_gap_pct": null, "var95_eur": 0.02, "cvar95_eur": 0.02}, {"ticker": "SXRV", "name": "纳指100 ETF SXRV", "account_type": "equity", "role": "index_core", "ccy": "EUR", "shares": 0.067889, "avg_price": 1473.0, "price": 1397.4, "cost_eur": 100.0, "value_eur": 94.87, "unreal_pnl_eur": -5.13, "unreal_pnl_pct": -5.13, "realized_eur": 4.78, "total_pnl_eur": -0.35, "fee_eur": 0.0, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.0, "cur_pe": 33.1, "fwd_pe": 26.2, "pe_hist": 25.0, "eps_ttm": 42.2, "eps_next": 53.3, "eps_growth_pct": 26.3, "peg": 1.0, "yield_ttm_pct": null, "target_price": null, "upside_pct": null, "beta": 1.38, "alpha_pct": 1.3, "a_beta_pct": 1.1, "a_mom_pct": 0.2, "a_tgt_pct": 0.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 19.8, "vol_drag_pct": 1.96, "geom_median_pct": -0.66, "kelly_target_pct": null, "kelly_lo_pct": null, "kelly_hi_pct": null, "suggested_buy_price": 1397.4, "suggested_order_type": "MARKET", "corr_vwce": 0.92, "corr_nvda": 0.61, "garch": {"n_days": 252, "ann_vol_pct": 21.35, "rv5_ann_pct": 27.84, "garch_omega": 0.0904, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 5.1192, "garch_eps_last": -0.039, "garch_sigma2_now": 4.186, "garch_cond_daily_pct": 2.05, "garch_cond_ann_pct": 32.48, "vol_cluster_ratio": 1.52, "sq_autocorr": 0.357, "var95_daily_pct": 2.3, "cvar95_daily_pct": 3.12, "max_dd_hist_pct": -17.73}, "weight_pos_pct": 3.84, "weight_acct_pct": 3.27, "kelly_gap_pct": null, "var95_eur": 2.18, "cvar95_eur": 2.96}, {"ticker": "DTE", "name": "Deutsche Telekom", "account_type": "equity", "role": "alpha_stock", "ccy": "EUR", "shares": 1.829, "avg_price": 27.2, "price": 27.39, "cost_eur": 49.75, "value_eur": 50.1, "unreal_pnl_eur": 0.35, "unreal_pnl_pct": 0.7, "realized_eur": 0.0, "total_pnl_eur": 0.35, "fee_eur": 0.0, "add_count": 0, "trim_count": 0, "fx_fee_rate_pct": 0.0, "cur_pe": 14.1, "fwd_pe": 12.6, "pe_hist": 13.5, "eps_ttm": 1.94, "eps_next": 2.18, "eps_growth_pct": 12.4, "peg": 1.02, "yield_ttm_pct": null, "target_price": 145.35, "upside_pct": 430.7, "beta": 0.24, "alpha_pct": -0.7, "a_beta_pct": -2.3, "a_mom_pct": -1.5, "a_tgt_pct": 3.0, "a_evt_pct": 0.0, "a_fee_pct": 0.0, "vol_pct": 22.9, "vol_drag_pct": 2.62, "geom_median_pct": -3.32, "kelly_target_pct": 4.5, "kelly_lo_pct": 0.0, "kelly_hi_pct": 45.4, "suggested_buy_price": 26.48, "suggested_order_type": "LIMIT", "corr_vwce": 0.02, "corr_nvda": -0.15, "garch": {"n_days": 252, "ann_vol_pct": 29.04, "rv5_ann_pct": 12.72, "garch_omega": 0.1674, "garch_alpha": 0.15, "garch_beta": 0.8, "garch_sigma2_prev": 1.5949, "garch_eps_last": -0.008, "garch_sigma2_now": 1.4433, "garch_cond_daily_pct": 1.2, "garch_cond_ann_pct": 19.07, "vol_cluster_ratio": 0.66, "sq_autocorr": -0.029, "var95_daily_pct": 2.96, "cvar95_daily_pct": 4.34, "max_dd_hist_pct": -30.04}, "weight_pos_pct": 2.03, "weight_acct_pct": 1.73, "kelly_gap_pct": -2.47, "var95_eur": 1.48, "cvar95_eur": 2.17}], "open_orders": [{"order_id": "61563384143", "ticker": "AVGO", "name": "博通", "side": "BUY", "order_type": "LIMIT", "type_label": "买入限价单", "ccy": "USD", "quantity": 0.125, "order_price": 312.25, "current_price": 313.75, "gap_pct": -0.48, "value_eur": 36.07, "validity_label": "撤单前有效", "created_hm": "2026/12/08 11:00", "created_sort": "2026-12-08T05:00:17.200+02:00"}, {"order_id": "61412404952", "ticker": "VWCE", "name": "全球股票 ETF", "side": "BUY", "order_type": "LIMIT", "type_label": "买入限价单", "ccy": "EUR", "quantity": 0.4242, "order_price": 165.0, "current_price": 166.24, "gap_pct": -0.75, "value_eur": 69.99, "validity_label": "撤单前有效", "created_hm": "2026/12/05 05:02", "created_sort": "2026-12-04T23:02:28.000+02:00"}, {"order_id": "61410045111", "ticker": "SPGI", "name": "标普全球 S&P Global", "side": "BUY", "order_type": "LIMIT", "type_label": "买入限价单", "ccy": "USD", "quantity": 0.118, "order_price": 458.24, "current_price": 469.16, "gap_pct": -2.33, "value_eur": 49.97, "validity_label": "撤单前有效", "created_hm": "2026/12/05 04:06", "created_sort": "2026-12-04T22:06:46.000+02:00"}], "dividend_sample": {"ticker": "AVGO", "name": "Broadcom", "quantity": 0.4682, "gross_per_share_usd": 0.65, "gross_total_usd": 0.3043, "net_received_eur": 0.23, "paid_date": "2026/09/30"}, "backtest_summary": null}, "scenarios": ["买前算贵贱", "下单省成本", "调仓控风险", "看利率汇率", "复盘算真账"], "essences": ["多久能回本", "震荡与大跌", "怎么滚复利", "税费与挂单", "宏观与汇率"], "concepts": [{"id": "garch_effect", "zh": "GARCH 效应", "en": "GARCH(1,1) Volatility Clustering", "scenario": "调仓控风险", "essence": "震荡与大跌", "stage": 2, "formula": "σₜ² = ω + α×εₜ₋₁² + β×σₜ₋₁²", "plain_def": "大涨大跌不会一天结束，往往一连闹好几天。今天的震荡大小，八成接着昨天的震荡底子走。", "trap_note": "防坑：公式把大涨和大跌一视同仁，但真跌起来恐慌往往比公式算的更猛。", "jump_tab": "rebalance", "jump_label": "去调仓页控仓", "default_role": "max_garch"}, {"id": "vol_drag", "zh": "波动率吃复利", "en": "Volatility Drag", "scenario": "调仓控风险", "essence": "怎么滚复利", "stage": 2, "formula": "真实复利 g ≈ 平均收益 μ - 0.5×σ²", "plain_def": "跌 50% 再涨 50%，本金其实只剩 75%。只要价格来回大晃，每年真实到手复利就要扣掉方差的一半。", "trap_note": "防坑：波动超过 60% 的猛票，光来回晃每年就磨掉近 20% 收益，绝不能满仓单吊。", "jump_tab": "rebalance", "jump_label": "去调仓页看损耗", "default_role": "max_vol"}, {"id": "half_kelly", "zh": "半凯利仓位", "en": "Half-Kelly Sizing", "scenario": "调仓控风险", "essence": "怎么滚复利", "stage": 3, "formula": "建议仓位 = 0.5 × (预期超额 α ÷ 超额方差 σ²)", "plain_def": "先用预期多赚的钱除以风险算出理论满额仓位，再主动砍一半。少赚四分之一理论极限，换来回撤腰斩。", "trap_note": "防坑：未来能赚多少很容易高估，一旦高估还按全凯利下重注，反而会越买越亏。", "jump_tab": "rebalance", "jump_label": "去调仓页对比例", "default_role": "max_kelly_gap"}, {"id": "bayes_shrinkage", "zh": "新股方差收缩", "en": "Empirical Bayes Shrinkage", "scenario": "调仓控风险", "essence": "震荡与大跌", "stage": 4, "formula": "稳健方差 = w×自身方差 + (1-w)×同行均值", "plain_def": "刚上市几十天的新股数据太少，前几天乱晃算不准风险，必须借同类老股的平均波动率掺在一起算。", "trap_note": "防坑：参照物只能找同类的科技进攻股，不能拿平稳的国债或宽基去拉低新股风险。", "jump_tab": "ant", "jump_label": "看新股实盘信号", "default_role": "min_days"}, {"id": "pe_ttm", "zh": "市盈率", "en": "Trailing P/E", "scenario": "买前算贵贱", "essence": "多久能回本", "stage": 1, "formula": "P/E = 当前股价 ÷ 过去一年每股净赚", "plain_def": "假设公司以后每年赚的钱不变，你现在买进去靠公司利润要多少年回本。数字越小越便宜。", "trap_note": "防坑：周期股最赚钱的时候市盈率最低，那往往是行业顶点而不是便宜货。", "jump_tab": "valuation", "jump_label": "去估值页比高低", "default_role": "has_pe"}, {"id": "forward_pe", "zh": "远期市盈率", "en": "Forward P/E", "scenario": "买前算贵贱", "essence": "多久能回本", "stage": 1, "formula": "Forward P/E = 当前股价 ÷ 明年预计每股净赚", "plain_def": "按明年的预计利润算回本年数。买科技成长股主要看它，因为明年利润涨上去后倍数就会降下来。", "trap_note": "防坑：明年利润是猜出来的，一旦财报下调明年目标，股价跌的同时倍数反而变贵。", "jump_tab": "valuation", "jump_label": "去估值页切远期", "default_role": "has_fpe"}, {"id": "peg_ratio", "zh": "PEG 成长估值比", "en": "PEG Ratio", "scenario": "买前算贵贱", "essence": "多久能回本", "stage": 2, "formula": "PEG = 远期市盈率 ÷ 利润增长率数字", "plain_def": "30 倍市盈率的票到底贵不贵，要除以它的利润增速。结果小于 1，说明赚钱速度跑得赢高股价。", "trap_note": "防坑：只适合算高增长科技股，慢速分红股（如电信水电）不能硬套这个数。", "jump_tab": "valuation", "jump_label": "去估值页看增速", "default_role": "has_peg"}, {"id": "consensus_beat", "zh": "一致预期与预期差", "en": "Consensus & Earnings Surprise", "scenario": "买前算贵贱", "essence": "多久能回本", "stage": 1, "formula": "预期差 = (实际利润 - 投行预测均值) ÷ 预测均值", "plain_def": "财报涨跌不看公司赚了多少亿，只看有没有超出华尔街提前猜的平均数，以及下季度敢不敢继续拍胸脯。", "trap_note": "防坑：大热股市场私底下期待更高，只比公开预测多一点点、下季指引没加码照样会跌。", "jump_tab": "calendar", "jump_label": "去日历看财报日", "default_role": "has_target"}, {"id": "sellside_target", "zh": "投行目标价", "en": "Sell-side Price Target", "scenario": "买前算贵贱", "essence": "多久能回本", "stage": 1, "formula": "潜在空间 = (多家投行目标均价 - 现价) ÷ 现价", "plain_def": "高盛摩根这些大行算出来的未来一年参考价。单看一家没用，要看几家均值比现价高多少。", "trap_note": "防坑：投行要赚上市公司的业务费，极少直接喊卖出，重点盯他们最近是在偷偷升目标价还是砍目标价。", "jump_tab": "valuation", "jump_label": "去看投行调价表", "default_role": "has_target"}, {"id": "erp_yield_gap", "zh": "股债收益差", "en": "Earnings Yield vs T-Bill", "scenario": "买前算贵贱", "essence": "宏观与汇率", "stage": 3, "formula": "股债利差 = (1 ÷ 远期市盈率) - 短债无风险利率", "plain_def": "把市盈率倒过来就是买股的当期收益率，拿它跟稳赚 4% 多的超短美债比，看冒股票风险划不划算。", "trap_note": "防坑：成长股当期收益率比短债低很正常，全靠后面几年利润翻倍补回来，一旦不增长就会大跌。", "jump_tab": "valuation", "jump_label": "对比股票与短债", "default_role": "has_fpe"}, {"id": "limit_vs_market", "zh": "限价单与市价单", "en": "Limit vs Market Order", "scenario": "下单省成本", "essence": "税费与挂单", "stage": 1, "formula": "折价幅度 = (挂单买入价 - 当前现价) ÷ 当前现价", "plain_def": "市价单是不管多贵立刻买进；限价单是自己定个低价摆在那儿等跌，跌到了自动成交，没跌到钱先冻着。", "trap_note": "防坑：盘前夜盘挂单的人少，千万别直接点市价单，容易买在瞬间跳高的冤枉价上。", "jump_tab": "pospnl", "jump_label": "去看当前挂单", "default_role": "open_order"}, {"id": "fx_fee_drag", "zh": "换汇手续费磨损", "en": "FX Conversion Fee", "scenario": "下单省成本", "essence": "税费与挂单", "stage": 1, "formula": "来回换汇磨损 = 买入 0.15% + 卖出 0.15% = 0.30%", "plain_def": "你用欧元账户买美股，买一次扣千分之 1.5，卖一次又扣千分之 1.5。直接买欧元计价的股票或基金则一分不扣。", "trap_note": "防坑：美股仓位只差两三个百分点时别手痒来回倒腾，省下的换汇费就是纯赚。", "jump_tab": "newpicks", "jump_label": "看零换汇费标的", "default_role": "usd_fee"}, {"id": "spread_slippage", "zh": "买卖价差与滑点", "en": "Bid-Ask Spread & Slippage", "scenario": "下单省成本", "essence": "税费与挂单", "stage": 2, "formula": "隐性价差 = (最低卖价 - 最高买价) ÷ 中间价", "plain_def": "就算券商免佣金，你立刻买进的价也永远比立刻卖出的价贵一点，这笔暗亏就是买卖价差。", "trap_note": "防坑：尽量在欧美正盘开市、交易最热闹的时候下单，盘前冷清时段价差能拉宽好几倍。", "jump_tab": "pospnl", "jump_label": "去持仓页看成本", "default_role": "crypto_or_etf"}, {"id": "ucits_acc_dist", "zh": "分红自滚存 ETF", "en": "Accumulating vs Distributing ETF", "scenario": "下单省成本", "essence": "税费与挂单", "stage": 2, "formula": "滚存净值 = 原净值 + 基金内部自动复投分红", "plain_def": "名字带 Acc 的基金收到成分股分红后不发零钱给你，直接在基金里帮你自动买成更多份额，省心又省换汇费。", "trap_note": "防坑：在欧洲长期定投宽基，认准爱尔兰注册、欧元计价、带 Acc 的版本最划算。", "jump_tab": "vwce", "jump_label": "看 VWCE 底仓", "default_role": "vwce_core"}, {"id": "withholding_tax", "zh": "美股分红预扣税", "en": "W-8BEN Withholding Tax", "scenario": "下单省成本", "essence": "税费与挂单", "stage": 2, "formula": "到手分红 = 税前分红 × (1 - 15%)", "plain_def": "不住在美国的人买美股收分红，签了 W-8BEN 表也要被美国直接扣走 15% 的税，到手永远只有八五折。", "trap_note": "防坑：买美股优先挑拿利润回购自家股票的科技龙头（涨股价不扣这笔税），别专门冲着高分红买美股。", "jump_tab": "pospnl", "jump_label": "看已到账分红", "default_role": "dividend_stock"}, {"id": "beta_elasticity", "zh": "Beta 大盘放大倍数", "en": "Market Beta", "scenario": "调仓控风险", "essence": "震荡与大跌", "stage": 1, "formula": "个股预期涨跌 ≈ Beta × 大盘涨跌", "plain_def": "大盘涨跌 1% 时，这只票跟着放大几倍。Beta 等于 2 的芯片股，行情好涨双倍，大盘跌时也摔双倍。", "trap_note": "防坑：别把牛市里靠高 Beta 放大出来的赚头当成自己选股准，留够低波动底仓才能扛住回撤。", "jump_tab": "valuation", "jump_label": "去看各股 Beta", "default_role": "max_beta"}, {"id": "corr_diversification", "zh": "相关性与真分散", "en": "Return Correlation", "scenario": "调仓控风险", "essence": "震荡与大跌", "stage": 2, "formula": "相关系数 ρ 越接近 0，两只票越不同步涨跌", "plain_def": "连买五只 AI 芯片股不叫分散，一旦板块挨锤会一起跌。只有搭配不相干的短债、宽基或电信股才真抗跌。", "trap_note": "防坑：算仓位上限时，把高相关的半导体和算力股打包当成同一篮子风险来控。", "jump_tab": "rebalance", "jump_label": "去调仓页看分布", "default_role": "low_corr"}, {"id": "max_drawdown", "zh": "最大回撤与回本难度", "en": "Max Drawdown & Recovery", "scenario": "调仓控风险", "essence": "怎么滚复利", "stage": 1, "formula": "回本所需涨幅 = 跌幅 ÷ (1 - 跌幅)", "plain_def": "从最高点跌到最深坑亏了多少。亏钱和回本不对称，跌 20% 涨 25% 就能回本，跌 50% 得翻一倍才能回本。", "trap_note": "防坑：仓位重到跌下来睡不着觉、在最低点割肉出局，后面涨再多也跟你没关系。", "jump_tab": "overview", "jump_label": "去总览看回撤", "default_role": "max_dd"}, {"id": "var_cvar", "zh": "单日极端亏钱额", "en": "95% VaR & CVaR", "scenario": "调仓控风险", "essence": "震荡与大跌", "stage": 3, "formula": "CVaR = 最惨那 5% 交易日里的平均单日亏损额", "plain_def": "别光看百分比，直接算遇到最倒霉那几天，你手里这笔持仓一天平均会亏掉多少欧元真金白银。", "trap_note": "防坑：加仓前先看一眼这笔单日极端亏钱额自己接不接受，接受不了就少买点。", "jump_tab": "rebalance", "jump_label": "按亏损额控仓", "default_role": "max_cvar"}, {"id": "duration_tbill", "zh": "久期与短债停钱池", "en": "Duration & Short T-Bills", "scenario": "看利率汇率", "essence": "宏观与汇率", "stage": 2, "formula": "债券价格涨跌 ≈ -久期 × 利率变动", "plain_def": "债券离到期越远（久期越长），美联储一加息跌得越惨。不到 1 年到期的超短美债几乎不怕加息，适合暂时停闲钱。", "trap_note": "防坑：美元短债本身很稳，但如果你用欧元记账，美元贬值时折回欧元还是会有汇率浮动。", "jump_tab": "ib01", "jump_label": "看 IB01 短债页", "default_role": "ib01_bond"}, {"id": "real_yield_cpi", "zh": "实际利率与 CPI 传导", "en": "Real Yield & CPI Surprise", "scenario": "看利率汇率", "essence": "宏观与汇率", "stage": 3, "formula": "实际利率 ≈ 国债名义利率 - 市场通胀预期", "plain_def": "每月美国 CPI 一旦比预期高，美联储就不敢降息，实际利率往上走，科技成长股和比特币往往一起挨压。", "trap_note": "防坑：你在 Polymarket 盯的每月 CPI 高频信号，刚好可以在数据公布前帮股票仓位提前避险。", "jump_tab": "poly_cpi", "jump_label": "打开 CPI 看板", "default_role": "max_beta"}, {"id": "fx_translation", "zh": "汇率涨跌吃收益", "en": "FX Translation Exposure", "scenario": "看利率汇率", "essence": "宏观与汇率", "stage": 2, "formula": "欧元真实收益 ≈ 美股涨幅 - 欧元兑美元升值幅度", "plain_def": "美股哪怕涨了 5%，如果同期美元兑欧元跌了 5%，折回你的欧元账户其实一分没赚。", "trap_note": "防坑：算人民币和欧元总账时，必须按每笔买单当天的真实历史汇率锁死成本，不能拿今天汇率倒推。", "jump_tab": "overview", "jump_label": "去总览对双币账", "default_role": "usd_fee"}, {"id": "cagr_annualized", "zh": "年化复利速度", "en": "CAGR Annualized Return", "scenario": "复盘算真账", "essence": "怎么滚复利", "stage": 1, "formula": "年化率 = (期末资产 ÷ 期初本金)^(365 ÷ 天数) - 1", "plain_def": "不管你拿了三个月还是两年，统一折算成一年赚百分之几，方便跟稳拿 4% 的短债和宽基指数比高低。", "trap_note": "防坑：刚买一两周涨了点，硬算年化会蹦出几百的虚高数字，短期必须看实打实赚了几欧元。", "jump_tab": "overview", "jump_label": "去总览看年化图", "default_role": "portfolio"}, {"id": "alpha_walk_forward", "zh": "超额拆解与防马后炮回测", "en": "Alpha & Walk-Forward Backtest", "scenario": "复盘算真账", "essence": "怎么滚复利", "stage": 4, "formula": "净超额 α = 大盘弹性 + 动量 + 目标价空间 + 消息 - 换汇费", "plain_def": "把一只票凭什么能多赚钱拆成五笔明账；放到过去五年检验时，站在哪一天就只准用那一天之前已知的消息。", "trap_note": "防坑：回测一旦偷看了后面的财报或名单，曲线再好看，真金白银投进去必亏。", "jump_tab": "backtest", "jump_label": "去回测页看账本", "default_role": "max_alpha"}]};</script>
 <script>/* eslint-disable */
-// 金融知识看板：24 项概念实盘真数动态算例与实时测验生成器 (fl_js_examples.js)
-// 100% 从实时持仓上下文 ctx 动态计算每一条数字算例与调仓结论，零写死常量。
+// 金融知识看板：24 项实盘动态算例与直白真题生成器 (fl_js_examples.js)
+// 全程用口语大白话直接算你账户里的真钱，零写死数字。
 (function () {
   const fmt2 = (n) => Number(n || 0).toFixed(2);
   const fmt1 = (n) => Number(n || 0).toFixed(1);
   const sign1 = (n) => (Number(n || 0) >= 0 ? '+' : '') + fmt1(n);
   const ccySym = (c) => (c === 'USD' ? '$' : '€');
 
-  // 根据概念默认角色或用户当前选中的股票代码，动态挑选最匹配的一只真实持仓
   function pickHolding(ctx, concept, selectedTk) {
     const list = ctx.holdings || [];
     if (!list.length) return null;
@@ -427,7 +429,10 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
     const byMin = (fn) => list.slice().sort((a, b) => fn(a) - fn(b))[0];
     if (role === 'max_garch') return byMax((h) => (h.garch && h.garch.vol_cluster_ratio) || 0);
     if (role === 'max_vol') return byMax((h) => h.vol_pct || 0);
-    if (role === 'max_kelly_gap') return byMax((h) => (h.kelly_gap_pct != null ? Math.abs(h.kelly_gap_pct) : -1));
+    if (role === 'max_kelly_gap') {
+      const eqs = list.filter((h) => h.account_type === 'equity' && h.kelly_gap_pct != null);
+      return (eqs.length ? eqs : list).slice().sort((a, b) => Math.abs(b.kelly_gap_pct || 0) - Math.abs(a.kelly_gap_pct || 0))[0];
+    }
     if (role === 'min_days') return byMin((h) => (h.garch && h.garch.n_days) || 9999);
     if (role === 'has_pe') return list.find((h) => h.cur_pe != null) || list[0];
     if (role === 'has_fpe') return list.find((h) => h.fwd_pe != null && h.cur_pe != null) || list[0];
@@ -446,7 +451,6 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
     return list[0];
   }
 
-  // 为单个概念生成实盘代入算例、当前持仓状态灯与调仓动作建议
   function evaluateConcept(ctx, concept, selectedTk) {
     const h = pickHolding(ctx, concept, selectedTk);
     if (!h) return { ticker: '', example: '暂无持仓数据', action: '等待同步', tone: 'ok', jumpHash: concept.jump_tab };
@@ -464,223 +468,221 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
       const w = Number(g.garch_omega || 0);
       const s2Now = Number(g.garch_sigma2_now || 0);
       const ratio = Number(g.vol_cluster_ratio || 1);
-      ex = `以你持有的 ${h.ticker}（市值 €${fmt2(h.value_eur)}）为例：长期基础项 ω=${w.toFixed(3)}，前一交易日偏离 ε=${epsL.toFixed(2)}%，前日方差 σ²=${s2Prev.toFixed(2)}。代入 σₜ² = ${w.toFixed(3)} + 0.15×(${epsL.toFixed(2)})² + 0.80×${s2Prev.toFixed(2)} = ${s2Now.toFixed(2)}，折合当前条件年化波动率 ${fmt1(g.garch_cond_ann_pct)}%，是长期均值的 ${fmt2(ratio)} 倍。`;
+      ex = `你的 ${h.ticker}（€${fmt2(h.value_eur)}）：前天底子方差 ${s2Prev.toFixed(1)}，昨天偏了 ${epsL.toFixed(2)}%。今天方差 = ${w.toFixed(2)} + 0.15×(${epsL.toFixed(2)})² + 0.80×${s2Prev.toFixed(1)} = ${s2Now.toFixed(1)}，折合年化震荡 ${fmt1(g.garch_cond_ann_pct)}%，是平时的 ${fmt2(ratio)} 倍。`;
       tone = ratio > 1.35 ? 'bad' : (ratio > 1.1 ? 'warn' : 'ok');
       act = ratio > 1.35
-        ? `${h.ticker} 当前条件波动显著高于全年均值，处于高波动聚集延续期，严禁单笔重仓追涨，建议分批挂限价单控制敞口。`
-        : `${h.ticker} 当前条件波动率低于或接近全年常态，未处于剧烈震荡延续期，可按常规仓位纪律执行。`;
+        ? `${h.ticker} 正在连续大晃期，别一把满上，要买也只挂低价单小步接。`
+        : `${h.ticker} 眼下波动跟平时差不多，按正常节奏买卖就行。`;
       jump = h.ticker === 'BTC' ? 'btc_board' : 'rebalance';
     } else if (id === 'vol_drag') {
-      ex = `你的 ${h.ticker} 年化波动率 σ=${fmt1(h.vol_pct)}%（小数 ${(h.vol_pct / 100).toFixed(3)}），算术预期超额收益 α=${sign1(h.alpha_pct)}%。代入波动率拖累 0.5×σ² = 0.5×(${(h.vol_pct / 100).toFixed(3)})² = ${fmt2(h.vol_drag_pct)}%，扣除后长期几何复利中位数变为 ${sign1(h.geom_median_pct)}%。`;
+      ex = `你的 ${h.ticker} 每年波动 ${fmt1(h.vol_pct)}%，平均预期多赚 ${sign1(h.alpha_pct)}%。光上下晃磨掉的复利 = 0.5×(${(h.vol_pct / 100).toFixed(2)})² = ${fmt2(h.vol_drag_pct)}%，扣完实际复利只剩 ${sign1(h.geom_median_pct)}%。`;
       tone = h.vol_drag_pct > 15 ? 'bad' : (h.vol_drag_pct > 8 ? 'warn' : 'ok');
       act = h.geom_median_pct < 0
-        ? `${h.ticker} 的波动率损耗已超过算术超额收益，长期重仓死拿会磨损净值，单票占比宜严控在合理上限内。`
-        : `${h.ticker} 扣除波动损耗后几何复利仍为正，保持在半凯利区间内持有即可。`;
+        ? `${h.ticker} 晃掉的钱比预期赚的还多，只能小仓位波段做，别重仓死拿。`
+        : `${h.ticker} 扣掉震荡损耗后还能攒下正复利，控制好比例拿着就行。`;
     } else if (id === 'half_kelly') {
-      if (h.kelly_target_pct == null) {
-        const alt = (ctx.holdings || []).find((x) => x.kelly_target_pct != null) || h;
-        ex = `${h.ticker} 在你的体系中属于底仓或现金池（不套个股凯利公式）。看进攻股 ${alt.ticker}：当前占总持仓 ${fmt1(alt.weight_pos_pct)}%，半凯利目标中枢为 ${fmt1(alt.kelly_target_pct)}%（合理带宽 ${fmt1(alt.kelly_lo_pct)}% 至 ${fmt1(alt.kelly_hi_pct)}%）。`;
-        act = `底仓 ${h.ticker} 负责承接长期市场平均回报；进攻个股 ${alt.ticker} 当前偏离目标中枢 ${sign1(alt.kelly_gap_pct)} 个百分点。`;
+      if (h.kelly_target_pct == null || h.account_type === 'crypto') {
+        const alt = (ctx.holdings || []).find((x) => x.account_type === 'equity' && x.kelly_target_pct != null) || h;
+        ex = `${h.ticker} 不按股票凯利算；看你的股票 ${alt.ticker}，现在占 ${fmt1(alt.weight_pos_pct)}%，半凯利建议配到 ${fmt1(alt.kelly_target_pct)}%（合理区间 ${fmt1(alt.kelly_lo_pct)}% 至 ${fmt1(alt.kelly_hi_pct)}%）。`;
+        act = `${alt.ticker} 当前跟建议值差了 ${sign1(alt.kelly_gap_pct)} 个百分点，下次动钱优先调它。`;
       } else {
         const diffEur = ((h.kelly_target_pct - h.weight_pos_pct) / 100) * (ctx.summary.sum_pos_eur || 0);
-        ex = `你的 ${h.ticker} 当前市值 €${fmt2(h.value_eur)}，占总持仓 ${fmt1(h.weight_pos_pct)}%。模型按 α=${sign1(h.alpha_pct)}% 与方差算出的半凯利目标仓位为 ${fmt1(h.kelly_target_pct)}%（区间 ${fmt1(h.kelly_lo_pct)}% 至 ${fmt1(h.kelly_hi_pct)}%），对应增减约 ${diffEur >= 0 ? '+' : ''}€${fmt2(diffEur)}。`;
+        ex = `你的 ${h.ticker} 占持仓 ${fmt1(h.weight_pos_pct)}%（€${fmt2(h.value_eur)}），半凯利建议配 ${fmt1(h.kelly_target_pct)}%，折合${diffEur >= 0 ? '还能补 ' : '多出了 '}€${fmt2(Math.abs(diffEur))}。`;
         tone = Math.abs(h.kelly_gap_pct) > 6 ? 'warn' : 'ok';
         act = h.kelly_gap_pct < -4
-          ? `${h.ticker} 实际仓位低于半凯利中枢 ${fmt1(Math.abs(h.kelly_gap_pct))} 个百分点，新资金到位时可优先回补。`
-          : (h.kelly_gap_pct > 4 ? `${h.ticker} 实际仓位高于半凯利中枢 ${fmt1(h.kelly_gap_pct)} 个百分点，冲高时可分批止盈落袋。` : `${h.ticker} 仓位紧贴半凯利目标区间，无需频繁折腾省下换汇费。`);
+          ? `${h.ticker} 还没买够建议份数，有新欧元入账时优先补它。`
+          : (h.kelly_gap_pct > 4 ? `${h.ticker} 买超了建议比例，冲高时卖一点落袋。` : `${h.ticker} 仓位刚好合适，不动最省手续费。`);
       }
     } else if (id === 'bayes_shrinkage') {
       const nd = g.n_days || 0;
       const wSh = Math.min(1, nd / 60);
-      ex = `你的 ${h.ticker} 当前有效日收益样本 n=${nd} 天，收缩权重 w = min(1, ${nd}/60) = ${wSh.toFixed(2)}。${wSh < 1 ? `系统自动将 ${Math.round((1 - wSh) * 100)}% 权重锚定同业成熟科技股先验方差，得出稳健年化波动率 ${fmt1(h.vol_pct)}%。` : `样本已满 60 天，权重 w=1.00，完全采用自身实测方差。`}`;
+      ex = `你的 ${h.ticker} 只有 ${nd} 个交易日样本，自身权重 w = ${nd}÷60 = ${wSh.toFixed(2)}。${wSh < 1 ? `系统拿 ${Math.round((1 - wSh) * 100)}% 比例掺入老科技股平均波动，算出稳健波动率 ${fmt1(h.vol_pct)}%。` : `已满 60 天，100% 用它自己的真实波动率。`}`;
       tone = wSh < 0.5 ? 'warn' : 'ok';
-      act = wSh < 1 ? `${h.ticker} 交易历史尚短，依靠贝叶斯收缩避免了极端仓位误判，建仓期单票上限宜严控。` : `${h.ticker} 历史样本充足，波动率估计已稳定。`;
+      act = wSh < 1 ? `${h.ticker} 上市时间太短脾气还没摸透，单票仓位别铺太大。` : `${h.ticker} 交易天数够长，算出来的风险值可以直接信。`;
       jump = h.ticker.toLowerCase();
     } else if (id === 'pe_ttm') {
       if (h.cur_pe != null && h.eps_ttm != null) {
-        ex = `${h.ticker} 当前现价 ${sym}${fmt2(h.price)}，过去 12 个月每股收益 EPS=${sym}${fmt2(h.eps_ttm)}，代入 ${fmt2(h.price)} ÷ ${fmt2(h.eps_ttm)} ≈ ${fmt1(h.cur_pe)} 倍（历史均值约 ${h.pe_hist || '--'} 倍）。`;
+        ex = `${h.ticker} 现价 ${sym}${fmt2(h.price)} ÷ 过去一年每股赚 ${sym}${fmt2(h.eps_ttm)} = ${fmt1(h.cur_pe)} 倍回本年数（它过去常年在 ${h.pe_hist || '--'} 倍左右）。`;
         tone = h.pe_hist && h.cur_pe > h.pe_hist * 1.25 ? 'warn' : 'ok';
-        act = h.pe_hist && h.cur_pe < h.pe_hist ? `${h.ticker} 当期市盈率低于自身历史均值，静态估值具备缓冲垫。` : `${h.ticker} 静态倍数偏高，需切到远期市盈率核验明年利润增速能否消化。`;
+        act = h.pe_hist && h.cur_pe < h.pe_hist ? `${h.ticker} 比它自己平时便宜，不贵。` : `${h.ticker} 光看去年利润显得贵，接着往下看远期市盈率。`;
       } else {
         const eq = (ctx.holdings || []).find((x) => x.cur_pe != null) || h;
-        const kindTxt = h.account_type === 'crypto' ? '加密资产' : ((h.role === 'index_core' || h.role === 'cash_pool') ? '指数或债券 ETF' : '高投入新上市成长股');
-        ex = `${h.ticker} 属于${kindTxt}，无单家公司正向当期每股净利润指标；对比你持有的成熟盈利股 ${eq.ticker}，现价 $${fmt2(eq.price)} ÷ 当期 EPS $${fmt2(eq.eps_ttm)} ≈ ${fmt1(eq.cur_pe)} 倍。`;
-        act = `看 ${h.ticker} 时不套静态市盈率，ETF 看费率与跟踪误差，未盈利新股看营收商业化进展与机构目标价，BTC 看宏观流动性。`;
+        ex = `${h.ticker} 没有单公司盈利数字；看你手里的 ${eq.ticker}，股价 $${fmt2(eq.price)} ÷ 每股赚 $${fmt2(eq.eps_ttm)} = ${fmt1(eq.cur_pe)} 年回本。`;
+        act = `${h.ticker} 别看市盈率，基金看费率，新股看营收增速，BTC 看美元松紧。`;
       }
     } else if (id === 'forward_pe') {
       if (h.fwd_pe != null && h.eps_next != null) {
-        ex = `${h.ticker} 现价 ${sym}${fmt2(h.price)}，下财年一致预期 EPS=${sym}${fmt2(h.eps_next)}，远期市盈率 = ${fmt2(h.price)} ÷ ${fmt2(h.eps_next)} ≈ ${fmt1(h.fwd_pe)} 倍（对比当期 ${h.cur_pe || '--'} 倍）。`;
+        ex = `${h.ticker} 现价 ${sym}${fmt2(h.price)} ÷ 明年预计每股赚 ${sym}${fmt2(h.eps_next)} = 远期 ${fmt1(h.fwd_pe)} 倍（比当期 ${h.cur_pe || '--'} 倍低了一截）。`;
         tone = h.pe_hist && h.fwd_pe > h.pe_hist * 1.15 ? 'warn' : 'ok';
-        act = h.pe_hist && h.fwd_pe < h.pe_hist ? `${h.ticker} 按明年利润算出的远期倍数低于历史中枢 ${h.pe_hist} 倍，只要下季财报指引不下修就属于合理偏便宜。` : `${h.ticker} 远期估值已充分计入高增长预期，追高宜挂回调限价单。`;
+        act = h.pe_hist && h.fwd_pe < h.pe_hist ? `${h.ticker} 把明年增长算上后比历史均价还便宜，只要业绩不爽约就能拿。` : `${h.ticker} 连明年的好日子都提前涨进股价里了，等跌了再接。`;
       } else {
         const eq = (ctx.holdings || []).find((x) => x.fwd_pe != null) || h;
-        ex = `${h.ticker} 无企业财报预期 EPS；看你持有的 ${eq.ticker}，当期市盈率 ${fmt1(eq.cur_pe)} 倍，按明年 EPS $${fmt2(eq.eps_next)} 算远期市盈率降至 ${fmt1(eq.fwd_pe)} 倍。`;
-        act = `科技成长股调仓前先对比当期与远期市盈率收敛幅度，防止被静态高倍数误导卖飞。`;
+        ex = `${h.ticker} 不算这项；看你持有的 ${eq.ticker}，当期 ${fmt1(eq.cur_pe)} 倍，按明年每股赚 $${fmt2(eq.eps_next)} 算直接降到 ${fmt1(eq.fwd_pe)} 倍。`;
+        act = `买科技股前一定对比当期和远期两个倍数，别因为去年赚得少就把好票卖飞。`;
       }
     } else if (id === 'peg_ratio') {
       const p = h.peg != null ? h : ((ctx.holdings || []).find((x) => x.peg != null) || h);
       if (p.peg != null) {
-        ex = `${p.ticker} 预期 EPS 从 $${fmt2(p.eps_ttm)} 增至 $${fmt2(p.eps_next)}，增速为 ${fmt1(p.eps_growth_pct)}%；远期市盈率 ${fmt1(p.fwd_pe)} ÷ ${fmt1(p.eps_growth_pct)} = PEG ${fmt2(p.peg)}。`;
+        ex = `${p.ticker} 明年利润预计涨 ${fmt1(p.eps_growth_pct)}%，拿远期市盈率 ${fmt1(p.fwd_pe)} ÷ ${fmt1(p.eps_growth_pct)} = PEG ${fmt2(p.peg)}。`;
         tone = p.peg <= 1.0 ? 'ok' : (p.peg <= 1.8 ? 'warn' : 'bad');
-        act = p.peg <= 1.0 ? `${p.ticker} 的 PEG 小于等于 1，盈利增速足以消化当前估值倍数，适合作为核心进攻仓。` : `${p.ticker} 的 PEG 大于 1，需要持续超预期财报支撑估值。`;
+        act = p.peg <= 1.0 ? `${p.ticker} 的 PEG 不到 1，利润涨得比股价快，性价比高。` : `${p.ticker} 的 PEG 超过 1，下季财报必须超预期才能撑住价。`;
       } else {
-        ex = `当前选中标的无正向双期 EPS 增速数据，可切换至 AVGO、NVDA 或 VRT 查看实时 PEG 计算。`;
-        act = `分红型价值股（如 DTE）改看股息率加回购率，不用 PEG 硬套。`;
+        ex = `切到 AVGO、NVDA 或 VRT 就能直接看实时算出来的 PEG。`;
+        act = `慢速收息股不用看 PEG，直接看分红率。`;
       }
     } else if (id === 'consensus_beat' || id === 'sellside_target') {
       const t = h.target_price != null ? h : ((ctx.holdings || []).find((x) => x.target_price != null) || h);
-      ex = `${t.ticker} 当前现价 ${ccySym(t.ccy)}${fmt2(t.price)}，华尔街机构一致目标均价为 ${ccySym(t.ccy)}${fmt2(t.target_price || 0)}，隐含空间 (${fmt2(t.target_price || 0)} - ${fmt2(t.price)}) ÷ ${fmt2(t.price)} = ${sign1(t.upside_pct || 0)}%。`;
+      ex = `${t.ticker} 现价 ${ccySym(t.ccy)}${fmt2(t.price)}，华尔街大行平均看到 ${ccySym(t.ccy)}${fmt2(t.target_price || 0)}，中间还有 ${sign1(t.upside_pct || 0)}% 的差价。`;
       tone = (t.upside_pct || 0) < 10 ? 'warn' : 'ok';
-      act = (t.upside_pct || 0) >= 20 ? `${t.ticker} 距离机构目标均价仍有超过 20% 缓冲垫，财报前无需恐慌抢跑卖出。` : `${t.ticker} 现价已逼近机构一致目标价，财报前若无上调预期不宜盲目加码。`;
+      act = (t.upside_pct || 0) >= 20 ? `${t.ticker} 离机构均价还有两成以上空间，拿稳等兑现。` : `${t.ticker} 已经快涨到大行目标价了，别在这儿猛追。`;
     } else if (id === 'erp_yield_gap') {
       const ib = (ctx.holdings || []).find((x) => x.ticker === 'IB01');
       const rf = (ib && ib.yield_ttm_pct) ? Number(ib.yield_ttm_pct) : 4.35;
       const eq = h.fwd_pe ? h : ((ctx.holdings || []).find((x) => x.fwd_pe != null) || h);
       const ey = eq.fwd_pe ? (100 / eq.fwd_pe) : 0;
       const erp = ey - rf;
-      ex = `${eq.ticker} 远期市盈率 ${fmt1(eq.fwd_pe)} 倍，倒数即预期盈利收益率 ${fmt2(ey)}%；对比你持有的超短美债 IB01 收益率约 ${fmt2(rf)}%，当期利差为 ${sign1(erp)} 个百分点。`;
+      ex = `${eq.ticker} 远期市盈率倒过来是 ${fmt2(ey)}% 盈利回报，减去你手里短债 IB01 稳拿的 ${fmt2(rf)}%，差值为 ${sign1(erp)} 个百分点。`;
       tone = erp > 0 ? 'ok' : 'warn';
-      act = erp > 1.0 ? `${eq.ticker} 当期盈利收益率直接跑赢无风险短债，估值性价比突出。` : `${eq.ticker} 当期盈利收益率低于短债无风险利率，持有逻辑完全建立在未来几年高速利润扩张之上。`;
+      act = erp > 1.0 ? `${eq.ticker} 光当期赚的收益率就跑赢了国债，安全垫很厚。` : `${eq.ticker} 当期回报不如短债高，全指望后面几年利润翻倍。`;
     } else if (id === 'limit_vs_market') {
       const ord = (ctx.open_orders || [])[0];
       if (ord && (selectedTk === 'AUTO' || selectedTk === ord.ticker)) {
-        ex = `你当前真实挂着一笔 ${ord.ticker} 买入限价单：挂单价 ${ccySym(ord.ccy)}${fmt2(ord.order_price)}，现价 ${ccySym(ord.ccy)}${fmt2(ord.current_price)}，折价差距 ${fmt2(ord.gap_pct)}%，冻结现金 €${fmt2(ord.value_eur)}。`;
-        act = `只要市场日内回调 ${fmt2(Math.abs(ord.gap_pct))}% 触及 ${ccySym(ord.ccy)}${fmt2(ord.order_price)} 即自动成交，既避免追高滑点又不需盯盘。`;
+        ex = `你正挂着 ${ord.ticker} 限价买单：出价 ${ccySym(ord.ccy)}${fmt2(ord.order_price)}，现价 ${ccySym(ord.ccy)}${fmt2(ord.current_price)}（还差 ${fmt2(Math.abs(ord.gap_pct))}%），压着 €${fmt2(ord.value_eur)} 现金。`;
+        act = `不用盯盘，盘中只要往下扎一下碰到这个价就自动买进，没碰到也不吃亏。`;
       } else {
         const gap = ((h.suggested_buy_price - h.price) / h.price) * 100;
-        ex = `${h.ticker} 当前现价 ${sym}${fmt2(h.price)}，模型建议买入价 ${sym}${fmt2(h.suggested_buy_price)}（差距 ${sign1(gap)}%），系统自动推荐订单类型为 ${h.suggested_order_type}。`;
+        ex = `${h.ticker} 现价 ${sym}${fmt2(h.price)}，模型建议接货价 ${sym}${fmt2(h.suggested_buy_price)}（差 ${sign1(gap)}%），当前推荐用 ${h.suggested_order_type} 单。`;
         tone = h.suggested_order_type === 'LIMIT' ? 'warn' : 'ok';
-        act = h.suggested_order_type === 'LIMIT' ? `现价高于模型建议接货价，直接下市价单划算度低，建议在 Trading 212 挂 ${sym}${fmt2(h.suggested_buy_price)} 限价单。` : `现价处于合理接货区间内，正盘高流动性时段可直接成交。`;
+        act = h.suggested_order_type === 'LIMIT' ? `现价比划算接货价贵，别点市价单，挂 ${sym}${fmt2(h.suggested_buy_price)} 限价单等跌。` : `现价就在合理买点内，开盘热闹时段可以直接买。`;
       }
     } else if (id === 'fx_fee_drag' || id === 'fx_translation') {
       const roundFee = h.ccy === 'USD' && h.account_type !== 'crypto' ? (h.value_eur * 0.003) : 0;
-      ex = `你的账户累计已付交易与换汇手续费 €${fmt2(Math.abs(ctx.summary.total_fees_eur))}，组合中美元资产占 ${fmt1(ctx.summary.usd_exposure_pct)}%，欧元零换汇费资产占 ${fmt1(ctx.summary.eur_zero_fx_pct)}%。你持有的 ${h.ticker}（${h.ccy}）累计已扣费 €${fmt2(Math.abs(h.fee_eur))}，当前市值一买一卖隐含换汇成本 €${fmt2(roundFee)}（当前 EUR/USD=${ctx.eurusd}）。`;
+      ex = `你全账户已交手续费 €${fmt2(Math.abs(ctx.summary.total_fees_eur))}。手里这笔 ${h.ticker}（${h.ccy}）已扣费 €${fmt2(Math.abs(h.fee_eur))}，按现值倒手一买一卖还要扣 €${fmt2(roundFee)}（当前汇率 ${ctx.eurusd}）。`;
       tone = h.ccy === 'USD' && h.add_count + h.trim_count >= 4 ? 'warn' : 'ok';
-      act = h.ccy === 'USD' ? `${h.ticker} 为美元计价，每次调仓单边扣 0.15% 换汇费且受欧元升贬值折算影响，偏离度小于 3% 时不要频繁买卖。` : `${h.ticker} 以欧元直接结算，换汇磨损为 0%，适合承接日常零散欧元定投。`;
+      act = h.ccy === 'USD' ? `${h.ticker} 用美元算账，每次买卖都刮一层 0.15% 换汇皮，小波动忍住别动。` : `${h.ticker} 直接用欧元买卖，0 换汇费，平时零钱定投首选它。`;
     } else if (id === 'spread_slippage') {
       const estBps = h.account_type === 'crypto' ? 25 : (h.role === 'index_core' || h.role === 'cash_pool' ? 4 : 6);
       const costEur = (h.value_eur * estBps) / 10000;
-      ex = `以你持有的 €${fmt2(h.value_eur)} ${h.ticker} 估算，常规时段盘口隐含价差约 ${estBps} bps（万分之 ${estBps}），单次市价成交隐性价差成本约 €${fmt2(costEur)}；若在美股盘前挂单稀薄时段市价硬买，价差可放大 3 至 5 倍。`;
-      act = `欧元 ETF 尽量在欧洲正盘（北京时间 16:00 至 23:30）交易，美股尽量在美股开盘 15 分钟后流动性最厚时挂单。`;
+      ex = `你这 €${fmt2(h.value_eur)} 的 ${h.ticker}，正常开盘时段买卖暗差约万分之 ${estBps}（约 €${fmt2(costEur)}）；半夜或盘前冷清时段暗差会翻好几倍。`;
+      act = `欧洲票下午四点后买，美股晚上九点半开盘一刻钟后再下，别在冷清盘前硬冲。`;
     } else if (id === 'ucits_acc_dist') {
       const vw = (ctx.holdings || []).find((x) => x.ticker === 'VWCE') || h;
-      ex = `你的第一重仓 VWCE（市值 €${fmt2(vw.value_eur)}，占持仓 ${fmt1(vw.weight_pos_pct)}%）与 SXRV、IB01 均为爱尔兰注册累积型（Accumulating）UCITS ETF，底层成分股分红在基金内部直接复投进净值，零现金闲置、零二次换汇费。`;
-      act = `新增宽基或行业 ETF 时，在 Trading 212 搜索框优先认准括号带 Acc 且以 EUR 计价的份额。`;
+      ex = `你拿得最多的 VWCE（€${fmt2(vw.value_eur)}）和 SXRV、IB01 全是带 Acc 的滚存基金，分红在基金肚子里自动变成新份额，一分钱不漏。`;
+      act = `以后在 Trading 212 买任何指数 ETF，认准 EUR 计价加 Acc 后缀就行。`;
     } else if (id === 'withholding_tax') {
       const ds = ctx.dividend_sample;
       if (ds) {
-        ex = `看你账户 ${ds.paid_date} 真实收到的 ${ds.ticker} 分红流水：当时持有 ${ds.quantity} 股，税前每股派息 $${ds.gross_per_share_usd}（税前合计 $${ds.gross_total_usd}），扣除美国 15% W-8BEN 预扣税并折算欧元后实际到账 €${fmt2(ds.net_received_eur)}。`;
+        ex = `看你 ${ds.paid_date} 收到的 ${ds.ticker} 真钱分红：${ds.quantity} 股税前派 $${ds.gross_total_usd}，被美国直接扣完 15% 税折回欧元，到手 €${fmt2(ds.net_received_eur)}。`;
       } else {
-        ex = `非美国居民签完 W-8BEN 后美股现金分红仍需扣 15% 预扣税，而股票回购推升股价产生的资本利得在美国免预扣税。`;
+        ex = `美股只要发分红，先被美国税务局扣走 15%，而涨股价卖出的差价美国不扣税。`;
       }
-      act = `美股仓位优先选高研发、高回购成长龙头（如 GOOGL、NVDA、AVGO），吃高分红尽量选欧洲本土或爱尔兰累积型标的。`;
+      act = `买美股就挑不爱分红、专拿利润研发和回购股票的科技龙头，税务上最占便宜。`;
     } else if (id === 'beta_elasticity') {
-      ex = `你的全组合加权 Beta 为 ${fmt2(ctx.summary.weighted_beta)}；单看 ${h.ticker}，实测 Beta=${fmt2(h.beta)}，当全球股市基准涨跌 2% 时，${h.ticker} 理论上同步同向波动约 ${fmt2(2 * h.beta)}%。`;
+      ex = `你整个组合平均 Beta 是 ${fmt2(ctx.summary.weighted_beta)}。单看 ${h.ticker} 是 ${fmt2(h.beta)}，大盘涨跌 2% 时，它大约跟着涨跌 ${fmt2(2 * h.beta)}%。`;
       tone = h.beta > 1.8 ? 'warn' : 'ok';
-      act = h.beta > 1.6 ? `${h.ticker} 属于高弹性进攻资产，市场顺风期贡献主要涨幅，宏观紧缩期需靠 VWCE 与 IB01 缓冲组合总波动。` : `${h.ticker} 大盘弹性温和，有助于压低全账户净值起伏。`;
+      act = h.beta > 1.6 ? `${h.ticker} 顺风猛、逆风摔得也重，底下必须垫着 VWCE 和 IB01 才拿得住。` : `${h.ticker} 脾气温和，大盘跌的时候能帮你稳住账户。`;
     } else if (id === 'corr_diversification') {
-      ex = `${h.ticker} 与全球底仓 VWCE 的日收益相关系数 ρ=${fmt2(h.corr_vwce)}，与 AI 算力龙头 NVDA 的相关系数 ρ=${fmt2(h.corr_nvda)}。相关系数越接近 0，放进组合越能抵消彼此的上下震荡。`;
+      ex = `${h.ticker} 跟全球底仓 VWCE 同步度是 ${fmt2(h.corr_vwce)}，跟算力龙头 NVDA 同步度是 ${fmt2(h.corr_nvda)}（满分 1 代表完全绑在一块涨跌）。`;
       tone = h.ticker !== 'NVDA' && h.corr_nvda > 0.65 ? 'warn' : 'ok';
-      act = h.ticker !== 'NVDA' && h.corr_nvda > 0.65 ? `${h.ticker} 与 NVDA 同涨同跌程度高（ρ=${fmt2(h.corr_nvda)}），计算行业集中度时必须把 AI 算力链合并看作同一个风险篮子。` : `${h.ticker} 与核心算力仓相关性较低，能为组合提供真实的跨行业分散效果。`;
+      act = h.ticker !== 'NVDA' && h.corr_nvda > 0.65 ? `${h.ticker} 跟 NVDA 基本同涨同跌，算风险时得把它们绑成一个AI篮子看总比例。` : `${h.ticker} 跟芯片算力股各走各的，放进组合能真抗跌。`;
     } else if (id === 'max_drawdown') {
       const dd = Math.abs(Number(g.max_dd_hist_pct || 0));
       const needUp = dd > 0 && dd < 99 ? (dd / (100 - dd)) * 100 : 0;
-      ex = `${h.ticker} 过去一年样本内最大回撤为 -${fmt1(dd)}%；按不对称公式 ${fmt1(dd)}% ÷ (1 - ${fmt1(dd)}%) 计算，跌到谷底后需要从低点上涨 +${fmt1(needUp)}% 才能重回前高。`;
+      ex = `${h.ticker} 过去一年最狠跌过 -${fmt1(dd)}%。跌到那个坑底后，必须往上猛涨 +${fmt1(needUp)}% 才能回到原价。`;
       tone = dd > 35 ? 'warn' : 'ok';
-      act = dd > 35 ? `${h.ticker} 历史回撤深、回本所需涨幅陡峭，绝不可加杠杆或单票超配，必须预留现金在深跌时低位拉低均价。` : `${h.ticker} 历史回撤可控，适合作为组合稳定器。`;
+      act = dd > 35 ? `${h.ticker} 跌起来坑很深，千万别借钱买，留点现金等深跌时捡便宜。` : `${h.ticker} 历史最大跌幅不大，拿着心里踏实。`;
     } else if (id === 'var_cvar') {
-      ex = `按你当前持有的 €${fmt2(h.value_eur)} ${h.ticker} 实盘历史分布测算：95% 单日 VaR 为 ${fmt2(g.var95_daily_pct)}%（即 €${fmt2(h.var95_eur)}），一旦撞上最差 5% 极端交易日，尾部平均单日亏损 CVaR 为 ${fmt2(g.cvar95_daily_pct)}%（即 €${fmt2(h.cvar95_eur)}）。`;
+      ex = `按你手里 €${fmt2(h.value_eur)} 的 ${h.ticker} 算：正常最差一天大约亏 €${fmt2(h.var95_eur)}；真撞上最惨那 5% 大跌日，一天平均亏 €${fmt2(h.cvar95_eur)}。`;
       tone = h.cvar95_eur > 18 ? 'warn' : 'ok';
-      act = `加仓前先看一眼单日极端亏损金额 €${fmt2(h.cvar95_eur)} 是否在自己睡眠安稳线以内，比单纯看百分比更直观。`;
+      act = `加仓前直接问自己：一天亏掉 €${fmt2(h.cvar95_eur)} 心态崩不崩，不崩再买。`;
     } else if (id === 'duration_tbill') {
       const ib = (ctx.holdings || []).find((x) => x.ticker === 'IB01') || h;
-      ex = `你持有的 IB01（市值 €${fmt2(ib.value_eur)}，占持仓 ${fmt1(ib.weight_pos_pct)}%）底层是剩余期限 0 至 1 年的美国国债，有效久期约 0.35 年；即便美债利率突然跳升 1%，净值理论价格波动也仅约 -0.35%，远小于长债。`;
-      act = `暂时找不到便宜好股时，把闲置资金停在超短债或保留可用现金（当前可用 €${fmt2(ctx.summary.free_cash_eur)}），等待好球出现再切换成进攻股。`;
+      ex = `你手里的 IB01（€${fmt2(ib.value_eur)}）全是不到一年到期的美国短债，久期才 0.35 年。就算利息突然涨 1%，它价格也只晃 0.35%。`;
+      act = `股票太贵下不去手时，把闲钱（现在还有 €${fmt2(ctx.summary.free_cash_eur)}）停在这儿吃利息最稳。`;
     } else if (id === 'real_yield_cpi') {
-      ex = `你的组合中 AI 成长股与 BTC 合计占比超过一半，这类远期高弹性资产对美国 CPI 超预期和实际利率上行高度敏感；你同时在做的 Polymarket CPI 分档盘口预测可直接用来提前预判每月中旬股票组合的宏观顺逆风。`;
-      act = `每当克利夫兰联储与高频数据指向当月 CPI 高于一致预期时，美股开盘前提前收紧高 Beta 个股追涨挂单。`;
+      ex = `你手里一半以上是科技股加 BTC，最怕美国通胀降不下来、利率居高不下。你做的 Polymarket CPI 预测正好能提前给你报信。`;
+      act = `每月中旬如果算出 CPI 要超预期，提前把高弹性芯片股的追高挂单撤掉。`;
       jump = 'poly_cpi';
     } else if (id === 'cagr_annualized') {
-      ex = `你账户当前总资产 €${fmt2(ctx.summary.total_acct_eur)}，累计总盈亏 €${fmt2(ctx.summary.acct_ret_eur)}（折合人民币 ¥${fmt2(ctx.summary.acct_ret_cny)}）。在 Stock 总览页，系统将逐笔现金流按资金加权时间折算成年化收益率，与净值曲线同图对标。`;
-      act = `评估单笔调仓成败时，把阶段复利速度与 VWCE 宽基同期表现对比，跑不赢宽基又承担两倍波动的操作应及时精简。`;
+      ex = `你当前总资产 €${fmt2(ctx.summary.total_acct_eur)}，总共赚了 €${fmt2(ctx.summary.acct_ret_eur)}（人民币 ¥${fmt2(ctx.summary.acct_ret_cny)}）。总览页按每笔钱实际投进去的天数给你算出了真实年化。`;
+      act = `每隔一季度拿你的年化跟啥也不干光买 VWCE 比一下，跑不赢就少折腾个股。`;
     } else {
-      ex = `以 ${h.ticker} 为例，实盘模型将它的预期超额收益 α=${sign1(h.alpha_pct)}% 拆解为：大盘弹性 ${sign1(h.a_beta_pct)}%、动量 ${sign1(h.a_mom_pct)}%、目标价空间 ${sign1(h.a_tgt_pct)}%、多空事件 ${sign1(h.a_evt_pct)}%、换汇磨损 ${sign1(h.a_fee_pct)}%，全部经 5 年无未来函数滚动回测核验。`;
-      act = `每次打算手动推翻模型仓位建议前，先看清这五项分项里你究竟不同意哪一项，用证据替代盘感拍脑袋。`;
+      ex = `模型给 ${h.ticker} 算的净超额 ${sign1(h.alpha_pct)}% 是这么来的：大盘弹性 ${sign1(h.a_beta_pct)}%，动量 ${sign1(h.a_mom_pct)}%，目标价空间 ${sign1(h.a_tgt_pct)}%，消息 ${sign1(h.a_evt_pct)}%，扣换汇 ${sign1(h.a_fee_pct)}%。`;
+      act = `想手动改仓位前，先看这五项里你到底觉得哪一项算错了，别凭感觉乱拍。`;
     }
 
     return { ticker: h.ticker, holding: h, example: ex, action: act, tone: tone, jumpHash: jump };
   }
 
-  // 基于当前实盘数据实时生成 6 道严格计算与决策快测题（价格变动时答案同步更新）
   function buildLiveQuizzes(ctx) {
     const hs = ctx.holdings || [];
     if (hs.length < 3) return [];
     const hiGarch = hs.slice().sort((a, b) => ((b.garch && b.garch.vol_cluster_ratio) || 0) - ((a.garch && a.garch.vol_cluster_ratio) || 0))[0];
     const hiVol = hs.slice().sort((a, b) => (b.vol_pct || 0) - (a.vol_pct || 0))[0];
     const fpeStock = hs.find((x) => x.fwd_pe != null && x.cur_pe != null) || hs[0];
-    const underKelly = hs.filter((x) => x.kelly_gap_pct != null).sort((a, b) => a.kelly_gap_pct - b.kelly_gap_pct)[0] || hs[0];
+    const eqKelly = hs.filter((x) => x.account_type === 'equity' && x.kelly_gap_pct != null).sort((a, b) => a.kelly_gap_pct - b.kelly_gap_pct)[0] || hs[0];
     const usdStock = hs.find((x) => x.ccy === 'USD' && x.account_type === 'equity') || hs[0];
 
     return [
       {
         id: 'q_garch',
-        tag: 'GARCH 效应实战',
-        q: `你的持仓中 ${hiGarch.ticker} 当前 GARCH 条件年化波动率为 ${fmt1(hiGarch.garch.garch_cond_ann_pct)}%，是全年均值的 ${fmt2(hiGarch.garch.vol_cluster_ratio)} 倍。假设明天该标的日内走得很平稳（当日偏离 ε=0%），后天它的条件波动率会怎样变化？`,
+        tag: 'GARCH 实战',
+        q: `你的 ${hiGarch.ticker} 最近震荡放大到 ${fmt1(hiGarch.garch.garch_cond_ann_pct)}%（平时的 ${fmt2(hiGarch.garch.vol_cluster_ratio)} 倍）。要是明天它一天没怎么动（偏离 0%），后天它的预计震荡会怎样？`,
         opts: [
-          '立刻跌回全年均值水平，因为昨天已经没有新冲击了',
-          '依然维持在较高水平并按 β=0.80 权重逐日缓慢回落，这正是波动率聚集的延续机制',
-          '直接降为保底常数 ω，与前一日方差基数无关'
+          '马上掉回平时均值，因为昨天没风浪了',
+          '还是很高，因为前几天的震荡底子会留 80% 传给下一天，得连稳好几天才降下来',
+          '直接归零'
         ],
         ans: 1,
-        explain: `GARCH(1,1) 公式里 β·σ²ₜ₋₁ 占了 0.80 的延续权重，即便单日 ε=0，前面积累的高方差基数仍会保留 80% 传导到下一天，需连续多个平稳交易日才会回到均值，因此震荡刚起时绝不能急于满仓抄底。`
+        explain: `大震荡有延续性（β=0.80），安静一天根本消不掉前面的高波动底子，所以刚大跌完千万别急着一把抄底。`
       },
       {
         id: 'q_drag',
-        tag: '波动率复利拖累',
-        q: `你持有的 ${hiVol.ticker} 当前年化波动率高达 ${fmt1(hiVol.vol_pct)}%，算术预期超额收益 α 为 ${sign1(hiVol.alpha_pct)}%。按 g ≈ α - 0.5·σ² 计算，每年光被价格上下震荡吃掉的复利拖累约为多少？`,
+        tag: '震荡吃收益',
+        q: `你的 ${hiVol.ticker} 年化波动高达 ${fmt1(hiVol.vol_pct)}%，就算平均预期多赚 ${sign1(hiVol.alpha_pct)}%，光上下晃每年大约磨掉多少复利？`,
         opts: [
-          `约 ${fmt2(hiVol.vol_drag_pct)}%，导致长期几何中位数降至 ${sign1(hiVol.geom_median_pct)}%`,
-          `约 ${fmt2(hiVol.vol_pct * 0.5)}%，直接取波动率的一半`,
-          `0%，只要长期算术平均收益为正就不会损耗复利`
+          `磨掉约 ${fmt1(hiVol.vol_drag_pct)}%，扣完长期复利变成 ${sign1(hiVol.geom_median_pct)}%`,
+          `磨掉波动率的一半`,
+          `一分不磨，只要平均赚钱就行`
         ],
         ans: 0,
-        explain: `把 σ=${(hiVol.vol_pct / 100).toFixed(3)} 代入 0.5×σ² 得到 ${(0.5 * Math.pow(hiVol.vol_pct / 100, 2) * 100).toFixed(2)}%。波动率翻倍时复利拖累会按平方翻四倍，这就是高波动个股必须用半凯利控仓的数学根源。`
+        explain: `损耗按 0.5×σ² 算，波动率翻一倍，磨掉的钱翻四倍。越猛的票越不能满仓。`
       },
       {
         id: 'q_fpe',
-        tag: '估值倍数辨析',
-        q: `你的 ${fpeStock.ticker} 现价 $${fmt2(fpeStock.price)}，当期市盈率 ${fmt1(fpeStock.cur_pe)} 倍，按明年预期 EPS $${fmt2(fpeStock.eps_next)} 算出的远期市盈率为 ${fmt1(fpeStock.fwd_pe)} 倍。以下哪种情况会让这 ${fmt1(fpeStock.fwd_pe)} 倍的低估值变成陷阱？`,
+        tag: '估值防坑',
+        q: `你的 ${fpeStock.ticker} 按去年利润算 ${fmt1(fpeStock.cur_pe)} 倍回本，按明年预计利润算降到 ${fmt1(fpeStock.fwd_pe)} 倍。啥情况会让这 ${fmt1(fpeStock.fwd_pe)} 倍变成坑？`,
         opts: [
-          '美联储维持短端利率不变',
-          '下季财报公司下调明年订单与利润指引，分母 EPS 缩水导致远期市盈率瞬间被动跳升',
-          '欧元兑美元汇率维持窄幅横盘'
+          '短债利息没变',
+          '下季财报公司承认明年卖不动了、砍掉利润预期，股价跌的同时倍数反而变贵',
+          '欧元汇率没动'
         ],
         ans: 1,
-        explain: `远期市盈率便宜的前提是分母的预期利润能兑现；一旦业绩指引下修，股价下跌的同时分母变小，估值倍数反而更贵。`
+        explain: `远期市盈率全靠明年的预计利润撑着，一旦业绩变脸，分母缩水会让看似便宜的票瞬间变贵。`
       },
       {
         id: 'q_kelly',
-        tag: '半凯利再平衡',
-        q: `对比你当前实盘权重与半凯利模型目标中枢，${underKelly.ticker} 当前占总持仓 ${fmt1(underKelly.weight_pos_pct)}%，半凯利目标为 ${fmt1(underKelly.kelly_target_pct)}%（差值 ${sign1(underKelly.kelly_gap_pct)} 个百分点）。当你准备投入一笔新欧元资金时应如何运用这一指标？`,
+        tag: '怎么补仓',
+        q: `你的 ${eqKelly.ticker} 现在占 ${fmt1(eqKelly.weight_pos_pct)}%，半凯利建议配到 ${fmt1(eqKelly.kelly_target_pct)}%（少了 ${fmt1(Math.abs(eqKelly.kelly_gap_pct))} 个百分点）。发工资转进新欧元时怎么买最聪明？`,
         opts: [
-          '优先卖掉宽基底仓 VWCE 全部换入单只股票',
-          '在现价不高于建议买入价（或挂限价单）的前提下，优先把新资金分配给负偏离最大的低配优质标的',
-          '改用两倍全凯利仓位快速追平收益'
+          '把 VWCE 底仓全卖了梭哈它一只',
+          '看现价没超建议买价（或挂个低价单），拿新钱优先补这种没买够份数的票',
+          '借钱买双倍追回来'
         ],
         ans: 1,
-        explain: `用增量新资金优先回补低于半凯利中枢的标的，既能逐步拉齐最优风险收益比，又能省下卖出旧持仓的换汇手续费。`
+        explain: `拿新钱补低配股，既能把组合比例拉回正轨，又不用卖老股白交换汇手续费。`
       },
       {
         id: 'q_fx',
-        tag: '交易摩擦与汇率',
-        q: `你在 Trading 212 欧元主账户买卖美股 ${usdStock.ticker}（当前市值 €${fmt2(usdStock.value_eur)}）时，单边换汇费为 0.15%。如果今天卖出再买回一次，来回换汇磨损及与买 VWCE（EUR）的区别是什么？`,
+        tag: '换汇暗扣',
+        q: `你拿欧元账户把 €${fmt2(usdStock.value_eur)} 的美股 ${usdStock.ticker} 今天卖掉、明天再买回来，光换汇费白送给券商多少钱？`,
         opts: [
-          `一买一卖直接损耗 0.30%（约 €${fmt2(usdStock.value_eur * 0.003)}），而欧元计价的 VWCE 换汇费为 0%`,
-          '免佣金券商没有任何换汇成本，随便短线进出都不扣钱',
-          '只有盈利卖出时才收换汇费，亏损卖出免费'
+          `来回扣 0.30%（白扔 €${fmt2(usdStock.value_eur * 0.003)}），而买欧元计价的 VWCE 换汇费是 €0`,
+          '免佣金券商一分不扣',
+          '赚了钱才扣，亏钱不扣'
         ],
         ans: 0,
-        explain: `Trading 212 对跨币种成交无论盈亏均双向收取 0.15% 换汇费，减少无效短线折腾并优先用欧元计价 ETF 做底仓能实打实留住复利。`
+        explain: `Trading 212 买卖美股不管盈亏每边都扣 0.15% 换汇费，少手痒倒腾就是多赚钱。`
       }
     ];
   }
@@ -802,12 +804,15 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
     });
     const pctDone = allConcepts.length ? Math.round((cntLearned / allConcepts.length) * 100) : 0;
 
-    // 自动扫描当前持仓的 4 个核心学习触发点
+    // 自动扫描当前持仓的 4 个核心学习触发点（股票仓位偏离优先从股票账户挑选，避免拿加密子账户硬套股票目标中枢）
     const hs = ctx.holdings || [];
     const topGarch = hs.slice().sort((a, b) => ((b.garch && b.garch.vol_cluster_ratio) || 0) - ((a.garch && a.garch.vol_cluster_ratio) || 0))[0];
     const topDrag = hs.slice().sort((a, b) => (b.vol_drag_pct || 0) - (a.vol_drag_pct || 0))[0];
-    const topGap = hs.filter((x) => x.kelly_gap_pct != null).sort((a, b) => Math.abs(b.kelly_gap_pct) - Math.abs(a.kelly_gap_pct))[0];
+    const eqKellyList = hs.filter((x) => x.account_type === 'equity' && x.kelly_gap_pct != null);
+    const topGap = (eqKellyList.length ? eqKellyList : hs.filter((x) => x.kelly_gap_pct != null))
+      .sort((a, b) => Math.abs(b.kelly_gap_pct) - Math.abs(a.kelly_gap_pct))[0];
     const ord0 = (ctx.open_orders || [])[0];
+    const gapIsUnder = topGap && topGap.kelly_gap_pct < 0;
 
     // 绘制无括号极简 SVG 场景进度条（严守 Swiss 门禁：SVG 文本内零圆括号）
     const cats = state.scenarios || [];
@@ -843,48 +848,47 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
 
     host.innerHTML = `
       <div class="sd-tiles">
-        <div class="sd-tile"><div class="sd-k">知识掌握进度</div><div class="sd-n">${pctDone}%</div><div class="sd-s">已理解 ${cntLearned}/${allConcepts.length} 项，已用于调仓 ${cntApplied} 项</div></div>
-        <div class="sd-tile"><div class="sd-k">持仓市值与可用现金</div><div class="sd-n">€${fmt2(s.sum_pos_eur)}</div><div class="sd-s">可用现金 €${fmt2(s.free_cash_eur)}，挂单冻结 €${fmt2(s.blocked_cash_eur)}</div></div>
-        <div class="sd-tile"><div class="sd-k">组合加权波动与弹性</div><div class="sd-n">${fmt1(s.weighted_vol_pct)}%</div><div class="sd-s">加权 Beta ${fmt2(s.weighted_beta)}，共持有 ${s.holdings_count} 只标的</div></div>
-        <div class="sd-tile"><div class="sd-k">零换汇费欧元仓占比</div><div class="sd-n sd-pos">${fmt1(s.eur_zero_fx_pct)}%</div><div class="sd-s">美元敞口 ${fmt1(s.usd_exposure_pct)}%，累计手续费 €${fmt2(Math.abs(s.total_fees_eur))}</div></div>
+        <div class="sd-tile"><div class="sd-k">已学词条</div><div class="sd-n">${pctDone}%</div><div class="sd-s">懂了 ${cntLearned}/${allConcepts.length} 个，已实操 ${cntApplied} 个</div></div>
+        <div class="sd-tile"><div class="sd-k">在持市值与现金</div><div class="sd-n">€${fmt2(s.sum_pos_eur)}</div><div class="sd-s">闲钱 €${fmt2(s.free_cash_eur)}，挂单压着 €${fmt2(s.blocked_cash_eur)}</div></div>
+        <div class="sd-tile"><div class="sd-k">组合平均波动</div><div class="sd-n">${fmt1(s.weighted_vol_pct)}%</div><div class="sd-s">大盘弹性 Beta ${fmt2(s.weighted_beta)}</div></div>
+        <div class="sd-tile"><div class="sd-k">零换汇费欧元仓</div><div class="sd-n sd-pos">${fmt1(s.eur_zero_fx_pct)}%</div><div class="sd-s">美元仓 ${fmt1(s.usd_exposure_pct)}%，已交手续费 €${fmt2(Math.abs(s.total_fees_eur))}</div></div>
       </div>
 
       <div class="fl-box" style="margin-bottom:18px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <h2 style="margin:0">今日实盘自动触发的 4 个核心学习点</h2>
-          <span class="sd-note">系统实时扫描你的 10 只持仓与挂单，把最迫切的风险和机会直接对应到知识点</span>
-        </div>
+        <h2>今天持仓里最该盯住的 4 件事</h2>
         <div class="fl-grid-2" style="margin-bottom:0">
           ${topGarch ? `<div class="fl-act-box ${topGarch.garch.vol_cluster_ratio > 1.3 ? 'bad' : 'ok'}">
-            <div><span class="fl-pill bad">波动聚集预警</span> <b>${esc(topGarch.ticker)} 当前条件波动率 ${fmt1(topGarch.garch.garch_cond_ann_pct)}%</b></div>
-            <div style="margin:6px 0">为全年均值的 ${fmt2(topGarch.garch.vol_cluster_ratio)} 倍，高波动存在明显延续惯性，加仓前先看懂 GARCH 效应。</div>
+            <div><span class="fl-pill bad">近期大震荡</span> <b>${esc(topGarch.ticker)} 眼下震荡放大到 ${fmt1(topGarch.garch.garch_cond_ann_pct)}%</b></div>
+            <div style="margin:8px 0 12px">是平时均值的 ${fmt2(topGarch.garch.vol_cluster_ratio)} 倍。大震荡一旦起来往往连着好几天，现在别急着重仓追。</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="fl-btn-sm primary" data-goto-concept="garch_effect" data-goto-tk="${esc(topGarch.ticker)}">看 GARCH 实盘算例</button>
+              <button type="button" class="fl-btn-sm primary" data-goto-concept="garch_effect" data-goto-tk="${esc(topGarch.ticker)}">看 GARCH 怎么算</button>
               <a class="fl-btn-sm" href="${esc(resolveBoardUrl(topGarch.ticker === 'BTC' ? 'btc_board' : 'stock', 'rebalance'))}">去看板控仓</a>
             </div>
           </div>` : ''}
           ${topDrag ? `<div class="fl-act-box warn">
-            <div><span class="fl-pill warn">复利磨损监控</span> <b>${esc(topDrag.ticker)} 年化波动率拖累 ${fmt2(topDrag.vol_drag_pct)}%</b></div>
-            <div style="margin:6px 0">扣除震荡损耗后几何复利中位数为 ${topDrag.geom_median_pct >= 0 ? '+' : ''}${fmt1(topDrag.geom_median_pct)}%，解释了高弹性个股为何不能满仓单吊。</div>
+            <div><span class="fl-pill warn">震荡吃收益</span> <b>${esc(topDrag.ticker)} 光上下晃动每年就磨掉 ${fmt1(topDrag.vol_drag_pct)}%</b></div>
+            <div style="margin:8px 0 12px">扣掉这笔损耗，长期复利变成 ${topDrag.geom_median_pct >= 0 ? '+' : ''}${fmt1(topDrag.geom_median_pct)}%。涨跌越猛的票，越不能满仓死拿。</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="fl-btn-sm primary" data-goto-concept="vol_drag" data-goto-tk="${esc(topDrag.ticker)}">看波动率拖累算例</button>
-              <button type="button" class="fl-btn-sm" data-goto-sim="${esc(topDrag.ticker)}">进沙盘拉滑块试算</button>
+              <button type="button" class="fl-btn-sm primary" data-goto-concept="vol_drag" data-goto-tk="${esc(topDrag.ticker)}">看为什么会磨掉钱</button>
+              <button type="button" class="fl-btn-sm" data-goto-sim="${esc(topDrag.ticker)}">拉滑块试算</button>
             </div>
           </div>` : ''}
           ${topGap ? `<div class="fl-act-box">
-            <div><span class="fl-pill accent">半凯利再平衡</span> <b>${esc(topGap.ticker)} 权重偏离目标 ${topGap.kelly_gap_pct >= 0 ? '+' : ''}${fmt1(topGap.kelly_gap_pct)} 个百分点</b></div>
-            <div style="margin:6px 0">当前实盘占 ${fmt1(topGap.weight_pos_pct)}%，模型目标中枢 ${fmt1(topGap.kelly_target_pct)}%，新资金入场可优先修正最大负偏离标的。</div>
+            <div><span class="fl-pill accent">仓位偏了</span> <b>${esc(topGap.ticker)} 比建议仓位${gapIsUnder ? '少了 ' : '多了 '}${fmt1(Math.abs(topGap.kelly_gap_pct))} 个百分点</b></div>
+            <div style="margin:8px 0 12px">${gapIsUnder
+              ? `现在只占 ${fmt1(topGap.weight_pos_pct)}%，模型建议配到 ${fmt1(topGap.kelly_target_pct)}%。有新钱想买股时，优先补这种没买够的票。`
+              : `现在占了 ${fmt1(topGap.weight_pos_pct)}%，高于建议的 ${fmt1(topGap.kelly_target_pct)}%。冲高时可以分批卖点落袋，别再往里追钱。`}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="fl-btn-sm primary" data-goto-concept="half_kelly" data-goto-tk="${esc(topGap.ticker)}">看半凯利算例</button>
-              <a class="fl-btn-sm" href="${esc(resolveBoardUrl('stock', 'rebalance'))}">去持仓调整页执行</a>
+              <button type="button" class="fl-btn-sm primary" data-goto-concept="half_kelly" data-goto-tk="${esc(topGap.ticker)}">看半凯利怎么算</button>
+              <a class="fl-btn-sm" href="${esc(resolveBoardUrl('stock', 'rebalance'))}">去调仓页调整</a>
             </div>
           </div>` : ''}
           ${ord0 ? `<div class="fl-act-box">
-            <div><span class="fl-pill ok">挂单微观机制</span> <b>未成交限价单 ${esc(ord0.ticker)} 距离现价 ${fmt2(ord0.gap_pct)}%</b></div>
-            <div style="margin:6px 0">挂单价 ${ord0.ccy === 'USD' ? '$' : '€'}${fmt2(ord0.order_price)}，冻结现金 €${fmt2(ord0.value_eur)}，回调触价自动低吸免盯盘。</div>
+            <div><span class="fl-pill ok">挂单等跌</span> <b>${esc(ord0.ticker)} 限价买单还差 ${fmt2(Math.abs(ord0.gap_pct))}% 成交</b></div>
+            <div style="margin:8px 0 12px">挂在 ${ord0.ccy === 'USD' ? '$' : '€'}${fmt2(ord0.order_price)} 等回调，压着 €${fmt2(ord0.value_eur)} 现金。跌到价才自动买，省得追高吃亏。</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="fl-btn-sm primary" data-goto-concept="limit_vs_market" data-goto-tk="${esc(ord0.ticker)}">看限价单机制</button>
-              <a class="fl-btn-sm" href="${esc(resolveBoardUrl('stock', 'pospnl'))}">去持仓盈亏看挂单</a>
+              <button type="button" class="fl-btn-sm primary" data-goto-concept="limit_vs_market" data-goto-tk="${esc(ord0.ticker)}">看限价单怎么用</button>
+              <a class="fl-btn-sm" href="${esc(resolveBoardUrl('stock', 'pospnl'))}">去看这笔挂单</a>
             </div>
           </div>` : ''}
         </div>
@@ -983,15 +987,15 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
           <span class="fl-pill">${esc(c.essence)}</span>
           <span class="fl-pill accent">联动标的 ${esc(ev.ticker)}</span>
         </div>
-        <div style="font-size:14.8px">${esc(c.plain_def)}</div>
+        <div style="font-size:15.2px;line-height:1.7">${esc(c.plain_def)}</div>
         <div class="fl-formula">${esc(c.formula)}</div>
-        <div class="fl-live-box"><b>你的实盘真数代入：</b>${esc(ev.example)}</div>
-        <div class="fl-act-box ${ev.tone}"><b>调仓行动指引：</b>${esc(ev.action)}</div>
-        <div class="fl-trap">边界与防坑条件：${esc(c.trap_note)}</div>
+        <div class="fl-live-box"><b>拿你的仓位算：</b>${esc(ev.example)}</div>
+        <div class="fl-act-box ${ev.tone}"><b>怎么操作：</b>${esc(ev.action)}</div>
+        <div class="fl-trap">${esc(c.trap_note)}</div>
         <div class="fl-c-foot">
-          <a class="fl-btn-sm primary" href="${esc(jumpHref)}">${esc(c.jump_label || '去实盘看板应用')}</a>
+          <a class="fl-btn-sm primary" href="${esc(jumpHref)}">${esc(c.jump_label || '去实盘看板')}</a>
           <div style="display:flex;gap:6px">
-            <button type="button" class="fl-btn-sm" data-goto-sim="${esc(ev.ticker)}">代入沙盘试算</button>
+            <button type="button" class="fl-btn-sm" data-goto-sim="${esc(ev.ticker)}">拉滑块试算</button>
             ${isCustom ? `<button type="button" class="fl-btn-sm" data-del-custom="${esc(c.id)}">删除</button>` : ''}
           </div>
         </div>
@@ -1066,41 +1070,40 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
     host.innerHTML = `
       <div class="fl-grid-2">
         <div class="fl-box">
-          <h2>实盘参数调节台（当前锚定 ${esc(baseH.ticker)}）</h2>
-          <p class="sd-note" style="margin-bottom:14px">点击上方任意持仓胶囊可一键载入该股真实参数，拖动滑块直观验证参数变动如何改变你的最优仓位。</p>
+          <h2>${esc(baseH.ticker)} 仓位与风险试算</h2>
           <div class="fl-slider-row">
-            <label>预期年化超额 α</label>
+            <label>预计比大盘多赚 α</label>
             <input type="range" id="fl-sl-alpha" min="-5" max="25" step="0.5" value="${alpha}">
             <b>${alpha >= 0 ? '+' : ''}${fmt1(alpha)}%</b>
           </div>
           <div class="fl-slider-row">
-            <label>年化波动率 σ</label>
+            <label>平时年化波动 σ</label>
             <input type="range" id="fl-sl-vol" min="5" max="90" step="1" value="${vol}">
             <b>${fmt1(vol)}%</b>
           </div>
           <div class="fl-slider-row">
-            <label>单日突发涨跌冲击 ε</label>
+            <label>今天突发大涨跌 ε</label>
             <input type="range" id="fl-sl-shock" min="0" max="12" step="0.5" value="${shock.toFixed(1)}">
             <b>${fmt1(shock)}%</b>
           </div>
           <div class="fl-slider-row">
-            <label>单边换汇费率</label>
+            <label>单次换汇费率</label>
             <input type="range" id="fl-sl-fx" min="0" max="0.5" step="0.05" value="${fxFee}">
             <b>${fmt2(fxFee)}%</b>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-            <button type="button" class="fl-btn-sm" id="fl-sim-reset">恢复 ${esc(baseH.ticker)} 实盘默认值</button>
-            <a class="fl-btn-sm primary" href="${esc(resolveBoardUrl('stock', 'rebalance'))}">带着试算结论去持仓调整页</a>
+            <button type="button" class="fl-btn-sm" id="fl-sim-reset">还原 ${esc(baseH.ticker)} 默认数</button>
+            <a class="fl-btn-sm primary" href="${esc(resolveBoardUrl('stock', 'rebalance'))}">去调仓页下单</a>
           </div>
         </div>
 
         <div class="fl-box">
-          <h2>实时联动测算结果</h2>
+          <h2>算出来的结果</h2>
           <div class="sd-tiles" style="grid-template-columns:repeat(2,1fr);margin-bottom:14px">
-            <div class="sd-tile"><div class="sd-k">波动率复利损耗</div><div class="sd-n sd-neg">-${fmt2(dragPct)}%</div><div class="sd-s">扣除后几何复利 ${geomMed >= 0 ? '+' : ''}${fmt2(geomMed)}%</div></div>
-            <div class="sd-tile"><div class="sd-k">沙盘半凯利建议仓位</div><div class="sd-n">${fmt1(rawHalfKelly)}%</div><div class="sd-s">对比 ${esc(baseH.ticker)} 实盘 ${fmt1(baseH.weight_pos_pct)}%（差额 ${deltaEur >= 0 ? '+' : ''}€${fmt2(deltaEur)}）</div></div>
+            <div class="sd-tile"><div class="sd-k">上下震荡磨掉的收益</div><div class="sd-n sd-neg">-${fmt2(dragPct)}%</div><div class="sd-s">扣完实际年化复利 ${geomMed >= 0 ? '+' : ''}${fmt2(geomMed)}%</div></div>
+            <div class="sd-tile"><div class="sd-k">建议配多少仓位</div><div class="sd-n">${fmt1(rawHalfKelly)}%</div><div class="sd-s">你现在占 ${fmt1(baseH.weight_pos_pct)}%，差额 ${deltaEur >= 0 ? '+' : ''}€${fmt2(deltaEur)}</div></div>
           </div>
-          <div class="sd-note" style="margin-bottom:6px">突发单日 ${fmt1(shock)}% 震荡后未来 10 个交易日 GARCH 条件波动率衰减轨迹</div>
+          <div class="sd-note" style="margin-bottom:6px">突然晃了 ${fmt1(shock)}% 之后，未来 10 天余震怎么慢慢降下来</div>
           <svg viewBox="0 0 660 180" width="100%" role="img" aria-label="GARCH十日条件波动率衰减轨迹图" style="border:1px solid var(--color-border-line);border-radius:6px;background:#fff">
             <line x1="55" y1="${baseLineY}" x2="630" y2="${baseLineY}" stroke="#898781" stroke-dasharray="4,4"/>
             <text x="632" y="${Number(baseLineY) - 5}" font-size="11.5" fill="#66655f" text-anchor="end">常态年化波动 ${fmt1(vol)}%</text>
@@ -1223,41 +1226,41 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
     const gates = [
       {
         k: 'g1',
-        title: '1. 估值倍数与一致预期缓冲垫',
+        title: '1. 价格贵不贵，离目标价还有多少空间',
         pass: h.fwd_pe == null ? (h.role !== 'alpha_stock' || (h.upside_pct != null && h.upside_pct >= 10)) : (h.upside_pct != null && h.upside_pct >= 10),
         detail: h.fwd_pe != null
-          ? `${h.ticker} 远期市盈率 ${fmt1(h.fwd_pe)} 倍，距机构目标均价空间 ${h.upside_pct >= 0 ? '+' : ''}${fmt1(h.upside_pct || 0)}%`
+          ? `远期市盈率 ${fmt1(h.fwd_pe)} 倍，离机构平均目标价还有 ${h.upside_pct >= 0 ? '+' : ''}${fmt1(h.upside_pct || 0)}%`
           : (h.account_type === 'crypto'
-            ? `${h.ticker} 为加密资产，无企业市盈率，改核查链上实现均价与美元流动性阶段`
+            ? `加密资产不看市盈率，改看美元松紧与链上成本`
             : ((h.role === 'index_core' || h.role === 'cash_pool')
-              ? `${h.ticker} 为指数底仓或短债 ETF，豁免单公司市盈率，重点核查管理费率与零换汇费优势`
-              : `${h.ticker} 为未盈利高投入新股，暂无正向市盈率，距机构目标价空间 ${h.upside_pct != null ? ((h.upside_pct >= 0 ? '+' : '') + fmt1(h.upside_pct) + '%') : '待跟踪'}`))
+              ? `指数与短债基金不用看单公司市盈率，零换汇费直接定投`
+              : `刚上市还没盈利的新股，离机构目标价空间 ${h.upside_pct != null ? ((h.upside_pct >= 0 ? '+' : '') + fmt1(h.upside_pct) + '%') : '待跟踪'}`))
       },
       {
         k: 'g2',
-        title: '2. 波动率复利拖累是否被超额收益覆盖',
+        title: '2. 来回震荡磨掉的钱，预期收益补得上吗',
         pass: h.role !== 'alpha_stock' || h.geom_median_pct >= -2,
-        detail: `年化波动率 ${fmt1(h.vol_pct)}%，复利损耗 ${fmt2(h.vol_drag_pct)}%，扣除后几何中位数 ${h.geom_median_pct >= 0 ? '+' : ''}${fmt2(h.geom_median_pct)}%`
+        detail: `平时波动 ${fmt1(h.vol_pct)}%，光晃动就磨掉 ${fmt2(h.vol_drag_pct)}%，扣完实际复利 ${h.geom_median_pct >= 0 ? '+' : ''}${fmt2(h.geom_median_pct)}%`
       },
       {
         k: 'g3',
-        title: '3. GARCH 条件异方差是否处于极端震荡延续期',
+        title: '3. 最近是不是还在连续大晃期',
         pass: (g.vol_cluster_ratio || 1) <= 1.35,
-        detail: `当前条件年化波动率 ${fmt1(g.garch_cond_ann_pct)}%，为全年均值的 ${fmt2(g.vol_cluster_ratio || 1)} 倍`
+        detail: `眼下震荡幅度 ${fmt1(g.garch_cond_ann_pct)}%，是平时均值的 ${fmt2(g.vol_cluster_ratio || 1)} 倍`
       },
       {
         k: 'g4',
-        title: '4. 半凯利仓位上限与相关性集中度核验',
+        title: '4. 这只票买超了吗，跟手里芯片股重不重叠',
         pass: h.kelly_gap_pct == null || h.kelly_gap_pct <= 5,
         detail: h.kelly_target_pct != null
-          ? `当前实盘占 ${fmt1(h.weight_pos_pct)}%，半凯利目标中枢 ${fmt1(h.kelly_target_pct)}%，与 NVDA 相关系数 ${fmt2(h.corr_nvda)}`
-          : `${h.ticker} 为核心底仓或现金池（当前占 ${fmt1(h.weight_pos_pct)}%），不受单票半凯利上限约束`
+          ? `现在占 ${fmt1(h.weight_pos_pct)}%，建议配 ${fmt1(h.kelly_target_pct)}%，跟 NVDA 同步度 ${fmt2(h.corr_nvda)}`
+          : `核心底仓或现金池（现在占 ${fmt1(h.weight_pos_pct)}%），不设单票上限`
       },
       {
         k: 'g5',
-        title: '5. 订单类型（限价单 vs 市价单）与换汇费磨损确认',
+        title: '5. 现在直接买还是挂低价单，换汇扣多少',
         pass: h.suggested_order_type === 'MARKET' || h.price <= h.suggested_buy_price * 1.005,
-        detail: `现价 ${sym}${fmt2(h.price)}，建议买入价 ${sym}${fmt2(h.suggested_buy_price)}（推荐 ${h.suggested_order_type}），单边换汇费 ${fmt2(h.fx_fee_rate_pct)}%`
+        detail: `现价 ${sym}${fmt2(h.price)}，建议买价 ${sym}${fmt2(h.suggested_buy_price)}（推荐 ${h.suggested_order_type}），单次换汇费 ${fmt2(h.fx_fee_rate_pct)}%`
       }
     ];
 
@@ -1265,11 +1268,8 @@ body.pres-mode .st-img-box{cursor:default!important;outline:none!important;box-s
     host.innerHTML = `
       <div class="fl-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-          <div>
-            <h2 style="margin:0">${esc(h.ticker)}（${esc(h.name)}）调仓前五步定量核对清单</h2>
-            <p class="sd-note">切换上方持仓胶囊可立即切换任意标的，动真格买卖前逐条勾选确认，把学到的金融规则变成交易纪律。</p>
-          </div>
-          <span class="fl-pill ${passCnt >= 4 ? 'ok' : 'warn'}">定量门禁通过 ${passCnt}/5 项</span>
+          <h2 style="margin:0">动手买卖 ${esc(h.ticker)} 前先过这五问</h2>
+          <span class="fl-pill ${passCnt >= 4 ? 'ok' : 'warn'}">通过 ${passCnt}/5 项</span>
         </div>
         <div style="display:grid;gap:10px;margin-bottom:16px">
           ${gates.map((gt) => `
