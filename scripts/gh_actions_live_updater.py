@@ -583,15 +583,14 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         if tk and px_v > peak_px_by_t.get(tk, 0.0):
             peak_px_by_t[tk] = px_v
 
-    # 推导当前隐含 EUR/USD（若外网汇率源暂时缺失则从现有 USD 持仓反推保底）
+    # 推导当前隐含 EUR/USD（若外网汇率源暂时缺失则从现有 USD 持仓真实市值与股数反推，绝不写死假汇率常数）
     if not eurusd_live:
         for r in latest_hist_by_t.values():
             if str(r.get("instrument_ccy") or "").upper() == "USD" and float(r.get("value_eur") or 0) > 0:
-                eurusd_live = round(float(r.get("quantity") or 0) * float(r.get("price") or 0) / float(r["value_eur"]), 5)
-                if eurusd_live > 0:
+                derived = float(r.get("quantity") or 0) * float(r.get("price") or 0) / float(r["value_eur"])
+                if derived > 0:
+                    eurusd_live = round(derived, 5)
                     break
-    if not eurusd_live or eurusd_live <= 0:
-        eurusd_live = 1.08
 
     # 更新最新快照日各持仓行的现价、欧元市值、单笔浮盈亏与当日开盘盈亏
     latest_rows = [r for r in hist_rows if r.get("date") == last_sd_date]
@@ -599,22 +598,36 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         tk = str(r.get("ticker") or "").upper()
         q = quotes.get(tk)
         ccy = str(r.get("instrument_ccy") or "USD").upper()
-        fx_div = eurusd_live if ccy == "USD" else 1.0
         qty = float(r.get("quantity") or 0.0)
-        new_px = float(q["price"]) if q else float(r.get("price") or 0.0)
+        old_px = float(r.get("price") or 0.0)
+        old_val_eur = float(r.get("value_eur") or 0.0)
+        new_px = float(q["price"]) if q else old_px
         if q and q.get("open"):
             r["session_open"] = float(q["open"])
         sess_open = float(r.get("session_open") or new_px)
 
         r["price"] = round(new_px, 4)
         r["fetched_at"] = utc_iso
-        val_eur = round(qty * new_px / fx_div, 2)
+        if ccy == "EUR":
+            val_eur = round(qty * new_px, 2)
+            open_pnl_eur = round(qty * (new_px - sess_open), 2)
+        elif eurusd_live and eurusd_live > 0:
+            val_eur = round(qty * new_px / eurusd_live, 2)
+            open_pnl_eur = round(qty * (new_px - sess_open) / eurusd_live, 2)
+        elif old_px > 0 and old_val_eur > 0:
+            scale_ratio = new_px / old_px
+            val_eur = round(old_val_eur * scale_ratio, 2)
+            open_pnl_eur = round(old_val_eur * ((new_px - sess_open) / old_px), 2)
+        else:
+            val_eur = old_val_eur
+            open_pnl_eur = float(r.get("today_open_pnl_eur") or 0.0)
+
         cost_eur = float(r.get("cost_eur") or 0.0)
         pnl_eur = round(val_eur - cost_eur, 2)
         r["value_eur"] = val_eur
         r["pnl_eur"] = pnl_eur
         r["pos_total_pnl_eur"] = round(float(r.get("pos_realized_eur") or 0.0) + pnl_eur, 2)
-        r["today_open_pnl_eur"] = round(qty * (new_px - sess_open) / fx_div, 2)
+        r["today_open_pnl_eur"] = open_pnl_eur
 
         cur_peak = max(peak_px_by_t.get(tk, 0.0), new_px)
         peak_px_by_t[tk] = cur_peak
