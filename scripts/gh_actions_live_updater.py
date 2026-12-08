@@ -1,0 +1,723 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+纯 Python 标准库免密钥云端实时快照更新器 (gh_actions_live_updater.py)
+
+用途：
+1. 在 GitHub Actions Ubuntu 服务器上每 20 分钟自动运行（也支持本机调用），完全不依赖第三方库与任何私钥；
+2. 直接请求 Polymarket 公开持仓接口与 Polygon 公共 RPC 稳定币合约余额，原地更新仓库根目录下的 pm_live_bundle.json 与 pm_live_bundle.js；
+3. 直接请求 Yahoo Finance 与 TradingView 公开行情接口及实时汇率，原地更新仓库根目录下的 live_bundle.json 与 stock_live_bundle.js。
+"""
+
+import concurrent.futures
+import datetime
+import json
+import os
+import socket
+import ssl
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+WALLET_ADDR = "0xD51f75Ac13283579b11046bE9577BdF6d191912c"
+TZ_BJ = datetime.timezone(datetime.timedelta(hours=8))
+BROWSER_UA = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+)
+
+# 构造免证书强校验的 SSL 上下文，兼容本机代理与海外云端容器直连
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.check_hostname = False
+SSL_CTX.verify_mode = ssl.CERT_NONE
+
+
+# =====================================================================
+# 第一块：构建网络请求通道（本机自动走代理，GitHub Actions 云端自动直连）
+# =====================================================================
+def build_openers():
+    """若检测到本机开启了 7897/7890 代理端口则优先走代理，否则直接直连外网。"""
+    openers = []
+    for port in (7897, 7890):
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.25):
+                openers.append(
+                    urllib.request.build_opener(
+                        urllib.request.ProxyHandler(
+                            {"http": f"http://127.0.0.1:{port}", "https": f"http://127.0.0.1:{port}"}
+                        ),
+                        urllib.request.HTTPSHandler(context=SSL_CTX),
+                    )
+                )
+        except OSError:
+            continue
+    openers.append(
+        urllib.request.build_opener(
+            urllib.request.ProxyHandler({}),
+            urllib.request.HTTPSHandler(context=SSL_CTX),
+        )
+    )
+    return openers
+
+
+def http_json(url, openers, data_bytes=None, headers=None, timeout=10):
+    """发送 GET 或 POST 请求并解析 JSON，遇到单通道抖动自动尝试备用通道。"""
+    req_headers = {"User-Agent": BROWSER_UA, "Accept": "application/json"}
+    if headers:
+        req_headers.update(headers)
+    last_err = None
+    for op in openers:
+        try:
+            req = urllib.request.Request(url, data=data_bytes, headers=req_headers)
+            with op.open(req, timeout=timeout) as resp:
+                return json.load(resp)
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"HTTP request failed for {url}: {last_err}")
+
+
+def write_text_atomic(path, content):
+    """先写临时文件再原子替换目标文件，防止写半截文件破坏线上数据包。"""
+    tmp_path = f"{path}.tmp.{os.getpid()}"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        f.write(content)
+    os.replace(tmp_path, path)
+
+
+# =====================================================================
+# 第二块：拉取实时外汇汇率（USD/CNY、EUR/USD、EUR/CNY 双源互备）
+# =====================================================================
+def fetch_live_fx(openers):
+    """从 Coinbase 与 open.er-api 公开接口获取最新美元兑人民币、欧元兑美元与欧元兑人民币汇率。"""
+    fx = {"usdcny": None, "eurusd": None, "eurcny": None}
+    for url in (
+        "https://api.coinbase.com/v2/exchange-rates?currency=USD",
+        "https://open.er-api.com/v6/latest/USD",
+    ):
+        try:
+            d = http_json(url, openers, timeout=8)
+            rates = (d.get("data") or {}).get("rates") or d.get("rates") or {}
+            cny = float(rates.get("CNY") or 0)
+            eur = float(rates.get("EUR") or 0)
+            if 3.0 < cny < 15.0:
+                fx["usdcny"] = round(cny, 4)
+            if 0.3 < eur < 2.0:
+                fx["eurusd"] = round(1.0 / eur, 5)
+            if fx["usdcny"] and fx["eurusd"]:
+                fx["eurcny"] = round(fx["usdcny"] * fx["eurusd"], 4)
+                break
+        except Exception:
+            continue
+
+    # 再用 EUR 基准接口校准一次 EUR/USD 与 EUR/CNY
+    for url in (
+        "https://api.coinbase.com/v2/exchange-rates?currency=EUR",
+        "https://open.er-api.com/v6/latest/EUR",
+    ):
+        try:
+            d = http_json(url, openers, timeout=8)
+            rates = (d.get("data") or {}).get("rates") or d.get("rates") or {}
+            usd = float(rates.get("USD") or 0)
+            cny = float(rates.get("CNY") or 0)
+            if 0.5 < usd < 2.5:
+                fx["eurusd"] = round(usd, 5)
+            if 4.0 < cny < 18.0:
+                fx["eurcny"] = round(cny, 4)
+            if fx["eurusd"] and fx["eurcny"] and not fx["usdcny"]:
+                fx["usdcny"] = round(fx["eurcny"] / fx["eurusd"], 4)
+            if fx["eurusd"] and fx["eurcny"]:
+                break
+        except Exception:
+            continue
+    return fx
+
+
+# =====================================================================
+# 第三块：拉取 Polymarket 链上公开持仓与 Polygon 钱包稳定币可用现金，原地更新 pm_live_bundle
+# =====================================================================
+def fetch_polygon_wallet_cash(wallet, openers):
+    """通过 Polygon 公共 RPC 查询钱包中 pUSD + USDC.e + Native USDC 三种美元合约余额之和。"""
+    pad_addr = wallet[2:].lower().rjust(64, "0")
+    call_data = "0x70a08231" + pad_addr
+    contracts = (
+        "0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",  # Polymarket pUSD Collateral
+        "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",  # Bridged USDC.e
+        "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",  # Native USDC
+    )
+    rpcs = (
+        "https://polygon-bor-rpc.publicnode.com",
+        "https://1rpc.io/matic",
+        "https://polygon-rpc.com",
+    )
+    for rpc_url in rpcs:
+        try:
+            total_usdc = 0.0
+            for idx, contract in enumerate(contracts, start=1):
+                payload = json.dumps(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": idx,
+                        "method": "eth_call",
+                        "params": [{"to": contract, "data": call_data}, "latest"],
+                    }
+                ).encode("utf-8")
+                res = http_json(
+                    rpc_url,
+                    openers,
+                    data_bytes=payload,
+                    headers={"Content-Type": "application/json"},
+                    timeout=8,
+                )
+                hex_val = res.get("result")
+                if not hex_val or hex_val == "0x":
+                    raise ValueError(f"empty rpc result from {rpc_url}")
+                total_usdc += int(hex_val, 16) / 1e6
+            return round(total_usdc, 2)
+        except Exception:
+            continue
+    return None
+
+
+def update_pm_bundle(repo_dir, openers, fx_info, now_bj):
+    """读取仓库根目录 pm_live_bundle.json，用链上实时持仓、现金与汇率原地更新并同步输出 pm_live_bundle.js。"""
+    json_path = os.path.join(repo_dir, "pm_live_bundle.json")
+    js_path = os.path.join(repo_dir, "pm_live_bundle.js")
+    if not os.path.isfile(json_path):
+        print("[PM-SKIP] pm_live_bundle.json not found in", repo_dir)
+        return False
+
+    with open(json_path, "r", encoding="utf-8") as f:
+        bundle = json.load(f)
+    ds = bundle.get("datasets") or {}
+    hist_rows = ds.get("pm_history") or []
+    if not isinstance(hist_rows, list) or not hist_rows:
+        print("[PM-SKIP] pm_history empty")
+        return False
+
+    pos_url = f"https://data-api.polymarket.com/positions?user={WALLET_ADDR}&sizeThreshold=0.01&limit=100"
+    pos_list = None
+    try:
+        raw_pos = http_json(pos_url, openers, timeout=12)
+        if isinstance(raw_pos, list):
+            pos_list = raw_pos
+        elif isinstance(raw_pos, dict) and isinstance(raw_pos.get("data"), list):
+            pos_list = raw_pos["data"]
+    except Exception as exc:
+        print(f"[PM-WARN] positions fetch error: {exc}")
+
+    cash_usdc = fetch_polygon_wallet_cash(WALLET_ADDR, openers)
+    usdcny_live = fx_info.get("usdcny")
+
+    if pos_list is None and cash_usdc is None and not usdcny_live:
+        print("[PM-SKIP] no live data fetched")
+        return False
+
+    today_str = now_bj.strftime("%Y-%m-%d")
+    hm_slash = now_bj.strftime("%m/%d %H:%M")
+    utc_iso = now_bj.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    latest_date = max(str(r.get("date") or "") for r in hist_rows)
+
+    if usdcny_live:
+        fx_map = ds.setdefault("fx_usdcny", {})
+        if isinstance(fx_map, dict):
+            target_fx = fx_map["rates"] if isinstance(fx_map.get("rates"), dict) else fx_map
+            target_fx[today_str] = usdcny_live
+            target_fx[latest_date] = usdcny_live
+
+    prev_open_unrl = sum(
+        float(r.get("unrealized_pnl") or 0.0)
+        for r in hist_rows
+        if r.get("date") == latest_date and r.get("kind") == "open"
+    )
+
+    if isinstance(pos_list, list):
+        by_asset = {}
+        by_slug_out = {}
+        for p in pos_list:
+            if not isinstance(p, dict):
+                continue
+            tk = str(p.get("asset") or p.get("token_id") or "").strip()
+            if tk:
+                by_asset[tk] = p
+            if p.get("slug"):
+                by_slug_out[f"{p.get('slug')}||{p.get('outcome') or ''}"] = p
+
+        matched_tokens = set()
+        sample_cash = cash_usdc
+        for r in hist_rows:
+            if r.get("date") != latest_date:
+                continue
+            if sample_cash is None and r.get("cash_usdc") is not None:
+                sample_cash = r.get("cash_usdc")
+            if cash_usdc is not None:
+                r["cash_usdc"] = cash_usdc
+            if r.get("kind") != "open":
+                continue
+            tk = str(r.get("token") or "").strip()
+            sk = f"{r.get('slug') or ''}||{r.get('outcome') or ''}"
+            p = by_asset.get(tk) or by_slug_out.get(sk)
+            if not p:
+                continue
+            if tk:
+                matched_tokens.add(tk)
+            cur_px = float(p.get("curPrice") if p.get("curPrice") is not None else (p.get("current_price") or r.get("price") or 0.0))
+            sz = float(p.get("size") if p.get("size") is not None else (p.get("current_size") or r.get("size") or 0.0))
+            avg_px = float(p.get("avgPrice") if p.get("avgPrice") is not None else (p.get("avg_price") or r.get("avg_price") or 0.0))
+            cur_val = float(p.get("currentValue") if p.get("currentValue") is not None else (p.get("current_value") if p.get("current_value") is not None else sz * cur_px))
+            init_val = float(p.get("initialValue")) if (p.get("initialValue") is not None and float(p.get("initialValue") or 0) > 0) else float(r.get("cost") or (sz * avg_px))
+            c_pnl = float(p.get("cashPnl")) if p.get("cashPnl") is not None else (cur_val - init_val)
+            old_unrl = float(r.get("unrealized_pnl") or 0.0)
+
+            r["price"] = round(cur_px, 4)
+            r["size"] = round(sz, 4)
+            if avg_px > 0:
+                r["avg_price"] = round(avg_px, 4)
+            r["value"] = round(cur_val, 4)
+            if init_val > 0:
+                r["cost"] = round(init_val, 4)
+            r["unrealized_pnl"] = round(c_pnl, 4)
+            if r.get("realized_pnl") is not None:
+                r["total_pnl"] = round(float(r["realized_pnl"]) + c_pnl, 4)
+            else:
+                r["total_pnl"] = round(float(r.get("total_pnl") or 0.0) + (c_pnl - old_unrl), 4)
+            r["fetched_at"] = utc_iso
+            if p.get("redeemable"):
+                r["kind"] = "won_unredeemed" if cur_px > 0 else "lost"
+
+        # 补充期间新成交建仓的活跃头寸
+        for p in pos_list:
+            if not isinstance(p, dict) or p.get("redeemable"):
+                continue
+            tk = str(p.get("asset") or p.get("token_id") or "").strip()
+            sz = float(p.get("size") or p.get("current_size") or 0.0)
+            if not tk or tk in matched_tokens or sz < 0.01:
+                continue
+            matched_tokens.add(tk)
+            cur_px = float(p.get("curPrice") or p.get("current_price") or 0.0)
+            avg_px = float(p.get("avgPrice") or p.get("avg_price") or 0.0)
+            cur_val = float(p.get("currentValue") if p.get("currentValue") is not None else sz * cur_px)
+            init_val = float(p.get("initialValue") if p.get("initialValue") is not None else sz * avg_px)
+            c_pnl = float(p.get("cashPnl") if p.get("cashPnl") is not None else (cur_val - init_val))
+            real_pnl = float(p.get("realizedPnl") or 0.0)
+            hist_rows.append(
+                {
+                    "key": f"{latest_date}_{tk[-12:]}",
+                    "date": latest_date,
+                    "fetched_at": utc_iso,
+                    "token": tk,
+                    "title": p.get("title") or "",
+                    "outcome": p.get("outcome") or "",
+                    "kind": "open",
+                    "status": "OPEN",
+                    "event_slug": p.get("eventSlug") or p.get("event_slug") or "",
+                    "slug": p.get("slug") or "",
+                    "end_date": str(p.get("endDate") or p.get("end_date") or "")[:10],
+                    "size": round(sz, 4),
+                    "avg_price": round(avg_px, 4),
+                    "price": round(cur_px, 4),
+                    "value": round(cur_val, 4),
+                    "cost": round(init_val, 4),
+                    "fees": 0.0,
+                    "unrealized_pnl": round(c_pnl, 4),
+                    "realized_pnl": round(real_pnl, 4),
+                    "total_pnl": round(real_pnl + c_pnl, 4),
+                    "negative_risk": bool(p.get("negativeRisk") or p.get("negative_risk")),
+                    "cash_usdc": sample_cash,
+                }
+            )
+    elif cash_usdc is not None:
+        for r in hist_rows:
+            if r.get("date") == latest_date:
+                r["cash_usdc"] = cash_usdc
+
+    open_now = [r for r in hist_rows if r.get("date") == latest_date and r.get("kind") == "open"]
+    new_open_val = sum(float(r.get("value") or 0.0) for r in open_now)
+    new_open_cost = sum(float(r.get("cost") or 0.0) for r in open_now)
+    new_open_unrl = sum(float(r.get("unrealized_pnl") or 0.0) for r in open_now)
+    delta_unrl = new_open_unrl - prev_open_unrl
+
+    for r in hist_rows:
+        if r.get("date") == latest_date:
+            r["portfolio_value"] = round(new_open_val, 4)
+
+    curve = ds.get("pm_pnl_curve")
+    if isinstance(curve, list) and curve:
+        last_pt = curve[-1]
+        last_pt["unrealized_pnl"] = round(new_open_unrl, 2)
+        last_pt["total_pnl"] = round(float(last_pt.get("total_pnl") or 0.0) + delta_unrl, 2)
+        if "trade_pnl" in last_pt:
+            last_pt["trade_pnl"] = last_pt["total_pnl"]
+        if "position_pnl" in last_pt:
+            last_pt["position_pnl"] = round(float(last_pt.get("position_pnl") or 0.0) + delta_unrl, 2)
+        if "economic_pnl" in last_pt:
+            last_pt["economic_pnl"] = round(float(last_pt.get("economic_pnl") or 0.0) + delta_unrl, 2)
+        last_pt["timestamp"] = int(now_bj.timestamp())
+
+    metrics = ds.get("pm_metrics")
+    if isinstance(metrics, dict):
+        msum = metrics.get("summary") if isinstance(metrics.get("summary"), dict) else metrics
+        eff_fx = usdcny_live or float(msum.get("latest_usdcny") or msum.get("usdcny_rate") or 0.0)
+        if usdcny_live:
+            msum["latest_usdcny"] = usdcny_live
+            msum["usdcny_rate"] = usdcny_live
+        if msum.get("total_pnl_usd") is not None:
+            msum["total_pnl_usd"] = round(float(msum["total_pnl_usd"]) + delta_unrl, 2)
+        if isinstance(curve, list) and len(curve) >= 2:
+            msum["pnl_24h_usd"] = round(float(curve[-1].get("total_pnl") or 0.0) - float(curve[-2].get("total_pnl") or 0.0), 2)
+        if eff_fx > 0:
+            msum["unrealized_pnl_cny"] = round(new_open_unrl * eff_fx, 2)
+            if msum.get("realized_pnl_cny") is not None:
+                msum["total_pnl_cny"] = round(float(msum["realized_pnl_cny"]) + msum["unrealized_pnl_cny"], 2)
+        d_series = metrics.get("daily_series") or metrics.get("pm_daily_series")
+        if isinstance(d_series, list) and d_series:
+            last_ds = d_series[-1]
+            if eff_fx > 0:
+                last_ds["usdcny"] = eff_fx
+            last_ds["open_value"] = round(new_open_val, 2)
+            last_ds["open_cost"] = round(new_open_cost, 2)
+            last_ds["unrealized_pnl"] = round(new_open_unrl, 2)
+            if last_ds.get("total_pnl") is not None:
+                last_ds["total_pnl"] = round(float(last_ds["total_pnl"]) + delta_unrl, 2)
+            if msum.get("total_pnl_cny") is not None:
+                last_ds["total_pnl_cny"] = msum["total_pnl_cny"]
+
+    bundle["updated_hm"] = hm_slash
+    json_str = json.dumps(bundle, ensure_ascii=False)
+    write_text_atomic(json_path, json_str)
+    write_text_atomic(js_path, f"window.__PM_LIVE_BUNDLE = {json_str};\n")
+    print(f"[PM-OK] updated_hm={hm_slash} open={len(open_now)} val=${new_open_val:.2f} cash=${cash_usdc} fx={usdcny_live}")
+    return True
+
+
+# =====================================================================
+# 第四块：拉取 Yahoo Finance / TradingView 实时股价与欧元汇率，原地更新股票 live_bundle
+# =====================================================================
+def build_yahoo_syms_for_ticker(ticker, ccy):
+    """根据干净代码与计价币种生成 Yahoo Finance 候选查询符号列表（零硬编码股票列表）。"""
+    t = str(ticker or "").strip().upper()
+    c = str(ccy or "USD").strip().upper()
+    norm_us = t.replace(".", "-").replace("_", "-")
+    out = []
+    if c == "EUR":
+        out.extend([f"{t}.DE", f"{t}.AS", f"{t}.PA", f"{t}.MC", f"{t}.MI"])
+    elif c in ("GBP", "GBX"):
+        out.append(f"{t}.L")
+    elif c == "CHF":
+        out.append(f"{t}.SW")
+    else:
+        out.extend([norm_us, t, f"{t}.L"])
+    return out
+
+
+def fetch_yahoo_quote(ticker, ccy, ref_price, openers):
+    """请求 Yahoo Finance v8 chart 接口获取单只标的的实时现价与最新交易日开盘价。"""
+    cands = build_yahoo_syms_for_ticker(ticker, ccy)
+    want_ccy = str(ccy or "USD").strip().upper()
+    for sym in cands:
+        for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+            url = f"https://{host}/v8/finance/chart/{urllib.parse.quote(sym)}?range=5d&interval=1d"
+            try:
+                data = http_json(url, openers, timeout=7)
+                res = ((data.get("chart") or {}).get("result") or [None])[0]
+                if not res:
+                    continue
+                meta = res.get("meta") or {}
+                meta_ccy = str(meta.get("currency") or "").upper()
+                if meta_ccy and want_ccy and meta_ccy != want_ccy:
+                    continue
+                mkt_px = float(meta.get("regularMarketPrice") or 0.0)
+                if mkt_px <= 0:
+                    continue
+                if ref_price and ref_price > 0 and not (0.2 <= (mkt_px / ref_price) <= 5.0):
+                    continue
+                q0 = ((res.get("indicators") or {}).get("quote") or [{}])[0]
+                opens = [float(x) for x in (q0.get("open") or []) if x is not None and float(x) > 0]
+                open_px = opens[-1] if opens else None
+                return {"price": round(mkt_px, 4), "open": round(open_px, 4) if open_px else None, "source": f"yahoo:{sym}"}
+            except Exception:
+                continue
+    return None
+
+
+def fetch_tradingview_quotes(missing_items, openers):
+    """使用 TradingView Scanner 公开免密钥接口批量补齐 Yahoo 未命中的标的实时行情。"""
+    if not missing_items:
+        return {}
+    tv_tickers = []
+    meta_by_t = {}
+    for ticker, ccy, ref_px in missing_items:
+        t = ticker.upper()
+        c = (ccy or "USD").upper()
+        meta_by_t[t] = (c, ref_px)
+        if c == "EUR":
+            prefixes = ("XETR", "FWB", "EURONEXT", "BME", "MIL")
+        else:
+            prefixes = ("NASDAQ", "NYSE", "AMEX", "LSE")
+        for pf in prefixes:
+            tv_tickers.append(f"{pf}:{t}")
+
+    payload = json.dumps(
+        {
+            "symbols": {"tickers": tv_tickers, "query": {"types": []}},
+            "columns": ["name", "close", "open", "currency"],
+        }
+    ).encode("utf-8")
+    found = {}
+    try:
+        resp = http_json(
+            "https://scanner.tradingview.com/global/scan",
+            openers,
+            data_bytes=payload,
+            headers={"Content-Type": "application/json"},
+            timeout=9,
+        )
+        for row in resp.get("data") or []:
+            d = row.get("d") or []
+            if len(d) < 4:
+                continue
+            name_s = str(d[0] or "").strip().upper()
+            cl_px = float(d[1] or 0.0)
+            op_px = float(d[2]) if d[2] is not None and float(d[2] or 0) > 0 else None
+            row_ccy = str(d[3] or "").strip().upper()
+            if name_s not in meta_by_t or name_s in found or cl_px <= 0:
+                continue
+            want_c, ref_p = meta_by_t[name_s]
+            if want_c and row_ccy and want_c != row_ccy:
+                continue
+            if ref_p and ref_p > 0 and not (0.2 <= (cl_px / ref_p) <= 5.0):
+                continue
+            found[name_s] = {
+                "price": round(cl_px, 4),
+                "open": round(op_px, 4) if op_px else None,
+                "source": f"tv:{row.get('s')}",
+            }
+    except Exception as exc:
+        print(f"[SD-WARN] TradingView fallback error: {exc}")
+    return found
+
+
+def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
+    """读取仓库根目录 live_bundle.json，用实时股价与欧元汇率原地重估持仓、现金总值与挂单价差，并写出 stock_live_bundle.js。"""
+    json_path = os.path.join(repo_dir, "live_bundle.json")
+    js_path = os.path.join(repo_dir, "stock_live_bundle.js")
+    if not os.path.isfile(json_path):
+        print("[SD-SKIP] live_bundle.json not found in", repo_dir)
+        return False
+
+    with open(json_path, "r", encoding="utf-8") as f:
+        bundle = json.load(f)
+    ds = bundle.get("datasets") or {}
+    hist_rows = ds.get("history") or []
+    holdings = ds.get("holdings") or []
+    open_orders = ds.get("open_orders") or []
+    if not isinstance(hist_rows, list) or not hist_rows:
+        print("[SD-SKIP] stock history empty")
+        return False
+
+    # 若汇率接口未拿到 EUR/USD，尝试 Yahoo EURUSD=X 补齐
+    eurusd_live = fx_info.get("eurusd")
+    eurcny_live = fx_info.get("eurcny")
+    if not eurusd_live:
+        q_eu = fetch_yahoo_quote("EURUSD=X", "", None, openers)
+        if q_eu and q_eu.get("price"):
+            eurusd_live = round(float(q_eu["price"]), 5)
+            if not eurcny_live and fx_info.get("usdcny"):
+                eurcny_live = round(eurusd_live * float(fx_info["usdcny"]), 4)
+
+    last_sd_date = max(str(r.get("date") or "") for r in hist_rows)
+    latest_hist_by_t = {
+        str(r.get("ticker") or "").upper(): r
+        for r in hist_rows
+        if r.get("date") == last_sd_date and r.get("ticker")
+    }
+
+    # 动态汇总在持股票与未成交挂单股票的目标查询集合（零硬编码）
+    targets = {}
+    for h in holdings:
+        tk = str(h.get("ticker") or "").strip().upper()
+        if not tk:
+            continue
+        hr = latest_hist_by_t.get(tk) or {}
+        targets[tk] = (str(h.get("ccy") or hr.get("instrument_ccy") or "USD").upper(), float(hr.get("price") or 0.0))
+    for od in open_orders:
+        tk = str(od.get("ticker") or "").strip().upper()
+        if tk and tk not in targets:
+            targets[tk] = (str(od.get("ccy") or "USD").upper(), float(od.get("current_price") or 0.0))
+
+    quotes = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        fut_map = {
+            pool.submit(fetch_yahoo_quote, tk, ccy, ref_px, openers): (tk, ccy, ref_px)
+            for tk, (ccy, ref_px) in targets.items()
+        }
+        missing = []
+        for fut, item in fut_map.items():
+            res = fut.result()
+            if res:
+                quotes[item[0]] = res
+            else:
+                missing.append(item)
+
+    if missing:
+        quotes.update(fetch_tradingview_quotes(missing, openers))
+
+    if not quotes and not eurcny_live:
+        print("[SD-SKIP] no live stock quotes or fx fetched")
+        return False
+
+    today_str = now_bj.strftime("%Y-%m-%d")
+    hm_slash = now_bj.strftime("%m/%d %H:%M")
+    hm_dash = now_bj.strftime("%m-%d %H:%M")
+    utc_iso = now_bj.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    if eurcny_live and isinstance(ds.get("fx_eurcny"), dict):
+        ds["fx_eurcny"][today_str] = eurcny_live
+        ds["fx_eurcny"][last_sd_date] = eurcny_live
+
+    # 预先统计每只股票历史最高价，用于实时重算单股高点回撤 pos_dd_pct
+    peak_px_by_t = {}
+    for r in hist_rows:
+        tk = str(r.get("ticker") or "").upper()
+        px_v = float(r.get("price") or 0.0)
+        if tk and px_v > peak_px_by_t.get(tk, 0.0):
+            peak_px_by_t[tk] = px_v
+
+    # 推导当前隐含 EUR/USD（若外网汇率源暂时缺失则从现有 USD 持仓反推保底）
+    if not eurusd_live:
+        for r in latest_hist_by_t.values():
+            if str(r.get("instrument_ccy") or "").upper() == "USD" and float(r.get("value_eur") or 0) > 0:
+                eurusd_live = round(float(r.get("quantity") or 0) * float(r.get("price") or 0) / float(r["value_eur"]), 5)
+                if eurusd_live > 0:
+                    break
+    if not eurusd_live or eurusd_live <= 0:
+        eurusd_live = 1.08
+
+    # 更新最新快照日各持仓行的现价、欧元市值、单笔浮盈亏与当日开盘盈亏
+    latest_rows = [r for r in hist_rows if r.get("date") == last_sd_date]
+    for r in latest_rows:
+        tk = str(r.get("ticker") or "").upper()
+        q = quotes.get(tk)
+        ccy = str(r.get("instrument_ccy") or "USD").upper()
+        fx_div = eurusd_live if ccy == "USD" else 1.0
+        qty = float(r.get("quantity") or 0.0)
+        new_px = float(q["price"]) if q else float(r.get("price") or 0.0)
+        if q and q.get("open"):
+            r["session_open"] = float(q["open"])
+        sess_open = float(r.get("session_open") or new_px)
+
+        r["price"] = round(new_px, 4)
+        r["fetched_at"] = utc_iso
+        val_eur = round(qty * new_px / fx_div, 2)
+        cost_eur = float(r.get("cost_eur") or 0.0)
+        pnl_eur = round(val_eur - cost_eur, 2)
+        r["value_eur"] = val_eur
+        r["pnl_eur"] = pnl_eur
+        r["pos_total_pnl_eur"] = round(float(r.get("pos_realized_eur") or 0.0) + pnl_eur, 2)
+        r["today_open_pnl_eur"] = round(qty * (new_px - sess_open) / fx_div, 2)
+
+        cur_peak = max(peak_px_by_t.get(tk, 0.0), new_px)
+        peak_px_by_t[tk] = cur_peak
+        if cur_peak > 0:
+            dd_v = round((new_px - cur_peak) / cur_peak * 100.0, 2)
+            r["pos_dd_pct"] = 0.0 if abs(dd_v) < 1e-9 else min(0.0, dd_v)
+
+    new_invested_val = round(sum(float(r.get("value_eur") or 0.0) for r in latest_rows), 2)
+    new_cost_sum = round(sum(float(r.get("cost_eur") or 0.0) for r in latest_rows), 2)
+    new_ppl = round(new_invested_val - new_cost_sum, 2)
+    new_open_pnl_sum = round(sum(float(r.get("today_open_pnl_eur") or 0.0) for r in latest_rows), 2)
+
+    cash_list = ds.get("live_cash")
+    cash_obj = cash_list[0] if isinstance(cash_list, list) and cash_list and isinstance(cash_list[0], dict) else {}
+    free_c = float(cash_obj.get("free") or (latest_rows[0].get("cash_eur") if latest_rows else 0.0) or 0.0)
+    blocked_c = float(cash_obj.get("blocked") or 0.0)
+    pie_c = float(cash_obj.get("pieCash") or 0.0)
+    new_acct_total = round(free_c + blocked_c + pie_c + new_invested_val, 2)
+
+    for r in latest_rows:
+        old_ret_eur = float(r.get("account_total_return_eur") or 0.0)
+        real_r = float(r.get("realized_result_eur") or 0.0)
+        non_tr = float(r.get("non_trade_net_eur") or 0.0)
+        new_ret_eur = round(new_ppl + real_r + non_tr, 2)
+        delta_ret_eur = new_ret_eur - old_ret_eur
+        r["account_total_return_eur"] = new_ret_eur
+        r["account_total_eur"] = new_acct_total
+        r["portfolio_open_pnl_eur"] = new_open_pnl_sum
+        eff_ec = eurcny_live or float(r.get("eurcny_rate") or 0.0)
+        if eurcny_live:
+            r["eurcny_rate"] = eurcny_live
+        if eff_ec > 0 and r.get("account_total_return_cny") is not None:
+            r["account_total_return_cny"] = round(float(r["account_total_return_cny"]) + delta_ret_eur * eff_ec, 2)
+
+    # 联动刷新 holdings、prices、signals、open_orders、live_cash 与 module_ts
+    latest_pnl_map = {str(r.get("ticker") or "").upper(): r.get("pos_total_pnl_eur") for r in latest_rows}
+    for h in holdings:
+        tk = str(h.get("ticker") or "").upper()
+        if tk in latest_pnl_map and latest_pnl_map[tk] is not None:
+            h["pos_total_pnl_eur"] = latest_pnl_map[tk]
+
+    prices_list = ds.get("prices")
+    if isinstance(prices_list, list) and quotes:
+        last_px_idx = {}
+        for idx, pr in enumerate(prices_list):
+            tk = str(pr.get("ticker") or "").upper()
+            if tk in quotes:
+                if tk not in last_px_idx or str(pr.get("date") or "") >= str(prices_list[last_px_idx[tk]].get("date") or ""):
+                    last_px_idx[tk] = idx
+        for tk, idx in last_px_idx.items():
+            prices_list[idx]["close"] = quotes[tk]["price"]
+
+    for sig in ds.get("signals") or []:
+        tk = str(sig.get("ticker") or "").upper()
+        if tk in quotes:
+            sig["price"] = quotes[tk]["price"]
+
+    for od in open_orders:
+        tk = str(od.get("ticker") or "").upper()
+        if tk in quotes and quotes[tk]["price"] > 0:
+            cur_p = quotes[tk]["price"]
+            ord_p = float(od.get("order_price") or 0.0)
+            od["current_price"] = cur_p
+            if ord_p > 0:
+                od["gap_pct"] = round((ord_p - cur_p) / cur_p * 100.0, 2)
+
+    if cash_obj:
+        cash_obj["ppl"] = new_ppl
+        cash_obj["total"] = new_acct_total
+        cash_obj["synced_at"] = hm_slash
+
+    mod_ts = ds.get("module_ts")
+    if isinstance(mod_ts, list) and mod_ts and isinstance(mod_ts[0], dict):
+        mod_ts[0]["live_sync"] = hm_slash
+        if quotes:
+            mod_ts[0]["prices"] = hm_slash
+
+    bundle["updated_hm"] = hm_dash
+    json_str = json.dumps(bundle, ensure_ascii=False)
+    write_text_atomic(json_path, json_str)
+    write_text_atomic(js_path, f"window.__SD_LIVE_BUNDLE = {json_str};\n")
+    print(f"[SD-OK] updated_hm={hm_slash} quotes={len(quotes)}/{len(targets)} total_eur=€{new_acct_total:.2f} eurusd={eurusd_live} eurcny={eurcny_live}")
+    return True
+
+
+def run_cloud_live_update(repo_dir=None):
+    """统一执行 Polymarket 与股票云端快照刷新，返回是否至少成功更新其中一项。"""
+    if not repo_dir:
+        # 若脚本位于 .gh_pages_repo/scripts/gh_actions_live_updater.py，则自动向上取仓库根目录
+        here = os.path.dirname(os.path.abspath(__file__))
+        repo_dir = os.path.dirname(here) if os.path.basename(here) == "scripts" else here
+    repo_dir = os.path.abspath(repo_dir)
+    now_bj = datetime.datetime.now(TZ_BJ)
+    openers = build_openers()
+    fx_info = fetch_live_fx(openers)
+    pm_ok = update_pm_bundle(repo_dir, openers, fx_info, now_bj)
+    sd_ok = update_stock_bundle(repo_dir, openers, fx_info, now_bj)
+    return bool(pm_ok or sd_ok)
+
+
+if __name__ == "__main__":
+    target_dir = sys.argv[1] if len(sys.argv) > 1 else None
+    ok = run_cloud_live_update(target_dir)
+    if not ok:
+        print("[WARN] Neither bundle updated (network unreachable or files missing)")
+
