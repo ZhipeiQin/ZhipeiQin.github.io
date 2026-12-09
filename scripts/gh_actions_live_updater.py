@@ -680,10 +680,24 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         for tk, idx in last_px_idx.items():
             prices_list[idx]["close"] = quotes[tk]["price"]
 
+    # 同步刷新 signals 与 new_picks 的现价，并将建议买入价封顶至最新现价防倒挂
     for sig in ds.get("signals") or []:
         tk = str(sig.get("ticker") or "").upper()
-        if tk in quotes:
+        if tk in quotes and quotes[tk]["price"] > 0:
             sig["price"] = quotes[tk]["price"]
+            if sig.get("suggested_buy_price") is not None and float(sig["suggested_buy_price"]) > sig["price"]:
+                sig["suggested_buy_price"] = round(float(sig["price"]), 2)
+                sig["suggested_order_type"] = "MARKET"
+
+    for np_wrap in ds.get("new_picks") or []:
+        if isinstance(np_wrap, dict) and isinstance(np_wrap.get("picks"), list):
+            for pk in np_wrap["picks"]:
+                ptk = str(pk.get("ticker") or "").split(".")[0].upper()
+                if ptk in quotes and quotes[ptk]["price"] > 0:
+                    pk["price"] = quotes[ptk]["price"]
+                    if pk.get("suggested_buy_price") is not None and float(pk["suggested_buy_price"]) > pk["price"]:
+                        pk["suggested_buy_price"] = round(float(pk["price"]), 2)
+                        pk["suggested_order_type"] = "MARKET"
 
     for od in open_orders:
         tk = str(od.get("ticker") or "").upper()
