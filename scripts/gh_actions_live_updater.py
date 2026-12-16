@@ -393,27 +393,123 @@ def update_pm_bundle(repo_dir, openers, fx_info, now_bj):
 # =====================================================================
 # 第四块：拉取 Yahoo Finance / TradingView 实时股价与欧元汇率，原地更新股票 live_bundle
 # =====================================================================
-def build_yahoo_syms_for_ticker(ticker, ccy):
-    """根据干净代码与计价币种生成 Yahoo Finance 候选查询符号列表（零硬编码股票列表）。"""
-    t = str(ticker or "").strip().upper()
-    c = str(ccy or "USD").strip().upper()
+def _norm_quote_ccy(ccy):
+    """标准化交易币种：严格保留伦敦便士 GBp -> GBX，避免与英镑 GBP 混用产生 100 倍偏差。"""
+    s = str(ccy or "").strip()
+    if not s:
+        return "USD"
+    if s in ("GBp", "GBX"):
+        return "GBX"
+    return s.upper()
+
+
+def build_yahoo_syms_for_spec(spec):
+    """根据合约元数据（yahoo_sym / t212_ticker / isin / ccy / account_type）生成有序 Yahoo 候选符号。"""
+    t = str(spec.get("tk") or "").strip().upper()
+    c = _norm_quote_ccy(spec.get("ccy") or "USD")
+    ys = str(spec.get("yahoo_sym") or "").strip().upper()
+    raw_t = str(spec.get("t212_ticker") or "").strip()
+    isin = str(spec.get("isin") or "").strip().upper()
+    is_crypto = bool(spec.get("is_crypto")) or t == "BTC"
     norm_us = t.replace(".", "-").replace("_", "-")
+
     out = []
+
+    def _add(s):
+        if s and s not in out:
+            out.append(s)
+
+    if is_crypto:
+        if ys:
+            _add(ys)
+        _add(f"{t}-{c}")
+        return out
+
+    if ys:
+        _add(ys)
+    if raw_t.endswith("_US_EQ"):
+        _add(norm_us)
+        _add(t)
+        return out
+    if raw_t.endswith("l_EQ"):
+        _add(f"{t}.L")
+        return out
+    if raw_t.endswith("d_EQ"):
+        _add(f"{t}.DE")
+
     if c == "EUR":
-        out.extend([f"{t}.DE", f"{t}.AS", f"{t}.PA", f"{t}.MC", f"{t}.MI"])
+        for ext in (".DE", ".AS", ".PA", ".MC", ".MI"):
+            _add(f"{t}{ext}")
     elif c in ("GBP", "GBX"):
-        out.append(f"{t}.L")
+        _add(f"{t}.L")
     elif c == "CHF":
-        out.append(f"{t}.SW")
+        _add(f"{t}.SW")
     else:
-        out.extend([norm_us, t, f"{t}.L"])
+        if isin.startswith(("IE", "LU")):
+            _add(f"{t}.L")
+            _add(norm_us)
+        else:
+            _add(norm_us)
+            _add(t)
+            _add(f"{t}.L")
     return out
 
 
-def fetch_yahoo_quote(ticker, ccy, ref_price, openers):
-    """请求 Yahoo Finance v8 chart 接口获取单只标的的实时现价与最新交易日开盘价。"""
-    cands = build_yahoo_syms_for_ticker(ticker, ccy)
-    want_ccy = str(ccy or "USD").strip().upper()
+def _derive_tv_prefixes_for_spec(spec):
+    """根据合约后缀、ISIN 与计价币种生成 TradingView 主交易所前缀优先级列表（完全剔除瑞士 BX 与小所噪音）。"""
+    raw_t = str(spec.get("t212_ticker") or "").strip()
+    ys = str(spec.get("yahoo_sym") or "").strip().upper()
+    isin = str(spec.get("isin") or "").strip().upper()
+    c = _norm_quote_ccy(spec.get("ccy") or "USD")
+    if raw_t.endswith("_US_EQ"):
+        return ("NASDAQ", "NYSE", "AMEX")
+    if raw_t.endswith("_CA_EQ") or ys.endswith(".TO"):
+        return ("TSX",)
+    if raw_t.endswith("l_EQ") or ys.endswith(".L"):
+        return ("LSE", "LSIN")
+    if raw_t.endswith("d_EQ") or ys.endswith(".DE"):
+        return ("XETR", "FWB")
+    if any(raw_t.endswith(s) for s in ("a_EQ", "p_EQ", "b_EQ", "u_EQ")) or ys.endswith((".AS", ".PA", ".BR", ".LS")):
+        return ("EURONEXT",)
+    if raw_t.endswith("m_EQ") or ys.endswith(".MI"):
+        return ("MIL",)
+    if raw_t.endswith("e_EQ") or ys.endswith(".MC"):
+        return ("BME",)
+    if raw_t.endswith("s_EQ") or ys.endswith(".SW"):
+        return ("SIX",)
+    if c == "EUR":
+        return ("XETR", "EURONEXT", "MIL", "BME", "FWB")
+    if c in ("GBP", "GBX"):
+        return ("LSE", "LSIN")
+    if c == "CHF":
+        return ("SIX",)
+    if isin.startswith(("IE", "LU")):
+        return ("LSE", "LSIN", "NASDAQ", "NYSE", "AMEX")
+    return ("NASDAQ", "NYSE", "AMEX", "LSE", "LSIN")
+
+
+def fetch_yahoo_quote(spec_or_tk, ccy, ref_price, openers):
+    """请求 Yahoo Finance v8 chart（加密资产优先 Coinbase 现货）获取实时现价与开盘价，强制校验币种与偏离区间。"""
+    if isinstance(spec_or_tk, dict):
+        spec = spec_or_tk
+    else:
+        spec = {"tk": str(spec_or_tk or "").strip().upper(), "ccy": ccy, "ref_px": ref_price}
+    tk = str(spec.get("tk") or "").strip().upper()
+    want_ccy = _norm_quote_ccy(spec.get("ccy") or ccy) if (spec.get("ccy") or ccy) else ""
+    ref_p = float(spec.get("ref_px") or ref_price or 0.0)
+    is_crypto = bool(spec.get("is_crypto")) or tk == "BTC"
+    lo_lim, hi_lim = (0.40, 2.50) if is_crypto else (0.50, 2.00)
+
+    if is_crypto and want_ccy:
+        try:
+            cb_d = http_json(f"https://api.coinbase.com/v2/prices/{tk}-{want_ccy}/spot", openers, timeout=6)
+            cb_px = float(((cb_d.get("data") or {}).get("amount")) or 0.0)
+            if cb_px > 0 and (ref_p <= 0 or (lo_lim <= (cb_px / ref_p) <= hi_lim)):
+                return {"price": round(cb_px, 2), "open": None, "source": f"coinbase:{tk}-{want_ccy}"}
+        except Exception:
+            pass
+
+    cands = [tk] if "=" in tk else build_yahoo_syms_for_spec(spec)
     for sym in cands:
         for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
             url = f"https://{host}/v8/finance/chart/{urllib.parse.quote(sym)}?range=5d&interval=1d"
@@ -423,13 +519,13 @@ def fetch_yahoo_quote(ticker, ccy, ref_price, openers):
                 if not res:
                     continue
                 meta = res.get("meta") or {}
-                meta_ccy = str(meta.get("currency") or "").upper()
+                meta_ccy = _norm_quote_ccy(meta.get("currency") or "") if meta.get("currency") else ""
                 if meta_ccy and want_ccy and meta_ccy != want_ccy:
                     continue
                 mkt_px = float(meta.get("regularMarketPrice") or 0.0)
                 if mkt_px <= 0:
                     continue
-                if ref_price and ref_price > 0 and not (0.2 <= (mkt_px / ref_price) <= 5.0):
+                if ref_p > 0 and not (lo_lim <= (mkt_px / ref_p) <= hi_lim):
                     continue
                 q0 = ((res.get("indicators") or {}).get("quote") or [{}])[0]
                 opens = [float(x) for x in (q0.get("open") or []) if x is not None and float(x) > 0]
@@ -440,30 +536,37 @@ def fetch_yahoo_quote(ticker, ccy, ref_price, openers):
     return None
 
 
-def fetch_tradingview_quotes(missing_items, openers):
-    """使用 TradingView Scanner 公开免密钥接口批量补齐 Yahoo 未命中的标的实时行情。"""
-    if not missing_items:
+def fetch_tradingview_quotes(missing_specs, openers):
+    """使用 TradingView Scanner 精确交易所前缀补齐未命中标的，强制执行币种、ISIN、主交易所排序与参考价偏离四重门禁。"""
+    equity_specs = [sp for sp in missing_specs if not (sp.get("is_crypto") or sp.get("tk") == "BTC")]
+    if not equity_specs:
         return {}
     tv_tickers = []
-    meta_by_t = {}
-    for ticker, ccy, ref_px in missing_items:
-        t = ticker.upper()
-        c = (ccy or "USD").upper()
-        meta_by_t[t] = (c, ref_px)
-        if c == "EUR":
-            prefixes = ("XETR", "FWB", "EURONEXT", "BME", "MIL")
-        else:
-            prefixes = ("NASDAQ", "NYSE", "AMEX", "LSE")
-        for pf in prefixes:
-            tv_tickers.append(f"{pf}:{t}")
+    seen_tv = set()
+    spec_by_key = {}
+    prefixes_by_key = {}
+    for sp in equity_specs:
+        t = str(sp["tk"]).upper()
+        c = _norm_quote_ccy(sp.get("ccy") or "USD")
+        key = (t, c)
+        spec_by_key[key] = sp
+        pfs = _derive_tv_prefixes_for_spec(sp)
+        prefixes_by_key[key] = pfs
+        tv_sym = t.replace("_", ".")
+        for pf in pfs:
+            cand = f"{pf}:{tv_sym}"
+            if cand not in seen_tv:
+                seen_tv.add(cand)
+                tv_tickers.append(cand)
 
     payload = json.dumps(
         {
             "symbols": {"tickers": tv_tickers, "query": {"types": []}},
-            "columns": ["name", "close", "open", "currency"],
+            "columns": ["name", "exchange", "close", "open", "currency", "isin"],
         }
     ).encode("utf-8")
     found = {}
+    best_score = {}
     try:
         resp = http_json(
             "https://scanner.tradingview.com/global/scan",
@@ -474,20 +577,35 @@ def fetch_tradingview_quotes(missing_items, openers):
         )
         for row in resp.get("data") or []:
             d = row.get("d") or []
-            if len(d) < 4:
+            if len(d) < 5:
                 continue
-            name_s = str(d[0] or "").strip().upper()
-            cl_px = float(d[1] or 0.0)
-            op_px = float(d[2]) if d[2] is not None and float(d[2] or 0) > 0 else None
-            row_ccy = str(d[3] or "").strip().upper()
-            if name_s not in meta_by_t or name_s in found or cl_px <= 0:
+            raw_nm = str(d[0] or "").strip().upper()
+            norm_nm = raw_nm.replace(".", "_")
+            exch = str(d[1] or "").strip().upper()
+            cl_px = float(d[2] or 0.0)
+            op_px = float(d[3]) if d[3] is not None and float(d[3] or 0) > 0 else None
+            row_ccy = _norm_quote_ccy(d[4] or "")
+            row_isin = str(d[5] or "").strip().upper() if len(d) > 5 and d[5] is not None else ""
+            if cl_px <= 0:
                 continue
-            want_c, ref_p = meta_by_t[name_s]
-            if want_c and row_ccy and want_c != row_ccy:
+            key = (raw_nm, row_ccy) if (raw_nm, row_ccy) in spec_by_key else ((norm_nm, row_ccy) if (norm_nm, row_ccy) in spec_by_key else None)
+            if key is None:
                 continue
-            if ref_p and ref_p > 0 and not (0.2 <= (cl_px / ref_p) <= 5.0):
+            sp = spec_by_key[key]
+            t_out = sp["tk"]
+            if sp.get("isin") and row_isin and str(sp["isin"]).upper() != row_isin:
                 continue
-            found[name_s] = {
+            pfs = prefixes_by_key[key]
+            if exch not in pfs:
+                continue
+            ref_p = float(sp.get("ref_px") or 0.0)
+            if ref_p > 0 and not (0.50 <= (cl_px / ref_p) <= 2.00):
+                continue
+            sc = 100 - pfs.index(exch) * 10
+            if t_out in best_score and sc <= best_score[t_out]:
+                continue
+            best_score[t_out] = sc
+            found[t_out] = {
                 "price": round(cl_px, 4),
                 "open": round(op_px, 4) if op_px else None,
                 "source": f"tv:{row.get('s')}",
@@ -532,32 +650,48 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         if r.get("date") == last_sd_date and r.get("ticker")
     }
 
-    # 动态汇总在持股票与未成交挂单股票的目标查询集合（零硬编码）
+    # 动态汇总在持股票与未成交挂单股票的完整合约规格（零硬编码）
     targets = {}
     for h in holdings:
         tk = str(h.get("ticker") or "").strip().upper()
         if not tk:
             continue
         hr = latest_hist_by_t.get(tk) or {}
-        targets[tk] = (str(h.get("ccy") or hr.get("instrument_ccy") or "USD").upper(), float(hr.get("price") or 0.0))
+        targets[tk] = {
+            "tk": tk,
+            "ccy": _norm_quote_ccy(h.get("ccy") or hr.get("instrument_ccy") or "USD"),
+            "ref_px": float(hr.get("price") or h.get("avg_price") or 0.0),
+            "yahoo_sym": str(h.get("yahoo_sym") or hr.get("yahoo_sym") or "").strip(),
+            "t212_ticker": str(h.get("t212_ticker") or hr.get("t212_ticker") or "").strip(),
+            "isin": str(h.get("isin") or hr.get("isin") or "").strip().upper(),
+            "is_crypto": (str(h.get("account_type") or hr.get("account_type") or "") == "crypto" or tk == "BTC"),
+        }
     for od in open_orders:
         tk = str(od.get("ticker") or "").strip().upper()
         if tk and tk not in targets:
-            targets[tk] = (str(od.get("ccy") or "USD").upper(), float(od.get("current_price") or 0.0))
+            targets[tk] = {
+                "tk": tk,
+                "ccy": _norm_quote_ccy(od.get("ccy") or "USD"),
+                "ref_px": float(od.get("current_price") or od.get("order_price") or 0.0),
+                "yahoo_sym": str(od.get("yahoo_sym") or "").strip(),
+                "t212_ticker": str(od.get("t212_ticker") or "").strip(),
+                "isin": str(od.get("isin") or "").strip().upper(),
+                "is_crypto": False,
+            }
 
     quotes = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         fut_map = {
-            pool.submit(fetch_yahoo_quote, tk, ccy, ref_px, openers): (tk, ccy, ref_px)
-            for tk, (ccy, ref_px) in targets.items()
+            pool.submit(fetch_yahoo_quote, sp, sp["ccy"], sp["ref_px"], openers): sp
+            for sp in targets.values()
         }
         missing = []
-        for fut, item in fut_map.items():
+        for fut, sp in fut_map.items():
             res = fut.result()
             if res:
-                quotes[item[0]] = res
+                quotes[sp["tk"]] = res
             else:
-                missing.append(item)
+                missing.append(sp)
 
     if missing:
         quotes.update(fetch_tradingview_quotes(missing, openers))
