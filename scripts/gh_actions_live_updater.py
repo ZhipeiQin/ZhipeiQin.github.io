@@ -488,8 +488,52 @@ def _derive_tv_prefixes_for_spec(spec):
     return ("NASDAQ", "NYSE", "AMEX", "LSE", "LSIN")
 
 
+def _get_spec_open_state(spec, tv_exch=""):
+    """按合约所属交易所当地时区判断当前是否处于今日正盘开盘前，并返回（before_open, exch_today, is_weekend, us_session）。"""
+    tk = str((spec or {}).get("tk") or "").strip().upper()
+    if bool((spec or {}).get("is_crypto")) or tk == "BTC":
+        utc_today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+        return False, utc_today, False, "reg"
+    try:
+        from zoneinfo import ZoneInfo
+        ex_u = str(tv_exch or "").strip().upper()
+        raw_t = str((spec or {}).get("t212_ticker") or "").strip()
+        ys_u = str((spec or {}).get("yahoo_sym") or "").strip().upper()
+        ccy_u = _norm_quote_ccy((spec or {}).get("ccy") or "USD")
+
+        if ex_u in ("LSE", "LSIN") or raw_t.endswith("l_EQ") or ys_u.endswith(".L"):
+            tz_name, open_hm, is_us = "Europe/London", 800, False
+        elif ex_u in ("NASDAQ", "NYSE", "AMEX") or raw_t.endswith("_US_EQ") or (ccy_u == "USD" and not ys_u.endswith(".L") and not raw_t.endswith("_EQ")):
+            tz_name, open_hm, is_us = "America/New_York", 930, True
+        else:
+            tz_name, open_hm, is_us = "Europe/Berlin", 900, False
+
+        now_loc = datetime.datetime.now(ZoneInfo(tz_name))
+        ymd_loc = now_loc.strftime("%Y-%m-%d")
+        is_wknd = now_loc.weekday() >= 5
+        hm_loc = now_loc.hour * 100 + now_loc.minute
+        us_sess = "reg"
+        if is_us:
+            if is_wknd:
+                us_sess = "post"
+            elif hm_loc < 400:
+                us_sess = "overnight"
+            elif hm_loc < 930:
+                us_sess = "pre"
+            elif hm_loc < 1600:
+                us_sess = "reg"
+            else:
+                us_sess = "post"
+        if is_wknd:
+            return False, ymd_loc, True, us_sess
+        return (hm_loc < open_hm), ymd_loc, False, us_sess
+    except Exception:
+        bj_day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
+        return False, bj_day, False, "reg"
+
+
 def fetch_yahoo_quote(spec_or_tk, ccy, ref_price, openers):
-    """请求 Yahoo Finance v8 chart（加密资产优先 Coinbase 现货）获取实时现价与开盘价，强制校验币种与偏离区间。"""
+    """请求 Yahoo Finance v8 chart（加密资产优先 Coinbase 现货 + Kraken 日线开盘）获取实时现价与严格分段的基准价。"""
     if isinstance(spec_or_tk, dict):
         spec = spec_or_tk
     else:
@@ -501,18 +545,46 @@ def fetch_yahoo_quote(spec_or_tk, ccy, ref_price, openers):
     lo_lim, hi_lim = (0.40, 2.50) if is_crypto else (0.50, 2.00)
 
     if is_crypto and want_ccy:
+        cb_px = 0.0
         try:
             cb_d = http_json(f"https://api.coinbase.com/v2/prices/{tk}-{want_ccy}/spot", openers, timeout=6)
-            cb_px = float(((cb_d.get("data") or {}).get("amount")) or 0.0)
-            if cb_px > 0 and (ref_p <= 0 or (lo_lim <= (cb_px / ref_p) <= hi_lim)):
-                return {"price": round(cb_px, 2), "open": None, "source": f"coinbase:{tk}-{want_ccy}"}
+            cand_cb = float(((cb_d.get("data") or {}).get("amount")) or 0.0)
+            if cand_cb > 0 and (ref_p <= 0 or (lo_lim <= (cand_cb / ref_p) <= hi_lim)):
+                cb_px = round(cand_cb, 2)
+        except Exception:
+            cb_px = 0.0
+        kr_open, kr_day = None, datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+        try:
+            kr_base = "XBT" if tk == "BTC" else tk
+            kr_d = http_json(f"https://api.kraken.com/0/public/OHLC?pair={kr_base}{want_ccy}&interval=1440", openers, timeout=5)
+            kr_res = (kr_d.get("result") or {}) if isinstance(kr_d, dict) else {}
+            s_list = next((v for k, v in kr_res.items() if k != "last" and isinstance(v, list) and v), None)
+            if s_list:
+                last_c = s_list[-1]
+                cand_o = float(last_c[1] or 0.0)
+                cand_cl = float(last_c[4] or 0.0)
+                if cand_o > 0 and (ref_p <= 0 or (lo_lim <= (cand_o / ref_p) <= hi_lim)):
+                    kr_open = round(cand_o, 2)
+                    kr_day = datetime.datetime.fromtimestamp(int(last_c[0]), datetime.timezone.utc).strftime("%Y-%m-%d")
+                if cb_px <= 0 and cand_cl > 0 and (ref_p <= 0 or (lo_lim <= (cand_cl / ref_p) <= hi_lim)):
+                    cb_px = round(cand_cl, 2)
         except Exception:
             pass
+        if cb_px > 0:
+            return {
+                "price": cb_px,
+                "open": kr_open,
+                "open_date": kr_day if kr_open else "",
+                "open_source": "direct_open" if kr_open else "",
+                "exch_today": kr_day,
+                "source": f"coinbase:{tk}-{want_ccy}",
+            }
 
+    before_reg, exch_today, is_wknd, _ = _get_spec_open_state(spec)
     cands = [tk] if "=" in tk else build_yahoo_syms_for_spec(spec)
     for sym in cands:
         for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
-            url = f"https://{host}/v8/finance/chart/{urllib.parse.quote(sym)}?range=5d&interval=1d"
+            url = f"https://{host}/v8/finance/chart/{urllib.parse.quote(sym)}?range=10d&interval=1d"
             try:
                 data = http_json(url, openers, timeout=7)
                 res = ((data.get("chart") or {}).get("result") or [None])[0]
@@ -528,16 +600,49 @@ def fetch_yahoo_quote(spec_or_tk, ccy, ref_price, openers):
                 if ref_p > 0 and not (lo_lim <= (mkt_px / ref_p) <= hi_lim):
                     continue
                 q0 = ((res.get("indicators") or {}).get("quote") or [{}])[0]
-                opens = [float(x) for x in (q0.get("open") or []) if x is not None and float(x) > 0]
-                open_px = opens[-1] if opens else None
-                return {"price": round(mkt_px, 4), "open": round(open_px, 4) if open_px else None, "source": f"yahoo:{sym}"}
+                ts_list = res.get("timestamp") or []
+                opens_raw = q0.get("open") or []
+                closes_raw = q0.get("close") or []
+                gmt_off = int(meta.get("gmtoffset") or 0)
+                open_by_day = {}
+                close_by_day = {}
+                for ts_v, o_v, c_v in zip(ts_list, opens_raw, closes_raw):
+                    d_str = datetime.datetime.fromtimestamp(int(ts_v) + gmt_off, datetime.timezone.utc).strftime("%Y-%m-%d")
+                    if o_v is not None and float(o_v) > 0:
+                        open_by_day[d_str] = round(float(o_v), 4)
+                    if c_v is not None and float(c_v) > 0:
+                        close_by_day[d_str] = round(float(c_v), 4)
+                prev_c_days = [dy for dy in sorted(close_by_day.keys()) if dy < exch_today]
+                meta_prev_c = round(float(meta.get("chartPreviousClose") or meta.get("previousClose") or 0.0), 4)
+                prev_c_val = close_by_day[prev_c_days[-1]] if prev_c_days else meta_prev_c
+                prev_c_day = prev_c_days[-1] if prev_c_days else ""
+
+                if (not before_reg) and exch_today in open_by_day:
+                    chosen_open, chosen_day, chosen_src = open_by_day[exch_today], exch_today, "yahoo_open"
+                elif is_wknd and open_by_day:
+                    chosen_day = sorted(open_by_day.keys())[-1]
+                    chosen_open, chosen_src = open_by_day[chosen_day], "yahoo_open"
+                elif prev_c_val > 0:
+                    chosen_open = prev_c_val
+                    chosen_day = prev_c_day
+                    chosen_src = "prev_close_premarket" if before_reg else "prev_close_fallback"
+                else:
+                    chosen_open, chosen_day, chosen_src = None, "", ""
+                return {
+                    "price": round(mkt_px, 4),
+                    "open": round(chosen_open, 4) if chosen_open else None,
+                    "open_date": chosen_day,
+                    "open_source": chosen_src,
+                    "exch_today": exch_today,
+                    "source": f"yahoo:{sym}",
+                }
             except Exception:
                 continue
     return None
 
 
 def fetch_tradingview_quotes(missing_specs, openers):
-    """使用 TradingView Scanner 精确交易所前缀补齐未命中标的，强制执行币种、ISIN、主交易所排序与参考价偏离四重门禁。"""
+    """使用 TradingView Scanner 精确交易所前缀补齐未命中标的，严格执行开盘前取上日收盘、开盘后取本交易日开盘。"""
     equity_specs = [sp for sp in missing_specs if not (sp.get("is_crypto") or sp.get("tk") == "BTC")]
     if not equity_specs:
         return {}
@@ -562,7 +667,7 @@ def fetch_tradingview_quotes(missing_specs, openers):
     payload = json.dumps(
         {
             "symbols": {"tickers": tv_tickers, "query": {"types": []}},
-            "columns": ["name", "exchange", "close", "open", "currency", "isin"],
+            "columns": ["name", "exchange", "close", "open", "currency", "premarket_close", "postmarket_close", "change_abs", "isin"],
         }
     ).encode("utf-8")
     found = {}
@@ -572,7 +677,7 @@ def fetch_tradingview_quotes(missing_specs, openers):
             "https://scanner.tradingview.com/global/scan",
             openers,
             data_bytes=payload,
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "text/plain;charset=UTF-8"},
             timeout=9,
         )
         for row in resp.get("data") or []:
@@ -585,7 +690,9 @@ def fetch_tradingview_quotes(missing_specs, openers):
             cl_px = float(d[2] or 0.0)
             op_px = float(d[3]) if d[3] is not None and float(d[3] or 0) > 0 else None
             row_ccy = _norm_quote_ccy(d[4] or "")
-            row_isin = str(d[5] or "").strip().upper() if len(d) > 5 and d[5] is not None else ""
+            pre_px = float(d[5] or 0.0) if len(d) > 5 and d[5] is not None else 0.0
+            post_px = float(d[6] or 0.0) if len(d) > 6 and d[6] is not None else 0.0
+            row_isin = str(d[8] or "").strip().upper() if len(d) > 8 and d[8] is not None else ""
             if cl_px <= 0:
                 continue
             key = (raw_nm, row_ccy) if (raw_nm, row_ccy) in spec_by_key else ((norm_nm, row_ccy) if (norm_nm, row_ccy) in spec_by_key else None)
@@ -598,16 +705,32 @@ def fetch_tradingview_quotes(missing_specs, openers):
             pfs = prefixes_by_key[key]
             if exch not in pfs:
                 continue
+            before_reg, exch_today, is_wknd, us_sess = _get_spec_open_state(sp, exch)
+            live_px = cl_px
+            if exch in ("NASDAQ", "NYSE", "AMEX"):
+                if us_sess == "pre" and pre_px > 0:
+                    live_px = pre_px
+                elif us_sess in ("post", "overnight") and post_px > 0:
+                    live_px = post_px
             ref_p = float(sp.get("ref_px") or 0.0)
-            if ref_p > 0 and not (0.50 <= (cl_px / ref_p) <= 2.00):
+            if ref_p > 0 and not (0.50 <= (live_px / ref_p) <= 2.00):
                 continue
             sc = 100 - pfs.index(exch) * 10
             if t_out in best_score and sc <= best_score[t_out]:
                 continue
             best_score[t_out] = sc
+            if before_reg:
+                eff_open, open_day, open_src = cl_px, "", "prev_close_premarket"
+            elif op_px and op_px > 0:
+                eff_open, open_day, open_src = op_px, ("" if is_wknd else exch_today), "direct_open"
+            else:
+                eff_open, open_day, open_src = None, "", "prev_close_fallback"
             found[t_out] = {
-                "price": round(cl_px, 4),
-                "open": round(op_px, 4) if op_px else None,
+                "price": round(live_px, 4),
+                "open": round(eff_open, 4) if eff_open else None,
+                "open_date": open_day,
+                "open_source": open_src,
+                "exch_today": exch_today,
                 "source": f"tv:{row.get('s')}",
             }
     except Exception as exc:
@@ -726,8 +849,33 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
                     eurusd_live = round(derived, 5)
                     break
 
-    # 更新最新快照日各持仓行的现价、欧元市值、单笔浮盈亏与当日开盘盈亏
+    # 建立按股票排序的历史收盘序列，用于开盘前精确核对上一交易日真实收盘价与日期
+    prices_list = ds.get("prices")
+    px_hist_by_t = {}
+    if isinstance(prices_list, list):
+        for pr in prices_list:
+            if isinstance(pr, dict) and pr.get("ticker") and pr.get("date") and pr.get("close") is not None:
+                px_hist_by_t.setdefault(str(pr["ticker"]).upper(), []).append((str(pr["date"])[:10], float(pr["close"])))
+        for _tk_k in px_hist_by_t:
+            px_hist_by_t[_tk_k].sort(key=lambda x: x[0])
+
+    # 若北京时间已跨入新自然日，克隆上一快照日在持记录推进至 today_str，避免把昨天历史快照原地改写覆盖
     latest_rows = [r for r in hist_rows if r.get("date") == last_sd_date]
+    if today_str > last_sd_date and latest_rows:
+        cloned_rows = []
+        for r_old in latest_rows:
+            if r_old.get("ticker") == "INIT" or float(r_old.get("quantity") or 0.0) <= 0:
+                continue
+            r_new = dict(r_old)
+            r_new["date"] = today_str
+            r_new["key"] = f"{today_str}_{r_new.get('ticker')}"
+            cloned_rows.append(r_new)
+        if cloned_rows:
+            hist_rows.extend(cloned_rows)
+            last_sd_date = today_str
+            latest_rows = cloned_rows
+
+    # 更新最新快照日各持仓行的现价、欧元市值、单笔浮盈亏与当日分段基准盈亏（同步维护 session_open_date 与 session_open_source）
     for r in latest_rows:
         tk = str(r.get("ticker") or "").upper()
         q = quotes.get(tk)
@@ -736,8 +884,36 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         old_px = float(r.get("price") or 0.0)
         old_val_eur = float(r.get("value_eur") or 0.0)
         new_px = float(q["price"]) if q else old_px
-        if q and q.get("open"):
-            r["session_open"] = float(q["open"])
+        if q:
+            q_src = str(q.get("open_source") or "")
+            q_open = float(q["open"]) if q.get("open") else 0.0
+            q_exch_day = str(q.get("exch_today") or last_sd_date)[:10]
+            q_open_day = str(q.get("open_date") or "")[:10]
+            prev_bars = [b for b in px_hist_by_t.get(tk, []) if b[0] < q_exch_day]
+            prev_d, prev_c = prev_bars[-1] if prev_bars else ("", 0.0)
+
+            if q_src in ("yahoo_open", "direct_open") and q_open > 0:
+                r["session_open"] = round(q_open, 4)
+                r["session_open_source"] = q_src
+                r["session_open_date"] = q_open_day or q_exch_day
+            elif q_src == "prev_close_premarket":
+                # 开盘前：强制对齐严格早于交易所今日的最近真实收盘价，防昨开或前天收盘混入
+                if prev_c > 0 and (q_open <= 0 or abs(q_open - prev_c) / prev_c > 0.005):
+                    r["session_open"] = round(prev_c, 4)
+                    r["session_open_date"] = prev_d
+                elif q_open > 0:
+                    r["session_open"] = round(q_open, 4)
+                    r["session_open_date"] = q_open_day or prev_d or str(r.get("session_open_date") or last_sd_date)
+                r["session_open_source"] = "prev_close_premarket"
+            elif q_src == "prev_close_fallback":
+                # 已开盘但备用接口缺开盘价时：若本行已持有今日真实开盘价则严格保留，绝不倒退回昨收
+                cur_src = str(r.get("session_open_source") or "")
+                cur_od = str(r.get("session_open_date") or "")[:10]
+                has_today_open = cur_src in ("yahoo_open", "direct_open", "cached_yahoo_open") and cur_od == q_exch_day
+                if (not has_today_open) and (q_open > 0 or prev_c > 0):
+                    r["session_open"] = round(q_open if q_open > 0 else prev_c, 4)
+                    r["session_open_date"] = q_open_day or prev_d or cur_od or last_sd_date
+                    r["session_open_source"] = "prev_close_fallback"
         sess_open = float(r.get("session_open") or new_px)
 
         r["price"] = round(new_px, 4)
@@ -812,7 +988,18 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
                 if tk not in last_px_idx or str(pr.get("date") or "") >= str(prices_list[last_px_idx[tk]].get("date") or ""):
                     last_px_idx[tk] = idx
         for tk, idx in last_px_idx.items():
-            prices_list[idx]["close"] = quotes[tk]["price"]
+            cur_bar_date = str(prices_list[idx].get("date") or "")[:10]
+            bar_ccy = prices_list[idx].get("ccy") or targets.get(tk, {}).get("ccy") or "USD"
+            if last_sd_date > cur_bar_date:
+                prices_list.append({
+                    "key": f"{tk}_{last_sd_date}",
+                    "ticker": tk,
+                    "date": last_sd_date,
+                    "close": quotes[tk]["price"],
+                    "ccy": bar_ccy,
+                })
+            else:
+                prices_list[idx]["close"] = quotes[tk]["price"]
 
     # 同步刷新 signals 与 new_picks 的现价，并将建议买入价封顶至最新现价防倒挂
     for sig in ds.get("signals") or []:
