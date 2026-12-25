@@ -840,15 +840,6 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         if tk and px_v > peak_px_by_t.get(tk, 0.0):
             peak_px_by_t[tk] = px_v
 
-    # 推导当前隐含 EUR/USD（若外网汇率源暂时缺失则从现有 USD 持仓真实市值与股数反推，绝不写死假汇率常数）
-    if not eurusd_live:
-        for r in latest_hist_by_t.values():
-            if str(r.get("instrument_ccy") or "").upper() == "USD" and float(r.get("value_eur") or 0) > 0:
-                derived = float(r.get("quantity") or 0) * float(r.get("price") or 0) / float(r["value_eur"])
-                if derived > 0:
-                    eurusd_live = round(derived, 5)
-                    break
-
     # 建立按股票排序的历史收盘序列，用于开盘前精确核对上一交易日真实收盘价与日期
     prices_list = ds.get("prices")
     px_hist_by_t = {}
@@ -882,8 +873,13 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         ccy = str(r.get("instrument_ccy") or "USD").upper()
         qty = float(r.get("quantity") or 0.0)
         old_px = float(r.get("price") or 0.0)
-        old_val_eur = float(r.get("value_eur") or 0.0)
-        new_px = float(q["price"]) if q else old_px
+        if (not q or qty <= 0 or r.get("cost_eur") is None or
+                not (ccy == "EUR" or (ccy == "USD" and eurusd_live and eurusd_live > 0))):
+            continue
+        new_px = float(q["price"])
+        if tk != "BTC":
+            r.setdefault("broker_snapshot", {k: r.get(k) for k in ("price", "value_eur", "pnl_eur")})
+        r["valuation_source"] = "market"
         if q:
             q_src = str(q.get("open_source") or "")
             q_open = float(q["open"]) if q.get("open") else 0.0
@@ -921,16 +917,9 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         if ccy == "EUR":
             val_eur = round(qty * new_px, 2)
             open_pnl_eur = round(qty * (new_px - sess_open), 2)
-        elif eurusd_live and eurusd_live > 0:
+        else:
             val_eur = round(qty * new_px / eurusd_live, 2)
             open_pnl_eur = round(qty * (new_px - sess_open) / eurusd_live, 2)
-        elif old_px > 0 and old_val_eur > 0:
-            scale_ratio = new_px / old_px
-            val_eur = round(old_val_eur * scale_ratio, 2)
-            open_pnl_eur = round(old_val_eur * ((new_px - sess_open) / old_px), 2)
-        else:
-            val_eur = old_val_eur
-            open_pnl_eur = float(r.get("today_open_pnl_eur") or 0.0)
 
         cost_eur = float(r.get("cost_eur") or 0.0)
         pnl_eur = round(val_eur - cost_eur, 2)
@@ -946,13 +935,12 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
             r["pos_dd_pct"] = 0.0 if abs(dd_v) < 1e-9 else min(0.0, dd_v)
 
     new_invested_val = round(sum(float(r.get("value_eur") or 0.0) for r in latest_rows), 2)
-    new_cost_sum = round(sum(float(r.get("cost_eur") or 0.0) for r in latest_rows), 2)
-    new_ppl = round(new_invested_val - new_cost_sum, 2)
+    new_ppl = round(sum(float(r.get("pnl_eur") or 0.0) for r in latest_rows), 2)
     new_open_pnl_sum = round(sum(float(r.get("today_open_pnl_eur") or 0.0) for r in latest_rows), 2)
 
     cash_list = ds.get("live_cash")
     cash_obj = cash_list[0] if isinstance(cash_list, list) and cash_list and isinstance(cash_list[0], dict) else {}
-    free_c = float(cash_obj.get("free") or (latest_rows[0].get("cash_eur") if latest_rows else 0.0) or 0.0)
+    free_c = float((cash_obj.get("free") if "free" in cash_obj else (latest_rows[0].get("cash_eur") if latest_rows else 0.0)) or 0.0)
     blocked_c = float(cash_obj.get("blocked") or 0.0)
     pie_c = float(cash_obj.get("pieCash") or 0.0)
     new_acct_total = round(free_c + blocked_c + pie_c + new_invested_val, 2)
@@ -1015,10 +1003,7 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
             for pk in np_wrap["picks"]:
                 ptk = str(pk.get("ticker") or "").split(".")[0].upper()
                 if ptk in quotes and quotes[ptk]["price"] > 0:
-                    pk["price"] = quotes[ptk]["price"]
-                    if pk.get("suggested_buy_price") is not None and float(pk["suggested_buy_price"]) > pk["price"]:
-                        pk["suggested_buy_price"] = round(float(pk["price"]), 2)
-                        pk["suggested_order_type"] = "MARKET"
+                    pk["live_price"] = quotes[ptk]["price"]
 
     for od in open_orders:
         tk = str(od.get("ticker") or "").upper()
@@ -1029,14 +1014,9 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
             if ord_p > 0:
                 od["gap_pct"] = round((ord_p - cur_p) / cur_p * 100.0, 2)
 
-    if cash_obj:
-        cash_obj["ppl"] = new_ppl
-        cash_obj["total"] = new_acct_total
-        cash_obj["synced_at"] = hm_slash
-
+    # 只更新行情时间，不覆盖券商现金、浮盈及真实同步时间。
     mod_ts = ds.get("module_ts")
     if isinstance(mod_ts, list) and mod_ts and isinstance(mod_ts[0], dict):
-        mod_ts[0]["live_sync"] = hm_slash
         if quotes:
             mod_ts[0]["prices"] = hm_slash
 
