@@ -872,7 +872,6 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
         q = quotes.get(tk)
         ccy = str(r.get("instrument_ccy") or "USD").upper()
         qty = float(r.get("quantity") or 0.0)
-        old_px = float(r.get("price") or 0.0)
         if (not q or qty <= 0 or r.get("cost_eur") is None or
                 not (ccy == "EUR" or (ccy == "USD" and eurusd_live and eurusd_live > 0))):
             continue
@@ -989,7 +988,7 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
             else:
                 prices_list[idx]["close"] = quotes[tk]["price"]
 
-    # 同步刷新 signals 与 new_picks 的现价，并将建议买入价封顶至最新现价防倒挂
+    # 建仓筛选保留原价和建议，实时行情另存。
     for sig in ds.get("signals") or []:
         tk = str(sig.get("ticker") or "").upper()
         if tk in quotes and quotes[tk]["price"] > 0:
