@@ -92,6 +92,19 @@
     background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);
     border-radius:.9rem;padding:1rem 1.15rem;
   }
+  /* ── language toggle pill ──────────────────────── */
+  .lang-btn{
+    display:inline-flex;align-items:center;gap:2px;padding:2px;
+    border:1px solid rgba(240,240,240,.3);border-radius:999px;
+    background:transparent;font-size:.72rem;font-weight:700;letter-spacing:.06em;
+    transition:border-color .3s;
+  }
+  .lang-btn:hover{border-color:rgba(240,240,240,.7)}
+  .lang-opt{
+    padding:.22rem .58rem;border-radius:999px;color:rgba(240,240,240,.55);
+    transition:background-color .25s,color .25s;line-height:1.1;
+  }
+  .lang-opt.active{background:#F0F0F0;color:#050505}
   @media (pointer:coarse){#cursor{display:none} *{cursor:auto}}
 </style>
 </head>
@@ -108,69 +121,75 @@
 
   <!-- nav -->
   <nav class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 text-sm mix-blend-difference">
-    <span class="font-bold tracking-widest">ZQ.</span>
-    <div class="hidden md:flex gap-8 text-[#F0F0F0]/70">
-      <a v-for="n in nav" :key="n.id" :href="'#'+n.id" class="magnetic hover:text-[#F0F0F0] transition-colors">{{ n.label }}</a>
+    <a href="#hero" class="magnetic font-bold tracking-widest">ZQ.</a>
+    <div class="flex items-center gap-6 md:gap-8">
+      <div class="hidden md:flex gap-8 text-[#F0F0F0]/70">
+        <a v-for="n in c.nav" :key="n.id" :href="'#'+n.id" class="magnetic hover:text-[#F0F0F0] transition-colors">{{ n.label }}</a>
+      </div>
+      <button type="button" @click="toggleLang" class="lang-btn magnetic" :aria-label="lang === 'zh' ? 'Switch to English' : '切换为中文'" :title="lang === 'zh' ? 'Switch to English' : '切换为中文'">
+        <span class="lang-opt" :class="{active: lang === 'zh'}">中</span>
+        <span class="lang-opt" :class="{active: lang === 'en'}">EN</span>
+      </button>
     </div>
   </nav>
 
   <!-- ══ HERO ══ -->
   <section id="hero" class="min-h-screen flex flex-col justify-center px-6 md:px-12 relative">
-    <p class="hero-sub fade-up text-sm md:text-base tracking-[.35em] uppercase text-[#F0F0F0]/50 mb-6">{{ p.tagline }}</p>
+    <p class="hero-sub fade-up text-sm md:text-base tracking-[.35em] uppercase text-[#F0F0F0]/50 mb-6">{{ s.tagline }}</p>
     <h1 class="hero-name text-[16vw] md:text-[11vw] select-none" aria-label="秦祉霈">
-      <span v-for="(c,i) in p.name" :key="'n'+i" class="ch">{{ c }}</span>
+      <span v-for="(ch,i) in s.name" :key="'n'+i" class="ch">{{ ch }}</span>
     </h1>
     <h1 class="hero-name outline-text text-[10vw] md:text-[7vw] mt-1 select-none" aria-label="ZHIPEI QIN">
-      <span v-for="(c,i) in p.nameEn" :key="'e'+i" class="ch" v-html="c === ' ' ? '&nbsp;' : c"></span>
+      <span v-for="(ch,i) in s.nameEn" :key="'e'+i" class="ch" v-html="ch === ' ' ? '&nbsp;' : ch"></span>
     </h1>
     <div class="mt-10 flex flex-wrap items-center gap-4 fade-up hero-sub">
-      <span class="text-lg md:text-2xl text-[#F0F0F0]/85">{{ p.role }}</span>
+      <span class="text-lg md:text-2xl text-[#F0F0F0]/85">{{ c.role }}</span>
       <span class="hidden md:inline text-[#F0F0F0]/30">/</span>
-      <span class="text-[#F0F0F0]/50">{{ p.location }}</span>
+      <span class="text-[#F0F0F0]/50">{{ c.location }}</span>
     </div>
-    <a href="#about" class="magnetic absolute bottom-10 left-1/2 -translate-x-1/2 text-[#F0F0F0]/40 text-xs tracking-[.3em] uppercase">Scroll ↓</a>
+    <a href="#about" class="magnetic absolute bottom-10 left-1/2 -translate-x-1/2 text-[#F0F0F0]/40 text-xs tracking-[.3em] uppercase">{{ c.scrollHint }}</a>
   </section>
 
   <!-- ══ ABOUT · BENTO ══ -->
   <section id="about" class="px-6 md:px-12 py-28 max-w-7xl mx-auto">
-    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-12">01 — 关于我</h2>
+    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-12">{{ c.secAbout }}</h2>
     <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[minmax(120px,auto)] gap-4">
       <div class="glass reveal col-span-2 md:col-span-2 md:row-span-2 p-8 flex flex-col justify-between">
-        <p class="text-[#F0F0F0]/80 leading-relaxed text-sm md:text-base">{{ p.about }}</p>
+        <p class="text-[#F0F0F0]/80 leading-relaxed text-sm md:text-base">{{ c.about }}</p>
         <div class="flex flex-wrap gap-2 mt-6">
-          <span v-for="t in p.aboutTags" :key="t" class="tag">{{ t }}</span>
+          <span v-for="(t,idx) in c.aboutTags" :key="'at'+idx" class="tag">{{ t }}</span>
         </div>
       </div>
       <div class="glass reveal p-6 flex flex-col justify-between">
-        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">经验</span>
-        <div><span class="text-5xl font-extrabold accent">{{ yearsExp }}</span><span class="text-[#F0F0F0]/60 text-sm ml-1">年+</span></div>
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">{{ c.lblExp }}</span>
+        <div><span class="text-5xl font-extrabold accent">{{ yearsExp }}</span><span class="text-[#F0F0F0]/60 text-sm ml-1">{{ c.unitYears }}</span></div>
       </div>
       <div class="glass reveal p-6 flex flex-col justify-between">
-        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">学历</span>
-        <div class="text-xl font-bold leading-snug">双硕士<div class="text-xs font-normal text-[#F0F0F0]/50 mt-1">莱顿大学 · 曼彻斯特大学</div></div>
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">{{ c.lblEdu }}</span>
+        <div class="text-xl font-bold leading-snug">{{ c.eduTitle }}<div class="text-xs font-normal text-[#F0F0F0]/50 mt-1">{{ c.eduSub }}</div></div>
       </div>
       <div class="glass reveal p-6 flex flex-col justify-between">
-        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">坐标</span>
-        <div class="text-xl font-bold">{{ p.city }}<div class="text-xs font-normal text-[#F0F0F0]/50 mt-1">{{ p.cityNote }}</div></div>
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">{{ c.lblCity }}</span>
+        <div class="text-xl font-bold">{{ c.city }}<div class="text-xs font-normal text-[#F0F0F0]/50 mt-1">{{ c.cityNote }}</div></div>
       </div>
       <a href="#honors" class="glass reveal magnetic p-6 flex flex-col justify-between group">
-        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">近期荣誉</span>
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">{{ c.lblHonor }}</span>
         <div>
-          <div class="text-xl font-bold accent group-hover:underline">一等奖</div>
-          <div class="text-xs text-[#F0F0F0]/60 mt-1 leading-snug">2026 怀柔 AI4S 排产挑战赛 ↓</div>
+          <div class="text-xl font-bold accent group-hover:underline">{{ c.honorTitle }}</div>
+          <div class="text-xs text-[#F0F0F0]/60 mt-1 leading-snug">{{ c.honorSub }}</div>
         </div>
       </a>
       <div class="glass reveal col-span-2 p-6 flex flex-col justify-between gap-2">
-        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">论文与专利</span>
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">{{ c.lblPaperPatent }}</span>
         <div class="text-sm leading-relaxed text-[#F0F0F0]/80">
-          <div>GAT-MDN 薪资预测 · <span class="text-[#F0F0F0]/50 text-xs">Submitted to CIKM 2026 ·</span> <a class="accent magnetic" :href="p.paperUrl" target="_blank" rel="noopener">arXiv:2606.11663</a></div>
-          <div class="text-xs text-[#F0F0F0]/55 mt-1">发明专利：养老保险数据挖掘方法（{{ p.patentNo }}）</div>
+          <div>{{ c.paperTitle }} · <span class="text-[#F0F0F0]/50 text-xs">{{ c.paperVenue }} ·</span> <a class="accent magnetic" :href="s.paperUrl" target="_blank" rel="noopener">arXiv:2606.11663</a></div>
+          <div class="text-xs text-[#F0F0F0]/55 mt-1">{{ c.patentLine }}</div>
         </div>
       </div>
       <div class="glass reveal col-span-2 p-6 flex items-center justify-between gap-4">
         <div>
-          <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">语言</span>
-          <p class="text-sm text-[#F0F0F0]/75 mt-2">{{ p.languages }}</p>
+          <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">{{ c.lblLang }}</span>
+          <p class="text-sm text-[#F0F0F0]/75 mt-2">{{ c.languages }}</p>
         </div>
         <svg class="w-9 h-9 text-[#F0F0F0]/35 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
           <circle cx="12" cy="12" r="9.5"/>
@@ -179,9 +198,9 @@
         </svg>
       </div>
       <div class="glass reveal col-span-2 md:col-span-4 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest shrink-0">专业认证</span>
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest shrink-0">{{ c.lblCerts }}</span>
         <div class="flex flex-wrap gap-2">
-          <span v-for="c in p.certs" :key="c" class="tag">{{ c }}</span>
+          <span v-for="cert in s.certs" :key="cert" class="tag">{{ cert }}</span>
         </div>
       </div>
     </div>
@@ -189,9 +208,9 @@
 
   <!-- ══ EXPERIENCE ══ -->
   <section id="experience" class="px-6 md:px-12 py-28 max-w-5xl mx-auto">
-    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-12">02 — 经历</h2>
+    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-12">{{ c.secExp }}</h2>
     <div class="timeline pl-10 flex flex-col gap-14">
-      <div v-for="(e,i) in p.experience" :key="i" class="titem reveal relative">
+      <div v-for="(e,i) in c.experience" :key="i" class="titem reveal relative">
         <span class="tdot" style="left:-40px"></span>
         <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h3 class="text-xl md:text-2xl font-bold">{{ e.role }}</h3>
@@ -200,7 +219,7 @@
         <div class="text-xs text-[#F0F0F0]/40 mt-1 tracking-wider">{{ e.place }} · {{ e.period }}</div>
         <p class="text-sm md:text-base text-[#F0F0F0]/70 leading-relaxed mt-3 max-w-3xl">{{ e.desc }}</p>
         <div class="flex flex-wrap gap-2 mt-4">
-          <span v-for="t in e.tags" :key="t" class="tag">{{ t }}</span>
+          <span v-for="(t,ti) in e.tags" :key="'et'+ti" class="tag">{{ t }}</span>
         </div>
       </div>
     </div>
@@ -208,25 +227,25 @@
 
   <!-- ══ HONORS & PROJECTS ══ -->
   <section id="honors" class="px-6 md:px-12 py-28 max-w-7xl mx-auto">
-    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-12">03 — 荣誉与项目</h2>
+    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-12">{{ c.secHonors }}</h2>
 
     <!-- 主打获奖卡片：怀柔有限产能排产挑战赛一等奖 -->
     <div class="glass reveal p-7 md:p-10 border-[rgba(176,58,46,0.35)]">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <span class="award-badge">{{ p.featuredAward.badge }}</span>
-        <span class="text-xs text-[#F0F0F0]/45 tracking-wider">{{ p.featuredAward.place }} · {{ p.featuredAward.date }}</span>
+        <span class="award-badge">{{ c.featuredAward.badge }}</span>
+        <span class="text-xs text-[#F0F0F0]/45 tracking-wider">{{ c.featuredAward.place }} · {{ c.featuredAward.date }}</span>
       </div>
-      <h3 class="text-2xl md:text-3xl font-bold mt-5 leading-snug">{{ p.featuredAward.title }}</h3>
-      <p class="text-sm md:text-base accent font-medium mt-2">{{ p.featuredAward.project }}</p>
-      <p class="text-sm md:text-base text-[#F0F0F0]/75 leading-relaxed mt-4 max-w-4xl">{{ p.featuredAward.desc }}</p>
+      <h3 class="text-2xl md:text-3xl font-bold mt-5 leading-snug">{{ c.featuredAward.title }}</h3>
+      <p class="text-sm md:text-base accent font-medium mt-2">{{ c.featuredAward.project }}</p>
+      <p class="text-sm md:text-base text-[#F0F0F0]/75 leading-relaxed mt-4 max-w-4xl">{{ c.featuredAward.desc }}</p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
-        <div v-for="m in p.featuredAward.metrics" :key="m.label" class="metric-box">
+        <div v-for="(m,mi) in c.featuredAward.metrics" :key="'m'+mi" class="metric-box">
           <div class="text-xl md:text-2xl font-extrabold text-[#F0F0F0]">{{ m.value }}</div>
           <div class="text-xs text-[#F0F0F0]/50 mt-1">{{ m.label }}</div>
         </div>
       </div>
       <div class="flex flex-wrap gap-2 mt-6">
-        <span v-for="t in p.featuredAward.tags" :key="t" class="tag">{{ t }}</span>
+        <span v-for="(t,ti) in c.featuredAward.tags" :key="'ft'+ti" class="tag">{{ t }}</span>
       </div>
     </div>
 
@@ -235,21 +254,21 @@
       <div class="glass reveal p-7 flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#F0F0F0]/45 tracking-wider">
-            <span>{{ p.featuredProject.venue }}</span>
-            <span>{{ p.featuredProject.date }}</span>
+            <span>{{ c.featuredProject.venue }}</span>
+            <span>{{ c.featuredProject.date }}</span>
           </div>
-          <h3 class="text-lg md:text-xl font-bold mt-3">{{ p.featuredProject.title }}</h3>
-          <p class="text-sm text-[#F0F0F0]/70 leading-relaxed mt-3">{{ p.featuredProject.desc }}</p>
+          <h3 class="text-lg md:text-xl font-bold mt-3">{{ c.featuredProject.title }}</h3>
+          <p class="text-sm text-[#F0F0F0]/70 leading-relaxed mt-3">{{ c.featuredProject.desc }}</p>
         </div>
         <div class="flex flex-wrap gap-2 mt-5">
-          <span v-for="t in p.featuredProject.tags" :key="t" class="tag">{{ t }}</span>
+          <span v-for="(t,ti) in c.featuredProject.tags" :key="'pt'+ti" class="tag">{{ t }}</span>
         </div>
       </div>
 
       <div class="glass reveal p-7 flex flex-col justify-between">
-        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">其他奖项与学术成果</span>
+        <span class="text-[#F0F0F0]/40 text-xs uppercase tracking-widest">{{ c.lblOtherHonors }}</span>
         <div class="mt-4 divide-y divide-white/5">
-          <div v-for="h in p.otherHonors" :key="h.title" class="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+          <div v-for="(h,hi) in c.otherHonors" :key="'oh'+hi" class="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
             <div>
               <div class="text-sm font-semibold text-[#F0F0F0]/90">
                 <span class="accent mr-2">{{ h.kind }}</span>{{ h.title }}
@@ -268,31 +287,31 @@
 
   <!-- ══ SKILLS · MARQUEE ══ -->
   <section id="skills" class="py-28 overflow-hidden">
-    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-14 px-6 md:px-12">04 — 技能</h2>
+    <h2 class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-14 px-6 md:px-12">{{ c.secSkills }}</h2>
     <div class="marquee mb-6">
       <div class="marquee-track" v-for="r in 2" :key="'a'+r" aria-hidden="true">
-        <span v-for="s in p.skillsRow1" :key="s" class="mq-item">{{ s }}<span class="mq-dot">●</span></span>
+        <span v-for="sk in s.skillsRow1" :key="sk" class="mq-item">{{ sk }}<span class="mq-dot">●</span></span>
       </div>
     </div>
     <div class="marquee reverse">
       <div class="marquee-track" v-for="r in 2" :key="'b'+r" aria-hidden="true">
-        <span v-for="s in p.skillsRow2" :key="s" class="mq-item ghost">{{ s }}<span class="mq-dot" style="-webkit-text-stroke:0;color:var(--accent)">●</span></span>
+        <span v-for="sk in s.skillsRow2" :key="sk" class="mq-item ghost">{{ sk }}<span class="mq-dot" style="-webkit-text-stroke:0;color:var(--accent)">●</span></span>
       </div>
     </div>
   </section>
 
   <!-- ══ FOOTER ══ -->
   <footer id="contact" class="min-h-[60vh] flex flex-col justify-center px-6 md:px-12 border-t border-white/5 relative">
-    <span class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-8">05 — 联系我</span>
-    <a :href="'mailto:'+p.email" class="magnetic contact-big reveal text-[9vw] md:text-[6.5vw] break-all">{{ p.email }}</a>
+    <span class="reveal text-xs tracking-[.4em] uppercase text-[#F0F0F0]/40 mb-8">{{ c.secContact }}</span>
+    <a :href="'mailto:'+s.email" class="magnetic contact-big reveal text-[9vw] md:text-[6.5vw] break-all">{{ s.email }}</a>
     <div class="reveal flex flex-wrap gap-8 mt-12 text-sm text-[#F0F0F0]/60">
-      <a class="magnetic hover:text-[#F0F0F0] transition-colors" :href="p.github" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="magnetic hover:text-[#F0F0F0] transition-colors" :href="p.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <span>{{ p.phoneCn }}</span>
-      <span>{{ p.phoneNl }}</span>
+      <a class="magnetic hover:text-[#F0F0F0] transition-colors" :href="s.github" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="magnetic hover:text-[#F0F0F0] transition-colors" :href="s.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <span>{{ s.phoneCn }}</span>
+      <span>{{ s.phoneNl }}</span>
     </div>
     <div class="mt-16 pb-8 text-xs text-[#F0F0F0]/30 flex justify-between flex-wrap gap-2">
-      <span>© {{ currentYear }} {{ p.nameEn }}</span>
+      <span>© {{ currentYear }} {{ s.nameEn }}</span>
       <span>Designed in the Liquid Void</span>
     </div>
   </footer>
@@ -300,16 +319,13 @@
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   ▼▼▼ 个人公开档案配置区（统一维护个人介绍、经历、获奖与技能） ▼▼▼
+   ▼▼▼ 个人公开档案配置区（共享字段 + 中英文双语内容） ▼▼▼
    ═══════════════════════════════════════════════════════════ */
-const profileData = {
+/* 中英文共用字段：联系方式、链接、专业认证、技能词条与工作年月区间 */
+const sharedProfile = {
   name: "秦祉霈",
   nameEn: "ZHIPEI QIN",
   tagline: "AI Engineer · Multi-Agent Systems · Operations Research",
-  role: "AI Engineer @ Apple",
-  location: "中国 · 北京",
-  city: "北京",
-  cityNote: "Apple · 曾驻阿姆斯特丹",
   /* 历史已结束的固定工作月数区间 + 当前在职起始年月，用于前端实时推算累计工作年限，避免写死过期数字 */
   workIntervals: [
     { start: [2022, 1], end: [2022, 6] },
@@ -317,9 +333,6 @@ const profileData = {
     { start: [2025, 1], end: [2026, 7] },
     { start: [2026, 8], end: null }
   ],
-  about: "现于北京担任 Apple AI Engineer，拥有莱顿大学计算机科学与曼彻斯特大学统计学双硕士学位。核心聚焦多智能体（Multi-Agent）系统、运筹优化与有限产能排产、需求预测及图神经网络（GNN），擅长融合异构数据流、确定性算法内核与大语言模型，构建从大规模噪声数据治理到云端 MLOps 与高可信决策系统的端到端工程闭环。",
-  aboutTags: ["Multi-Agent · LLM", "运筹优化 · 排产分货", "需求预测 · 库存优化", "GNN · MLOps"],
-  languages: "中文母语 · 英语流利（雅思 7.5）· 荷兰语 A2",
   email: "zhipeiqin17@gmail.com",
   phoneNl: "+31 647 584 216",
   phoneCn: "+86 156 5189 2820",
@@ -333,117 +346,303 @@ const profileData = {
     "Databricks Spark Developer Associate",
     "Microsoft Fabric Analytics Engineer"
   ],
-  experience: [
-    {
-      role: "AI Engineer",
-      org: "Apple",
-      place: "中国 · 北京",
-      period: "2026/8 – 至今",
-      desc: "负责大中华区渠道供应链的库存优化、需求预测与智能分货算法研发与落地。设计并实现面向缺货根因排查与运营辅助决策的多智能体（Multi-Agent）分析系统，结合无泄露时间序列历史回测与供需运筹优化，持续提升渠道补货决策与到店履约效率。",
-      tags: ["Multi-Agent", "需求预测", "库存优化", "运筹优化", "Python · SQL"]
-    },
-    {
-      role: "Data Science Researcher",
-      org: "Randstad N.V.",
-      place: "荷兰 · 阿姆斯特丹",
-      period: "2025/1 – 2026/7",
-      desc: "基于 104 万条真实招聘数据训练薪资预测概率图神经网络（GAT-MDN）：以层级边与语义相似性边构建地理、行业、职位三类子图，GAT 多头注意力编码跨模态嵌入，MDN 输出多峰薪资分布。在 GCP 上搭建端到端 MLOps 流水线（Vertex Pipelines 编排 · 灰度发布 · 漂移监控自动重训练），产出 FastAPI 实时预测后端与 Power BI 自助仪表板。研究成果已投稿 CIKM 2026。",
-      tags: ["PyTorch", "GAT · MDN", "Vertex AI", "BigQuery", "FastAPI"]
-    },
-    {
-      role: "机器学习算法工程师",
-      org: "北京易华录",
-      place: "中国 · 北京",
-      period: "2022/6 – 2023/3",
-      desc: "基于 CRM 多模态招聘数据构建内容型职位推荐系统：60 维结构化＋深度语义特征空间，LambdaMART（XGBRanker）在留出集达 NDCG@all = 0.8657；以 LIME 解析单点预测保证透明决策，并用华为云 MRS + Spark 构建自动化数据流水线。",
-      tags: ["LambdaMART", "XGBoost", "LIME", "Spark"]
-    },
-    {
-      role: "数据分析师",
-      org: "北京洛斯达",
-      place: "中国 · 北京",
-      period: "2022/1 – 2022/6",
-      desc: "以 ARIMA 时间序列与多元分析预测电力项目营收趋势；清洗整合多源电网传感器数据，解决 20%+ 数据不一致问题，预测准确率 95%+，成果经 Fine BI 仪表板定期交付。",
-      tags: ["ARIMA", "Pandas", "Fine BI", "Axure"]
-    },
-    {
-      role: "计算机科学硕士 & 统计学硕士",
-      org: "莱顿大学 · 曼彻斯特大学",
-      place: "荷兰 / 英国",
-      period: "2020 – 2025",
-      desc: "莱顿大学计算机科学硕士（7.5/10），曼彻斯特大学统计学硕士（一等学位）；本科毕业于南京理工大学应用统计学（211）。",
-      tags: ["Computer Science", "Statistics"]
-    }
-  ],
-  featuredAward: {
-    badge: "一等奖 · FIRST PRIZE",
-    place: "中国 · 北京怀柔",
-    date: "2026/11",
-    title: "2026 怀柔科学城 AI for Science·OPC 创新挑战赛",
-    project: "《有限产能排产与动态重排智能体》 · S6 驾驭层工程赛道（发榜方：东方国信 BONC）",
-    desc: "面向航空精密电连接器离散制造产线（23 台一次设备、16 套无备用独占工装、120 订单 720 道工序，单件机加与批处理电镀强耦合），构建“三智能体协同 + 确定性运筹内核（大邻域搜索 LNS / 约束规划 CP-SAT）+ 独立硬约束校验器”的神经符号融合系统，并设计基于车间图谱波及面的局部微创动态重排与写时复制（CoW）隔离沙箱，应对急单插单（E1）与瓶颈设备停机（E2）突发扰动。方案获发榜企业采纳并持续推进落地迭代。",
-    metrics: [
-      { value: "60.8% → 85.8%", label: "产线准交率跃升 · 硬约束 0 违规" },
-      { value: "-50.5%", label: "总延期压降 · P0 红线订单 0 延期" },
-      { value: "9.44% / 1.4%", label: "E1 插单 / E2 停机重排任务变更率" }
-    ],
-    tags: ["Multi-Agent", "LNS · CP-SAT", "动态重排", "神经符号融合", "CoW 隔离沙箱"]
-  },
-  featuredProject: {
-    venue: "OpenClaw Hackathon Amsterdam",
-    date: "2026/03",
-    title: "实时金融欺诈检测系统（GraphSAGE + Claude AI Agent）",
-    desc: "在含 630 万笔交易与 8 万账户的异构 PaySim 图上训练 2 层 GraphSAGE，以欺诈感知过滤策略将图规模缩减 14 倍（欺诈节点密度由 0.11% 提升至 1.48%）；结合 Claude Tool Use、FastAPI 与 Redis Stream 实现实时交易流增量更新与可疑案件自主风险研判，并完成 Azure Docker 容器化部署。",
-    tags: ["GraphSAGE", "Claude Agent", "FastAPI", "Redis Stream", "Docker"]
-  },
-  otherHonors: [
-    {
-      kind: "竞赛季军",
-      title: "Exoplanet Hackathon Groningen（第三名）",
-      detail: "荷兰格罗宁根跨学科数据科学黑客松",
-      date: "2026/04"
-    },
-    {
-      kind: "数据竞赛",
-      title: "江西开放数据创新应用大赛优秀奖",
-      detail: "基于 LightGBM 与 SHAP 的静脉血栓栓塞（VTE）临床风险预测算法",
-      date: "2022/01"
-    },
-    {
-      kind: "学术论文",
-      title: "Salary Prediction Using GAT and a Mixture Density Network",
-      detail: "Submitted to CIKM 2026 · 预印本",
-      url: "https://arxiv.org/abs/2606.11663",
-      linkText: "arXiv:2606.11663",
-      date: "2026"
-    },
-    {
-      kind: "发明专利",
-      title: "一种养老保险数据挖掘方法、装置、存储介质及电子设备与流程",
-      detail: "专利号：CN115952216A",
-      date: "公开"
-    }
-  ],
   skillsRow1: ["Python", "PyTorch", "Multi-Agent Systems", "Operations Research", "CP-SAT · LNS", "Graph Neural Networks", "GAT · GraphSAGE", "LLM · RAG", "Time Series"],
   skillsRow2: ["Supply Chain Optimization", "Demand Forecasting", "Vertex AI", "BigQuery", "GCP", "Databricks", "PySpark", "SQL", "Docker", "FastAPI", "MLOps"]
 };
+
+/* 按语言分组的页面全部可见文案：新增或修改字段时同步维护 zh 与 en 两份即可 */
+const i18n = {
+  zh: {
+    htmlLang: "zh-CN",
+    pageTitle: "秦祉霈 ZHIPEI QIN — AI Engineer",
+    nav: [
+      { id: "about", label: "关于" },
+      { id: "experience", label: "经历" },
+      { id: "honors", label: "荣誉" },
+      { id: "skills", label: "技能" },
+      { id: "contact", label: "联系" }
+    ],
+    role: "AI Engineer @ Apple",
+    location: "中国 · 北京",
+    scrollHint: "Scroll ↓",
+    secAbout: "01 — 关于我",
+    about: "现于北京担任 Apple AI Engineer，拥有莱顿大学计算机科学与曼彻斯特大学统计学双硕士学位。核心聚焦多智能体（Multi-Agent）系统、运筹优化与有限产能排产、需求预测及图神经网络（GNN），擅长融合异构数据流、确定性算法内核与大语言模型，构建从大规模噪声数据治理到云端 MLOps 与高可信决策系统的端到端工程闭环。",
+    aboutTags: ["Multi-Agent · LLM", "运筹优化 · 排产分货", "需求预测 · 库存优化", "GNN · MLOps"],
+    lblExp: "经验",
+    unitYears: "年+",
+    lblEdu: "学历",
+    eduTitle: "双硕士",
+    eduSub: "莱顿大学 · 曼彻斯特大学",
+    lblCity: "坐标",
+    city: "北京",
+    cityNote: "Apple · 曾驻阿姆斯特丹",
+    lblHonor: "近期荣誉",
+    honorTitle: "一等奖",
+    honorSub: "2026 怀柔 AI4S 排产挑战赛 ↓",
+    lblPaperPatent: "论文与专利",
+    paperTitle: "GAT-MDN 薪资预测",
+    paperVenue: "Submitted to CIKM 2026",
+    patentLine: "发明专利：养老保险数据挖掘方法（CN115952216A）",
+    lblLang: "语言",
+    languages: "中文母语 · 英语流利（雅思 7.5）· 荷兰语 A2",
+    lblCerts: "专业认证",
+    secExp: "02 — 经历",
+    experience: [
+      {
+        role: "AI Engineer",
+        org: "Apple",
+        place: "中国 · 北京",
+        period: "2026/8 – 至今",
+        desc: "负责大中华区渠道供应链的库存优化、需求预测与智能分货算法研发与落地。设计并实现面向缺货根因排查与运营辅助决策的多智能体（Multi-Agent）分析系统，结合无泄露时间序列历史回测与供需运筹优化，持续提升渠道补货决策与到店履约效率。",
+        tags: ["Multi-Agent", "需求预测", "库存优化", "运筹优化", "Python · SQL"]
+      },
+      {
+        role: "Data Science Researcher",
+        org: "Randstad N.V.",
+        place: "荷兰 · 阿姆斯特丹",
+        period: "2025/1 – 2026/7",
+        desc: "基于 104 万条真实招聘数据训练薪资预测概率图神经网络（GAT-MDN）：以层级边与语义相似性边构建地理、行业、职位三类子图，GAT 多头注意力编码跨模态嵌入，MDN 输出多峰薪资分布。在 GCP 上搭建端到端 MLOps 流水线（Vertex Pipelines 编排 · 灰度发布 · 漂移监控自动重训练），产出 FastAPI 实时预测后端与 Power BI 自助仪表板。研究成果已投稿 CIKM 2026。",
+        tags: ["PyTorch", "GAT · MDN", "Vertex AI", "BigQuery", "FastAPI"]
+      },
+      {
+        role: "机器学习算法工程师",
+        org: "北京易华录",
+        place: "中国 · 北京",
+        period: "2022/6 – 2023/3",
+        desc: "基于 CRM 多模态招聘数据构建内容型职位推荐系统：60 维结构化＋深度语义特征空间，LambdaMART（XGBRanker）在留出集达 NDCG@all = 0.8657；以 LIME 解析单点预测保证透明决策，并用华为云 MRS + Spark 构建自动化数据流水线。",
+        tags: ["LambdaMART", "XGBoost", "LIME", "Spark"]
+      },
+      {
+        role: "数据分析师",
+        org: "北京洛斯达",
+        place: "中国 · 北京",
+        period: "2022/1 – 2022/6",
+        desc: "以 ARIMA 时间序列与多元分析预测电力项目营收趋势；清洗整合多源电网传感器数据，解决 20%+ 数据不一致问题，预测准确率 95%+，成果经 Fine BI 仪表板定期交付。",
+        tags: ["ARIMA", "Pandas", "Fine BI", "Axure"]
+      },
+      {
+        role: "计算机科学硕士 & 统计学硕士",
+        org: "莱顿大学 · 曼彻斯特大学",
+        place: "荷兰 / 英国",
+        period: "2020 – 2025",
+        desc: "莱顿大学计算机科学硕士（7.5/10），曼彻斯特大学统计学硕士（一等学位）；本科毕业于南京理工大学应用统计学（211）。",
+        tags: ["Computer Science", "Statistics"]
+      }
+    ],
+    secHonors: "03 — 荣誉与项目",
+    featuredAward: {
+      badge: "一等奖 · FIRST PRIZE",
+      place: "中国 · 北京怀柔",
+      date: "2026/11",
+      title: "2026 怀柔科学城 AI for Science·OPC 创新挑战赛",
+      project: "《有限产能排产与动态重排智能体》 · S6 驾驭层工程赛道（发榜方：东方国信 BONC）",
+      desc: "面向航空精密电连接器离散制造产线（23 台一次设备、16 套无备用独占工装、120 订单 720 道工序，单件机加与批处理电镀强耦合），构建“三智能体协同 + 确定性运筹内核（大邻域搜索 LNS / 约束规划 CP-SAT）+ 独立硬约束校验器”的神经符号融合系统，并设计基于车间图谱波及面的局部微创动态重排与写时复制（CoW）隔离沙箱，应对急单插单（E1）与瓶颈设备停机（E2）突发扰动。方案获发榜企业采纳并持续推进落地迭代。",
+      metrics: [
+        { value: "60.8% → 85.8%", label: "产线准交率跃升 · 硬约束 0 违规" },
+        { value: "-50.5%", label: "总延期压降 · P0 红线订单 0 延期" },
+        { value: "9.44% / 1.4%", label: "E1 插单 / E2 停机重排任务变更率" }
+      ],
+      tags: ["Multi-Agent", "LNS · CP-SAT", "动态重排", "神经符号融合", "CoW 隔离沙箱"]
+    },
+    featuredProject: {
+      venue: "OpenClaw Hackathon Amsterdam",
+      date: "2026/03",
+      title: "实时金融欺诈检测系统（GraphSAGE + Claude AI Agent）",
+      desc: "在含 630 万笔交易与 8 万账户的异构 PaySim 图上训练 2 层 GraphSAGE，以欺诈感知过滤策略将图规模缩减 14 倍（欺诈节点密度由 0.11% 提升至 1.48%）；结合 Claude Tool Use、FastAPI 与 Redis Stream 实现实时交易流增量更新与可疑案件自主风险研判，并完成 Azure Docker 容器化部署。",
+      tags: ["GraphSAGE", "Claude Agent", "FastAPI", "Redis Stream", "Docker"]
+    },
+    lblOtherHonors: "其他奖项与学术成果",
+    otherHonors: [
+      {
+        kind: "竞赛季军",
+        title: "Exoplanet Hackathon Groningen（第三名）",
+        detail: "荷兰格罗宁根跨学科数据科学黑客松",
+        date: "2026/04"
+      },
+      {
+        kind: "数据竞赛",
+        title: "江西开放数据创新应用大赛优秀奖",
+        detail: "基于 LightGBM 与 SHAP 的静脉血栓栓塞（VTE）临床风险预测算法",
+        date: "2022/01"
+      },
+      {
+        kind: "学术论文",
+        title: "Salary Prediction Using GAT and a Mixture Density Network",
+        detail: "Submitted to CIKM 2026 · 预印本",
+        url: "https://arxiv.org/abs/2606.11663",
+        linkText: "arXiv:2606.11663",
+        date: "2026"
+      },
+      {
+        kind: "发明专利",
+        title: "一种养老保险数据挖掘方法、装置、存储介质及电子设备与流程",
+        detail: "专利号：CN115952216A",
+        date: "公开"
+      }
+    ],
+    secSkills: "04 — 技能",
+    secContact: "05 — 联系我"
+  },
+  en: {
+    htmlLang: "en",
+    pageTitle: "Zhipei Qin — AI Engineer @ Apple",
+    nav: [
+      { id: "about", label: "About" },
+      { id: "experience", label: "Experience" },
+      { id: "honors", label: "Honors" },
+      { id: "skills", label: "Skills" },
+      { id: "contact", label: "Contact" }
+    ],
+    role: "AI Engineer @ Apple",
+    location: "Beijing, China",
+    scrollHint: "Scroll ↓",
+    secAbout: "01 — ABOUT",
+    about: "AI Engineer at Apple based in Beijing, holding dual MSc degrees in Computer Science (Leiden University) and Statistics (University of Manchester). Focused on multi-agent systems, operations research and finite-capacity scheduling, demand forecasting, and graph neural networks (GNNs), bridging heterogeneous data streams, deterministic solvers, and LLMs into production-grade MLOps and trustworthy decision systems.",
+    aboutTags: ["Multi-Agent · LLM", "Operations Research", "Demand Forecasting", "GNN · MLOps"],
+    lblExp: "Experience",
+    unitYears: "Yrs+",
+    lblEdu: "Education",
+    eduTitle: "Dual MSc",
+    eduSub: "Leiden Univ. · Univ. of Manchester",
+    lblCity: "Location",
+    city: "Beijing",
+    cityNote: "Apple · Previously Amsterdam",
+    lblHonor: "Recent Honor",
+    honorTitle: "1st Prize",
+    honorSub: "2026 Huairou AI4S Scheduling Challenge ↓",
+    lblPaperPatent: "Publication & Patent",
+    paperTitle: "GAT-MDN Salary Prediction",
+    paperVenue: "Submitted to CIKM 2026",
+    patentLine: "Patent: A Data Mining Method for Pension Insurance Processing (CN115952216A)",
+    lblLang: "Languages",
+    languages: "Chinese (Native) · English (Fluent, IELTS 7.5) · Dutch (A2)",
+    lblCerts: "Certifications",
+    secExp: "02 — EXPERIENCE",
+    experience: [
+      {
+        role: "AI Engineer",
+        org: "Apple",
+        place: "Beijing, China",
+        period: "Aug 2026 – Present",
+        desc: "Developing and deploying channel inventory optimization, demand forecasting, and allocation algorithms for Greater China supply chain operations. Designing multi-agent analytical systems for out-of-stock root-cause diagnosis and decision support, combining leakage-free time-series backtesting with supply-demand optimization to improve replenishment and fulfillment efficiency.",
+        tags: ["Multi-Agent", "Demand Forecasting", "Inventory Optimization", "Operations Research", "Python · SQL"]
+      },
+      {
+        role: "Data Science Researcher",
+        org: "Randstad N.V.",
+        place: "Amsterdam, Netherlands",
+        period: "Jan 2025 – Jul 2026",
+        desc: "Trained a probabilistic Graph Neural Network (GAT-MDN) on 1.04M real job postings for salary distribution prediction: constructed location, industry, and role subgraphs with hierarchical and semantic-similarity edges, multi-head GAT encoders, and Mixture Density outputs. Built an end-to-end GCP MLOps pipeline (Vertex Pipelines, canary rollout, drift-triggered retraining) serving a FastAPI prediction backend and self-service Power BI dashboards. Manuscript submitted to CIKM 2026.",
+        tags: ["PyTorch", "GAT · MDN", "Vertex AI", "BigQuery", "FastAPI"]
+      },
+      {
+        role: "Machine Learning Engineer",
+        org: "Beijing E-hualu",
+        place: "Beijing, China",
+        period: "Jun 2022 – Mar 2023",
+        desc: "Built an interpretable content-based job recommendation system on multimodal CRM recruiting data using a 60-dimensional structured and semantic feature space. Trained a LambdaMART (XGBRanker) model achieving NDCG@all = 0.8657 on grouped holdout sets, explained individual predictions with LIME, and automated incremental Spark data pipelines on Huawei Cloud MRS.",
+        tags: ["LambdaMART", "XGBoost", "LIME", "Spark"]
+      },
+      {
+        role: "Data Analyst",
+        org: "Beijing Luosida (CEEC)",
+        place: "Beijing, China",
+        period: "Jan 2022 – Jun 2022",
+        desc: "Forecasted power-project revenue trends using ARIMA time-series and multivariate modeling. Cleaned and integrated multi-source grid sensor data, resolving 20%+ inconsistencies to achieve 95%+ forecast accuracy, and delivered regular executive dashboards via Fine BI.",
+        tags: ["ARIMA", "Pandas", "Fine BI", "Axure"]
+      },
+      {
+        role: "MSc Computer Science & MSc Statistics",
+        org: "Leiden University · University of Manchester",
+        place: "Netherlands / UK",
+        period: "2020 – 2025",
+        desc: "MSc in Computer Science, Leiden University (GPA 7.5/10); MSc in Statistics, University of Manchester (First Class Honours); BSc in Applied Statistics, Nanjing University of Science and Technology (211).",
+        tags: ["Computer Science", "Statistics"]
+      }
+    ],
+    secHonors: "03 — HONORS & PROJECTS",
+    featuredAward: {
+      badge: "FIRST PRIZE · 1ST PLACE",
+      place: "Huairou, Beijing",
+      date: "Nov 2026",
+      title: "2026 Huairou Science City AI for Science · OPC Innovation Challenge",
+      project: "Finite-Capacity Scheduling & Dynamic Rescheduling Agent · Track S6 (Host: BONC)",
+      desc: "Engineered a neuro-symbolic scheduling system combining three collaborative LLM agents, deterministic operations-research solvers (Large Neighborhood Search & CP-SAT), and an independent hard-constraint auditor for an aerospace connector workshop (23 machines, 16 exclusive non-redundant fixtures, 120 orders / 720 operations coupling precision machining with batch electroplating). Introduced graph-propagation minimal-disruption rescheduling and Copy-on-Write (CoW) sandboxes for rush-order insertions (E1) and bottleneck breakdowns (E2). Adopted by the host enterprise for continued production iteration.",
+      metrics: [
+        { value: "60.8% → 85.8%", label: "On-Time Delivery Rate · 0 Hard-Constraint Violations" },
+        { value: "-50.5%", label: "Total Tardiness Reduction · 0 Delay on P0 Orders" },
+        { value: "9.44% / 1.4%", label: "E1 Rush-Order / E2 Breakdown Reschedule Churn" }
+      ],
+      tags: ["Multi-Agent", "LNS · CP-SAT", "Dynamic Rescheduling", "Neuro-Symbolic AI", "CoW Sandbox"]
+    },
+    featuredProject: {
+      venue: "OpenClaw Hackathon Amsterdam",
+      date: "Mar 2026",
+      title: "Real-Time Financial Fraud Detection (GraphSAGE + Claude AI Agent)",
+      desc: "Trained a 2-layer GraphSAGE model on the heterogeneous PaySim graph (6.3M transactions, 80K accounts), applying fraud-aware filtering to reduce graph size 14x (lifting fraud node density from 0.11% to 1.48%). Combined Claude tool-use loops, FastAPI, and Redis Streams for incremental transaction streaming, autonomous risk reporting, and containerized Azure deployment.",
+      tags: ["GraphSAGE", "Claude Agent", "FastAPI", "Redis Stream", "Docker"]
+    },
+    lblOtherHonors: "More Awards, Paper & Patent",
+    otherHonors: [
+      {
+        kind: "3rd Place",
+        title: "Exoplanet Hackathon Groningen",
+        detail: "Interdisciplinary data science hackathon, Groningen, Netherlands",
+        date: "Apr 2026"
+      },
+      {
+        kind: "Excellence",
+        title: "Jiangxi Open Data Innovation Competition",
+        detail: "Clinical VTE risk prediction using LightGBM and SHAP explainability",
+        date: "Jan 2022"
+      },
+      {
+        kind: "Paper",
+        title: "Salary Prediction Using GAT and a Mixture Density Network",
+        detail: "Submitted to CIKM 2026 · Preprint",
+        url: "https://arxiv.org/abs/2606.11663",
+        linkText: "arXiv:2606.11663",
+        date: "2026"
+      },
+      {
+        kind: "Patent",
+        title: "A Data Mining Method for Pension Insurance Processing",
+        detail: "Patent No.: CN115952216A",
+        date: "Published"
+      }
+    ],
+    secSkills: "04 — SKILLS",
+    secContact: "05 — CONTACT"
+  }
+};
 /* ═══════════════ ▲▲▲ 配置区结束 ▲▲▲ ═══════════════ */
+
+/* 优先读取链接参数 ?lang=en/zh（方便直接发英文版链接给海外导师或面试官），其次读本地记忆，默认中文 */
+function detectInitialLang(){
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "en" || q === "zh") return q;
+  } catch (_) {}
+  try {
+    const saved = localStorage.getItem("zq_lang");
+    if (saved === "en" || saved === "zh") return saved;
+  } catch (_) {}
+  return "zh";
+}
 
 const { createApp } = Vue;
 createApp({
   data(){
     return {
-      p: profileData,
-      nav: [
-        {id:"about", label:"关于"},
-        {id:"experience", label:"经历"},
-        {id:"honors", label:"荣誉"},
-        {id:"skills", label:"技能"},
-        {id:"contact", label:"联系"}
-      ]
+      lang: detectInitialLang(),
+      s: sharedProfile
     };
   },
   computed:{
+    /* 根据当前语言返回对应的完整双语文案包 */
+    c(){
+      return i18n[this.lang] || i18n.zh;
+    },
     /* 按当前真实年份动态显示版权年份，避免每年手动改动 */
     currentYear(){
       return new Date().getFullYear();
@@ -452,7 +651,7 @@ createApp({
     yearsExp(){
       const now = new Date();
       const nowY = now.getFullYear(), nowM = now.getMonth() + 1;
-      const totalMonths = this.p.workIntervals.reduce((acc, item) => {
+      const totalMonths = this.s.workIntervals.reduce((acc, item) => {
         const [sy, sm] = item.start;
         const [ey, em] = item.end || [nowY, nowM];
         const diff = (ey - sy) * 12 + (em - sm);
@@ -461,7 +660,24 @@ createApp({
       return Math.max(1, Math.floor(totalMonths / 12));
     }
   },
+  methods:{
+    /* 同步浏览器标签页标题和 html lang 属性 */
+    syncDocMeta(){
+      document.documentElement.lang = this.c.htmlLang;
+      document.title = this.c.pageTitle;
+    },
+    /* 一键切换中英文、写入本地记忆，并在排版高度微调后刷新滚动触发点 */
+    toggleLang(){
+      this.lang = this.lang === "zh" ? "en" : "zh";
+      try { localStorage.setItem("zq_lang", this.lang); } catch (_) {}
+      this.syncDocMeta();
+      this.$nextTick(() => {
+        if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+      });
+    }
+  },
   mounted(){
+    this.syncDocMeta();
     gsap.registerPlugin(ScrollTrigger);
 
     /* ── 自定义光标 + 磁吸 ── */
@@ -472,7 +688,7 @@ createApp({
       cx += (tx - cx) * .18; cy += (ty - cy) * .18;
       cursor.style.left = cx + "px"; cursor.style.top = cy + "px";
     });
-    document.querySelectorAll("a, .magnetic").forEach(el => {
+    document.querySelectorAll("a, button, .magnetic").forEach(el => {
       el.addEventListener("mouseenter", () => cursor.classList.add("grow"));
       el.addEventListener("mouseleave", () => cursor.classList.remove("grow"));
     });
