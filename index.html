@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>秦祉霈 ZHIPEI QIN — AI Engineer</title>
-<meta name="description" content="秦祉霈 (Zhipei Qin) — Apple AI Engineer（北京），专注多智能体系统、运筹优化、有限产能排产、需求预测与图神经网络。">
+<title>Zhipei Qin — AI Engineer @ Apple</title>
+<meta name="description" content="Zhipei Qin — AI Engineer at Apple (Beijing), focused on multi-agent systems, operations research, finite-capacity scheduling, demand forecasting, and graph neural networks.">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -92,17 +92,19 @@
     background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);
     border-radius:.9rem;padding:1rem 1.15rem;
   }
-  /* ── language toggle pill ──────────────────────── */
+  /* ── language toggle pill (fixed top-right, isolated from mix-blend) ── */
   .lang-btn{
-    display:inline-flex;align-items:center;gap:2px;padding:2px;
-    border:1px solid rgba(240,240,240,.3);border-radius:999px;
-    background:transparent;font-size:.72rem;font-weight:700;letter-spacing:.06em;
-    transition:border-color .3s;
+    display:inline-flex;align-items:center;gap:2px;padding:3px;
+    border:1px solid rgba(255,255,255,.26);border-radius:999px;
+    background:rgba(14,14,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 4px 20px rgba(0,0,0,.45);
+    font-size:.76rem;font-weight:700;letter-spacing:.05em;
+    transition:border-color .3s,box-shadow .3s;
   }
-  .lang-btn:hover{border-color:rgba(240,240,240,.7)}
+  .lang-btn:hover{border-color:rgba(176,58,46,.85);box-shadow:0 6px 24px rgba(176,58,46,.22)}
   .lang-opt{
-    padding:.22rem .58rem;border-radius:999px;color:rgba(240,240,240,.55);
-    transition:background-color .25s,color .25s;line-height:1.1;
+    padding:.26rem .65rem;border-radius:999px;color:rgba(240,240,240,.62);
+    transition:background-color .25s,color .25s;line-height:1.1;white-space:nowrap;
   }
   .lang-opt.active{background:#F0F0F0;color:#050505}
   @media (pointer:coarse){#cursor{display:none} *{cursor:auto}}
@@ -119,19 +121,25 @@
     <div class="blob blob-c" style="bottom:-16%;left:22%"></div>
   </div>
 
-  <!-- nav -->
-  <nav class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 text-sm mix-blend-difference">
+  <!-- nav（右侧留出固定宽度，避免桌面导航项与右上角双语按钮重叠） -->
+  <nav class="fixed top-0 inset-x-0 z-50 flex items-center justify-between pl-6 md:pl-12 pr-36 md:pr-48 py-5 text-sm mix-blend-difference">
     <a href="#hero" class="magnetic font-bold tracking-widest">ZQ.</a>
-    <div class="flex items-center gap-6 md:gap-8">
-      <div class="hidden md:flex gap-8 text-[#F0F0F0]/70">
-        <a v-for="n in c.nav" :key="n.id" :href="'#'+n.id" class="magnetic hover:text-[#F0F0F0] transition-colors">{{ n.label }}</a>
-      </div>
-      <button type="button" @click="toggleLang" class="lang-btn magnetic" :aria-label="lang === 'zh' ? 'Switch to English' : '切换为中文'" :title="lang === 'zh' ? 'Switch to English' : '切换为中文'">
-        <span class="lang-opt" :class="{active: lang === 'zh'}">中</span>
-        <span class="lang-opt" :class="{active: lang === 'en'}">EN</span>
-      </button>
+    <div class="hidden md:flex gap-8 text-[#F0F0F0]/70">
+      <a v-for="n in c.nav" :key="n.id" :href="'#'+n.id" class="magnetic hover:text-[#F0F0F0] transition-colors">{{ n.label }}</a>
     </div>
   </nav>
+
+  <!-- 独立固定在页面右上角的中英文一键切换按钮（不受 mix-blend-difference 影响，电脑与手机端始终清晰可见） -->
+  <button
+    type="button"
+    @click="toggleLang"
+    class="lang-btn magnetic fixed top-4 right-5 md:top-4 md:right-10 z-[60]"
+    :aria-label="lang === 'en' ? '切换为中文' : 'Switch to English'"
+    :title="lang === 'en' ? '切换为中文' : 'Switch to English'"
+  >
+    <span class="lang-opt" :class="{active: lang === 'en'}">EN</span>
+    <span class="lang-opt" :class="{active: lang === 'zh'}">中文</span>
+  </button>
 
   <!-- ══ HERO ══ -->
   <section id="hero" class="min-h-screen flex flex-col justify-center px-6 md:px-12 relative">
@@ -617,17 +625,17 @@ const i18n = {
 };
 /* ═══════════════ ▲▲▲ 配置区结束 ▲▲▲ ═══════════════ */
 
-/* 优先读取链接参数 ?lang=en/zh（方便直接发英文版链接给海外导师或面试官），其次读本地记忆，默认中文 */
+/* 优先读取链接参数 ?lang=zh/en，其次读本地记忆，默认直接打开英文版 */
 function detectInitialLang(){
   try {
     const q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "zh") return q;
   } catch (_) {}
   try {
-    const saved = localStorage.getItem("zq_lang");
+    const saved = localStorage.getItem("zq_lang_v2");
     if (saved === "en" || saved === "zh") return saved;
   } catch (_) {}
-  return "zh";
+  return "en";
 }
 
 const { createApp } = Vue;
@@ -639,9 +647,9 @@ createApp({
     };
   },
   computed:{
-    /* 根据当前语言返回对应的完整双语文案包 */
+    /* 根据当前语言返回对应的完整双语文案包（兜底默认英文） */
     c(){
-      return i18n[this.lang] || i18n.zh;
+      return i18n[this.lang] || i18n.en;
     },
     /* 按当前真实年份动态显示版权年份，避免每年手动改动 */
     currentYear(){
@@ -668,8 +676,8 @@ createApp({
     },
     /* 一键切换中英文、写入本地记忆，并在排版高度微调后刷新滚动触发点 */
     toggleLang(){
-      this.lang = this.lang === "zh" ? "en" : "zh";
-      try { localStorage.setItem("zq_lang", this.lang); } catch (_) {}
+      this.lang = this.lang === "en" ? "zh" : "en";
+      try { localStorage.setItem("zq_lang_v2", this.lang); } catch (_) {}
       this.syncDocMeta();
       this.$nextTick(() => {
         if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
