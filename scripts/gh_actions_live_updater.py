@@ -997,12 +997,13 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
                 sig["suggested_buy_price"] = round(float(sig["price"]), 2)
                 sig["suggested_order_type"] = "MARKET"
 
-    for np_wrap in ds.get("new_picks") or []:
-        if isinstance(np_wrap, dict) and isinstance(np_wrap.get("picks"), list):
-            for pk in np_wrap["picks"]:
-                ptk = str(pk.get("ticker") or "").split(".")[0].upper()
-                if ptk in quotes and quotes[ptk]["price"] > 0:
-                    pk["live_price"] = quotes[ptk]["price"]
+    for np_key in ("new_picks", "ai_security_picks"):
+        for np_wrap in ds.get(np_key) or []:
+            if isinstance(np_wrap, dict) and isinstance(np_wrap.get("picks"), list):
+                for pk in np_wrap["picks"]:
+                    ptk = str(pk.get("ticker") or "").split(".")[0].upper()
+                    if ptk in quotes and quotes[ptk]["price"] > 0:
+                        pk["live_price"] = quotes[ptk]["price"]
 
     for od in open_orders:
         tk = str(od.get("ticker") or "").upper()
