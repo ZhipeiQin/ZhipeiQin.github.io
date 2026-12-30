@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -102,47 +103,262 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
   .hl-entry { grid-template-columns: 1fr; }
   .hl-thumb { width: 100%; height: 200px; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -151,12 +367,26 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2026年2月塞浦路斯：拉纳卡与南北尼科西亚 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <a href="../../index.html">← 返回「世界漫步」主看板</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+  </div>
   <div class="nav-links"><a href="49_4_21_4_24_bosnia_herzegovina.html">← 上一段（更新）</a><a href="47_2_20_2_21_skopje.html">下一段（更早） →</a></div>
 </nav>
 <main class="page-wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK TRIP #48 // 2026 // 塞浦路斯、北塞浦路斯</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 扉页与轨迹" data-title="行程总览、轨迹地图与核心看点">
+  <div class="spread-left">
   <header class="hero-box">
     <div class="tag-strip">
       <span class="tag-red">Travel 2026</span>
@@ -168,19 +398,14 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2026年2月塞浦路斯：拉纳卡与南北尼科西亚</h1>
     <p class="summary-p">你从斯科普里飞抵拉纳卡后，先游览了菲尼库德斯海滨大道 (Finikoudes Promenade)、拉纳卡中世纪城堡、圣拉撒路教堂 (Church of Saint Lazarus)、拉纳卡盐湖 (Larnaca Salt Lake) 与麦肯齐海滩 (Mackenzie Beach)。随后你乘城际大巴前往首都尼科西亚，步行穿过联合国缓冲区 (UN Buffer Zone) 进入北尼科西亚参观大驿站 (Büyük Han) 与塞利米耶清真寺 (Selimiye Mosque)，再从莱德拉街口岸 (Ledra Street Crossing) 返回南侧登上沙科拉斯塔 (Shacolas Tower) 俯瞰全城，最后回拉纳卡寄出明信片飞返阿姆斯特丹。</p>
   </header>
-
   <section class="kpi-strip">
     <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">105 项</div></div>
     <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">4 天</div></div>
     <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">7 处</div></div>
     <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">5 顿</div></div>
   </section>
-
-  <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：拉纳卡、尼科西亚、北尼科西亚</span></div>
-    <div class="grid-5-7">
-      <div class="panel-box">
-        
+  <div class="panel-box">
+    
 <div class="gmap-toolbar">
   <div class="gmap-btns">
     <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
@@ -285,52 +510,77 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     const b = L.latLngBounds(latlngs);
     if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
   };
+  map._fitTarget = L.latLngBounds(raw.core);
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(map);
   fitCoreBounds();
 })();
 </script>
 
-        </div>
-      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b1/b18948946407.webp" alt="拉纳卡中世纪城堡与菲尼库德斯海滩 (Finikoudes Beach)" onclick="openLb(this.src, '拉纳卡中世纪城堡与菲尼库德斯海滩 (Finikoudes Beach)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>拉纳卡中世纪城堡与菲尼库德斯海滩 (Finikoudes Beach)</h3><div>沿着棕榈成行的菲尼库德斯海滨大道走到海边石砌古堡，背后可见大清真寺 (Djami Kebir Mosque) 宣礼塔，在海浪边留影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/cc/cc1382101243.webp" alt="圣拉撒路教堂与圣拉撒路广场 (Agios Lazaros Square)" onclick="openLb(this.src, '圣拉撒路教堂与圣拉撒路广场 (Agios Lazaros Square)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>圣拉撒路教堂与圣拉撒路广场 (Agios Lazaros Square)</h3><div>参观千年东正教石砌教堂内部的金饰木雕圣像壁 (Iconostasis) 与银质圣骨匣，出门在广场石台遇到黑白奶牛猫。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/26/26a05b95e811.webp" alt="拉纳卡盐湖野生火烈鸟" onclick="openLb(this.src, '拉纳卡盐湖野生火烈鸟')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>拉纳卡盐湖野生火烈鸟</h3><div>沿拉纳卡盐湖东岸步道散步，湖面上栖息着成群粉白色大红鹳火烈鸟，对岸山脊排列着白色风车。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/90/90cca200164d.webp" alt="麦肯齐海滩客机低空降落" onclick="openLb(this.src, '麦肯齐海滩客机低空降落')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>麦肯齐海滩客机低空降落</h3><div>站在紧邻拉纳卡国际机场跑道尽头的海滩上，抓拍民航客机从海面与头顶低空掠过降落。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/52/526c828430e8.webp" alt="联合国缓冲区与莱德拉宫口岸 (Ledra Palace Crossing)" onclick="openLb(this.src, '联合国缓冲区与莱德拉宫口岸 (Ledra Palace Crossing)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 上午</span><h3>联合国缓冲区与莱德拉宫口岸 (Ledra Palace Crossing)</h3><div>沿绿线 (Green Line) 外围观看帕福斯门 (Paphos Gate)、荒废老楼、南北分治地图与联合国驻塞维和部队 (UNFICYP) 60 周年纪念碑，步行穿过北塞浦路斯 (TRNC) 边检岗亭。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/da/da81dadc0a32.webp" alt="北塞大驿站与塞利米耶清真寺" onclick="openLb(this.src, '北塞大驿站与塞利米耶清真寺')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>北塞大驿站与塞利米耶清真寺</h3><div>游览奥斯曼双层石砌商队驿站大驿站、恶魔之眼 (Nazar Boncuğu) 手工艺市集，以及由哥特式圣索菲亚大教堂 (Cathedral of Saint Sophia) 改建的塞利米耶清真寺与贝德斯坦古教堂 (Bedesten)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/94/94db17de7c14.webp" alt="沙科拉斯塔观景台 (Shacolas Tower Observatory) 远眺五指山脉 (Pentadaktylos)" onclick="openLb(this.src, '沙科拉斯塔观景台 (Shacolas Tower Observatory) 远眺五指山脉 (Pentadaktylos)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚</span><h3>沙科拉斯塔观景台 (Shacolas Tower Observatory) 远眺五指山脉 (Pentadaktylos)</h3><div>从洛克马奇与莱德拉街口岸 (Lokmacı) 回南塞后登高俯瞰尼科西亚古城屋顶，远眺北面五指山坡上的巨幅北塞旗帜彩绘。</div></div></div></div>
     </div>
-  </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
-    <div class="day-block"><div><div class="day-date">2026-02-22</div><h3>菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂</h3><div>凌晨抵达拉纳卡入住，下午逛菲尼库德斯海滩与中世纪古堡，吃炭烤大虾串拼盘，傍晚参观圣拉撒路教堂并在圣拉撒路广场拍奶牛猫与街头涂鸦。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/2a/2aacc8aa0730.webp" alt="菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂" onclick="openLb(this.src, '菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b1/b18948946407.webp" alt="菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂" onclick="openLb(this.src, '菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/72/7275eb198873.webp" alt="菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂" onclick="openLb(this.src, '菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cc/cc1382101243.webp" alt="菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂" onclick="openLb(this.src, '菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-23</div><h3>拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸</h3><div>中午吃完什锦披萨后步行去拉纳卡盐湖看野生火烈鸟，再到麦肯齐海滩看低空降落客机，晚餐在卡斯特拉海边吃烤肉拼盘 (Gyros Platter) 并查好城际大巴 (Intercity Buses) 班次。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/1c/1c4e69c05af6.webp" alt="拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸" onclick="openLb(this.src, '拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/26/26a05b95e811.webp" alt="拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸" onclick="openLb(this.src, '拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/90/90cca200164d.webp" alt="拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸" onclick="openLb(this.src, '拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/3a/3a9e1ebb4f57.webp" alt="拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸" onclick="openLb(this.src, '拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-24</div><h3>尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔</h3><div>乘早班大巴赴尼科西亚索洛穆广场 (Solomou Square)，从莱德拉宫口岸 (Ledra Palace) 过境北塞游览大驿站、吃现烙薄馅饼、逛塞利米耶清真寺，再从莱德拉街口岸 (Ledra Street) 回南塞登塔俯瞰全城。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/9e/9e81b7ae23b3.webp" alt="尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔" onclick="openLb(this.src, '尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/52/526c828430e8.webp" alt="尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔" onclick="openLb(this.src, '尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/e8/e82a25c810cb.webp" alt="尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔" onclick="openLb(this.src, '尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/94/94db17de7c14.webp" alt="尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔" onclick="openLb(this.src, '尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-25</div><h3>返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰</h3><div>上午回拉纳卡贴塞浦路斯邮票寄出卢布尔雅那城堡带回的小老鼠明信片，中午在拉纳卡机场乘易捷航空起飞，傍晚飞越荷兰弗莱福兰省 (Flevoland) 风车农田降落。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/67/67247620aca3.webp" alt="返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰" onclick="openLb(this.src, '返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/81/818e2d5f9222.webp" alt="返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰" onclick="openLb(this.src, '返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6b/6b419d6e4ded.webp" alt="返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰" onclick="openLb(this.src, '返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/2e/2e80cdb59d02.webp" alt="返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰" onclick="openLb(this.src, '返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰')"/ loading="lazy" decoding="async"></div></div>
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：拉纳卡、尼科西亚、北尼科西亚</span></div>
+    <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b1/b18948946407.webp" alt="拉纳卡中世纪城堡与菲尼库德斯海滩 (Finikoudes Beach)" onclick="openLb(this.src, '拉纳卡中世纪城堡与菲尼库德斯海滩 (Finikoudes Beach)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>拉纳卡中世纪城堡与菲尼库德斯海滩 (Finikoudes Beach)</h3><div>沿着棕榈成行的菲尼库德斯海滨大道走到海边石砌古堡，背后可见大清真寺 (Djami Kebir Mosque) 宣礼塔，在海浪边留影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/cc/cc1382101243.webp" alt="圣拉撒路教堂与圣拉撒路广场 (Agios Lazaros Square)" onclick="openLb(this.src, '圣拉撒路教堂与圣拉撒路广场 (Agios Lazaros Square)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>圣拉撒路教堂与圣拉撒路广场 (Agios Lazaros Square)</h3><div>参观千年东正教石砌教堂内部的金饰木雕圣像壁 (Iconostasis) 与银质圣骨匣，出门在广场石台遇到黑白奶牛猫。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/26/26a05b95e811.webp" alt="拉纳卡盐湖野生火烈鸟" onclick="openLb(this.src, '拉纳卡盐湖野生火烈鸟')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>拉纳卡盐湖野生火烈鸟</h3><div>沿拉纳卡盐湖东岸步道散步，湖面上栖息着成群粉白色大红鹳火烈鸟，对岸山脊排列着白色风车。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/90/90cca200164d.webp" alt="麦肯齐海滩客机低空降落" onclick="openLb(this.src, '麦肯齐海滩客机低空降落')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>麦肯齐海滩客机低空降落</h3><div>站在紧邻拉纳卡国际机场跑道尽头的海滩上，抓拍民航客机从海面与头顶低空掠过降落。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/52/526c828430e8.webp" alt="联合国缓冲区与莱德拉宫口岸 (Ledra Palace Crossing)" onclick="openLb(this.src, '联合国缓冲区与莱德拉宫口岸 (Ledra Palace Crossing)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 上午</span><h3>联合国缓冲区与莱德拉宫口岸 (Ledra Palace Crossing)</h3><div>沿绿线 (Green Line) 外围观看帕福斯门 (Paphos Gate)、荒废老楼、南北分治地图与联合国驻塞维和部队 (UNFICYP) 60 周年纪念碑，步行穿过北塞浦路斯 (TRNC) 边检岗亭。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/da/da81dadc0a32.webp" alt="北塞大驿站与塞利米耶清真寺" onclick="openLb(this.src, '北塞大驿站与塞利米耶清真寺')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>北塞大驿站与塞利米耶清真寺</h3><div>游览奥斯曼双层石砌商队驿站大驿站、恶魔之眼 (Nazar Boncuğu) 手工艺市集，以及由哥特式圣索菲亚大教堂 (Cathedral of Saint Sophia) 改建的塞利米耶清真寺与贝德斯坦古教堂 (Bedesten)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/94/94db17de7c14.webp" alt="沙科拉斯塔观景台 (Shacolas Tower Observatory) 远眺五指山脉 (Pentadaktylos)" onclick="openLb(this.src, '沙科拉斯塔观景台 (Shacolas Tower Observatory) 远眺五指山脉 (Pentadaktylos)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚</span><h3>沙科拉斯塔观景台 (Shacolas Tower Observatory) 远眺五指山脉 (Pentadaktylos)</h3><div>从洛克马奇与莱德拉街口岸 (Lokmacı) 回南塞后登高俯瞰尼科西亚古城屋顶，远眺北面五指山坡上的巨幅北塞旗帜彩绘。</div></div></div></div>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 逐日行程" data-title="分日动线与沿途实拍记录">
+  <div class="spread-left">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02A</span>逐日行程上卷</h2><span>按当地时区排列</span></div>
+    <div class="day-block"><div><div class="day-date">2026-02-22</div><h3>菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂</h3><div>凌晨抵达拉纳卡入住，下午逛菲尼库德斯海滩与中世纪古堡，吃炭烤大虾串拼盘，傍晚参观圣拉撒路教堂并在圣拉撒路广场拍奶牛猫与街头涂鸦。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/2a/2aacc8aa0730.webp" alt="菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂" onclick="openLb(this.src, '菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b1/b18948946407.webp" alt="菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂" onclick="openLb(this.src, '菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/72/7275eb198873.webp" alt="菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂" onclick="openLb(this.src, '菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cc/cc1382101243.webp" alt="菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂" onclick="openLb(this.src, '菲尼库德斯海滨大道、拉纳卡城堡与圣拉撒路教堂')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-23</div><h3>拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸</h3><div>中午吃完什锦披萨后步行去拉纳卡盐湖看野生火烈鸟，再到麦肯齐海滩看低空降落客机，晚餐在卡斯特拉海边吃烤肉拼盘 (Gyros Platter) 并查好城际大巴 (Intercity Buses) 班次。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/1c/1c4e69c05af6.webp" alt="拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸" onclick="openLb(this.src, '拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/26/26a05b95e811.webp" alt="拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸" onclick="openLb(this.src, '拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/90/90cca200164d.webp" alt="拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸" onclick="openLb(this.src, '拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/3a/3a9e1ebb4f57.webp" alt="拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸" onclick="openLb(this.src, '拉纳卡盐湖、麦肯齐海滩与卡斯特拉海岸')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02B</span>逐日行程下卷</h2><span>实地动线记录</span></div>
+    <div class="day-block"><div><div class="day-date">2026-02-24</div><h3>尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔</h3><div>乘早班大巴赴尼科西亚索洛穆广场 (Solomou Square)，从莱德拉宫口岸 (Ledra Palace) 过境北塞游览大驿站、吃现烙薄馅饼、逛塞利米耶清真寺，再从莱德拉街口岸 (Ledra Street) 回南塞登塔俯瞰全城。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/9e/9e81b7ae23b3.webp" alt="尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔" onclick="openLb(this.src, '尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/52/526c828430e8.webp" alt="尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔" onclick="openLb(this.src, '尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/e8/e82a25c810cb.webp" alt="尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔" onclick="openLb(this.src, '尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/94/94db17de7c14.webp" alt="尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔" onclick="openLb(this.src, '尼科西亚绿线缓冲区、北塞古城与沙科拉斯塔')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-25</div><h3>返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰</h3><div>上午回拉纳卡贴塞浦路斯邮票寄出卢布尔雅那城堡带回的小老鼠明信片，中午在拉纳卡机场乘易捷航空起飞，傍晚飞越荷兰弗莱福兰省 (Flevoland) 风车农田降落。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/67/67247620aca3.webp" alt="返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰" onclick="openLb(this.src, '返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/81/818e2d5f9222.webp" alt="返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰" onclick="openLb(this.src, '返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6b/6b419d6e4ded.webp" alt="返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰" onclick="openLb(this.src, '返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/2e/2e80cdb59d02.webp" alt="返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰" onclick="openLb(this.src, '返回拉纳卡寄明信片并从拉纳卡国际机场飞返荷兰')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+</article>
+<article class="spread-sheet" data-short="03 餐饮与画廊" data-title="在地风味实录与精选相纸画廊">
+  <div class="spread-left">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
     <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/72/7275eb198873.webp" alt="东地中海炭烤大虾串配三味蘸酱拼盘 (Grilled Prawns Souvlaki Platter)" onclick="openLb(this.src, '东地中海炭烤大虾串配三味蘸酱拼盘 (Grilled Prawns Souvlaki Platter)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-22 Day 1 下午餐 | 拉纳卡海滨城堡街区餐厅 (Larnaca Castle Area)</div><h3>东地中海炭烤大虾串配三味蘸酱拼盘 (Grilled Prawns Souvlaki Platter)</h3><div>长方白盘排列四串带壳炭烤大虾、粗炸薯条、烤皮塔饼与乡村沙拉，前排整齐摆放中东芝麻酱、柠檬橄榄油与酸奶黄瓜酱三小碗。 食材：地中海整只海虾 (Whole Mediterranean Prawns)、口袋皮塔饼 (Pita Bread)、白芝麻酱 (Tahini)、希腊酸奶黄瓜蒜酱 (Tzatziki)、鲜榨柠檬橄榄油汁与番茄黄瓜紫洋葱。 典故：塞浦路斯地处希腊、安纳托利亚与黎凡特三大陆交汇海路，单这一盘烤虾的三碟蘸酱便浓缩了全岛历史：酸奶黄瓜酱来自希腊与奥斯曼传统，研磨白芝麻酱 (Tahashi) 来自邻近中东海岸，柠檬初榨橄榄油则植根本地千年橄榄园。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/1c/1c4e69c05af6.webp" alt="黑橄榄鲜蔬马苏里拉厚底披萨配腌泡椒 (Mediterranean Pan Pizza with Pickled Pepper)" onclick="openLb(this.src, '黑橄榄鲜蔬马苏里拉厚底披萨配腌泡椒 (Mediterranean Pan Pizza with Pickled Pepper)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-23 Day 2 午餐 | 拉纳卡市区披萨店外带 (Larnaca)</div><h3>黑橄榄鲜蔬马苏里拉厚底披萨配腌泡椒 (Mediterranean Pan Pizza with Pickled Pepper)</h3><div>瓦楞纸盒内盛放松软厚底圆披萨，铺满黑橄榄圈、青椒、口蘑、番茄块与厚层拉丝芝士，左上角配一整颗黄绿色酸辣泡椒。 食材：铁盘发酵厚面饼、马苏里拉芝士、地中海黑橄榄 (Black Olives)、双孢蘑菇、青椒、鲜番茄块、盒装蒜香白酱与醋渍黄辣椒 (Pickled Pepperoncini)。 典故：在东地中海与黎凡特地区，烤饼与面包店普遍会在热酪饼旁附上一两颗盐醋腌制的黄绿辣椒；微酸微辣的脆泡椒汁水能迅速切开厚层融化奶酪的腻感，让整张厚底披萨吃到最后一块依然爽口。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/3a/3a9e1ebb4f57.webp" alt="塞浦路斯旋转烤肉削片海景拼盘 (Cypriot Gyros Platter)" onclick="openLb(this.src, '塞浦路斯旋转烤肉削片海景拼盘 (Cypriot Gyros Platter)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-23 Day 2 晚餐 | 拉纳卡卡斯特拉海滩餐厅 (Kastella Beach, Larnaca)</div><h3>塞浦路斯旋转烤肉削片海景拼盘 (Cypriot Gyros Platter)</h3><div>蓝色海边餐桌上的大盘盛满焦香旋转烤肉削片、现炸薯条、烤皮塔饼，前排铺新鲜生菜、番茄、青椒与白洋葱圈。 食材：牛至迷迭香腌制猪肉与鸡肉旋转削片 (Marinated Pork &amp; Chicken Gyros)、塞浦路斯口袋皮塔饼 (Cypriot Pita)、炸薯条、生洋葱圈、番茄与青椒。 典故：塞浦路斯本地皮塔饼与希腊本土常见的实心圆厚饼截然不同：塞浦路斯皮塔采用高温烤炉烘出中空大口袋，质地更薄更韧，食客既可以敞开分食，也可以把旋转烤肉片、薯条和生洋葱一并塞进口袋饼里大口咬下。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/1c/1ca2b1710be4.webp" alt="安纳托利亚铁板手擀薄馅饼 (Anatolian Gözleme)" onclick="openLb(this.src, '安纳托利亚铁板手擀薄馅饼 (Anatolian Gözleme)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-24 Day 3 午餐 | 北尼科西亚大驿站古街区 (Büyük Han, North Nicosia)</div><h3>安纳托利亚铁板手擀薄馅饼 (Anatolian Gözleme)</h3><div>手工擀至极薄的面皮包裹咸香内馅，在弧形铁板上烙出均匀的金褐色焦斑气泡，切块装白瓷盘趁热上桌。 食材：无酵母小麦面粉、温水与海盐揉制的手工薄面皮 (Unleavened Yufka Dough)、白奶酪碎与菠菜或肉末内馅、刷面黄油。 典故：土耳其语词根 Göz 原意为眼睛，因为薄如纸张的生面皮扣在滚烫凸面黑铁板 (Sac) 上翻烙时，几秒钟内就会鼓起一个个带深褐色圆斑的气泡，外观酷似一只只眨动的眼睛，游牧妇女便用这个生动的视觉特征为薄馅饼命名。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/39/39f27df3f69a.webp" alt="伦敦亚曼英式早餐红茶 (Ahmad Tea English Breakfast Tea)" onclick="openLb(this.src, '伦敦亚曼英式早餐红茶 (Ahmad Tea English Breakfast Tea)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-24 Day 3 睡前热饮 | 尼科西亚住处客房 (Nicosia)</div><h3>伦敦亚曼英式早餐红茶 (Ahmad Tea English Breakfast Tea)</h3><div>木质茶包盒内整齐码放红金配色独立铝箔包装英式早餐红茶包，旁置白瓷热茶杯。 食材：印度阿萨姆红茶 (Assam)、斯里兰卡锡兰高山红茶 (Ceylon) 与肯尼亚红茶 (Kenyan Black Tea) 三地拼配全发酵碎红茶。 典故：1892 年英国女王在苏格兰巴尔莫勒尔堡品尝当地茶师调配的浓烈拼配红茶后将其带回伦敦宫廷，冠以早餐茶之名；塞浦路斯独立后仍完整保留了英式饮茶与左行驾驶传统，无论旅馆还是街角杂货铺都常备这种高茶黄素拼配红茶。</div></div></div></div>
   </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：48_2.22-2.25_Cyprus.md</span></div>
     <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/2a/2aacc8aa0730.webp" alt="拉纳卡菲尼库德斯海滨观景台" onclick="openLb(this.src, '拉纳卡菲尼库德斯海滨观景台')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>拉纳卡菲尼库德斯海滨观景台</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b1/b18948946407.webp" alt="拉纳卡中世纪城堡海边留影" onclick="openLb(this.src, '拉纳卡中世纪城堡海边留影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>拉纳卡中世纪城堡海边留影</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/72/7275eb198873.webp" alt="炭烤大虾串拼盘配三色蘸酱" onclick="openLb(this.src, '炭烤大虾串拼盘配三色蘸酱')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>炭烤大虾串拼盘配三色蘸酱</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/cc/cc1382101243.webp" alt="千年东正教古迹圣拉撒路教堂" onclick="openLb(this.src, '千年东正教古迹圣拉撒路教堂')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>千年东正教古迹圣拉撒路教堂</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/82/82e3fda911b4.webp" alt="圣拉撒路广场上的黑白奶牛猫" onclick="openLb(this.src, '圣拉撒路广场上的黑白奶牛猫')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣拉撒路广场上的黑白奶牛猫</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/26/26a05b95e811.webp" alt="拉纳卡盐湖栖息的野生火烈鸟群" onclick="openLb(this.src, '拉纳卡盐湖栖息的野生火烈鸟群')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>拉纳卡盐湖栖息的野生火烈鸟群</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/90/90cca200164d.webp" alt="麦肯齐海滩头顶低空掠过的客机" onclick="openLb(this.src, '麦肯齐海滩头顶低空掠过的客机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>麦肯齐海滩头顶低空掠过的客机</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/3a/3a9e1ebb4f57.webp" alt="卡斯特拉海边烤肉拼盘" onclick="openLb(this.src, '卡斯特拉海边烤肉拼盘')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卡斯特拉海边烤肉拼盘</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9e/9e81b7ae23b3.webp" alt="联合国驻塞维和部队纪念碑" onclick="openLb(this.src, '联合国驻塞维和部队纪念碑')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>联合国驻塞维和部队纪念碑</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/52/526c828430e8.webp" alt="莱德拉宫口岸北塞边检站" onclick="openLb(this.src, '莱德拉宫口岸北塞边检站')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>莱德拉宫口岸北塞边检站</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1c/1ca2b1710be4.webp" alt="北塞手工现烙薄馅饼" onclick="openLb(this.src, '北塞手工现烙薄馅饼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>北塞手工现烙薄馅饼</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e8/e82a25c810cb.webp" alt="北塞奥斯曼古迹大驿站" onclick="openLb(this.src, '北塞奥斯曼古迹大驿站')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>北塞奥斯曼古迹大驿站</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/da/da81dadc0a32.webp" alt="哥特尖拱与礼拜毯融合的塞利米耶清真寺" onclick="openLb(this.src, '哥特尖拱与礼拜毯融合的塞利米耶清真寺')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>哥特尖拱与礼拜毯融合的塞利米耶清真寺</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/94/94db17de7c14.webp" alt="沙科拉斯塔远眺五指山北塞旗帜" onclick="openLb(this.src, '沙科拉斯塔远眺五指山北塞旗帜')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>沙科拉斯塔远眺五指山北塞旗帜</span><span class="cat-pill">地标</span></div></div></div>
   </section>
-  
+</div>
+</article>
+<article class="spread-sheet" data-short="04 深度复盘" data-title="四维行程复盘与归档结语">
+  <div class="spread-left">
   <section class="sec-block" id="sec-deep-review">
-    <div class="sec-head"><h2><span class="sec-num">05</span>行程深度总结与复盘</h2><span>个人视角 / 历史地理 / 路线与花费</span></div>
-    <div class="review-grid">
-      <div class="rev-box">
-        <span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span>
-        <div>作为整趟冬日五国纵贯线的收官站，塞浦路斯把你对冷战遗留分治边界的实地考察、随手拍街头猫咪以及跨国寄明信片的个人习惯串联了起来。你在尼科西亚沿着联合国缓冲区 (UN Buffer Zone) 绿线 (Green Line) 外围徒步查看荒废老楼与维和部队纪念碑，并先后从莱德拉宫口岸 (Ledra Palace Crossing) 和莱德拉街口岸 (Ledra Street Crossing) 步行往返南北两侧，亲身体验同一座古城内的货币、语言与政权切换。在拉纳卡圣拉撒路广场 (Agios Lazaros Square) 与尼科西亚街头散步时你随手拍下晒太阳的黑白奶牛猫与涂鸦，离境当天上午还专门买好塞浦路斯邮票，把一周前在斯洛文尼亚卢布尔雅那城堡买的两张小老鼠明信片正式投递寄出。餐饮上你接连吃了炭烤大虾串拼盘 (Grilled Prawns Souvlaki Platter)、塞浦路斯旋转烤肉拼盘 (Cypriot Gyros Platter) 与北塞铁板现烙薄馅饼 (Gözleme)，在地中海暖阳下用扎实美味的东地中海烤物结束了十四天长途跋涉。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span>
-        <div>塞浦路斯岛位于东地中海的安纳托利亚半岛、黎凡特海岸与北非航道交汇海域，战略位置决定了全岛在两千余年间反复经历不同帝国与宗教文明的更替。拉纳卡留存的千年拜占庭石砌建筑圣拉撒路教堂 (Church of Saint Lazarus) 代表了深厚的希腊东正教根基，而北尼科西亚的塞利米耶清真寺 (Selimiye Mosque) 原本是中世纪法兰克吕西尼昂王朝 (House of Lusignan) 修建的法式哥特尖拱圣索菲亚大教堂 (Cathedral of Saint Sophia)，十六世纪奥斯曼帝国征服全岛后才加建双宣礼塔并铺设礼拜毯改为清真寺。英国殖民统治结束后，岛上希腊族与土耳其族的宪政冲突与二十世纪七十年代的外部军事介入最终导致南北分治，联合国驻塞维和部队 (UNFICYP) 巡逻的缓冲区将威尼斯圆形城墙环绕的尼科西亚一分为二，使其成为当今全球唯一处于南北分裂状态的首都。当你傍晚登上南侧沙科拉斯塔观景台 (Shacolas Tower Observatory) 向北远眺五指山脉 (Pentadaktylos) 山坡上的巨幅北塞旗帜彩绘时，这种地缘历史造成的空间阻隔显得直观而具体。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span>
-        <div>把气候温和的东地中海岛国塞浦路斯放在二月下旬长线的最后一站，让你从北德与巴尔干的阴冷冬雨平滑过渡到海滨棕榈树、拉纳卡盐湖 (Larnaca Salt Lake) 野生火烈鸟与充足阳光之中。四天三晚的行程采用拉纳卡与尼科西亚双城城际大巴 (Intercity Buses) 串联模式，既就近利用了拉纳卡国际机场 (Larnaca International Airport) 的进出港便利和麦肯齐海滩 (Mackenzie Beach) 看飞机低空降落的地理特点，又留出完整一天一夜深入内陆首都步行跨越绿线口岸。前一段从斯科普里飞抵拉纳卡的夜间航班落地已是凌晨，首日上午需要补觉休整，客观上压缩了第一天的白天游览时长。为了避免在租车右舵驾驶和长途赶路上耗费精力，你明智地舍弃了岛屿西岸的帕福斯考古遗址 (Paphos Archaeological Park) 与东端阿依纳帕海岸 (Ayia Napa)，最后乘易捷航空 (easyJet) 白天直航一次飞回荷兰阿姆斯特丹完成整条环线闭环。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span>
-        <div>二月下旬属于塞浦路斯海滨旅游的冬季淡季，拉纳卡与尼科西亚的酒店房价相比夏季海滩度假高峰期回落明显，避开了旺季溢价。你在岛内全程依靠准点平价的公共城际大巴往返沿海与内陆首都，在尼科西亚凭护照免费步行通过南北边检口岸，没有产生租车或包车支出。跨过绿线进入使用土耳其里拉结算的北塞浦路斯 (Northern Cyprus) 一侧后，大驿站 (Büyük Han) 街区的手工铁板现烙薄馅饼与饮品物价进一步降低，南侧拉纳卡的大份炭烤大虾串和旋转烤肉配皮塔饼拼盘也保持着实在的分量与合理定价。返程借助易捷航空从拉纳卡直飞阿姆斯特丹史基浦机场 (Amsterdam Airport Schiphol)，用单程廉航机票把长达两周的五国东南纵贯线顺畅收尾，整体交通与食宿投入产出比很高。</div>
-      </div>
-    </div>
+    <div class="sec-head"><h2><span class="sec-num">05A</span>个人视角与历史文化复盘</h2><span>归档深度总结</span></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span><div>作为整趟冬日五国纵贯线的收官站，塞浦路斯把你对冷战遗留分治边界的实地考察、随手拍街头猫咪以及跨国寄明信片的个人习惯串联了起来。你在尼科西亚沿着联合国缓冲区 (UN Buffer Zone) 绿线 (Green Line) 外围徒步查看荒废老楼与维和部队纪念碑，并先后从莱德拉宫口岸 (Ledra Palace Crossing) 和莱德拉街口岸 (Ledra Street Crossing) 步行往返南北两侧，亲身体验同一座古城内的货币、语言与政权切换。在拉纳卡圣拉撒路广场 (Agios Lazaros Square) 与尼科西亚街头散步时你随手拍下晒太阳的黑白奶牛猫与涂鸦，离境当天上午还专门买好塞浦路斯邮票，把一周前在斯洛文尼亚卢布尔雅那城堡买的两张小老鼠明信片正式投递寄出。餐饮上你接连吃了炭烤大虾串拼盘 (Grilled Prawns Souvlaki Platter)、塞浦路斯旋转烤肉拼盘 (Cypriot Gyros Platter) 与北塞铁板现烙薄馅饼 (Gözleme)，在地中海暖阳下用扎实美味的东地中海烤物结束了十四天长途跋涉。</div></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span><div>塞浦路斯岛位于东地中海的安纳托利亚半岛、黎凡特海岸与北非航道交汇海域，战略位置决定了全岛在两千余年间反复经历不同帝国与宗教文明的更替。拉纳卡留存的千年拜占庭石砌建筑圣拉撒路教堂 (Church of Saint Lazarus) 代表了深厚的希腊东正教根基，而北尼科西亚的塞利米耶清真寺 (Selimiye Mosque) 原本是中世纪法兰克吕西尼昂王朝 (House of Lusignan) 修建的法式哥特尖拱圣索菲亚大教堂 (Cathedral of Saint Sophia)，十六世纪奥斯曼帝国征服全岛后才加建双宣礼塔并铺设礼拜毯改为清真寺。英国殖民统治结束后，岛上希腊族与土耳其族的宪政冲突与二十世纪七十年代的外部军事介入最终导致南北分治，联合国驻塞维和部队 (UNFICYP) 巡逻的缓冲区将威尼斯圆形城墙环绕的尼科西亚一分为二，使其成为当今全球唯一处于南北分裂状态的首都。当你傍晚登上南侧沙科拉斯塔观景台 (Shacolas Tower Observatory) 向北远眺五指山脉 (Pentadaktylos) 山坡上的巨幅北塞旗帜彩绘时，这种地缘历史造成的空间阻隔显得直观而具体。</div></div>
     <div class="verdict-box"><strong>核心归档结语：</strong>从柏林国际电影节的冬夜银幕出发，经亚得里亚海港与巴尔干腹地一路向东南推进，最终在拉纳卡盐湖的火烈鸟群与尼科西亚绿线口岸完成了整趟十四天五国长线的闭环。在拉纳卡邮筒投出卢布尔雅那小老鼠明信片并飞越荷兰弗莱福兰省 (Flevoland) 风车农田降落的那一刻，这段横跨欧洲多国历史现场与东地中海暖阳的冬日远行平稳收官。</div>
   </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">05B</span>路线节奏与花费性价比拆解</h2><span>动线与成本复盘</span></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span><div>把气候温和的东地中海岛国塞浦路斯放在二月下旬长线的最后一站，让你从北德与巴尔干的阴冷冬雨平滑过渡到海滨棕榈树、拉纳卡盐湖 (Larnaca Salt Lake) 野生火烈鸟与充足阳光之中。四天三晚的行程采用拉纳卡与尼科西亚双城城际大巴 (Intercity Buses) 串联模式，既就近利用了拉纳卡国际机场 (Larnaca International Airport) 的进出港便利和麦肯齐海滩 (Mackenzie Beach) 看飞机低空降落的地理特点，又留出完整一天一夜深入内陆首都步行跨越绿线口岸。前一段从斯科普里飞抵拉纳卡的夜间航班落地已是凌晨，首日上午需要补觉休整，客观上压缩了第一天的白天游览时长。为了避免在租车右舵驾驶和长途赶路上耗费精力，你明智地舍弃了岛屿西岸的帕福斯考古遗址 (Paphos Archaeological Park) 与东端阿依纳帕海岸 (Ayia Napa)，最后乘易捷航空 (easyJet) 白天直航一次飞回荷兰阿姆斯特丹完成整条环线闭环。</div></div>
+    <div class="rev-box"><span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span><div>二月下旬属于塞浦路斯海滨旅游的冬季淡季，拉纳卡与尼科西亚的酒店房价相比夏季海滩度假高峰期回落明显，避开了旺季溢价。你在岛内全程依靠准点平价的公共城际大巴往返沿海与内陆首都，在尼科西亚凭护照免费步行通过南北边检口岸，没有产生租车或包车支出。跨过绿线进入使用土耳其里拉结算的北塞浦路斯 (Northern Cyprus) 一侧后，大驿站 (Büyük Han) 街区的手工铁板现烙薄馅饼与饮品物价进一步降低，南侧拉纳卡的大份炭烤大虾串和旋转烤肉配皮塔饼拼盘也保持着实在的分量与合理定价。返程借助易捷航空从拉纳卡直飞阿姆斯特丹史基浦机场 (Amsterdam Airport Schiphol)，用单程廉航机票把长达两周的五国东南纵贯线顺畅收尾，整体交通与食宿投入产出比很高。</div></div>
+  </section>
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
+
 </main>
 <div id="lightbox" onclick="this.style.display='none'">
   <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
@@ -342,8 +592,179 @@ function openLb(src, cap) {
   document.getElementById('lightbox-cap').textContent = cap || '';
   document.getElementById('lightbox').style.display = 'flex';
 }
-</script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
 
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

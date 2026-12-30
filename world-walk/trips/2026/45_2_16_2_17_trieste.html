@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -102,47 +103,262 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
   .hl-entry { grid-template-columns: 1fr; }
   .hl-thumb { width: 100%; height: 200px; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -151,12 +367,26 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2026年2月意大利的里雅斯特：意大利统一广场 (Piazza Unità d&#x27;Italia)、奥达切码头 (Molo Audace) 与圣朱斯托城堡 (Castello di San Giusto) - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <a href="../../index.html">← 返回「世界漫步」主看板</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+  </div>
   <div class="nav-links"><a href="46_2_18_2_19_ljubljana.html">← 上一段（更新）</a><a href="44_2_12_2_15_berlin.html">下一段（更早） →</a></div>
 </nav>
 <main class="page-wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK TRIP #45 // 2026 // 意大利</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 扉页与轨迹" data-title="行程总览、轨迹地图与核心看点">
+  <div class="spread-left">
   <header class="hero-box">
     <div class="tag-strip">
       <span class="tag-red">Travel 2026</span>
@@ -168,19 +398,14 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2026年2月意大利的里雅斯特：意大利统一广场 (Piazza Unità d&#x27;Italia)、奥达切码头 (Molo Audace) 与圣朱斯托城堡 (Castello di San Giusto)</h1>
     <p class="summary-p">你从的里雅斯特机场乘沿海大巴进入市区，首日品尝了青口贝海鳌虾海鲜扁意面与香草意式冰淇淋 (Vanilla Gelato)，游览意大利统一广场城市青铜模型、亚得里亚海 (Adriatic Sea) 奥达切码头栈桥以及亮灯的市政厅 (Palazzo del Municipio) 夜景。次日在晴朗蓝天下漫步海滨大道与意大利统一广场，逛特蕾西亚区与老城 (Città Vecchia) 古玩黑胶店，参观的里雅斯特古罗马剧场 (Roman Theatre of Trieste) 遗址，登上圣朱斯托山 (Colle di San Giusto) 游览圣朱斯托主教座堂 (Cattedrale di San Giusto) 与圣朱斯托城堡并俯瞰的里雅斯特湾 (Gulf of Trieste) 全景，下午吃完青口贝蛤蜊流心蛋海鲜披萨后前往圣萨巴碾米厂国家纪念馆 (Risiera di San Sabba) 参观，傍晚乘跨国大巴伴着晚霞前往斯洛文尼亚卢布尔雅那。</p>
   </header>
-
   <section class="kpi-strip">
     <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">57 项</div></div>
     <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">2 天</div></div>
     <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">6 处</div></div>
     <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">4 顿</div></div>
   </section>
-
-  <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：的里雅斯特</span></div>
-    <div class="grid-5-7">
-      <div class="panel-box">
-        
+  <div class="panel-box">
+    
 <div class="gmap-toolbar">
   <div class="gmap-btns">
     <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
@@ -285,52 +510,77 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     const b = L.latLngBounds(latlngs);
     if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
   };
+  map._fitTarget = L.latLngBounds(raw.core);
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(map);
   fitCoreBounds();
 })();
 </script>
 
-        </div>
-      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/09/09453753436f.webp" alt="亚得里亚海滨公路 (Adriatic Coastal Road) 与奥达切码头" onclick="openLb(this.src, '亚得里亚海滨公路 (Adriatic Coastal Road) 与奥达切码头')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 上午至下午</span><h3>亚得里亚海滨公路 (Adriatic Coastal Road) 与奥达切码头</h3><div>乘机场大巴沿山海公路俯瞰的里雅斯特湾进城，午后走到伸入亚得里亚海的石砌长栈桥奥达切码头，观看持旗青铜雕像与依山傍海的港城风光。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/18/186b0e7ca0ef.webp" alt="意大利统一广场与市政厅钟楼" onclick="openLb(this.src, '意大利统一广场与市政厅钟楼')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 晚上至 Day 2 上午</span><h3>意大利统一广场与市政厅钟楼</h3><div>夜晚观看意大利统一广场上灯光点亮的市政厅钟楼与四大洲喷泉，次日晴天再看三面新古典主义宫殿环抱并面向大海的开阔广场与城市青铜立体沙盘。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d8/d8c1d506c5ff.webp" alt="的里雅斯特老城古玩店老黑胶与意大利旧画报" onclick="openLb(this.src, '的里雅斯特老城古玩店老黑胶与意大利旧画报')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 上午</span><h3>的里雅斯特老城古玩店老黑胶与意大利旧画报</h3><div>在老城街巷的古董旧物店翻看华语老黑胶唱片 (Vinyl Records)、意大利早期彩色儿童漫画报、水晶器皿与本地徒步纪念铜牌。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d4/d4b034f52464.webp" alt="的里雅斯特古罗马剧场遗址" onclick="openLb(this.src, '的里雅斯特古罗马剧场遗址')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>的里雅斯特古罗马剧场遗址</h3><div>在圣朱斯托山山脚参观保存完整的古罗马半圆形石砌露天剧场看台与舞台柱基。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/07/0776f699c5ad.webp" alt="圣朱斯托主教座堂与圣朱斯托城堡" onclick="openLb(this.src, '圣朱斯托主教座堂与圣朱斯托城堡')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>圣朱斯托主教座堂与圣朱斯托城堡</h3><div>登上圣朱斯托山顶经过带哥特式玫瑰花窗的主教座堂，进入圣朱斯托城堡观看报时铜钟人偶雕像 (Micheze &amp; Jacheze Bronze Statues)，并从城墙高处俯瞰红瓦城区与亚得里亚海湾。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/2e/2eac54a14a63.webp" alt="圣萨巴碾米厂二战集中营国家纪念馆" onclick="openLb(this.src, '圣萨巴碾米厂二战集中营国家纪念馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>圣萨巴碾米厂二战集中营国家纪念馆</h3><div>前往城南参观由老碾米厂改建的二战受难者国家纪念馆，观看斯洛文尼亚语与意大利语双语纪念碑铭文、红砖高墙、木梁旧囚室与纪念铜雕。</div></div></div></div>
     </div>
-  </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
-    <div class="day-block"><div><div class="day-date">2026-02-16</div><h3>沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景</h3><div>上午乘机场大巴沿亚得里亚海湾进入的里雅斯特，中午在特蕾西亚区 (Borgo Teresiano) 吃青口贝海鳌虾意面与意式冰淇淋 (Gelato)，下午逛意大利统一广场微缩铜模与奥达切码头，晚间看市政厅夜景并吃酥炸虾球配蛋炒饭。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/c1/c1b1833f7220.webp" alt="沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景" onclick="openLb(this.src, '沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8c/8c44055f12cf.webp" alt="沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景" onclick="openLb(this.src, '沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/09/09453753436f.webp" alt="沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景" onclick="openLb(this.src, '沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/18/186b0e7ca0ef.webp" alt="沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景" onclick="openLb(this.src, '沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-17</div><h3>晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆</h3><div>上午在晴朗阳光下逛海滨步道、意大利统一广场与老城古玩店，中午游览古罗马剧场与圣朱斯托城堡俯瞰海湾并吃双贝水波蛋海鲜披萨，下午参观圣萨巴碾米厂纪念馆，傍晚乘跨国大巴赴卢布尔雅那。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/6a/6af3356331c8.webp" alt="晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆" onclick="openLb(this.src, '晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d4/d4b034f52464.webp" alt="晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆" onclick="openLb(this.src, '晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/07/0776f699c5ad.webp" alt="晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆" onclick="openLb(this.src, '晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f3/f370bc396a9a.webp" alt="晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆" onclick="openLb(this.src, '晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆')"/ loading="lazy" decoding="async"></div></div>
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：的里雅斯特</span></div>
+    <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/09/09453753436f.webp" alt="亚得里亚海滨公路 (Adriatic Coastal Road) 与奥达切码头" onclick="openLb(this.src, '亚得里亚海滨公路 (Adriatic Coastal Road) 与奥达切码头')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 上午至下午</span><h3>亚得里亚海滨公路 (Adriatic Coastal Road) 与奥达切码头</h3><div>乘机场大巴沿山海公路俯瞰的里雅斯特湾进城，午后走到伸入亚得里亚海的石砌长栈桥奥达切码头，观看持旗青铜雕像与依山傍海的港城风光。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/18/186b0e7ca0ef.webp" alt="意大利统一广场与市政厅钟楼" onclick="openLb(this.src, '意大利统一广场与市政厅钟楼')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 晚上至 Day 2 上午</span><h3>意大利统一广场与市政厅钟楼</h3><div>夜晚观看意大利统一广场上灯光点亮的市政厅钟楼与四大洲喷泉，次日晴天再看三面新古典主义宫殿环抱并面向大海的开阔广场与城市青铜立体沙盘。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d8/d8c1d506c5ff.webp" alt="的里雅斯特老城古玩店老黑胶与意大利旧画报" onclick="openLb(this.src, '的里雅斯特老城古玩店老黑胶与意大利旧画报')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 上午</span><h3>的里雅斯特老城古玩店老黑胶与意大利旧画报</h3><div>在老城街巷的古董旧物店翻看华语老黑胶唱片 (Vinyl Records)、意大利早期彩色儿童漫画报、水晶器皿与本地徒步纪念铜牌。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d4/d4b034f52464.webp" alt="的里雅斯特古罗马剧场遗址" onclick="openLb(this.src, '的里雅斯特古罗马剧场遗址')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>的里雅斯特古罗马剧场遗址</h3><div>在圣朱斯托山山脚参观保存完整的古罗马半圆形石砌露天剧场看台与舞台柱基。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/07/0776f699c5ad.webp" alt="圣朱斯托主教座堂与圣朱斯托城堡" onclick="openLb(this.src, '圣朱斯托主教座堂与圣朱斯托城堡')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>圣朱斯托主教座堂与圣朱斯托城堡</h3><div>登上圣朱斯托山顶经过带哥特式玫瑰花窗的主教座堂，进入圣朱斯托城堡观看报时铜钟人偶雕像 (Micheze &amp; Jacheze Bronze Statues)，并从城墙高处俯瞰红瓦城区与亚得里亚海湾。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/2e/2eac54a14a63.webp" alt="圣萨巴碾米厂二战集中营国家纪念馆" onclick="openLb(this.src, '圣萨巴碾米厂二战集中营国家纪念馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>圣萨巴碾米厂二战集中营国家纪念馆</h3><div>前往城南参观由老碾米厂改建的二战受难者国家纪念馆，观看斯洛文尼亚语与意大利语双语纪念碑铭文、红砖高墙、木梁旧囚室与纪念铜雕。</div></div></div></div>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 逐日行程" data-title="分日动线与沿途实拍记录">
+  <div class="spread-left">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02A</span>逐日行程上卷</h2><span>按当地时区排列</span></div>
+    <div class="day-block"><div><div class="day-date">2026-02-16</div><h3>沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景</h3><div>上午乘机场大巴沿亚得里亚海湾进入的里雅斯特，中午在特蕾西亚区 (Borgo Teresiano) 吃青口贝海鳌虾意面与意式冰淇淋 (Gelato)，下午逛意大利统一广场微缩铜模与奥达切码头，晚间看市政厅夜景并吃酥炸虾球配蛋炒饭。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/c1/c1b1833f7220.webp" alt="沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景" onclick="openLb(this.src, '沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8c/8c44055f12cf.webp" alt="沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景" onclick="openLb(this.src, '沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/09/09453753436f.webp" alt="沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景" onclick="openLb(this.src, '沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/18/186b0e7ca0ef.webp" alt="沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景" onclick="openLb(this.src, '沿海大巴进的里雅斯特、海鲜扁意面、奥达切码头与统一广场夜景')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02B</span>逐日行程下卷</h2><span>实地动线记录</span></div>
+    <div class="day-block"><div><div class="day-date">2026-02-17</div><h3>晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆</h3><div>上午在晴朗阳光下逛海滨步道、意大利统一广场与老城古玩店，中午游览古罗马剧场与圣朱斯托城堡俯瞰海湾并吃双贝水波蛋海鲜披萨，下午参观圣萨巴碾米厂纪念馆，傍晚乘跨国大巴赴卢布尔雅那。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/6a/6af3356331c8.webp" alt="晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆" onclick="openLb(this.src, '晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d4/d4b034f52464.webp" alt="晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆" onclick="openLb(this.src, '晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/07/0776f699c5ad.webp" alt="晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆" onclick="openLb(this.src, '晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f3/f370bc396a9a.webp" alt="晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆" onclick="openLb(this.src, '晴日统一广场、古罗马剧场、圣朱斯托城堡与圣萨巴碾米厂纪念馆')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+</article>
+<article class="spread-sheet" data-short="03 餐饮与画廊" data-title="在地风味实录与精选相纸画廊">
+  <div class="spread-left">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
     <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/6a/6a41c3398d4f.webp" alt="华夫脆饼香草意式手工冰淇淋 (Gelato Artigianale alla Vaniglia)" onclick="openLb(this.src, '华夫脆饼香草意式手工冰淇淋 (Gelato Artigianale alla Vaniglia)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-16 Day 1 午餐甜点 | 的里雅斯特特蕾西亚区餐厅 (Borgo Teresiano, Trieste)</div><h3>华夫脆饼香草意式手工冰淇淋 (Gelato Artigianale alla Vaniglia)</h3><div>复古玻璃高脚杯内盛放两球奶黄色香草手工冰淇淋，顶部斜插一片扇形网格华夫脆饼。 食材：全脂鲜牛奶 (Whole Milk)、少量鲜奶油、蛋黄、蔗糖、马达加斯加波旁香草荚籽 (Bourbon Vanilla Seeds) 与小麦烤华夫脆片。 典故：与美式工业冰淇淋相比，意式手工冰淇淋使用更高比例的鲜牛奶而非重奶油，并在低速搅拌中混入极少空气，乳脂含量通常仅在百分之四至百分之八之间，同时以较高温度保存，因此入口质地更绵密且香草风味释放更快。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/8c/8c44055f12cf.webp" alt="亚得里亚海青口贝海鳌虾海鲜扁意面 (Linguine allo Scoglio)" onclick="openLb(this.src, '亚得里亚海青口贝海鳌虾海鲜扁意面 (Linguine allo Scoglio)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-16 Day 1 午餐主食 | 的里雅斯特特蕾西亚区海鲜餐厅 (Trieste)</div><h3>亚得里亚海青口贝海鳌虾海鲜扁意面 (Linguine allo Scoglio)</h3><div>深盘内铺满大颗乌亮黑壳青口贝与一整只橙红色长螯海鳌虾，扁长意面充分吸饱鲜红番茄海鲜原汁。 食材：意大利窄扁面 (Linguine)、亚得里亚海黑壳贻贝 (Adriatic Mussels / Cozze)、海鳌虾 (Langoustine / Scampo)、蒜瓣、干白葡萄酒、樱桃番茄与欧芹。 典故：过去意大利沿海渔民出海归来后，常把礁石缝隙间撬下的青口贝、小蟹与不便单卖的零散鳌虾直接连壳丢进橄榄油蒜香锅里，泼入一杯本地干白葡萄酒焖开贝壳，用析出的天然咸鲜海水原汁裹住扁面，完全不放奶酪以免掩盖海洋鲜甜。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/18/1815bbefb5e8.webp" alt="外带酥炸虾仁球配时蔬鸡蛋炒饭 (Crispy Fried Prawn Balls &amp; Egg Fried Rice)" onclick="openLb(this.src, '外带酥炸虾仁球配时蔬鸡蛋炒饭 (Crispy Fried Prawn Balls &amp; Egg Fried Rice)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-16 Day 1 晚餐 | 的里雅斯特老城住处外带 (Trieste)</div><h3>外带酥炸虾仁球配时蔬鸡蛋炒饭 (Crispy Fried Prawn Balls &amp; Egg Fried Rice)</h3><div>两只透明外带餐盒分别盛装金黄酥脆的裹粉炸虾球与粒粒分明的胡萝卜青豆鸡蛋炒饭。 食材：去壳海虾仁 (Peeled Prawns)、小麦脆浆面糊、籼米隔夜饭、鸡蛋、青豌豆、胡萝卜丁与葱花。 典故：的里雅斯特作为昔日奥匈帝国唯一大型出海口，至今保留着晚间酒馆早早收餐的作息；华人经营的中式快餐档口凭借猛火铁锅现炒的高热量蛋炒饭与现炸海虾球，成为冬夜徒步归来最管饱的热食选择。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/f3/f370bc396a9a.webp" alt="青口贝花蛤流心水波蛋薄底海鲜披萨 (Pizza ai Frutti di Mare)" onclick="openLb(this.src, '青口贝花蛤流心水波蛋薄底海鲜披萨 (Pizza ai Frutti di Mare)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-17 Day 2 午餐 | 的里雅斯特圣朱斯托山下披萨店 (Colle di San Giusto)</div><h3>青口贝花蛤流心水波蛋薄底海鲜披萨 (Pizza ai Frutti di Mare)</h3><div>焦香微鼓的现烤意式薄底红酱披萨上铺满带壳青口贝与花蛤，正中央卧着一颗蛋白微凝的流心水波蛋。 食材：长时间发酵小麦披萨面团、圣马扎诺番茄红酱 (Tomato Passata)、带壳青口贝 (Cozze)、花蛤 (Vongole)、流心鸡蛋、大蒜与特级初榨橄榄油。 典故：正宗意大利海鲜披萨遵循不加厚重马苏里拉芝士的沿海惯例，防止烤融的乳脂盖住贝类鲜味；而这家北部海港小店在出炉前于饼心打入生鸡蛋余温焖熟，划破蛋黄后金黄蛋液混合番茄蒜汁与蛤蜊汤汁，形成温润顺滑的蘸饼酱汁。</div></div></div></div>
   </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：45_2.16-2.17_Trieste.md</span></div>
     <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/c1/c1b1833f7220.webp" alt="进城大巴俯瞰亚得里亚海的里雅斯特湾" onclick="openLb(this.src, '进城大巴俯瞰亚得里亚海的里雅斯特湾')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>进城大巴俯瞰亚得里亚海的里雅斯特湾</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6a/6a41c3398d4f.webp" alt="玻璃杯华夫脆片香草意式冰淇淋" onclick="openLb(this.src, '玻璃杯华夫脆片香草意式冰淇淋')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>玻璃杯华夫脆片香草意式冰淇淋</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8c/8c44055f12cf.webp" alt="青口贝与海鳌虾番茄海鲜扁意面" onclick="openLb(this.src, '青口贝与海鳌虾番茄海鲜扁意面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>青口贝与海鳌虾番茄海鲜扁意面</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/bb/bb36f50e3d51.webp" alt="意大利统一广场上的城市青铜立体沙盘" onclick="openLb(this.src, '意大利统一广场上的城市青铜立体沙盘')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>意大利统一广场上的城市青铜立体沙盘</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/09/09453753436f.webp" alt="奥达切码头海边青铜雕像与海港全景" onclick="openLb(this.src, '奥达切码头海边青铜雕像与海港全景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>奥达切码头海边青铜雕像与海港全景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/18/186b0e7ca0ef.webp" alt="意大利统一广场市政厅钟楼夜景" onclick="openLb(this.src, '意大利统一广场市政厅钟楼夜景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>意大利统一广场市政厅钟楼夜景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/18/1815bbefb5e8.webp" alt="晚餐打包的酥炸虾仁球配蔬菜蛋炒饭" onclick="openLb(this.src, '晚餐打包的酥炸虾仁球配蔬菜蛋炒饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>晚餐打包的酥炸虾仁球配蔬菜蛋炒饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ae/ae62f9050559.webp" alt="晴朗蓝天下的亚得里亚海滨系船柱" onclick="openLb(this.src, '晴朗蓝天下的亚得里亚海滨系船柱')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>晴朗蓝天下的亚得里亚海滨系船柱</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6a/6af3356331c8.webp" alt="白日阳光下的意大利统一广场全景" onclick="openLb(this.src, '白日阳光下的意大利统一广场全景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>白日阳光下的意大利统一广场全景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d8/d8c1d506c5ff.webp" alt="的里雅斯特老城古玩店里的中文老黑胶唱片" onclick="openLb(this.src, '的里雅斯特老城古玩店里的中文老黑胶唱片')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>的里雅斯特老城古玩店里的中文老黑胶唱片</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d4/d4b034f52464.webp" alt="圣朱斯托山脚保存完好的古罗马剧场遗址" onclick="openLb(this.src, '圣朱斯托山脚保存完好的古罗马剧场遗址')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣朱斯托山脚保存完好的古罗马剧场遗址</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f7/f78dfc751abb.webp" alt="圣朱斯托主教座堂石砌玫瑰花窗立面" onclick="openLb(this.src, '圣朱斯托主教座堂石砌玫瑰花窗立面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣朱斯托主教座堂石砌玫瑰花窗立面</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/07/0776f699c5ad.webp" alt="从圣朱斯托山顶远眺红瓦城区与亚得里亚海湾" onclick="openLb(this.src, '从圣朱斯托山顶远眺红瓦城区与亚得里亚海湾')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>从圣朱斯托山顶远眺红瓦城区与亚得里亚海湾</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/41/410a59f1c218.webp" alt="圣朱斯托城堡内的报时铜钟人偶雕像" onclick="openLb(this.src, '圣朱斯托城堡内的报时铜钟人偶雕像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣朱斯托城堡内的报时铜钟人偶雕像</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f3/f370bc396a9a.webp" alt="青口贝蛤蜊流心蛋现烤海鲜披萨" onclick="openLb(this.src, '青口贝蛤蜊流心蛋现烤海鲜披萨')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>青口贝蛤蜊流心蛋现烤海鲜披萨</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/2e/2eac54a14a63.webp" alt="圣萨巴碾米厂二战国家纪念馆木梁旧址空间" onclick="openLb(this.src, '圣萨巴碾米厂二战国家纪念馆木梁旧址空间')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣萨巴碾米厂二战国家纪念馆木梁旧址空间</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1e/1ebcf178b551.webp" alt="跨国大巴驶向斯洛文尼亚途中的金色晚霞" onclick="openLb(this.src, '跨国大巴驶向斯洛文尼亚途中的金色晚霞')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>跨国大巴驶向斯洛文尼亚途中的金色晚霞</span><span class="cat-pill">自然</span></div></div></div>
   </section>
-  
+</div>
+</article>
+<article class="spread-sheet" data-short="04 深度复盘" data-title="四维行程复盘与归档结语">
+  <div class="spread-left">
   <section class="sec-block" id="sec-deep-review">
-    <div class="sec-head"><h2><span class="sec-num">05</span>行程深度总结与复盘</h2><span>个人视角 / 历史地理 / 路线与花费</span></div>
-    <div class="review-grid">
-      <div class="rev-box">
-        <span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span>
-        <div>告别柏林热闹的电影节会场后，你在亚得里亚海 (Adriatic Sea) 北岸的边境港城的里雅斯特迅速找到了贴合自身偏好的探索节奏。你在老城 (Città Vecchia) 街巷走进一家旧物古玩店，仔细翻看流转至此的华语老黑胶唱片 (Vinyl Records) 与意大利早期彩色旧画报，延续了你每到异国城市搜寻实体唱片与旧印刷品的习惯。次日下午你没有局限于常规的海滨观光路线，而是专程前往城南参观圣萨巴碾米厂国家纪念馆 (Risiera di San Sabba)，在木梁旧囚室与斯洛文尼亚语和意大利语双语碑文前观察二战时期的边境受难历史。饮食上你充分利用海港城市的水产优势，先后品尝青口贝海鳌虾海鲜扁意面 (Seafood Linguine) 与双贝流心蛋披萨，首晚还打包酥炸虾仁球配蔬菜蛋炒饭回住处，兼顾了当地海鲜风味与旅途休整需求。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span>
-        <div>的里雅斯特坐落在亚得里亚海最北端的狭长海湾与喀斯特高原 (Karst Plateau) 山脚之间，向东几公里便紧贴斯洛文尼亚国界，特殊的地理位置使它长期处于拉丁、日耳曼与斯拉夫三大文化圈的交汇地带。从圣朱斯托山脚保存完好的古罗马剧场 (Roman Theatre of Trieste) 到山顶中世纪圣朱斯托城堡 (Castello di San Giusto)，可以看到这座港口自古罗马时期起承担的海陆贸易防卫功能。十八至十九世纪奥地利哈布斯堡王朝 (House of Habsburg) 将其建设为奥匈帝国 (Austro-Hungarian Empire) 唯一的主要出海口，规划出网格整齐的特蕾西亚区 (Borgo Teresiano) 与三面新古典主义宫殿环抱且直接面向大海的意大利统一广场 (Piazza Unità d&#x27;Italia)，也吸引了众多现代派作家在此旅居写作。二十世纪两次世界大战与冷战初期的主权更迭给这座多族裔边境城市留下深刻裂痕，意大利境内唯一设有火化炉的纳粹集中营旧址圣萨巴碾米厂正是那段民族压迫与战争创伤的实物遗存。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span>
-        <div>在柏林与巴尔干半岛之间插入的里雅斯特作为南下过渡站十分巧妙，瑞安航空 (Ryanair) 早班机飞越阿尔卑斯山脉 (Alps) 后落地的里雅斯特机场，转乘沿海大巴即可顺着海湾公路直入市区。这座港城的核心历史街区高度集中在特蕾西亚区、意大利统一广场与圣朱斯托山 (Colle di San Giusto) 一带，两天一夜的紧凑时间刚好够把夜晚灯光、晴日海港、山顶古堡与城南纪念馆全部走完。由于第二天傍晚就要衔接跨国大巴前往斯洛文尼亚首都卢布尔雅那，你果断舍弃了北郊海边的米拉马雷城堡 (Miramare Castle) 以及需要额外耗时的喀斯特山地溶洞景区。从意大利东北边境乘大巴跨过申根区内部边界进入斯洛文尼亚只需不到两小时车程，省去了机场安检候机的繁琐流程，让陆路跨国衔接保持了很高的时间效率。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span>
-        <div>相比罗马、米兰或威尼斯等意大利热门旅游城市，位于意大利东北边境的这座港城游客密度较低，冬日淡季的住宿价格与海鲜餐饮消费明显更为平实。你利用柏林出发的单程廉价航空机票与前往卢布尔雅那的跨国长途大巴 (FlixBus) 完成进出城衔接，市内交通依靠机场沿海巴士与双脚步行，把中转交通成本压缩在很低水平。餐饮方面你采取两顿正宗意式海鲜堂食搭配一顿中式简餐外带的组合，在特蕾西亚区和圣朱斯托山下吃到了铺满新鲜青口贝与海鳌虾 (Langoustine) 的意面、披萨和香草意式冰淇淋 (Vanilla Gelato)，又用打包蛋炒饭节省了首晚奔波后的就餐开销。圣萨巴碾米厂国家纪念馆、奥达切码头 (Molo Audace) 与意大利统一广场等核心场所均免费开放，使这两天一夜的行程以极少门票支出获得了丰富的历史与海港体验。</div>
-      </div>
-    </div>
+    <div class="sec-head"><h2><span class="sec-num">05A</span>个人视角与历史文化复盘</h2><span>归档深度总结</span></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span><div>告别柏林热闹的电影节会场后，你在亚得里亚海 (Adriatic Sea) 北岸的边境港城的里雅斯特迅速找到了贴合自身偏好的探索节奏。你在老城 (Città Vecchia) 街巷走进一家旧物古玩店，仔细翻看流转至此的华语老黑胶唱片 (Vinyl Records) 与意大利早期彩色旧画报，延续了你每到异国城市搜寻实体唱片与旧印刷品的习惯。次日下午你没有局限于常规的海滨观光路线，而是专程前往城南参观圣萨巴碾米厂国家纪念馆 (Risiera di San Sabba)，在木梁旧囚室与斯洛文尼亚语和意大利语双语碑文前观察二战时期的边境受难历史。饮食上你充分利用海港城市的水产优势，先后品尝青口贝海鳌虾海鲜扁意面 (Seafood Linguine) 与双贝流心蛋披萨，首晚还打包酥炸虾仁球配蔬菜蛋炒饭回住处，兼顾了当地海鲜风味与旅途休整需求。</div></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span><div>的里雅斯特坐落在亚得里亚海最北端的狭长海湾与喀斯特高原 (Karst Plateau) 山脚之间，向东几公里便紧贴斯洛文尼亚国界，特殊的地理位置使它长期处于拉丁、日耳曼与斯拉夫三大文化圈的交汇地带。从圣朱斯托山脚保存完好的古罗马剧场 (Roman Theatre of Trieste) 到山顶中世纪圣朱斯托城堡 (Castello di San Giusto)，可以看到这座港口自古罗马时期起承担的海陆贸易防卫功能。十八至十九世纪奥地利哈布斯堡王朝 (House of Habsburg) 将其建设为奥匈帝国 (Austro-Hungarian Empire) 唯一的主要出海口，规划出网格整齐的特蕾西亚区 (Borgo Teresiano) 与三面新古典主义宫殿环抱且直接面向大海的意大利统一广场 (Piazza Unità d&#x27;Italia)，也吸引了众多现代派作家在此旅居写作。二十世纪两次世界大战与冷战初期的主权更迭给这座多族裔边境城市留下深刻裂痕，意大利境内唯一设有火化炉的纳粹集中营旧址圣萨巴碾米厂正是那段民族压迫与战争创伤的实物遗存。</div></div>
     <div class="verdict-box"><strong>核心归档结语：</strong>的里雅斯特用晴朗的亚得里亚海蓝天、哈布斯堡时期的新古典广场建筑与沉重的二战碾米厂纪念馆，完成了你从日耳曼中欧向斯拉夫巴尔干过渡的空间转换。老城古玩店里意外翻出的华语老黑胶唱片与海风吹拂的奥达切码头长栈桥，让这座边境海港在整条冬日长线里留下了鲜明的个人印记。</div>
   </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">05B</span>路线节奏与花费性价比拆解</h2><span>动线与成本复盘</span></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span><div>在柏林与巴尔干半岛之间插入的里雅斯特作为南下过渡站十分巧妙，瑞安航空 (Ryanair) 早班机飞越阿尔卑斯山脉 (Alps) 后落地的里雅斯特机场，转乘沿海大巴即可顺着海湾公路直入市区。这座港城的核心历史街区高度集中在特蕾西亚区、意大利统一广场与圣朱斯托山 (Colle di San Giusto) 一带，两天一夜的紧凑时间刚好够把夜晚灯光、晴日海港、山顶古堡与城南纪念馆全部走完。由于第二天傍晚就要衔接跨国大巴前往斯洛文尼亚首都卢布尔雅那，你果断舍弃了北郊海边的米拉马雷城堡 (Miramare Castle) 以及需要额外耗时的喀斯特山地溶洞景区。从意大利东北边境乘大巴跨过申根区内部边界进入斯洛文尼亚只需不到两小时车程，省去了机场安检候机的繁琐流程，让陆路跨国衔接保持了很高的时间效率。</div></div>
+    <div class="rev-box"><span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span><div>相比罗马、米兰或威尼斯等意大利热门旅游城市，位于意大利东北边境的这座港城游客密度较低，冬日淡季的住宿价格与海鲜餐饮消费明显更为平实。你利用柏林出发的单程廉价航空机票与前往卢布尔雅那的跨国长途大巴 (FlixBus) 完成进出城衔接，市内交通依靠机场沿海巴士与双脚步行，把中转交通成本压缩在很低水平。餐饮方面你采取两顿正宗意式海鲜堂食搭配一顿中式简餐外带的组合，在特蕾西亚区和圣朱斯托山下吃到了铺满新鲜青口贝与海鳌虾 (Langoustine) 的意面、披萨和香草意式冰淇淋 (Vanilla Gelato)，又用打包蛋炒饭节省了首晚奔波后的就餐开销。圣萨巴碾米厂国家纪念馆、奥达切码头 (Molo Audace) 与意大利统一广场等核心场所均免费开放，使这两天一夜的行程以极少门票支出获得了丰富的历史与海港体验。</div></div>
+  </section>
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
+
 </main>
 <div id="lightbox" onclick="this.style.display='none'">
   <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
@@ -342,8 +592,179 @@ function openLb(src, cap) {
   document.getElementById('lightbox-cap').textContent = cap || '';
   document.getElementById('lightbox').style.display = 'flex';
 }
-</script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
 
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

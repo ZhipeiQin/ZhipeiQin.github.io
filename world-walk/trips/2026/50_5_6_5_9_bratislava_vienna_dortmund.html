@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -102,47 +103,262 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
   .hl-entry { grid-template-columns: 1fr; }
   .hl-thumb { width: 100%; height: 200px; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -151,12 +367,26 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2026年5月布拉迪斯拉发、维也纳与多特蒙德 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <a href="../../index.html">← 返回「世界漫步」主看板</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+  </div>
   <div class="nav-links"><a href="51_9_29_10_2_nl.html">← 上一段（更新）</a><a href="49_4_21_4_24_bosnia_herzegovina.html">下一段（更早） →</a></div>
 </nav>
 <main class="page-wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK TRIP #50 // 2026 // 斯洛伐克、奥地利、德国、荷兰</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 扉页与轨迹" data-title="行程总览、轨迹地图与核心看点">
+  <div class="spread-left">
   <header class="hero-box">
     <div class="tag-strip">
       <span class="tag-red">Travel 2026</span>
@@ -168,19 +398,14 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2026年5月布拉迪斯拉发、维也纳与多特蒙德</h1>
     <p class="summary-p">你飞抵斯洛伐克首都布拉迪斯拉发，先后游览倒金字塔造型的斯洛伐克广播大厦 (Slovak Radio Building)、米歇尔门 (Michael&#x27;s Gate)、守望者下水道工人铜像 (Čumil)、多瑙河 (Danube River) 大桥、布拉迪斯拉发城堡、圣伊丽莎白蓝色教堂 (Blue Church) 与总统府格拉苏尔科维奇宫 (Grassalkovich Palace)。随后你乘火车前往奥地利维也纳参观阿尔贝蒂娜博物馆 (Albertina Museum)、美景宫上宫 (Upper Belvedere) 古典油画与巴洛克花园、美景宫当代艺术馆 (Belvedere 21) 及维也纳大学社会学系，深夜折返布拉迪斯拉发搭早班机飞赴德国多特蒙德逛球场球迷店 (BVB FanWelt) 并吃早午餐，傍晚经埃因霍温返回荷兰住处。</p>
   </header>
-
   <section class="kpi-strip">
     <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">136 项</div></div>
     <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">4 天</div></div>
     <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">8 处</div></div>
     <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">5 顿</div></div>
   </section>
-
-  <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：布拉迪斯拉发、维也纳、多特蒙德、埃因霍温</span></div>
-    <div class="grid-5-7">
-      <div class="panel-box">
-        
+  <div class="panel-box">
+    
 <div class="gmap-toolbar">
   <div class="gmap-btns">
     <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
@@ -285,52 +510,77 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     const b = L.latLngBounds(latlngs);
     if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
   };
+  map._fitTarget = L.latLngBounds(raw.core);
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(map);
   fitCoreBounds();
 })();
 </script>
 
-        </div>
-      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b7/b718e2b3ec2b.webp" alt="斯洛伐克广播大厦" onclick="openLb(this.src, '斯洛伐克广播大厦')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>斯洛伐克广播大厦</h3><div>你从布拉迪斯拉发机场进城后，路过造型独特的钢结构倒金字塔建筑斯洛伐克广播大厦与布卢门塔尔教堂 (Blumental Church) 钟楼。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/64/646718141925.webp" alt="布拉迪斯拉发老城米歇尔门与守望者铜像" onclick="openLb(this.src, '布拉迪斯拉发老城米歇尔门与守望者铜像')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 上午</span><h3>布拉迪斯拉发老城米歇尔门与守望者铜像</h3><div>你穿过绿色巴洛克铜顶的米歇尔门 (Michalská Brána) 进入布拉迪斯拉发老城 (Staré Mesto) 步行街，在街角石砖地面观看从井盖探出身子的守望者铜像 (Man at Work)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fc/fc5c4561a0dd.webp" alt="多瑙河畔远眺布拉迪斯拉发城堡" onclick="openLb(this.src, '多瑙河畔远眺布拉迪斯拉发城堡')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>多瑙河畔远眺布拉迪斯拉发城堡</h3><div>你走上跨越多瑙河的大桥与绿色钢架老桥 (Starý Most) 自拍，隔河远眺山丘上四角带塔楼的白色布拉迪斯拉发城堡 (Bratislavský Hrad) 与河岸游轮。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/43/43516575bd52.webp" alt="圣伊丽莎白蓝色教堂 (Church of St. Elisabeth) 与斯洛伐克总统府" onclick="openLb(this.src, '圣伊丽莎白蓝色教堂 (Church of St. Elisabeth) 与斯洛伐克总统府')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>圣伊丽莎白蓝色教堂 (Church of St. Elisabeth) 与斯洛伐克总统府</h3><div>你参观通体浅蓝色外墙的新艺术风格圣伊丽莎白蓝色教堂，随后登城堡石阶并前往悬挂国旗的白色总统府格拉苏尔科维奇宫与自由广场 (Námestie Slobody) 喷泉雕塑。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/8f/8f68cc4e0a1a.webp" alt="维也纳美景宫上宫油画馆藏与巴洛克花园 (Belvedere Gardens)" onclick="openLb(this.src, '维也纳美景宫上宫油画馆藏与巴洛克花园 (Belvedere Gardens)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 中午</span><h3>维也纳美景宫上宫油画馆藏与巴洛克花园 (Belvedere Gardens)</h3><div>你从阿尔贝蒂娜博物馆 (Albertina) 步行至美景宫 (Belvedere Palace)，观赏花园内的狮身女面像雕塑 (Sphinx Statues) 与宫内古典油画真迹，并从上宫大窗俯瞰对称几何花坛与维也纳老城天际线。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/75/75770d82a3fa.webp" alt="美景宫当代艺术馆与维也纳大学社会学系" onclick="openLb(this.src, '美景宫当代艺术馆与维也纳大学社会学系')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>美景宫当代艺术馆与维也纳大学社会学系</h3><div>你参观现代玻璃展馆美景宫当代艺术馆内的抽象绘画与拼贴装置，随后前往维也纳大学社会学系 (Institut für Soziologie) 办公楼探访。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fb/fbbe2edf6c1d.webp" alt="维也纳多瑙运河 (Donaukanal) 夜景" onclick="openLb(this.src, '维也纳多瑙运河 (Donaukanal) 夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 夜间</span><h3>维也纳多瑙运河 (Donaukanal) 夜景</h3><div>夜晚你在维也纳多瑙运河桥上远眺紫色灯光映照的河道桥梁、沿岸涂鸦长廊与远处亮灯的高楼。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/9c/9ce8d6aa7d97.webp" alt="多特蒙德主场球迷商店与市区彩绘" onclick="openLb(this.src, '多特蒙德主场球迷商店与市区彩绘')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 上午</span><h3>多特蒙德主场球迷商店与市区彩绘</h3><div>你清晨从布拉迪斯拉发飞抵德国多特蒙德，前往多特蒙德足球俱乐部 (Borussia Dortmund) 主场西格纳尔伊杜纳公园球场 (Signal Iduna Park) 旁球迷商店挑选黑黄配色周边糖盒，并在市中心步行街看到各国国旗爱心粉笔画。</div></div></div></div>
     </div>
-  </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
-    <div class="day-block"><div><div class="day-date">2026-05-06</div><h3>傍晚飞抵布拉迪斯拉发并夜游市区街景</h3><div>傍晚你抵达布拉迪斯拉发机场乘车进城，沿途观看倒金字塔形的斯洛伐克广播大厦与布卢门塔尔教堂，迎着暮色走到米歇尔门附近街区。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/ae/ae8de5326ecb.webp" alt="傍晚飞抵布拉迪斯拉发并夜游市区街景" onclick="openLb(this.src, '傍晚飞抵布拉迪斯拉发并夜游市区街景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b7/b718e2b3ec2b.webp" alt="傍晚飞抵布拉迪斯拉发并夜游市区街景" onclick="openLb(this.src, '傍晚飞抵布拉迪斯拉发并夜游市区街景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4d/4d97e858f836.webp" alt="傍晚飞抵布拉迪斯拉发并夜游市区街景" onclick="openLb(this.src, '傍晚飞抵布拉迪斯拉发并夜游市区街景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/2d/2de3a4b4ded3.webp" alt="傍晚飞抵布拉迪斯拉发并夜游市区街景" onclick="openLb(this.src, '傍晚飞抵布拉迪斯拉发并夜游市区街景')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-05-07</div><h3>布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳</h3><div>白天你逛米歇尔门、守望者铜像、多瑙河 (Danube) 双桥、圣伊丽莎白蓝色教堂、布拉迪斯拉发城堡、总统府与自由广场，吃完牛肉蛋炒饭配酸辣汤后乘火车抵达维也纳火车总站。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/64/646718141925.webp" alt="布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳" onclick="openLb(this.src, '布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fc/fc5c4561a0dd.webp" alt="布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳" onclick="openLb(this.src, '布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/43/43516575bd52.webp" alt="布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳" onclick="openLb(this.src, '布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0b/0b767549d284.webp" alt="布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳" onclick="openLb(this.src, '布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-05-08</div><h3>维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河</h3><div>上午你路过阿尔贝蒂娜博物馆，中午至下午先后参观美景宫上宫与美景宫当代艺术馆，傍晚去维也纳大学社会学系，夜间欣赏多瑙运河夜景。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/4b/4b36c78f7eb8.webp" alt="维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河" onclick="openLb(this.src, '维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/77/7784e4847f27.webp" alt="维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河" onclick="openLb(this.src, '维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8f/8f68cc4e0a1a.webp" alt="维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河" onclick="openLb(this.src, '维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fb/fbbe2edf6c1d.webp" alt="维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河" onclick="openLb(this.src, '维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-05-09</div><h3>连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温</h3><div>凌晨你从维也纳赶回布拉迪斯拉发机场观看航站楼悬吊复古双翼机并乘早班机飞抵多特蒙德，上午逛多特蒙德球迷商店、吃水波蛋烤牛肉吐司，傍晚抵达荷兰埃因霍温中央火车站。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/1a/1ad985b408f7.webp" alt="连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温" onclick="openLb(this.src, '连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/9c/9ce8d6aa7d97.webp" alt="连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温" onclick="openLb(this.src, '连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/07/072b102f370e.webp" alt="连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温" onclick="openLb(this.src, '连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6b/6b9f7faa001c.webp" alt="连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温" onclick="openLb(this.src, '连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温')"/ loading="lazy" decoding="async"></div></div>
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：布拉迪斯拉发、维也纳、多特蒙德、埃因霍温</span></div>
+    <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b7/b718e2b3ec2b.webp" alt="斯洛伐克广播大厦" onclick="openLb(this.src, '斯洛伐克广播大厦')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>斯洛伐克广播大厦</h3><div>你从布拉迪斯拉发机场进城后，路过造型独特的钢结构倒金字塔建筑斯洛伐克广播大厦与布卢门塔尔教堂 (Blumental Church) 钟楼。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/64/646718141925.webp" alt="布拉迪斯拉发老城米歇尔门与守望者铜像" onclick="openLb(this.src, '布拉迪斯拉发老城米歇尔门与守望者铜像')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 上午</span><h3>布拉迪斯拉发老城米歇尔门与守望者铜像</h3><div>你穿过绿色巴洛克铜顶的米歇尔门 (Michalská Brána) 进入布拉迪斯拉发老城 (Staré Mesto) 步行街，在街角石砖地面观看从井盖探出身子的守望者铜像 (Man at Work)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fc/fc5c4561a0dd.webp" alt="多瑙河畔远眺布拉迪斯拉发城堡" onclick="openLb(this.src, '多瑙河畔远眺布拉迪斯拉发城堡')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>多瑙河畔远眺布拉迪斯拉发城堡</h3><div>你走上跨越多瑙河的大桥与绿色钢架老桥 (Starý Most) 自拍，隔河远眺山丘上四角带塔楼的白色布拉迪斯拉发城堡 (Bratislavský Hrad) 与河岸游轮。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/43/43516575bd52.webp" alt="圣伊丽莎白蓝色教堂 (Church of St. Elisabeth) 与斯洛伐克总统府" onclick="openLb(this.src, '圣伊丽莎白蓝色教堂 (Church of St. Elisabeth) 与斯洛伐克总统府')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>圣伊丽莎白蓝色教堂 (Church of St. Elisabeth) 与斯洛伐克总统府</h3><div>你参观通体浅蓝色外墙的新艺术风格圣伊丽莎白蓝色教堂，随后登城堡石阶并前往悬挂国旗的白色总统府格拉苏尔科维奇宫与自由广场 (Námestie Slobody) 喷泉雕塑。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/8f/8f68cc4e0a1a.webp" alt="维也纳美景宫上宫油画馆藏与巴洛克花园 (Belvedere Gardens)" onclick="openLb(this.src, '维也纳美景宫上宫油画馆藏与巴洛克花园 (Belvedere Gardens)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 中午</span><h3>维也纳美景宫上宫油画馆藏与巴洛克花园 (Belvedere Gardens)</h3><div>你从阿尔贝蒂娜博物馆 (Albertina) 步行至美景宫 (Belvedere Palace)，观赏花园内的狮身女面像雕塑 (Sphinx Statues) 与宫内古典油画真迹，并从上宫大窗俯瞰对称几何花坛与维也纳老城天际线。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/75/75770d82a3fa.webp" alt="美景宫当代艺术馆与维也纳大学社会学系" onclick="openLb(this.src, '美景宫当代艺术馆与维也纳大学社会学系')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>美景宫当代艺术馆与维也纳大学社会学系</h3><div>你参观现代玻璃展馆美景宫当代艺术馆内的抽象绘画与拼贴装置，随后前往维也纳大学社会学系 (Institut für Soziologie) 办公楼探访。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fb/fbbe2edf6c1d.webp" alt="维也纳多瑙运河 (Donaukanal) 夜景" onclick="openLb(this.src, '维也纳多瑙运河 (Donaukanal) 夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 夜间</span><h3>维也纳多瑙运河 (Donaukanal) 夜景</h3><div>夜晚你在维也纳多瑙运河桥上远眺紫色灯光映照的河道桥梁、沿岸涂鸦长廊与远处亮灯的高楼。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/9c/9ce8d6aa7d97.webp" alt="多特蒙德主场球迷商店与市区彩绘" onclick="openLb(this.src, '多特蒙德主场球迷商店与市区彩绘')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 上午</span><h3>多特蒙德主场球迷商店与市区彩绘</h3><div>你清晨从布拉迪斯拉发飞抵德国多特蒙德，前往多特蒙德足球俱乐部 (Borussia Dortmund) 主场西格纳尔伊杜纳公园球场 (Signal Iduna Park) 旁球迷商店挑选黑黄配色周边糖盒，并在市中心步行街看到各国国旗爱心粉笔画。</div></div></div></div>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 逐日行程" data-title="分日动线与沿途实拍记录">
+  <div class="spread-left">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02A</span>逐日行程上卷</h2><span>按当地时区排列</span></div>
+    <div class="day-block"><div><div class="day-date">2026-05-06</div><h3>傍晚飞抵布拉迪斯拉发并夜游市区街景</h3><div>傍晚你抵达布拉迪斯拉发机场乘车进城，沿途观看倒金字塔形的斯洛伐克广播大厦与布卢门塔尔教堂，迎着暮色走到米歇尔门附近街区。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/ae/ae8de5326ecb.webp" alt="傍晚飞抵布拉迪斯拉发并夜游市区街景" onclick="openLb(this.src, '傍晚飞抵布拉迪斯拉发并夜游市区街景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b7/b718e2b3ec2b.webp" alt="傍晚飞抵布拉迪斯拉发并夜游市区街景" onclick="openLb(this.src, '傍晚飞抵布拉迪斯拉发并夜游市区街景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4d/4d97e858f836.webp" alt="傍晚飞抵布拉迪斯拉发并夜游市区街景" onclick="openLb(this.src, '傍晚飞抵布拉迪斯拉发并夜游市区街景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/2d/2de3a4b4ded3.webp" alt="傍晚飞抵布拉迪斯拉发并夜游市区街景" onclick="openLb(this.src, '傍晚飞抵布拉迪斯拉发并夜游市区街景')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-05-07</div><h3>布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳</h3><div>白天你逛米歇尔门、守望者铜像、多瑙河 (Danube) 双桥、圣伊丽莎白蓝色教堂、布拉迪斯拉发城堡、总统府与自由广场，吃完牛肉蛋炒饭配酸辣汤后乘火车抵达维也纳火车总站。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/64/646718141925.webp" alt="布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳" onclick="openLb(this.src, '布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fc/fc5c4561a0dd.webp" alt="布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳" onclick="openLb(this.src, '布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/43/43516575bd52.webp" alt="布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳" onclick="openLb(this.src, '布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0b/0b767549d284.webp" alt="布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳" onclick="openLb(this.src, '布拉迪斯拉发老城与城堡一日游后乘火车赴维也纳')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02B</span>逐日行程下卷</h2><span>实地动线记录</span></div>
+    <div class="day-block"><div><div class="day-date">2026-05-08</div><h3>维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河</h3><div>上午你路过阿尔贝蒂娜博物馆，中午至下午先后参观美景宫上宫与美景宫当代艺术馆，傍晚去维也纳大学社会学系，夜间欣赏多瑙运河夜景。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/4b/4b36c78f7eb8.webp" alt="维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河" onclick="openLb(this.src, '维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/77/7784e4847f27.webp" alt="维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河" onclick="openLb(this.src, '维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8f/8f68cc4e0a1a.webp" alt="维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河" onclick="openLb(this.src, '维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fb/fbbe2edf6c1d.webp" alt="维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河" onclick="openLb(this.src, '维也纳美景宫双馆看展、探访维也纳大学与夜游多瑙运河')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-05-09</div><h3>连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温</h3><div>凌晨你从维也纳赶回布拉迪斯拉发机场观看航站楼悬吊复古双翼机并乘早班机飞抵多特蒙德，上午逛多特蒙德球迷商店、吃水波蛋烤牛肉吐司，傍晚抵达荷兰埃因霍温中央火车站。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/1a/1ad985b408f7.webp" alt="连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温" onclick="openLb(this.src, '连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/9c/9ce8d6aa7d97.webp" alt="连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温" onclick="openLb(this.src, '连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/07/072b102f370e.webp" alt="连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温" onclick="openLb(this.src, '连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6b/6b9f7faa001c.webp" alt="连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温" onclick="openLb(this.src, '连夜返布拉迪斯拉发早班机飞多特蒙德再回埃因霍温')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+</article>
+<article class="spread-sheet" data-short="03 餐饮与画廊" data-title="在地风味实录与精选相纸画廊">
+  <div class="spread-left">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
     <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/0b/0b767549d284.webp" alt="炸洋葱酥时蔬牛肉炒饭配中式酸辣汤 (Crispy Shallot Beef Fried Rice &amp; Hot-and-Sour Soup)" onclick="openLb(this.src, '炸洋葱酥时蔬牛肉炒饭配中式酸辣汤 (Crispy Shallot Beef Fried Rice &amp; Hot-and-Sour Soup)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-05-07 Day 2 傍晚正餐 | 布拉迪斯拉发中央火车站旁亚洲餐厅 (Bratislava hl.st.)</div><h3>炸洋葱酥时蔬牛肉炒饭配中式酸辣汤 (Crispy Shallot Beef Fried Rice &amp; Hot-and-Sour Soup)</h3><div>墨绿釉大碗盛装四季豆胡萝卜鸡蛋牛肉炒饭，顶层撒满金黄酥脆的炸红葱酥，配一碗红润浓稠的豆腐木耳酸辣汤。 食材：长粒香米、嫩牛肉片、四季豆段、胡萝卜丝、鸡蛋、酥炸红葱头碎 (Crispy Fried Shallots)，配木耳、豆腐丝、竹笋、香醋与白胡椒勾芡酸辣汤。 典故：在斯洛伐克、捷克与奥地利一带的亚洲快餐馆里，酸辣汤 (Ostrokyslá Polievka) 的普及度甚至超过本地蔬菜浓汤；用陈醋和白胡椒调出的温热酸辣感，配合撒了香脆炸葱酥的高热量牛肉蛋炒饭，在布拉迪斯拉发赶往维也纳的晚间转场前迅速驱散疲惫。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/b3/b3a7ed170154.webp" alt="百事太汽系列白桃乌龙味国风可乐 (Pepsi Oriental Series White Peach Oolong Cola)" onclick="openLb(this.src, '百事太汽系列白桃乌龙味国风可乐 (Pepsi Oriental Series White Peach Oolong Cola)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-05-07 Day 2 夜间饮品 | 维也纳西站街区华人餐馆购入 (Wien Westbahnhof)</div><h3>百事太汽系列白桃乌龙味国风可乐 (Pepsi Oriental Series White Peach Oolong Cola)</h3><div>深蓝底印有粉色蜜桃与青绿乌龙茶叶插画的细长金属易拉罐，罐身印有金色太汽与白桃乌龙味中文字样。 食材：碳酸水、可乐果风味焦糖基底、白桃果香提取物 (White Peach Flavor) 与福建系乌龙茶风味萃取液 (Oolong Tea Note)。 典故：过去欧美售卖的亚洲饮料多为传统凉茶或豆奶，近年中国本土研发的果茶风味碳酸饮品开始反向出口至欧洲华人街区；在维也纳夜游途中从街边中餐馆买到一罐熟悉的白桃乌龙味可乐，清甜桃香混合乌龙茶韵，成为多瑙河旅途里的一抹亲切彩蛋。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/9c/9ce8d6aa7d97.webp" alt="多特蒙德俱乐部限定鲁尔方言榛子利口酒 (BVB 09 Borussen Bömsken Haselnusslikör)" onclick="openLb(this.src, '多特蒙德俱乐部限定鲁尔方言榛子利口酒 (BVB 09 Borussen Bömsken Haselnusslikör)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-05-09 Day 4 上午探店 | 多特蒙德威斯特法伦球场官方店 (Signal Iduna Park, Dortmund)</div><h3>多特蒙德俱乐部限定鲁尔方言榛子利口酒 (BVB 09 Borussen Bömsken Haselnusslikör)</h3><div>黑黄配色球场玻璃小酒瓶，瓶盖印有 BVB 09 队徽、20% 酒精度与鲁尔区方言 Borussen Bömsken 字样。 食材：烘焙欧洲榛子蒸馏浸出液 (Roasted Hazelnut Infusion)、中性谷物烈酒基底、焦糖、可可与香草风味调配利口酒。 典故：酒名中的 Bömsken 是地道鲁尔煤矿工业区低地德语方言 (Ruhrdeutsch)，原意指揣在口袋里随时含一颗的小硬糖或甜零嘴；球场将烘焙榛子甜酒装进两厘升迷你口袋瓶并以方言糖果命名，比赛日球迷常在看台外拧开瓶盖一口干掉庆祝进球。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/07/072b102f370e.webp" alt="荷兰酱流心水波蛋粉嫩烤牛肉酸种开放吐司 (Roast Beef Eggs Benedict Sourdough Toast)" onclick="openLb(this.src, '荷兰酱流心水波蛋粉嫩烤牛肉酸种开放吐司 (Roast Beef Eggs Benedict Sourdough Toast)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-05-09 Day 4 午餐 | 多特蒙德市区精品早午餐咖啡馆 (Dortmund Innenstadt)</div><h3>荷兰酱流心水波蛋粉嫩烤牛肉酸种开放吐司 (Roast Beef Eggs Benedict Sourdough Toast)</h3><div>哑光黑陶圆盘上的厚切酸种面包铺满粉嫩低温慢烤牛肉薄片、两颗淋鹅黄色荷兰酱的流心水波蛋、紫甘蓝苗、炸洋葱碎与黄色三色堇食用花。 食材：天然酵种黑麦酸种面包 (Sourdough Bread)、低温慢烤粉红牛臀肉片 (Roast Beef)、白醋漩涡水波蛋 (Poached Eggs)、蛋黄澄清黄油柠檬汁乳化荷兰酱 (Hollandaise Sauce) 与微苗菜。 典故：据 1942 年《纽约客》收录的饮食史访谈，1894 年一位华尔街股票经纪人清晨宿醉走进纽约华尔道夫酒店，向餐厅经理点了一份菜单上没有的解酒早餐：烤黄油吐司、咸肉、水波蛋再浇一勺热荷兰酱；主厨看中这套蛋液与乳化黄油酱交融的绝妙组合将其正式列入菜单，流传百余年至今。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/2d/2d5dcc10203e.webp" alt="杨国福牛骨浓汤肥牛撒尿牛丸麻辣烫 (Yangguofu Beef Bone Broth Malatang)" onclick="openLb(this.src, '杨国福牛骨浓汤肥牛撒尿牛丸麻辣烫 (Yangguofu Beef Bone Broth Malatang)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-05-09 Day 4 返程晚餐 | 埃因霍温市中心中式汤馆 (Eindhoven Centrum)</div><h3>杨国福牛骨浓汤肥牛撒尿牛丸麻辣烫 (Yangguofu Beef Bone Broth Malatang)</h3><div>橙边白瓷大碗盛着微辣金黄牛骨浓汤，内有肥牛卷、爆汁牛肉丸、油面筋泡、鱼豆腐、黑木耳、海带结、空心菜梗与一片鲜柠檬。 食材：慢熬牛骨乳白汤底加微辣红油、肥牛薄片、手打牛肉丸、油面筋泡 (Fried Gluten Puffs)、鱼豆腐、宽红薯粉、黑木耳与鲜柠檬片。 典故：早年川江纤夫拉纤歇脚时，在江滩支起瓦罐舀入江水，放进花椒海椒把野菜豆干一锅烫熟驱寒，这便是麻辣烫雏形；东北改良派减轻重牛油红汤、改用醇厚牛骨奶汤使汤底可以直接饮用，近几年一路开进荷兰埃因霍温与阿姆斯特丹街头，成为跨国大巴返程最暖胃的自选热汤。</div></div></div></div>
   </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：50_5.6-5.9_Bratislava-Vienna-Dortmund.md</span></div>
     <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/b7/b718e2b3ec2b.webp" alt="倒金字塔造型的斯洛伐克广播大厦" onclick="openLb(this.src, '倒金字塔造型的斯洛伐克广播大厦')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>倒金字塔造型的斯洛伐克广播大厦</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/fc/fc8165d322cf.webp" alt="布拉迪斯拉发老城米歇尔门钟楼" onclick="openLb(this.src, '布拉迪斯拉发老城米歇尔门钟楼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>布拉迪斯拉发老城米歇尔门钟楼</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/64/646718141925.webp" alt="老城街角的守望者下水道工人铜像" onclick="openLb(this.src, '老城街角的守望者下水道工人铜像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>老城街角的守望者下水道工人铜像</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/fc/fc5c4561a0dd.webp" alt="隔多瑙河远眺布拉迪斯拉发城堡" onclick="openLb(this.src, '隔多瑙河远眺布拉迪斯拉发城堡')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>隔多瑙河远眺布拉迪斯拉发城堡</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/43/43516575bd52.webp" alt="浅蓝色外墙的圣伊丽莎白蓝色教堂" onclick="openLb(this.src, '浅蓝色外墙的圣伊丽莎白蓝色教堂')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>浅蓝色外墙的圣伊丽莎白蓝色教堂</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6b/6b4a97f6e998.webp" alt="斯洛伐克总统府格拉苏尔科维奇宫" onclick="openLb(this.src, '斯洛伐克总统府格拉苏尔科维奇宫')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>斯洛伐克总统府格拉苏尔科维奇宫</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0b/0b767549d284.webp" alt="布拉迪斯拉发牛肉蛋炒饭配酸辣汤" onclick="openLb(this.src, '布拉迪斯拉发牛肉蛋炒饭配酸辣汤')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>布拉迪斯拉发牛肉蛋炒饭配酸辣汤</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4b/4b36c78f7eb8.webp" alt="维也纳阿尔贝蒂娜博物馆门前骑马铜像" onclick="openLb(this.src, '维也纳阿尔贝蒂娜博物馆门前骑马铜像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>维也纳阿尔贝蒂娜博物馆门前骑马铜像</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a6/a638e5a60745.webp" alt="维也纳美景宫花园内的狮身女面像雕塑" onclick="openLb(this.src, '维也纳美景宫花园内的狮身女面像雕塑')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>维也纳美景宫花园内的狮身女面像雕塑</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8f/8f68cc4e0a1a.webp" alt="从美景宫上宫俯瞰巴洛克对称花园" onclick="openLb(this.src, '从美景宫上宫俯瞰巴洛克对称花园')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>从美景宫上宫俯瞰巴洛克对称花园</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/fb/fbbe2edf6c1d.webp" alt="维也纳多瑙运河紫色灯光夜景" onclick="openLb(this.src, '维也纳多瑙运河紫色灯光夜景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>维也纳多瑙运河紫色灯光夜景</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1a/1ad985b408f7.webp" alt="布拉迪斯拉发机场大厅悬挂的复古双翼机" onclick="openLb(this.src, '布拉迪斯拉发机场大厅悬挂的复古双翼机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>布拉迪斯拉发机场大厅悬挂的复古双翼机</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9c/9ce8d6aa7d97.webp" alt="多特蒙德俱乐部黑黄配色周边糖果盒" onclick="openLb(this.src, '多特蒙德俱乐部黑黄配色周边糖果盒')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>多特蒙德俱乐部黑黄配色周边糖果盒</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/07/072b102f370e.webp" alt="多特蒙德水波蛋烤牛肉开放式吐司" onclick="openLb(this.src, '多特蒙德水波蛋烤牛肉开放式吐司')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>多特蒙德水波蛋烤牛肉开放式吐司</span><span class="cat-pill">餐饮</span></div></div></div>
   </section>
-  
+</div>
+</article>
+<article class="spread-sheet" data-short="04 深度复盘" data-title="四维行程复盘与归档结语">
+  <div class="spread-left">
   <section class="sec-block" id="sec-deep-review">
-    <div class="sec-head"><h2><span class="sec-num">05</span>行程深度总结与复盘</h2><span>个人视角 / 历史地理 / 路线与花费</span></div>
-    <div class="review-grid">
-      <div class="rev-box">
-        <span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span>
-        <div>2026年五月上旬正值你在阿姆斯特丹任仕达 (Randstad N.V.) 从事数据科学研究的春季阶段，你利用四天时间串联起中欧双首都的建筑艺术馆藏、高校学术机构与德国鲁尔区的足球俱乐部文化。你在布拉迪斯拉发重点观察了倒金字塔钢结构的斯洛伐克广播大厦 (Slovak Radio Building) 与新艺术运动风格的蓝色教堂 (Blue Church)，到维也纳后又连逛美景宫上宫 (Upper Belvedere) 与美景宫当代艺术馆 (Belvedere 21)，一次性看全奥地利分离派经典油画与战后前卫装置作品。看展结束后你还特意前往维也纳大学社会学系 (Department of Sociology, University of Vienna) 教学楼实地探访，并在返程转机多特蒙德时专程赶往西格纳尔伊杜纳公园球场 (Signal Iduna Park) 旁的球迷商店 (BVB FanWelt) 挑选黑黄配色纪念糖盒。从冷战时期现代主义建筑、现代艺术史真迹、欧洲高校社会学重镇到德甲主场球迷商店的跨界组合，真实还原了你在科研工作之余兼具审美积累、学科认同与球迷热情的多面个人志趣。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span>
-        <div>布拉迪斯拉发与维也纳同处多瑙河 (Danube River) 中游冲积平原与阿尔卑斯山脉 (Alps)、小喀尔巴阡山脉 (Little Carpathians) 的交汇水道上，两座首都中心城区直线距离约六十公里，是欧洲地理间距最近的一对邻国首都。在哈布斯堡王朝 (House of Habsburg) 统治的数百年间，维也纳长期作为帝国政治与宫廷艺术中枢兴建了美景宫 (Belvedere Palace) 等宏伟的巴洛克园林宫殿，而布拉迪斯拉发也曾作为匈牙利王国加冕驻地保留下山丘城堡与巴洛克老城街巷。二十世纪下半叶的冷战分界线曾将这两座紧邻的多瑙河城市分隔在不同阵营，使布拉迪斯拉发留下了斯洛伐克广播大厦与自由广场 (Námestie Slobody) 等体量宏大的社会主义现代主义公共建筑，与维也纳的帝国古典馆藏形成直观的视觉反差。返程落地的德国多特蒙德 (Dortmund) 则位于莱茵鲁尔工业区 (Rhine-Ruhr Metropolitan Region) 东缘，当地从近代煤炭钢铁重工业城市转型而来，深厚的工人社区传统孕育出全欧洲主场上座率最高、社区凝聚力深厚的黄黑足球文化。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span>
-        <div>这条路线充分利用了布拉迪斯拉发与维也纳之间仅需一小时车程的城际铁路连接，以票价更低廉的布拉迪斯拉发机场 (Bratislava Airport) 作为中欧进出港，实现了单次短假覆盖斯洛伐克、奥地利与德国三国四城的高效动线。你将前一天半时间分配给尺度紧凑的布拉迪斯拉发老城与城堡，随后把整日黄金时段留给馆藏密集的维也纳博物馆区与高校街区，最后借返程航班在德国多特蒙德留出半天时间完成球场探访与荷兰埃因霍温 (Eindhoven) 陆路接驳。这种多节点异地开口转机方案避开了维也纳直飞荷兰的高昂票价，同时把原本枯燥的返程中转变成了鲁尔区半日城市漫游。动线上的主要妥协在于第三天深夜必须从维也纳折返布拉迪斯拉发机场赶乘次日清晨的早班廉航，连续压缩夜间睡眠时间带来了较大的体力消耗，且多特蒙德与阿尔贝蒂娜博物馆 (Albertina Museum) 受限于过境时长未能深入看全内部特展。</div>
-      </div>
-      <div class="rev-box">
-        <span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span>
-        <div>整趟行程以欧洲低成本航空连接布拉迪斯拉发与多特蒙德两座区域机场，配合奥斯两国间高频便捷的跨境火车与返程埃因霍温城际列车，大幅降低了初夏旺季跨国出行的交通成本。住宿与正餐安排同样兼顾实用与舒适，你在布拉迪斯拉发火车总站旁享用温热饱腹的牛肉时蔬蛋炒饭配酸辣汤慰藉亚洲胃口，又在多特蒙德市区咖啡馆品尝摆盘精致的水波蛋烤牛肉开放式吐司补充早班机后的体能。交通端节省下来的开支被精准用于购买维也纳美景宫上宫与当代艺术馆联票以及多特蒙德官方球迷商店周边纪念品，确保核心艺术观展与球迷心愿清单得到高质量满足。此外你在布拉迪斯拉发老城、总统府广场与维也纳多瑙运河 (Donaukanal) 沿岸安排了大量免费城市步行观景，在不增加门票支出的同时收获了丰富的建筑与夜景实拍素材。</div>
-      </div>
-    </div>
+    <div class="sec-head"><h2><span class="sec-num">05A</span>个人视角与历史文化复盘</h2><span>归档深度总结</span></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span><div>2026年五月上旬正值你在阿姆斯特丹任仕达 (Randstad N.V.) 从事数据科学研究的春季阶段，你利用四天时间串联起中欧双首都的建筑艺术馆藏、高校学术机构与德国鲁尔区的足球俱乐部文化。你在布拉迪斯拉发重点观察了倒金字塔钢结构的斯洛伐克广播大厦 (Slovak Radio Building) 与新艺术运动风格的蓝色教堂 (Blue Church)，到维也纳后又连逛美景宫上宫 (Upper Belvedere) 与美景宫当代艺术馆 (Belvedere 21)，一次性看全奥地利分离派经典油画与战后前卫装置作品。看展结束后你还特意前往维也纳大学社会学系 (Department of Sociology, University of Vienna) 教学楼实地探访，并在返程转机多特蒙德时专程赶往西格纳尔伊杜纳公园球场 (Signal Iduna Park) 旁的球迷商店 (BVB FanWelt) 挑选黑黄配色纪念糖盒。从冷战时期现代主义建筑、现代艺术史真迹、欧洲高校社会学重镇到德甲主场球迷商店的跨界组合，真实还原了你在科研工作之余兼具审美积累、学科认同与球迷热情的多面个人志趣。</div></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span><div>布拉迪斯拉发与维也纳同处多瑙河 (Danube River) 中游冲积平原与阿尔卑斯山脉 (Alps)、小喀尔巴阡山脉 (Little Carpathians) 的交汇水道上，两座首都中心城区直线距离约六十公里，是欧洲地理间距最近的一对邻国首都。在哈布斯堡王朝 (House of Habsburg) 统治的数百年间，维也纳长期作为帝国政治与宫廷艺术中枢兴建了美景宫 (Belvedere Palace) 等宏伟的巴洛克园林宫殿，而布拉迪斯拉发也曾作为匈牙利王国加冕驻地保留下山丘城堡与巴洛克老城街巷。二十世纪下半叶的冷战分界线曾将这两座紧邻的多瑙河城市分隔在不同阵营，使布拉迪斯拉发留下了斯洛伐克广播大厦与自由广场 (Námestie Slobody) 等体量宏大的社会主义现代主义公共建筑，与维也纳的帝国古典馆藏形成直观的视觉反差。返程落地的德国多特蒙德 (Dortmund) 则位于莱茵鲁尔工业区 (Rhine-Ruhr Metropolitan Region) 东缘，当地从近代煤炭钢铁重工业城市转型而来，深厚的工人社区传统孕育出全欧洲主场上座率最高、社区凝聚力深厚的黄黑足球文化。</div></div>
     <div class="verdict-box"><strong>核心归档结语：</strong>2026年五月上旬的布拉迪斯拉发、维也纳与多特蒙德四日跨国行，是你在欧洲工作阶段结束前最后一次典型的周末高机动性多国铁路与廉航联程探索。这段旅程将中欧历史建筑、分离派艺术真迹、欧洲社会学学术现场与德甲足球文化浓缩进四天行程之中，完整记录了你告别欧洲职场前充沛的行动力与多元文化视野。</div>
   </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">05B</span>路线节奏与花费性价比拆解</h2><span>动线与成本复盘</span></div>
+    <div class="rev-box" style="margin-bottom:14px;"><span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span><div>这条路线充分利用了布拉迪斯拉发与维也纳之间仅需一小时车程的城际铁路连接，以票价更低廉的布拉迪斯拉发机场 (Bratislava Airport) 作为中欧进出港，实现了单次短假覆盖斯洛伐克、奥地利与德国三国四城的高效动线。你将前一天半时间分配给尺度紧凑的布拉迪斯拉发老城与城堡，随后把整日黄金时段留给馆藏密集的维也纳博物馆区与高校街区，最后借返程航班在德国多特蒙德留出半天时间完成球场探访与荷兰埃因霍温 (Eindhoven) 陆路接驳。这种多节点异地开口转机方案避开了维也纳直飞荷兰的高昂票价，同时把原本枯燥的返程中转变成了鲁尔区半日城市漫游。动线上的主要妥协在于第三天深夜必须从维也纳折返布拉迪斯拉发机场赶乘次日清晨的早班廉航，连续压缩夜间睡眠时间带来了较大的体力消耗，且多特蒙德与阿尔贝蒂娜博物馆 (Albertina Museum) 受限于过境时长未能深入看全内部特展。</div></div>
+    <div class="rev-box"><span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span><div>整趟行程以欧洲低成本航空连接布拉迪斯拉发与多特蒙德两座区域机场，配合奥斯两国间高频便捷的跨境火车与返程埃因霍温城际列车，大幅降低了初夏旺季跨国出行的交通成本。住宿与正餐安排同样兼顾实用与舒适，你在布拉迪斯拉发火车总站旁享用温热饱腹的牛肉时蔬蛋炒饭配酸辣汤慰藉亚洲胃口，又在多特蒙德市区咖啡馆品尝摆盘精致的水波蛋烤牛肉开放式吐司补充早班机后的体能。交通端节省下来的开支被精准用于购买维也纳美景宫上宫与当代艺术馆联票以及多特蒙德官方球迷商店周边纪念品，确保核心艺术观展与球迷心愿清单得到高质量满足。此外你在布拉迪斯拉发老城、总统府广场与维也纳多瑙运河 (Donaukanal) 沿岸安排了大量免费城市步行观景，在不增加门票支出的同时收获了丰富的建筑与夜景实拍素材。</div></div>
+  </section>
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
+
 </main>
 <div id="lightbox" onclick="this.style.display='none'">
   <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
@@ -342,8 +592,179 @@ function openLb(src, cap) {
   document.getElementById('lightbox-cap').textContent = cap || '';
   document.getElementById('lightbox').style.display = 'flex';
 }
-</script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
 
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

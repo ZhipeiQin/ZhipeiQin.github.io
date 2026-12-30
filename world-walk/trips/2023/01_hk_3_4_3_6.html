@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -102,47 +103,262 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
   .hl-entry { grid-template-columns: 1fr; }
   .hl-thumb { width: 100%; height: 200px; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -151,12 +367,26 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2023年3月中国香港：西九文化区与 Clockenflap 音乐节 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
-  <div class="nav-links"><a href="02_tianjin_jilin_4_1_4_6.html">← 上一段（更新）</a></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <a href="../../index.html">← 返回「世界漫步」主看板</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+  </div>
+  <div class="nav-links"><a href="02_tianjin_jilin_4_1_4_6.html">← 上一段（更新）</a><a href="00_cambodia_1_19_1_26.html">下一段（更早） →</a></div>
 </nav>
 <main class="page-wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK TRIP #01 // 2023 // 中国</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 扉页与轨迹" data-title="行程总览、轨迹地图与核心看点">
+  <div class="spread-left">
   <header class="hero-box">
     <div class="tag-strip">
       <span class="tag-red">Travel 2023</span>
@@ -168,19 +398,14 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2023年3月中国香港：西九文化区与 Clockenflap 音乐节</h1>
     <p class="summary-p">你从福州长乐国际机场飞抵香港，入住尖沙咀弥敦道一带旅舍，下午到晚上依次逛了油麻地独立书店、深水埗大南街与独立唱片行、维多利亚港夜景和前九广铁路钟楼。第二天你前往西九文化区参观 M+ 博物馆，经旺角二手唱片店转赴中环海滨观看 Clockenflap 音乐节演出，第三天上午路过九龙公园后乘港铁去香港国际机场飞返内地。</p>
   </header>
-
   <section class="kpi-strip">
     <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">225 项</div></div>
     <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">3 天</div></div>
     <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">7 处</div></div>
     <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">4 顿</div></div>
   </section>
-
-  <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：福州、香港</span></div>
-    <div class="grid-5-7">
-      <div class="panel-box">
-        
+  <div class="panel-box">
+    
 <div class="gmap-toolbar">
   <div class="gmap-btns">
     <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
@@ -285,30 +510,60 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     const b = L.latLngBounds(latlngs);
     if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
   };
+  map._fitTarget = L.latLngBounds(raw.core);
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(map);
   fitCoreBounds();
 })();
 </script>
 
-        </div>
-      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/46/46ca5c0b0778.webp" alt="油麻地独立书店" onclick="openLb(this.src, '油麻地独立书店')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>油麻地独立书店</h3><div>在油麻地书店翻看东欧政治经济转型与极权主义起源等社科历史书籍。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ec/ec36cdc3f060.webp" alt="深水埗独立唱片行与大南街" onclick="openLb(this.src, '深水埗独立唱片行与大南街')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>深水埗独立唱片行与大南街</h3><div>在深水埗唱片行挑选香港及亚洲独立音乐黑胶与光盘专辑，随后沿大南街步行逛文创小店。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/1e/1e5620edadb4.webp" alt="尖沙咀重庆大厦与弥敦道夜景" onclick="openLb(this.src, '尖沙咀重庆大厦与弥敦道夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>尖沙咀重庆大厦与弥敦道夜景</h3><div>回到尖沙咀弥敦道重庆大厦出入口，门前人流密集，巨幅电子屏幕照亮街道。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/57/57062cff1f83.webp" alt="维多利亚港与前九广铁路钟楼" onclick="openLb(this.src, '维多利亚港与前九广铁路钟楼')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 深夜</span><h3>维多利亚港与前九广铁路钟楼</h3><div>在尖沙咀海滨长廊远眺港岛中环摩天大楼夜景，散步经过夜间亮灯的红砖前九广铁路钟楼。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ce/ce419aeedbb7.webp" alt="西九文化区 M+ 博物馆" onclick="openLb(this.src, '西九文化区 M+ 博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>西九文化区 M+ 博物馆</h3><div>走入西九文化区 M+ 博物馆混凝土挑高展厅观看当代视觉艺术、摄影与装置展览，并在博物馆标志墙前合影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ce/ce92b0901d19.webp" alt="旺角二手唱片店" onclick="openLb(this.src, '旺角二手唱片店')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>旺角二手唱片店</h3><div>搭港铁到旺角逛二手音像店，在密集排列的唱片架前淘选光盘。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b1/b13312ed88db.webp" alt="中环海滨 Clockenflap 音乐节" onclick="openLb(this.src, '中环海滨 Clockenflap 音乐节')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 傍晚至深夜</span><h3>中环海滨 Clockenflap 音乐节</h3><div>在中环海滨活动空间草坪与摩天楼夜景下连看多场户外乐队现场演出，散场后在主舞台前留影。</div></div></div></div>
     </div>
-  </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
-    <div class="day-block"><div><div class="day-date">2023-03-04</div><h3>飞抵香港逛油麻地书店、深水埗唱片行与维港夜景</h3><div>上午从福州飞抵香港入住尖沙咀，下午逛油麻地书店和深水埗大南街唱片行，晚上吃冰火菠萝油配咖喱饭并去海边看维多利亚港夜景。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/3e/3eea75ea5aa2.webp" alt="飞抵香港逛油麻地书店、深水埗唱片行与维港夜景" onclick="openLb(this.src, '飞抵香港逛油麻地书店、深水埗唱片行与维港夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/46/46ca5c0b0778.webp" alt="飞抵香港逛油麻地书店、深水埗唱片行与维港夜景" onclick="openLb(this.src, '飞抵香港逛油麻地书店、深水埗唱片行与维港夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ec/ec36cdc3f060.webp" alt="飞抵香港逛油麻地书店、深水埗唱片行与维港夜景" onclick="openLb(this.src, '飞抵香港逛油麻地书店、深水埗唱片行与维港夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/57/57062cff1f83.webp" alt="飞抵香港逛油麻地书店、深水埗唱片行与维港夜景" onclick="openLb(this.src, '飞抵香港逛油麻地书店、深水埗唱片行与维港夜景')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-03-05</div><h3>尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节</h3><div>凌晨路过前九广铁路钟楼，中午到西九文化区参观 M+ 博物馆，下午去旺角淘二手唱片，傍晚起在中环海滨看 Clockenflap 音乐节直到深夜。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/91/91690e4af038.webp" alt="尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节" onclick="openLb(this.src, '尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/19/19e41265f240.webp" alt="尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节" onclick="openLb(this.src, '尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ce/ce419aeedbb7.webp" alt="尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节" onclick="openLb(this.src, '尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b1/b13312ed88db.webp" alt="尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节" onclick="openLb(this.src, '尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-03-06</div><h3>尖沙咀九龙公园散步并从香港国际机场乘机返程</h3><div>上午步行经过尖沙咀九龙公园游泳池，随后搭乘港铁前往香港国际机场乘机飞返内地。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/f3/f342cbd2d752.webp" alt="尖沙咀九龙公园散步并从香港国际机场乘机返程" onclick="openLb(this.src, '尖沙咀九龙公园散步并从香港国际机场乘机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6b/6bc8f6c4c44b.webp" alt="尖沙咀九龙公园散步并从香港国际机场乘机返程" onclick="openLb(this.src, '尖沙咀九龙公园散步并从香港国际机场乘机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/92/9244987e9687.webp" alt="尖沙咀九龙公园散步并从香港国际机场乘机返程" onclick="openLb(this.src, '尖沙咀九龙公园散步并从香港国际机场乘机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/22/22c9c716d508.webp" alt="尖沙咀九龙公园散步并从香港国际机场乘机返程" onclick="openLb(this.src, '尖沙咀九龙公园散步并从香港国际机场乘机返程')"/ loading="lazy" decoding="async"></div></div>
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：福州、香港</span></div>
+    <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/46/46ca5c0b0778.webp" alt="油麻地独立书店" onclick="openLb(this.src, '油麻地独立书店')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>油麻地独立书店</h3><div>在油麻地书店翻看东欧政治经济转型与极权主义起源等社科历史书籍。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ec/ec36cdc3f060.webp" alt="深水埗独立唱片行与大南街" onclick="openLb(this.src, '深水埗独立唱片行与大南街')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>深水埗独立唱片行与大南街</h3><div>在深水埗唱片行挑选香港及亚洲独立音乐黑胶与光盘专辑，随后沿大南街步行逛文创小店。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/1e/1e5620edadb4.webp" alt="尖沙咀重庆大厦与弥敦道夜景" onclick="openLb(this.src, '尖沙咀重庆大厦与弥敦道夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>尖沙咀重庆大厦与弥敦道夜景</h3><div>回到尖沙咀弥敦道重庆大厦出入口，门前人流密集，巨幅电子屏幕照亮街道。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/57/57062cff1f83.webp" alt="维多利亚港与前九广铁路钟楼" onclick="openLb(this.src, '维多利亚港与前九广铁路钟楼')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 深夜</span><h3>维多利亚港与前九广铁路钟楼</h3><div>在尖沙咀海滨长廊远眺港岛中环摩天大楼夜景，散步经过夜间亮灯的红砖前九广铁路钟楼。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ce/ce419aeedbb7.webp" alt="西九文化区 M+ 博物馆" onclick="openLb(this.src, '西九文化区 M+ 博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>西九文化区 M+ 博物馆</h3><div>走入西九文化区 M+ 博物馆混凝土挑高展厅观看当代视觉艺术、摄影与装置展览，并在博物馆标志墙前合影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ce/ce92b0901d19.webp" alt="旺角二手唱片店" onclick="openLb(this.src, '旺角二手唱片店')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>旺角二手唱片店</h3><div>搭港铁到旺角逛二手音像店，在密集排列的唱片架前淘选光盘。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b1/b13312ed88db.webp" alt="中环海滨 Clockenflap 音乐节" onclick="openLb(this.src, '中环海滨 Clockenflap 音乐节')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 傍晚至深夜</span><h3>中环海滨 Clockenflap 音乐节</h3><div>在中环海滨活动空间草坪与摩天楼夜景下连看多场户外乐队现场演出，散场后在主舞台前留影。</div></div></div></div>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 逐日行程" data-title="分日动线与沿途实拍记录">
+  <div class="spread-left">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02A</span>逐日行程上卷</h2><span>按当地时区排列</span></div>
+    <div class="day-block"><div><div class="day-date">2023-03-04</div><h3>飞抵香港逛油麻地书店、深水埗唱片行与维港夜景</h3><div>上午从福州飞抵香港入住尖沙咀，下午逛油麻地书店和深水埗大南街唱片行，晚上吃冰火菠萝油配咖喱饭并去海边看维多利亚港夜景。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/3e/3eea75ea5aa2.webp" alt="飞抵香港逛油麻地书店、深水埗唱片行与维港夜景" onclick="openLb(this.src, '飞抵香港逛油麻地书店、深水埗唱片行与维港夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/46/46ca5c0b0778.webp" alt="飞抵香港逛油麻地书店、深水埗唱片行与维港夜景" onclick="openLb(this.src, '飞抵香港逛油麻地书店、深水埗唱片行与维港夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ec/ec36cdc3f060.webp" alt="飞抵香港逛油麻地书店、深水埗唱片行与维港夜景" onclick="openLb(this.src, '飞抵香港逛油麻地书店、深水埗唱片行与维港夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/57/57062cff1f83.webp" alt="飞抵香港逛油麻地书店、深水埗唱片行与维港夜景" onclick="openLb(this.src, '飞抵香港逛油麻地书店、深水埗唱片行与维港夜景')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-03-05</div><h3>尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节</h3><div>凌晨路过前九广铁路钟楼，中午到西九文化区参观 M+ 博物馆，下午去旺角淘二手唱片，傍晚起在中环海滨看 Clockenflap 音乐节直到深夜。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/91/91690e4af038.webp" alt="尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节" onclick="openLb(this.src, '尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/19/19e41265f240.webp" alt="尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节" onclick="openLb(this.src, '尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ce/ce419aeedbb7.webp" alt="尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节" onclick="openLb(this.src, '尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b1/b13312ed88db.webp" alt="尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节" onclick="openLb(this.src, '尖沙咀钟楼、西九龙 M+ 博物馆与中环 Clockenflap 音乐节')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02B</span>逐日行程下卷</h2><span>实地动线记录</span></div>
+    <div class="day-block"><div><div class="day-date">2023-03-06</div><h3>尖沙咀九龙公园散步并从香港国际机场乘机返程</h3><div>上午步行经过尖沙咀九龙公园游泳池，随后搭乘港铁前往香港国际机场乘机飞返内地。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/f3/f342cbd2d752.webp" alt="尖沙咀九龙公园散步并从香港国际机场乘机返程" onclick="openLb(this.src, '尖沙咀九龙公园散步并从香港国际机场乘机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6b/6bc8f6c4c44b.webp" alt="尖沙咀九龙公园散步并从香港国际机场乘机返程" onclick="openLb(this.src, '尖沙咀九龙公园散步并从香港国际机场乘机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/92/9244987e9687.webp" alt="尖沙咀九龙公园散步并从香港国际机场乘机返程" onclick="openLb(this.src, '尖沙咀九龙公园散步并从香港国际机场乘机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/22/22c9c716d508.webp" alt="尖沙咀九龙公园散步并从香港国际机场乘机返程" onclick="openLb(this.src, '尖沙咀九龙公园散步并从香港国际机场乘机返程')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+</article>
+<article class="spread-sheet" data-short="03 餐饮与画廊" data-title="在地风味实录与精选相纸画廊">
+  <div class="spread-left">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
     <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/ec/ece96ecd6528.webp" alt="冰火菠萝油配港式咖喱饭 (Pineapple Bun with Butter and Hong Kong Curry Rice)" onclick="openLb(this.src, '冰火菠萝油配港式咖喱饭 (Pineapple Bun with Butter and Hong Kong Curry Rice)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-03-04 午餐 | 香港九龙街头茶餐厅 (Kowloon, Hong Kong)</div><h3>冰火菠萝油配港式咖喱饭 (Pineapple Bun with Butter and Hong Kong Curry Rice)</h3><div>黄白格纹垫纸上放着一个金黄酥皮菠萝包，底部露出一块冷黄油，前景白盘中盛有橙黄色港式咖喱与白米饭。 食材：高筋面粉、黄油、白糖与鸡蛋烤制的酥皮面包(Pineapple Bun)夹冷藏厚切黄油片，搭配洋葱、土豆与港式咖喱酱(Hong Kong Curry Sauce)煮制的白米饭。 典故：菠萝包最初因表面酥皮在烘烤后呈现金黄色凹凸格纹而得名，面包本身并不包含菠萝果肉。后来茶餐厅师傅将刚出炉的热面包横向切开，夹入厚切冷藏黄油片，利用冷热温差打造出外酥内凉的口感，成为香港地道饮食代表。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/c7/c77717046156.webp" alt="沙爹牛肉公仔面配煎蛋吐司与冻奶茶 (Satay Beef Instant Noodles with Egg, Toast, and Iced Milk Tea)" onclick="openLb(this.src, '沙爹牛肉公仔面配煎蛋吐司与冻奶茶 (Satay Beef Instant Noodles with Egg, Toast, and Iced Milk Tea)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-03-05 早午餐 | 香港油尖旺佐敦一带茶餐厅 (Jordan, Hong Kong)</div><h3>沙爹牛肉公仔面配煎蛋吐司与冻奶茶 (Satay Beef Instant Noodles with Egg, Toast, and Iced Milk Tea)</h3><div>左侧白盘盛着煎蛋与烤白吐司，中间不锈钢杯装有加冰块和吸管的港式冻奶茶，右侧黑碗中是铺满沙爹牛肉片的汤面。 食材：牛肉片腌制后配沙爹酱(Satay Sauce)炒香，铺在快熟汤面(Instant Noodles)上，搭配煎鸡蛋、白吐司以及由锡兰红茶(Ceylon Black Tea)与淡奶(Evaporated Milk)调制的冰奶茶。 典故：沙爹酱由东南亚传入香港后，茶餐厅厨师将其配合花生酱与蒜蓉进行本地化改良，用来烹炒牛肉并搭配快熟面。将一碗汤面、煎蛋吐司与冰奶茶组合出售的做法，源自香港茶餐厅为繁忙上班族设计的全日快餐套餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/62/626aabbff04c.webp" alt="港式鸡蛋仔配咖喱鱼蛋 (Hong Kong Egg Waffle and Curry Fish Balls)" onclick="openLb(this.src, '港式鸡蛋仔配咖喱鱼蛋 (Hong Kong Egg Waffle and Curry Fish Balls)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-03-05 下午茶 | 香港尖沙咀街头 (Tsim Sha Tsui, Hong Kong)</div><h3>港式鸡蛋仔配咖喱鱼蛋 (Hong Kong Egg Waffle and Curry Fish Balls)</h3><div>棕色纸袋中装着烤至金黄的半球格子形鸡蛋仔，下方白色纸碗里盛着淋有酱汁的黄色咖喱鱼蛋并插着竹签。 食材：鸡蛋仔采用鸡蛋、面粉、淡奶(Evaporated Milk)和白糖调成面糊，倒入特制铁模烘烤(Baking)；鱼蛋以鱼肉打浆成丸，放入咖喱汁(Curry Sauce)中慢煮。 典故：鸡蛋仔起源于战后香港杂货店，店主为避免浪费裂壳鸡蛋，将蛋液混合面粉和淡奶倒入模具烘烤成街头点心。咖喱鱼蛋则是将潮州鱼丸做法与港式咖喱酱汁结合，竹签串食的便捷方式使其在九龙街头摊档广受欢迎。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/e2/e24e96a5b3c7.webp" alt="港式卤焖牛腩牛杂 (Hong Kong Braised Beef Brisket and Offal)" onclick="openLb(this.src, '港式卤焖牛腩牛杂 (Hong Kong Braised Beef Brisket and Offal)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-03-06 夜宵 | 香港尖沙咀食肆 (Tsim Sha Tsui, Hong Kong)</div><h3>港式卤焖牛腩牛杂 (Hong Kong Braised Beef Brisket and Offal)</h3><div>黑色方形浅盘中盛满焖煮软烂的牛腩、半透明牛筋与带网格纹路的牛肚，浸泡在深褐色浓汤汁里。 食材：牛腩(Beef Brisket)、牛筋(Beef Tendon)与金钱肚(Honeycomb Tripe)焯水去腥后，加入豆酱(Fermented Bean Paste)、八角、陈皮、冰糖与老抽慢火焖煮(Braising)。 典故：广府饮食讲究充分利用食材，早年屠宰场周边的食肆将牛腩与牛内脏收集起来，用八角、陈皮和豆酱熬煮成浓香卤汁慢火焖透。这种咸香软烂的做法传入香港后，成为街边粉面店与夜宵档口长盛不衰的传统肉食。</div></div></div></div>
   </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：01_HK_3.4-3.6.md</span></div>
     <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/3e/3eea75ea5aa2.webp" alt="从福州长乐国际机场升空赴港" onclick="openLb(this.src, '从福州长乐国际机场升空赴港')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>从福州长乐国际机场升空赴港</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/46/46ca5c0b0778.webp" alt="油麻地独立书店陈列的社科书籍" onclick="openLb(this.src, '油麻地独立书店陈列的社科书籍')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>油麻地独立书店陈列的社科书籍</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ec/ec36cdc3f060.webp" alt="深水埗唱片行的香港独立音乐专区" onclick="openLb(this.src, '深水埗唱片行的香港独立音乐专区')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>深水埗唱片行的香港独立音乐专区</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ef/efa3b21a1909.webp" alt="深水埗大南街路牌与街铺" onclick="openLb(this.src, '深水埗大南街路牌与街铺')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>深水埗大南街路牌与街铺</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ec/ece96ecd6528.webp" alt="港式茶餐厅冰火菠萝油配咖喱饭" onclick="openLb(this.src, '港式茶餐厅冰火菠萝油配咖喱饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>港式茶餐厅冰火菠萝油配咖喱饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1e/1e5620edadb4.webp" alt="尖沙咀重庆大厦夜晚入口" onclick="openLb(this.src, '尖沙咀重庆大厦夜晚入口')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>尖沙咀重庆大厦夜晚入口</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/57/57062cff1f83.webp" alt="维多利亚港对岸中环夜景" onclick="openLb(this.src, '维多利亚港对岸中环夜景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>维多利亚港对岸中环夜景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/91/91690e4af038.webp" alt="夜间亮灯的尖沙咀前九广铁路钟楼" onclick="openLb(this.src, '夜间亮灯的尖沙咀前九广铁路钟楼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜间亮灯的尖沙咀前九广铁路钟楼</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/19/19e41265f240.webp" alt="西九文化区 M+ 博物馆混凝土外廊" onclick="openLb(this.src, '西九文化区 M+ 博物馆混凝土外廊')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>西九文化区 M+ 博物馆混凝土外廊</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ce/ce419aeedbb7.webp" alt="西九文化区 M+ 博物馆标志墙合影" onclick="openLb(this.src, '西九文化区 M+ 博物馆标志墙合影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>西九文化区 M+ 博物馆标志墙合影</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ce/ce92b0901d19.webp" alt="旺角二手音像店挑选唱片" onclick="openLb(this.src, '旺角二手音像店挑选唱片')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>旺角二手音像店挑选唱片</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4e/4e63c45f7f3d.webp" alt="中环海滨 Clockenflap 音乐节主舞台" onclick="openLb(this.src, '中环海滨 Clockenflap 音乐节主舞台')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>中环海滨 Clockenflap 音乐节主舞台</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b1/b13312ed88db.webp" alt="中环摩天楼夜景下的音乐节演出" onclick="openLb(this.src, '中环摩天楼夜景下的音乐节演出')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>中环摩天楼夜景下的音乐节演出</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ab/ab81fb4e745e.webp" alt="Clockenflap 音乐节散场留影" onclick="openLb(this.src, 'Clockenflap 音乐节散场留影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>Clockenflap 音乐节散场留影</span><span class="cat-pill">人文</span></div></div></div>
   </section>
-  
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
+
 </main>
 <div id="lightbox" onclick="this.style.display='none'">
   <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
@@ -320,8 +575,179 @@ function openLb(src, cap) {
   document.getElementById('lightbox-cap').textContent = cap || '';
   document.getElementById('lightbox').style.display = 'flex';
 }
-</script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
 
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

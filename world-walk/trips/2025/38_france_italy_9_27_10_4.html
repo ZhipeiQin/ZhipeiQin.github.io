@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -102,47 +103,262 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
   .hl-entry { grid-template-columns: 1fr; }
   .hl-thumb { width: 100%; height: 200px; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -151,12 +367,26 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2025年9月至10月法国巴黎、蔚蓝海岸 (French Riviera)、摩纳哥与意大利罗马、梵蒂冈 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <a href="../../index.html">← 返回「世界漫步」主看板</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+  </div>
   <div class="nav-links"><a href="39_cluj_napoca_10_28_11_1.html">← 上一段（更新）</a><a href="37_dublin_bristol_9_16_9_19.html">下一段（更早） →</a></div>
 </nav>
 <main class="page-wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK TRIP #38 // 2025 // 法国、摩纳哥、梵蒂冈、意大利</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 扉页与轨迹" data-title="行程总览、轨迹地图与核心看点">
+  <div class="spread-left">
   <header class="hero-box">
     <div class="tag-strip">
       <span class="tag-red">Travel 2025</span>
@@ -168,19 +398,14 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2025年9月至10月法国巴黎、蔚蓝海岸 (French Riviera)、摩纳哥与意大利罗马、梵蒂冈</h1>
     <p class="summary-p">你与同行伙伴先抵达法国巴黎，连逛巴黎歌剧院 (Palais Garnier)、塞纳河 (River Seine)、奥赛博物馆 (Musée d&#x27;Orsay)、杜乐丽花园 (Tuileries Garden) 埃菲尔铁塔日落、卢浮宫、凯旋门与拉维莱特科学工业城。随后你们南飞蔚蓝海岸 (Côte d&#x27;Azur) 入住卡涅，游览尼斯英国人漫步大道 (Promenade des Anglais)、摩纳哥圣尼古拉大教堂 (Saint Nicholas Cathedral, Monaco) 与埃兹山顶植物园 (Jardin Exotique d&#x27;Èze)，再飞抵罗马夜游梵蒂冈圣彼得大教堂 (St. Peter&#x27;s Basilica) 与圣天使堡 (Castel Sant&#x27;Angelo)，并用一整天走遍纳沃纳广场 (Piazza Navona)、万神殿 (Pantheon)、特雷维喷泉 (Trevi Fountain)、罗马斗兽场 (Colosseum) 与威尼斯广场 (Piazza Venezia)。</p>
   </header>
-
   <section class="kpi-strip">
     <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">935 项</div></div>
     <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">9 天</div></div>
     <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">11 处</div></div>
     <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">9 顿</div></div>
   </section>
-
-  <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：巴黎、尼斯、卡涅 (Cagnes-sur-Mer)、摩纳哥 (Monaco)、埃兹 (Èze)、梵蒂冈 (Vatican City)、罗马</span></div>
-    <div class="grid-5-7">
-      <div class="panel-box">
-        
+  <div class="panel-box">
+    
 <div class="gmap-toolbar">
   <div class="gmap-btns">
     <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
@@ -285,30 +510,60 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     const b = L.latLngBounds(latlngs);
     if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
   };
+  map._fitTarget = L.latLngBounds(raw.core);
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(map);
   fitCoreBounds();
 })();
 </script>
 
-        </div>
-      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/8c/8c6d2a493708.webp" alt="巴黎歌剧院与奥斯曼大道 (Boulevard Haussmann) 街区" onclick="openLb(this.src, '巴黎歌剧院与奥斯曼大道 (Boulevard Haussmann) 街区')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>巴黎歌剧院与奥斯曼大道 (Boulevard Haussmann) 街区</h3><div>抵达巴黎后走进巴黎歌剧院商圈街道，同行伙伴在奥斯曼风格古典立面大楼与黑色雕花街灯柱旁微笑留影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/80/801dd17cbdbe.webp" alt="奥赛博物馆印象派与后印象派馆藏" onclick="openLb(this.src, '奥赛博物馆印象派与后印象派馆藏')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>奥赛博物馆印象派与后印象派馆藏</h3><div>跨过塞纳河进入奥赛博物馆，近距离观赏梵高《自画像》 (Self-Portrait by Van Gogh)、高更 (Gauguin) 彩绘木浮雕以及多幅十九世纪欧洲写实主义与印象派 (Impressionism) 油画。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/bf/bfa85ee840c4.webp" alt="杜乐丽花园高台远眺埃菲尔铁塔暮色" onclick="openLb(this.src, '杜乐丽花园高台远眺埃菲尔铁塔暮色')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 傍晚</span><h3>杜乐丽花园高台远眺埃菲尔铁塔暮色</h3><div>日落时分站在协和广场 (Place de la Concorde) 旁的杜乐丽花园 (Jardin des Tuileries) 高台，在金橙色晚霞与亮起暖黄色灯光的埃菲尔铁塔前拍照留念。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/60/6025cd3ed4f3.webp" alt="卢浮宫古典雕塑与红墙大画廊 (Grande Galerie)" onclick="openLb(this.src, '卢浮宫古典雕塑与红墙大画廊 (Grande Galerie)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>卢浮宫古典雕塑与红墙大画廊 (Grande Galerie)</h3><div>从卢浮宫玻璃金字塔 (Louvre Pyramid) 入馆，依次参观《萨莫色雷斯的胜利女神》 (Winged Victory of Samothrace)、红墙古典油画长廊大画廊、米开朗基罗《垂死的奴隶》 (Dying Slave by Michelangelo) 与古埃及文物展柜。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/1a/1ae4b884f009.webp" alt="巴黎凯旋门与拉维莱特科学工业城" onclick="openLb(this.src, '巴黎凯旋门与拉维莱特科学工业城')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 中午至下午</span><h3>巴黎凯旋门与拉维莱特科学工业城</h3><div>中午仰拍戴高乐广场 (Place Charles de Gaulle) 凯旋门巨型浮雕拱门，下午前往拉维莱特公园内的科学工业城观看空中悬挂的机械翼龙骨架装置，晚间飞往尼斯。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0a/0a04cc06808c.webp" alt="尼斯英国人漫步大道与天使湾 (Baie des Anges) 日落" onclick="openLb(this.src, '尼斯英国人漫步大道与天使湾 (Baie des Anges) 日落')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 5 中午与傍晚</span><h3>尼斯英国人漫步大道与天使湾 (Baie des Anges) 日落</h3><div>在尼斯鹅卵石海滩边的白色栏杆与经典蓝色座椅 (Chaises Bleues) 旁合影看海，傍晚返回海滨白色凉亭欣赏粉紫色暮色与海上升起的月亮。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/60/601cd429ba6c.webp" alt="摩纳哥圣马丁山崖花园 (Saint-Martin Gardens) 与圣尼古拉大教堂" onclick="openLb(this.src, '摩纳哥圣马丁山崖花园 (Saint-Martin Gardens) 与圣尼古拉大教堂')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 5 下午</span><h3>摩纳哥圣马丁山崖花园 (Saint-Martin Gardens) 与圣尼古拉大教堂</h3><div>乘沿海火车进入摩纳哥城 (Monaco-Ville)，走过悬崖石砌城门与仙人掌花园，参观摩纳哥大教堂内部的罗马复兴式石柱拱廊与金色壁龛。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/30/3039e4239588.webp" alt="南法埃兹中世纪山城 (Èze Village) 与埃兹山顶植物园" onclick="openLb(this.src, '南法埃兹中世纪山城 (Èze Village) 与埃兹山顶植物园')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 6 上午至傍晚</span><h3>南法埃兹中世纪山城 (Èze Village) 与埃兹山顶植物园</h3><div>沿着三角梅盛开的石阶小巷逛埃兹古村画廊，登上山顶热带植物园在柱状仙人掌、女子雕像与古堡残垣间俯瞰地中海 (Mediterranean Sea) 全景。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/f5/f59816745ce8.webp" alt="梵蒂冈圣彼得广场 (St. Peter&#x27;s Square) 与罗马圣天使堡夜景" onclick="openLb(this.src, '梵蒂冈圣彼得广场 (St. Peter&#x27;s Square) 与罗马圣天使堡夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 7 夜间</span><h3>梵蒂冈圣彼得广场 (St. Peter&#x27;s Square) 与罗马圣天使堡夜景</h3><div>傍晚从尼斯飞抵罗马菲乌米奇诺机场后乘大巴进城，夜游灯光映照的梵蒂冈圣彼得大教堂正立面与台伯河 (Tiber River) 畔圆形古堡圣天使堡。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/51/511814722cb2.webp" alt="罗马纳沃纳广场、万神殿与特雷维喷泉" onclick="openLb(this.src, '罗马纳沃纳广场、万神殿与特雷维喷泉')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 8 上午</span><h3>罗马纳沃纳广场、万神殿与特雷维喷泉</h3><div>上午步行依次游览罗马巴洛克与古罗马遗迹，在四河喷泉 (Fontana dei Quattro Fiumi) 前双人合影，仰望万神殿科林斯巨石门廊并参观特雷维喷泉 (Fontana di Trevi) 群雕。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/3b/3b2a657f0eb0.webp" alt="罗马斗兽场、古罗马广场 (Roman Forum) 与威尼斯广场" onclick="openLb(this.src, '罗马斗兽场、古罗马广场 (Roman Forum) 与威尼斯广场')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 8 下午至傍晚</span><h3>罗马斗兽场、古罗马广场 (Roman Forum) 与威尼斯广场</h3><div>进入罗马斗兽场俯看古竞技场地下遗址结构 (Hypogeum)，随后漫步古罗马广场 (Foro Romano) 神庙残柱群，傍晚走到威尼斯广场仰望白色维托里亚诺纪念堂 (Altare della Patria)。</div></div></div></div>
     </div>
-  </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
-    <div class="day-block"><div><div class="day-date">2025-09-27</div><h3>抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷</h3><div>下午抵达大巴黎北部圣但尼 (Saint-Denis)，傍晚在巴黎歌剧院街口留影，深夜在东郊万塞讷 (Vincennes) 住处整理行李休息。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/90/9093e532b667.webp" alt="抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷" onclick="openLb(this.src, '抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8c/8c6d2a493708.webp" alt="抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷" onclick="openLb(this.src, '抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/9d/9dfadd3114de.webp" alt="抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷" onclick="openLb(this.src, '抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-28</div><h3>巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞</h3><div>中午沿塞纳河走过巴黎圣母院 (Notre-Dame de Paris) 周边，下午参观奥赛博物馆梵高 (Van Gogh) 与高更真迹，傍晚在杜乐丽花园高台与亮灯的埃菲尔铁塔合影。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/f0/f04b0ef77020.webp" alt="巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞" onclick="openLb(this.src, '巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/80/801dd17cbdbe.webp" alt="巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞" onclick="openLb(this.src, '巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6d/6dbae27f7e86.webp" alt="巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞" onclick="openLb(this.src, '巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/bf/bfa85ee840c4.webp" alt="巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞" onclick="openLb(this.src, '巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-29</div><h3>全天深度参观卢浮宫雕塑、油画与古代文物馆</h3><div>中午从卢浮宫玻璃金字塔入场，整日下午细看《萨莫色雷斯的胜利女神》 (Winged Victory of Samothrace)、红墙大画廊、米开朗基罗雕塑与古埃及展品，傍晚漫步巴黎街头。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/4b/4bdf5a591e81.webp" alt="全天深度参观卢浮宫雕塑、油画与古代文物馆" onclick="openLb(this.src, '全天深度参观卢浮宫雕塑、油画与古代文物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/60/6025cd3ed4f3.webp" alt="全天深度参观卢浮宫雕塑、油画与古代文物馆" onclick="openLb(this.src, '全天深度参观卢浮宫雕塑、油画与古代文物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d5/d57032a81b6d.webp" alt="全天深度参观卢浮宫雕塑、油画与古代文物馆" onclick="openLb(this.src, '全天深度参观卢浮宫雕塑、油画与古代文物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/98/98c2bcebf002.webp" alt="全天深度参观卢浮宫雕塑、油画与古代文物馆" onclick="openLb(this.src, '全天深度参观卢浮宫雕塑、油画与古代文物馆')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-30</div><h3>巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅</h3><div>中午游览巴黎凯旋门，下午参观拉维莱特科学工业城展厅，晚间从巴黎戴高乐机场乘机飞抵蔚蓝海岸入住卡涅公寓。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/1a/1ae4b884f009.webp" alt="巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅" onclick="openLb(this.src, '巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d2/d202d8e8ab42.webp" alt="巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅" onclick="openLb(this.src, '巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/66/66518121582e.webp" alt="巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅" onclick="openLb(this.src, '巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-01</div><h3>尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色</h3><div>中午在尼斯英国人漫步大道海边合影，下午乘火车赴摩纳哥游览山崖花园与圣尼古拉大教堂，傍晚回尼斯海滩白色凉亭看日落升月。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/0a/0a04cc06808c.webp" alt="尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色" onclick="openLb(this.src, '尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/78/783301230b55.webp" alt="尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色" onclick="openLb(this.src, '尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/60/601cd429ba6c.webp" alt="尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色" onclick="openLb(this.src, '尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f6/f6911c9d2b80.webp" alt="尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色" onclick="openLb(this.src, '尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-02</div><h3>蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园</h3><div>前往中世纪石砌山城埃兹逛三角梅石巷与艺术画廊，登顶植物园俯瞰地中海海岸线，晚间乘车返回卡涅。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/f6/f698c7e58582.webp" alt="蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园" onclick="openLb(this.src, '蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d7/d79b3ee86c84.webp" alt="蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园" onclick="openLb(this.src, '蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/53/53b3b664cf43.webp" alt="蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园" onclick="openLb(this.src, '蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/30/3039e4239588.webp" alt="蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园" onclick="openLb(this.src, '蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-03</div><h3>飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡</h3><div>告别法国南部飞抵罗马菲乌米奇诺机场，乘大巴进城后夜间步行游览梵蒂冈圣彼得广场与台伯河畔圣天使堡。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/50/5027abbdfd04.webp" alt="飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡" onclick="openLb(this.src, '飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f5/f59816745ce8.webp" alt="飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡" onclick="openLb(this.src, '飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cb/cb205a23ce59.webp" alt="飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡" onclick="openLb(this.src, '飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-04</div><h3>罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场</h3><div>上午依次游览纳沃纳广场四河喷泉、万神殿与特雷维喷泉，下午进入罗马斗兽场与古罗马广场遗址，傍晚抵达威尼斯广场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/71/71945cff8878.webp" alt="罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场" onclick="openLb(this.src, '罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/51/511814722cb2.webp" alt="罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场" onclick="openLb(this.src, '罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/38/38418934d5a8.webp" alt="罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场" onclick="openLb(this.src, '罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/3b/3b2a657f0eb0.webp" alt="罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场" onclick="openLb(this.src, '罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-05</div><h3>凌晨从罗马市区乘夜间巴士前往菲乌米奇诺机场返程</h3><div>凌晨在罗马克洛迪奥广场车站 (Piazzale Clodio) 等候机场接驳车，赶赴菲乌米奇诺机场搭乘早班机结束法意跨国之旅。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/e0/e0f304cc90e8.webp" alt="凌晨从罗马市区乘夜间巴士前往菲乌米奇诺机场返程" onclick="openLb(this.src, '凌晨从罗马市区乘夜间巴士前往菲乌米奇诺机场返程')"/ loading="lazy" decoding="async"></div></div>
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：巴黎、尼斯、卡涅 (Cagnes-sur-Mer)、摩纳哥 (Monaco)、埃兹 (Èze)、梵蒂冈 (Vatican City)、罗马</span></div>
+    <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/8c/8c6d2a493708.webp" alt="巴黎歌剧院与奥斯曼大道 (Boulevard Haussmann) 街区" onclick="openLb(this.src, '巴黎歌剧院与奥斯曼大道 (Boulevard Haussmann) 街区')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>巴黎歌剧院与奥斯曼大道 (Boulevard Haussmann) 街区</h3><div>抵达巴黎后走进巴黎歌剧院商圈街道，同行伙伴在奥斯曼风格古典立面大楼与黑色雕花街灯柱旁微笑留影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/80/801dd17cbdbe.webp" alt="奥赛博物馆印象派与后印象派馆藏" onclick="openLb(this.src, '奥赛博物馆印象派与后印象派馆藏')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>奥赛博物馆印象派与后印象派馆藏</h3><div>跨过塞纳河进入奥赛博物馆，近距离观赏梵高《自画像》 (Self-Portrait by Van Gogh)、高更 (Gauguin) 彩绘木浮雕以及多幅十九世纪欧洲写实主义与印象派 (Impressionism) 油画。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/bf/bfa85ee840c4.webp" alt="杜乐丽花园高台远眺埃菲尔铁塔暮色" onclick="openLb(this.src, '杜乐丽花园高台远眺埃菲尔铁塔暮色')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 傍晚</span><h3>杜乐丽花园高台远眺埃菲尔铁塔暮色</h3><div>日落时分站在协和广场 (Place de la Concorde) 旁的杜乐丽花园 (Jardin des Tuileries) 高台，在金橙色晚霞与亮起暖黄色灯光的埃菲尔铁塔前拍照留念。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/60/6025cd3ed4f3.webp" alt="卢浮宫古典雕塑与红墙大画廊 (Grande Galerie)" onclick="openLb(this.src, '卢浮宫古典雕塑与红墙大画廊 (Grande Galerie)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>卢浮宫古典雕塑与红墙大画廊 (Grande Galerie)</h3><div>从卢浮宫玻璃金字塔 (Louvre Pyramid) 入馆，依次参观《萨莫色雷斯的胜利女神》 (Winged Victory of Samothrace)、红墙古典油画长廊大画廊、米开朗基罗《垂死的奴隶》 (Dying Slave by Michelangelo) 与古埃及文物展柜。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/1a/1ae4b884f009.webp" alt="巴黎凯旋门与拉维莱特科学工业城" onclick="openLb(this.src, '巴黎凯旋门与拉维莱特科学工业城')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 中午至下午</span><h3>巴黎凯旋门与拉维莱特科学工业城</h3><div>中午仰拍戴高乐广场 (Place Charles de Gaulle) 凯旋门巨型浮雕拱门，下午前往拉维莱特公园内的科学工业城观看空中悬挂的机械翼龙骨架装置，晚间飞往尼斯。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0a/0a04cc06808c.webp" alt="尼斯英国人漫步大道与天使湾 (Baie des Anges) 日落" onclick="openLb(this.src, '尼斯英国人漫步大道与天使湾 (Baie des Anges) 日落')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 5 中午与傍晚</span><h3>尼斯英国人漫步大道与天使湾 (Baie des Anges) 日落</h3><div>在尼斯鹅卵石海滩边的白色栏杆与经典蓝色座椅 (Chaises Bleues) 旁合影看海，傍晚返回海滨白色凉亭欣赏粉紫色暮色与海上升起的月亮。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/60/601cd429ba6c.webp" alt="摩纳哥圣马丁山崖花园 (Saint-Martin Gardens) 与圣尼古拉大教堂" onclick="openLb(this.src, '摩纳哥圣马丁山崖花园 (Saint-Martin Gardens) 与圣尼古拉大教堂')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 5 下午</span><h3>摩纳哥圣马丁山崖花园 (Saint-Martin Gardens) 与圣尼古拉大教堂</h3><div>乘沿海火车进入摩纳哥城 (Monaco-Ville)，走过悬崖石砌城门与仙人掌花园，参观摩纳哥大教堂内部的罗马复兴式石柱拱廊与金色壁龛。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/30/3039e4239588.webp" alt="南法埃兹中世纪山城 (Èze Village) 与埃兹山顶植物园" onclick="openLb(this.src, '南法埃兹中世纪山城 (Èze Village) 与埃兹山顶植物园')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 6 上午至傍晚</span><h3>南法埃兹中世纪山城 (Èze Village) 与埃兹山顶植物园</h3><div>沿着三角梅盛开的石阶小巷逛埃兹古村画廊，登上山顶热带植物园在柱状仙人掌、女子雕像与古堡残垣间俯瞰地中海 (Mediterranean Sea) 全景。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/f5/f59816745ce8.webp" alt="梵蒂冈圣彼得广场 (St. Peter&#x27;s Square) 与罗马圣天使堡夜景" onclick="openLb(this.src, '梵蒂冈圣彼得广场 (St. Peter&#x27;s Square) 与罗马圣天使堡夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 7 夜间</span><h3>梵蒂冈圣彼得广场 (St. Peter&#x27;s Square) 与罗马圣天使堡夜景</h3><div>傍晚从尼斯飞抵罗马菲乌米奇诺机场后乘大巴进城，夜游灯光映照的梵蒂冈圣彼得大教堂正立面与台伯河 (Tiber River) 畔圆形古堡圣天使堡。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/51/511814722cb2.webp" alt="罗马纳沃纳广场、万神殿与特雷维喷泉" onclick="openLb(this.src, '罗马纳沃纳广场、万神殿与特雷维喷泉')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 8 上午</span><h3>罗马纳沃纳广场、万神殿与特雷维喷泉</h3><div>上午步行依次游览罗马巴洛克与古罗马遗迹，在四河喷泉 (Fontana dei Quattro Fiumi) 前双人合影，仰望万神殿科林斯巨石门廊并参观特雷维喷泉 (Fontana di Trevi) 群雕。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/3b/3b2a657f0eb0.webp" alt="罗马斗兽场、古罗马广场 (Roman Forum) 与威尼斯广场" onclick="openLb(this.src, '罗马斗兽场、古罗马广场 (Roman Forum) 与威尼斯广场')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 8 下午至傍晚</span><h3>罗马斗兽场、古罗马广场 (Roman Forum) 与威尼斯广场</h3><div>进入罗马斗兽场俯看古竞技场地下遗址结构 (Hypogeum)，随后漫步古罗马广场 (Foro Romano) 神庙残柱群，傍晚走到威尼斯广场仰望白色维托里亚诺纪念堂 (Altare della Patria)。</div></div></div></div>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 逐日行程" data-title="分日动线与沿途实拍记录">
+  <div class="spread-left">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02A</span>逐日行程上卷</h2><span>按当地时区排列</span></div>
+    <div class="day-block"><div><div class="day-date">2025-09-27</div><h3>抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷</h3><div>下午抵达大巴黎北部圣但尼 (Saint-Denis)，傍晚在巴黎歌剧院街口留影，深夜在东郊万塞讷 (Vincennes) 住处整理行李休息。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/90/9093e532b667.webp" alt="抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷" onclick="openLb(this.src, '抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8c/8c6d2a493708.webp" alt="抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷" onclick="openLb(this.src, '抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/9d/9dfadd3114de.webp" alt="抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷" onclick="openLb(this.src, '抵达法国巴黎、逛巴黎歌剧院街区并入住万塞讷')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-28</div><h3>巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞</h3><div>中午沿塞纳河走过巴黎圣母院 (Notre-Dame de Paris) 周边，下午参观奥赛博物馆梵高 (Van Gogh) 与高更真迹，傍晚在杜乐丽花园高台与亮灯的埃菲尔铁塔合影。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/f0/f04b0ef77020.webp" alt="巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞" onclick="openLb(this.src, '巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/80/801dd17cbdbe.webp" alt="巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞" onclick="openLb(this.src, '巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6d/6dbae27f7e86.webp" alt="巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞" onclick="openLb(this.src, '巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/bf/bfa85ee840c4.webp" alt="巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞" onclick="openLb(this.src, '巴黎塞纳河、奥赛博物馆与埃菲尔铁塔晚霞')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-29</div><h3>全天深度参观卢浮宫雕塑、油画与古代文物馆</h3><div>中午从卢浮宫玻璃金字塔入场，整日下午细看《萨莫色雷斯的胜利女神》 (Winged Victory of Samothrace)、红墙大画廊、米开朗基罗雕塑与古埃及展品，傍晚漫步巴黎街头。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/4b/4bdf5a591e81.webp" alt="全天深度参观卢浮宫雕塑、油画与古代文物馆" onclick="openLb(this.src, '全天深度参观卢浮宫雕塑、油画与古代文物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/60/6025cd3ed4f3.webp" alt="全天深度参观卢浮宫雕塑、油画与古代文物馆" onclick="openLb(this.src, '全天深度参观卢浮宫雕塑、油画与古代文物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d5/d57032a81b6d.webp" alt="全天深度参观卢浮宫雕塑、油画与古代文物馆" onclick="openLb(this.src, '全天深度参观卢浮宫雕塑、油画与古代文物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/98/98c2bcebf002.webp" alt="全天深度参观卢浮宫雕塑、油画与古代文物馆" onclick="openLb(this.src, '全天深度参观卢浮宫雕塑、油画与古代文物馆')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-30</div><h3>巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅</h3><div>中午游览巴黎凯旋门，下午参观拉维莱特科学工业城展厅，晚间从巴黎戴高乐机场乘机飞抵蔚蓝海岸入住卡涅公寓。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/1a/1ae4b884f009.webp" alt="巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅" onclick="openLb(this.src, '巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d2/d202d8e8ab42.webp" alt="巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅" onclick="openLb(this.src, '巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/66/66518121582e.webp" alt="巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅" onclick="openLb(this.src, '巴黎凯旋门、科学工业城，晚间南飞尼斯入住卡涅')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-01</div><h3>尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色</h3><div>中午在尼斯英国人漫步大道海边合影，下午乘火车赴摩纳哥游览山崖花园与圣尼古拉大教堂，傍晚回尼斯海滩白色凉亭看日落升月。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/0a/0a04cc06808c.webp" alt="尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色" onclick="openLb(this.src, '尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/78/783301230b55.webp" alt="尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色" onclick="openLb(this.src, '尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/60/601cd429ba6c.webp" alt="尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色" onclick="openLb(this.src, '尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f6/f6911c9d2b80.webp" alt="尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色" onclick="openLb(this.src, '尼斯英国人漫步大道、跨国游摩纳哥与重返尼斯看暮色')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02B</span>逐日行程下卷</h2><span>实地动线记录</span></div>
+    <div class="day-block"><div><div class="day-date">2025-10-02</div><h3>蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园</h3><div>前往中世纪石砌山城埃兹逛三角梅石巷与艺术画廊，登顶植物园俯瞰地中海海岸线，晚间乘车返回卡涅。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/f6/f698c7e58582.webp" alt="蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园" onclick="openLb(this.src, '蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d7/d79b3ee86c84.webp" alt="蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园" onclick="openLb(this.src, '蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/53/53b3b664cf43.webp" alt="蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园" onclick="openLb(this.src, '蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/30/3039e4239588.webp" alt="蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园" onclick="openLb(this.src, '蔚蓝海岸埃兹中世纪山城与埃兹山顶植物园')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-03</div><h3>飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡</h3><div>告别法国南部飞抵罗马菲乌米奇诺机场，乘大巴进城后夜间步行游览梵蒂冈圣彼得广场与台伯河畔圣天使堡。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/50/5027abbdfd04.webp" alt="飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡" onclick="openLb(this.src, '飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f5/f59816745ce8.webp" alt="飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡" onclick="openLb(this.src, '飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cb/cb205a23ce59.webp" alt="飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡" onclick="openLb(this.src, '飞抵意大利罗马，夜游梵蒂冈圣彼得大教堂与圣天使堡')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-04</div><h3>罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场</h3><div>上午依次游览纳沃纳广场四河喷泉、万神殿与特雷维喷泉，下午进入罗马斗兽场与古罗马广场遗址，傍晚抵达威尼斯广场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/71/71945cff8878.webp" alt="罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场" onclick="openLb(this.src, '罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/51/511814722cb2.webp" alt="罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场" onclick="openLb(this.src, '罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/38/38418934d5a8.webp" alt="罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场" onclick="openLb(this.src, '罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/3b/3b2a657f0eb0.webp" alt="罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场" onclick="openLb(this.src, '罗马古城徒步：万神殿、特雷维喷泉与罗马斗兽场')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-10-05</div><h3>凌晨从罗马市区乘夜间巴士前往菲乌米奇诺机场返程</h3><div>凌晨在罗马克洛迪奥广场车站 (Piazzale Clodio) 等候机场接驳车，赶赴菲乌米奇诺机场搭乘早班机结束法意跨国之旅。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/e0/e0f304cc90e8.webp" alt="凌晨从罗马市区乘夜间巴士前往菲乌米奇诺机场返程" onclick="openLb(this.src, '凌晨从罗马市区乘夜间巴士前往菲乌米奇诺机场返程')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+</article>
+<article class="spread-sheet" data-short="03 餐饮与画廊" data-title="在地风味实录与精选相纸画廊">
+  <div class="spread-left">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
     <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/13/1354f7b3f56d.webp" alt="中式牛肉油豆腐干拌米粉 (Wok de vermicelles au bœuf et tofu)" onclick="openLb(this.src, '中式牛肉油豆腐干拌米粉 (Wok de vermicelles au bœuf et tofu)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-27 午后简餐 | 巴黎第九区街边中餐馆 (9e arrondissement, Paris)</div><h3>中式牛肉油豆腐干拌米粉 (Wok de vermicelles au bœuf et tofu)</h3><div>木质条形餐桌上摆放两只不锈钢圆碗，碗内盛有米粉、煎蛋、油豆腐、卤牛肉片、酸豆角、腌萝卜丁、花生碎、香菜与辣椒油，配木制餐叉，左上角放有法文菜单。 食材：细米粉 (vermicelles de riz) 烫熟沥干，搭配煎鸡蛋、油炸豆腐泡 (tofu frit)、卤制切片牛肉 (bœuf braisé)、酸菜、脆花生与红油辣酱拌匀。 典故：这类不锈钢碗装拌粉结合了中国云贵川及华南地区的米粉吃法与巴黎都市快餐节奏。在巴黎歌剧院与老佛爷百货周边，中式小吃店常将传统汤粉改为便于快速出餐的干拌或现炒形式，迎合当地上班族与游客的午后用餐习惯。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/aa/aa55f77d18a0.webp" alt="越式牛肉春卷拌米粉 (Bo Bun au bœuf et nems)" onclick="openLb(this.src, '越式牛肉春卷拌米粉 (Bo Bun au bœuf et nems)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-28 午餐 | 巴黎第四区玛莱区附近餐馆 (4e arrondissement, Paris)</div><h3>越式牛肉春卷拌米粉 (Bo Bun au bœuf et nems)</h3><div>白色方形深盘中铺有细白米粉，上方盖着洋葱炒牛肉片、切段炸春卷、胡萝卜丝、炸干葱酥与薄荷叶，桌旁放有红布餐巾与筷子。 食材：越式细米粉 (bún) 打底，配香茅蒜蓉炒牛肉片 (bœuf sauté)、油炸米纸春卷 (nems)、新鲜薄荷叶、生菜丝、腌胡萝卜丝及鱼露酸甜酱汁 (nước chấm)。 典故：这道菜源自越南南部的香茅牛肉拌粉，最初在街头以凉拌米线配烤肉或炒肉的形式出售。二十世纪下半叶移民法国的越南厨师将炸春卷直接切块放入同一碗中，使冷面、热肉与酥脆春卷组合在一起，使其成为巴黎街区最受本地食客欢迎的亚洲简餐之一。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/52/52dc72e0778f.webp" alt="法式牛排薯条与勃艮第焗蜗牛 (Steak-frites et escargots de Bourgogne)" onclick="openLb(this.src, '法式牛排薯条与勃艮第焗蜗牛 (Steak-frites et escargots de Bourgogne)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-29 午后简餐 | 巴黎第一区皇家宫殿附近小酒馆 (1er arrondissement, Paris)</div><h3>法式牛排薯条与勃艮第焗蜗牛 (Steak-frites et escargots de Bourgogne)</h3><div>两张户外黑面圆桌上摆有两盘带薯条与酱汁杯的煎牛排、一盘带壳焗蜗牛、一盘铺满帕玛森芝士片的番茄斜管面，以及一份配葡萄和酸黄瓜的冷切肉奶酪拼盘。 食材：炭煎或铁板煎牛排 (steak) 配炸薯条 (frites) 与奶油胡椒酱，勃艮第蜗牛 (escargots) 填入欧芹蒜蓉黄油焗烤，辅以冷切火腿、奶酪与番茄意面。 典故：牛排配薯条长期以来都是法国小酒馆的基础菜单组合，以快速煎制肉排搭配酥脆薯条满足日常饱腹需求。蜗牛配欧芹蒜蓉黄油则是勃艮第地区的经典节日与宴席前菜，在巴黎街头餐馆中常与冷切肉奶酪拼盘一同出现在户外餐桌上。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/b3/b38e51c92056.webp" alt="土耳其炭烤肉拼盘 (Assiette de grillades turques)" onclick="openLb(this.src, '土耳其炭烤肉拼盘 (Assiette de grillades turques)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-30 午餐 | 巴黎第十九区乌尔克运河周边餐馆 (19e arrondissement, Paris)</div><h3>土耳其炭烤肉拼盘 (Assiette de grillades turques)</h3><div>木托盘上铺有薄面饼，上面摆满炭烤肉排、肉串、三角肉末烤饼、烤青椒与烤番茄，搭配白米饭、麦仁饭与紫甘蓝蔬菜沙拉，另配金属篮炸薯条、蘸酱与面包篮。 食材：牛羊肉排及调味肉糜串 (köfte / adana kebab) 经木炭直烤，配薄饼 (lavaş)、碎麦饭 (bulgur pilavı)、香米饭、烤时蔬与酸奶或辣椒蘸酱。 典故：安纳托利亚地区的游牧与农耕传统孕育了多样的炭火烤肉技法，人们习惯用薄面饼承接肉汁并搭配谷物饭食。随着大量土耳其移民在巴黎北部和东部街区开设炭烤店，这类包含多种烤肉、麦仁饭、沙拉与法式炸薯条的大份木盘套餐成为当地常见的聚餐选择。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/6a/6a62bcc5b968.webp" alt="土耳其旋转烤肉夹饼 (Döner Kebab)" onclick="openLb(this.src, '土耳其旋转烤肉夹饼 (Döner Kebab)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-10-01 午餐 | 尼斯市中心街头快餐店 (Centre-ville, Nice)</div><h3>土耳其旋转烤肉夹饼 (Döner Kebab)</h3><div>纸袋包裹着切开的厚实圆烤饼，内部夹满片状旋转烤肉、生菜丝、西红柿片、腌黄瓜与酱汁，背景可见红色托盘与另一份带店标的纸袋。 食材：经过香料腌制的鸡肉或小牛肉叠层穿于立式烤架旋转烘烤，削下薄片填入烘热的圆面包 (pain pide) 中，加入生菜、番茄、腌菜与白酱。 典故：立式旋转烤肉原本在安纳托利亚地区是配米饭享用的盘装菜肴。二十世纪七十年代，旅居柏林的土耳其裔餐馆经营者为了适应欧洲工人匆忙的午休时间，将其改良为直接夹入厚面包并加满生菜酱汁的手持三明治，随后这一吃法迅速传入法国各地城市街头。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/5b/5b505fb3717f.webp" alt="越式牛肉河粉配咖喱炒牛肉 (Phở au bœuf et bœuf sauté au curry)" onclick="openLb(this.src, '越式牛肉河粉配咖喱炒牛肉 (Phở au bœuf et bœuf sauté au curry)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-10-02 早餐 | 尼斯一带越式餐厅 (Nice area, France)</div><h3>越式牛肉河粉配咖喱炒牛肉 (Phở au bœuf et bœuf sauté au curry)</h3><div>桌上方的白瓷大碗盛着带葱花与炸葱酥的牛肉河粉汤，下方方形白盘装有带浓稠黄酱的蔬菜炒牛肉并点缀番茄与胡萝卜雕花，左侧配有一碗白米饭。 食材：牛骨与八角肉桂等香料熬制清汤，煮熟扁平米粉 (bánh phở) 并烫入牛肉片；炒牛肉配洋葱、青红椒与越式黄咖喱酱 (curry vietnamien) 炒熟。 典故：越式河粉诞生于二十世纪初的越南北部，牛骨熬汤的技法既借鉴了当地米线传统，也受到当时法式炖肉文化对牛肉利用方式的影响。搭配的黄咖喱炒菜则体现了东南亚沿海地区在香料贸易中吸收南亚调味粉并结合本地椰浆与香茅的烹饪特色。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/e3/e384d38c55e7.webp" alt="印度风味咖喱拼盘配烤馕与香米 (Assortiment de currys indiens, naan et riz basmati)" onclick="openLb(this.src, '印度风味咖喱拼盘配烤馕与香米 (Assortiment de currys indiens, naan et riz basmati)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-10-02 晚餐 | 尼斯市中心印度餐厅 (Centre-ville, Nice)</div><h3>印度风味咖喱拼盘配烤馕与香米 (Assortiment de currys indiens, naan et riz basmati)</h3><div>花纹桌布上放有三碗不同色泽的浓稠咖喱，包括绿褐香料咖喱、深红番茄底咖喱与姜丝鸡肉咖喱，旁配一长盘白米饭以及右下角的蒜香烤馕。 食材：鸡肉与炖肉分别以姜黄、孜然、芫荽籽、番茄泥、洋葱及绿叶香料慢火炖煮成不同风味酱汁，搭配印度长粒香米 (riz basmati) 与土炉烘烤的酵面饼 (naan)。 典故：印度餐厅中常见的多种咖喱同桌共享方式，源于北印度与莫卧儿时期讲究复合香料调配的宴饮习俗。食客通常会撕下一小块刚出炉的烤馕去蘸取浓稠酱汁，或将咖喱直接淋在松散干爽的长粒香米上拌匀食用。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/c3/c36a054ed622.webp" alt="法式火腿芝士法棍三明治 (Sandwich baguette jambon-fromage)" onclick="openLb(this.src, '法式火腿芝士法棍三明治 (Sandwich baguette jambon-fromage)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-10-03 午餐 | 尼斯蔚蓝海岸机场航站楼烘焙柜台 (Aéroport Nice Côte d&#x27;Azur, Nice)</div><h3>法式火腿芝士法棍三明治 (Sandwich baguette jambon-fromage)</h3><div>大理石台面的玻璃展示柜内整齐排列着切开的法棍三明治，夹有粉色熟火腿片、黄色奶酪、番茄片与生菜叶，旁立写有品名与欧元的价目牌。 食材：传统脆皮长棍面包 (baguette) 横向剖开，涂抹黄油后夹入熟火腿片 (jambon blanc)、切片奶酪、生菜与新鲜番茄片。 典故：法棍火腿三明治最初在十九世纪末二十世纪初成为法国工厂工人与手工业者方便携带的午饭。由于制作迅速且价格亲民，如今从街角面包房到机场交通枢纽，这种只用几种基础食材组合的三明治始终是法国人出行时最常见的快捷选择。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/55/55d383a93fc7.webp" alt="罗马风味番茄橄榄刺山柑披萨 (Roman Thin-crust Tomato, Olive and Caper Pizza)" onclick="openLb(this.src, '罗马风味番茄橄榄刺山柑披萨 (Roman Thin-crust Tomato, Olive and Caper Pizza)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-10-03 晚餐 | 罗马梵蒂冈城外普拉蒂区餐馆 (Prati, Rome)</div><h3>罗马风味番茄橄榄刺山柑披萨 (Roman Thin-crust Tomato, Olive and Caper Pizza)</h3><div>白色圆盘内盛放着几块已切分的薄底披萨，饼面铺满红色番茄酱、黑橄榄、刺山柑与干香草，盘边另放有切块的带脂烤肉、几片碎生菜叶及一把不锈钢餐刀。 食材：小麦粉发酵面团擀制成薄饼底，涂抹意式番茄酱（Pomodoro），撒上黑橄榄（Black Olives）、腌渍刺山柑（Capers）与牛至叶（Oregano）高温烘烤，盘侧配有切块烤肉与新鲜生菜叶（Lettuce）。 典故：罗马传统披萨以擀制得薄而酥脆的饼底为特色，与那不勒斯高边柔软的做法有所区别；早年在意大利中部与南部沿海，民众常在无奶酪的情况下用番茄酱搭配咸香的黑橄榄和刺山柑，以耐存放的腌渍食材调味，当地食客也常在晚餐时将其与肉类菜肴放在同一桌上分食。</div></div></div></div>
   </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：38_France-Italy_9.27-10.4.md</span></div>
     <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/8c/8c6d2a493708.webp" alt="巴黎歌剧院街口同行伙伴留影" onclick="openLb(this.src, '巴黎歌剧院街口同行伙伴留影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴黎歌剧院街口同行伙伴留影</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f0/f04b0ef77020.webp" alt="巴黎塞纳河石砌河岸与河水" onclick="openLb(this.src, '巴黎塞纳河石砌河岸与河水')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴黎塞纳河石砌河岸与河水</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/80/801dd17cbdbe.webp" alt="奥赛博物馆展出的梵高《自画像》 (Self-Portrait by Van Gogh at Musée d&#x27;Orsay)" onclick="openLb(this.src, '奥赛博物馆展出的梵高《自画像》 (Self-Portrait by Van Gogh at Musée d&#x27;Orsay)')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>奥赛博物馆展出的梵高《自画像》 (Self-Portrait by Van Gogh at Musée d&#x27;Orsay)</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f8/f8de4bf7ba59.webp" alt="奥赛博物馆展出的高更彩绘木浮雕" onclick="openLb(this.src, '奥赛博物馆展出的高更彩绘木浮雕')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>奥赛博物馆展出的高更彩绘木浮雕</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/bf/bfa85ee840c4.webp" alt="杜乐丽花园暮色与亮灯的埃菲尔铁塔" onclick="openLb(this.src, '杜乐丽花园暮色与亮灯的埃菲尔铁塔')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>杜乐丽花园暮色与亮灯的埃菲尔铁塔</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4b/4bdf5a591e81.webp" alt="卢浮宫玻璃金字塔广场" onclick="openLb(this.src, '卢浮宫玻璃金字塔广场')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卢浮宫玻璃金字塔广场</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/60/6025cd3ed4f3.webp" alt="卢浮宫《萨莫色雷斯的胜利女神》石雕" onclick="openLb(this.src, '卢浮宫《萨莫色雷斯的胜利女神》石雕')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卢浮宫《萨莫色雷斯的胜利女神》石雕</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d5/d57032a81b6d.webp" alt="卢浮宫红墙大画廊长椅小憩" onclick="openLb(this.src, '卢浮宫红墙大画廊长椅小憩')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卢浮宫红墙大画廊长椅小憩</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/98/98c2bcebf002.webp" alt="卢浮宫米开朗基罗雕塑《垂死的奴隶》 (Dying Slave by Michelangelo at the Louvre)" onclick="openLb(this.src, '卢浮宫米开朗基罗雕塑《垂死的奴隶》 (Dying Slave by Michelangelo at the Louvre)')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卢浮宫米开朗基罗雕塑《垂死的奴隶》 (Dying Slave by Michelangelo at the Louvre)</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1a/1ae4b884f009.webp" alt="巴黎戴高乐广场凯旋门正面" onclick="openLb(this.src, '巴黎戴高乐广场凯旋门正面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴黎戴高乐广场凯旋门正面</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d2/d202d8e8ab42.webp" alt="巴黎科学工业城悬挂的机械翼龙模型" onclick="openLb(this.src, '巴黎科学工业城悬挂的机械翼龙模型')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴黎科学工业城悬挂的机械翼龙模型</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0a/0a04cc06808c.webp" alt="尼斯英国人漫步大道蔚蓝海滨合影" onclick="openLb(this.src, '尼斯英国人漫步大道蔚蓝海滨合影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>尼斯英国人漫步大道蔚蓝海滨合影</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/60/601cd429ba6c.webp" alt="摩纳哥圣尼古拉大教堂石柱大厅" onclick="openLb(this.src, '摩纳哥圣尼古拉大教堂石柱大厅')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>摩纳哥圣尼古拉大教堂石柱大厅</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f6/f6911c9d2b80.webp" alt="尼斯海滨白色凉亭与傍晚海面" onclick="openLb(this.src, '尼斯海滨白色凉亭与傍晚海面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>尼斯海滨白色凉亭与傍晚海面</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d7/d79b3ee86c84.webp" alt="埃兹中世纪山城石阶巷弄与画廊路牌" onclick="openLb(this.src, '埃兹中世纪山城石阶巷弄与画廊路牌')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>埃兹中世纪山城石阶巷弄与画廊路牌</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/53/53b3b664cf43.webp" alt="埃兹山顶植物园雕像与柱状仙人掌" onclick="openLb(this.src, '埃兹山顶植物园雕像与柱状仙人掌')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>埃兹山顶植物园雕像与柱状仙人掌</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/30/3039e4239588.webp" alt="埃兹山顶植物园俯瞰地中海留影" onclick="openLb(this.src, '埃兹山顶植物园俯瞰地中海留影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>埃兹山顶植物园俯瞰地中海留影</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f5/f59816745ce8.webp" alt="夜间灯火通明的梵蒂冈圣彼得大教堂" onclick="openLb(this.src, '夜间灯火通明的梵蒂冈圣彼得大教堂')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜间灯火通明的梵蒂冈圣彼得大教堂</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/cb/cb205a23ce59.webp" alt="罗马台伯河畔圣天使堡夜景" onclick="openLb(this.src, '罗马台伯河畔圣天使堡夜景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>罗马台伯河畔圣天使堡夜景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/71/71945cff8878.webp" alt="罗马纳沃纳广场四河喷泉前合影" onclick="openLb(this.src, '罗马纳沃纳广场四河喷泉前合影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>罗马纳沃纳广场四河喷泉前合影</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/51/511814722cb2.webp" alt="罗马万神殿科林斯石柱门廊" onclick="openLb(this.src, '罗马万神殿科林斯石柱门廊')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>罗马万神殿科林斯石柱门廊</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/38/38418934d5a8.webp" alt="罗马特雷维喷泉巴洛克石雕" onclick="openLb(this.src, '罗马特雷维喷泉巴洛克石雕')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>罗马特雷维喷泉巴洛克石雕</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/3b/3b2a657f0eb0.webp" alt="罗马斗兽场内部看台与地下遗址" onclick="openLb(this.src, '罗马斗兽场内部看台与地下遗址')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>罗马斗兽场内部看台与地下遗址</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/51/515b30b832bd.webp" alt="罗马威尼斯广场白色维托里亚诺纪念堂" onclick="openLb(this.src, '罗马威尼斯广场白色维托里亚诺纪念堂')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>罗马威尼斯广场白色维托里亚诺纪念堂</span><span class="cat-pill">地标</span></div></div></div>
   </section>
-  
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
+
 </main>
 <div id="lightbox" onclick="this.style.display='none'">
   <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
@@ -320,8 +575,179 @@ function openLb(src, cap) {
   document.getElementById('lightbox-cap').textContent = cap || '';
   document.getElementById('lightbox').style.display = 'flex';
 }
-</script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
 
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

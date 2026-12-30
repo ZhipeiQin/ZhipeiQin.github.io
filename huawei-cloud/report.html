@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>华为云历史影像深度分析报告</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; background: #F6F6F3; color: #141A20;
+  font-family: "American Typewriter", "Courier New", Courier, "PingFang SC", sans-serif;
+  font-size: 16px; font-weight: 400; line-height: 1.75;
+}
+h1, h2, h3, strong, th { font-weight: 700; }
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-bar {
+  position: sticky; top: 0; background: #FAF8F2; border-bottom: 2px solid #111111;
+  padding: 12px 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.wrap { max-width: 1120px; margin: 28px auto 72px; background: #FFFFFF; border: 2px solid #111111; padding: 32px 36px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { border: 1px solid #111111; padding: 9px 12px; text-align: left; }
+th { background: #F2EEE4; }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <strong>华为云历史影像深度分析报告</strong>
+  <div style="display:flex;gap:16px;font-size:15px;">
+    <a href="index.html">← 返回华为云历史影像看板</a>
+    <a href="../world-walk/index.html">世界漫步</a>
+    <a href="../archive/index.html">个人档案馆总门户</a>
+  </div>
+</header>
+<main class="wrap">
+<p>﻿# 个人数字档案馆 · 华为云历史影像深度统计与照片分析报告（2015.12 — 2023.01）</p>
+<p>&gt; <strong>快照生成时间</strong>：`2026-12-30 16:23:50`</p>
+<p>&gt; <strong>原始数据源</strong>：`[本地只读备份目录]`（全程纯只读扫描，不改动原文件、不干扰浏览器实时下载）</p>
+<p>&gt; <strong>统计口径与确信度</strong>：高（全部统计数、空间坐标、Apple Vision 场景分类与假设检验均由底层原图动态计算，零编造、零硬编码）</p>
+<p>---</p>
+<h2 style="margin-top:28px;padding-top:12px;border-top:2px solid #111111;">一、全量规模与实时导入进度核查</h2>
+<p style='margin:6px 0;'>• <strong>云端总计划规模</strong>：共 <strong>16,260 项</strong>（其中照片 <strong>15,881 张</strong>、视频 <strong>379 个</strong>），总体积 <strong>46.51 GiB</strong>（十进制 <strong>49.94 GB</strong>）。</p>
+<p style='margin:6px 0;'>• <strong>当前快照已落盘规模</strong>：共 <strong>16,169 项</strong>（照片 <strong>15,800 张</strong>、视频 <strong>369 个</strong>），体积 <strong>41.12 GiB</strong>（十进制 <strong>44.15 GB</strong>）。</p>
+<p style='margin:6px 0;'>• <strong>完成比例与剩余缺口</strong>：按文件数已完成 <strong>99.44%</strong>，按体积已完成 <strong>88.41%</strong>；当前快照尚余 <strong>91 项</strong>待落盘，其中 <strong>16 个相册已 100% 落盘</strong>，<strong>5 个相册仍在收尾下载</strong>。</p>
+<p style='margin:6px 0;'>• <strong>隐私脱敏口径</strong>：全量统计覆盖全部 21 个原始相册；在档案报告与看板展示层，含个人姓名或缩写特征的相册自动映射为通用代称（`人物相册A`、`本人相册`、`人像收藏`），所有精选配图均通过 Apple Vision 人脸数为 0 与文字面积占比低于 3% 的双重过滤。</p>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>相册展示名</th><th>云端计划数</th><th>已落盘数</th><th>剩余未下</th><th>完成率</th><th>计划体积 (GB)</th><th>已落盘体积 (GB)</th></tr></thead><tbody>
+<tr><td>**截屏录屏**</td><td>7,014</td><td>6,976</td><td>38</td><td>99.5%</td><td>7.549</td><td>7.528</td></tr>
+<tr><td>**相机**</td><td>5,155</td><td>5,113</td><td>42</td><td>99.2%</td><td>38.825</td><td>33.060</td></tr>
+<tr><td>**Douban**</td><td>1,083</td><td>1,076</td><td>7</td><td>99.3%</td><td>0.239</td><td>0.237</td></tr>
+<tr><td>**微信**</td><td>683</td><td>683</td><td>0</td><td>100.0%</td><td>0.294</td><td>0.294</td></tr>
+<tr><td>**Instagram**</td><td>597</td><td>597</td><td>0</td><td>100.0%</td><td>0.189</td><td>0.189</td></tr>
+<tr><td>**Snapseed**</td><td>537</td><td>537</td><td>0</td><td>100.0%</td><td>0.902</td><td>0.902</td></tr>
+<tr><td>**QQ_Images**</td><td>311</td><td>309</td><td>2</td><td>99.4%</td><td>0.080</td><td>0.080</td></tr>
+<tr><td>**weibo**</td><td>261</td><td>261</td><td>0</td><td>100.0%</td><td>0.041</td><td>0.041</td></tr>
+<tr><td>**108leica**</td><td>186</td><td>186</td><td>0</td><td>100.0%</td><td>1.229</td><td>1.229</td></tr>
+<tr><td>**人像收藏**</td><td>143</td><td>141</td><td>2</td><td>98.6%</td><td>0.065</td><td>0.064</td></tr>
+<tr><td>**知乎**</td><td>93</td><td>93</td><td>0</td><td>100.0%</td><td>0.011</td><td>0.011</td></tr>
+<tr><td>**Layout**</td><td>63</td><td>63</td><td>0</td><td>100.0%</td><td>0.084</td><td>0.084</td></tr>
+<tr><td>**Download**</td><td>44</td><td>44</td><td>0</td><td>100.0%</td><td>0.008</td><td>0.008</td></tr>
+<tr><td>**人物相册A**</td><td>19</td><td>19</td><td>0</td><td>100.0%</td><td>0.011</td><td>0.011</td></tr>
+<tr><td>**Downloads**</td><td>18</td><td>18</td><td>0</td><td>100.0%</td><td>0.001</td><td>0.001</td></tr>
+<tr><td>**广州**</td><td>18</td><td>18</td><td>0</td><td>100.0%</td><td>0.037</td><td>0.037</td></tr>
+<tr><td>**杂**</td><td>12</td><td>12</td><td>0</td><td>100.0%</td><td>0.026</td><td>0.026</td></tr>
+<tr><td>**泉州**</td><td>12</td><td>12</td><td>0</td><td>100.0%</td><td>0.342</td><td>0.342</td></tr>
+<tr><td>**图片**</td><td>5</td><td>5</td><td>0</td><td>100.0%</td><td>0.002</td><td>0.002</td></tr>
+<tr><td>**网易云音乐相册**</td><td>4</td><td>4</td><td>0</td><td>100.0%</td><td>0.000</td><td>0.000</td></tr>
+<tr><td>**本人相册**</td><td>2</td><td>2</td><td>0</td><td>100.0%</td><td>0.003</td><td>0.003</td></tr>
+</tbody></table></div>
+<p>---</p>
+<h2 style="margin-top:28px;padding-top:12px;border-top:2px solid #111111;">二、人生四阶段时间跨度与年度演进</h2>
+<p>这批华为云影像填补了 2023 年换用 iPhone 之前的完整个人历史记录，覆盖南京理工本科、英国曼彻斯特大学硕士与归国早期工作四个阶段。</p>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>人生常驻阶段</th><th>云端计划数</th><th>已落盘数</th><th>相机实拍数</th><th>截屏录屏数</th><th>带 GPS 照片数</th></tr></thead><tbody>
+<tr><td>**2015-2020.08 早年与本科阶段(南京/北京)**</td><td>4,431</td><td>4,429</td><td>0</td><td>1,761</td><td>311</td></tr>
+<tr><td>**2020.09-2021.08 硕士留学阶段(曼彻斯特/英国)**</td><td>2,115</td><td>2,115</td><td>615</td><td>661</td><td>432</td></tr>
+<tr><td>**2021.09-2022.12 工作早期阶段(北京/国内出差)**</td><td>8,791</td><td>8,710</td><td>3,970</td><td>4,231</td><td>2,975</td></tr>
+<tr><td>**2023.01 华南与柬埔寨新年出行阶段**</td><td>923</td><td>915</td><td>528</td><td>323</td><td>314</td></tr>
+</tbody></table></div>
+<h3>各年度云端计划与已落盘对照</h3>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>年份</th><th>云端计划项数</th><th>当前已落盘项数</th><th>差额 (待落盘)</th></tr></thead><tbody>
+<tr><td>**2015**</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>**2016**</td><td>19</td><td>19</td><td>0</td></tr>
+<tr><td>**2018**</td><td>918</td><td>918</td><td>0</td></tr>
+<tr><td>**2019**</td><td>1,777</td><td>1,776</td><td>1</td></tr>
+<tr><td>**2020**</td><td>2,260</td><td>2,259</td><td>1</td></tr>
+<tr><td>**2021**</td><td>2,977</td><td>2,977</td><td>0</td></tr>
+<tr><td>**2022**</td><td>7,385</td><td>7,304</td><td>81</td></tr>
+<tr><td>**2023**</td><td>923</td><td>915</td><td>8</td></tr>
+</tbody></table></div>
+<p>---</p>
+<h2 style="margin-top:28px;padding-top:12px;border-top:2px solid #111111;">三、拍摄器材演进与光学参数分布</h2>
+<p style='margin:6px 0;'>• <strong>主力拍摄设备</strong>：华为 Mate 30 5G（`HUAWEI / TAS-AN00`）累计拍摄 <strong>8,836 张</strong>；早期主力华为 P9 Plus（`HUAWEI / VIE-AL10`）累计 <strong>288 张</strong>；独立相机徕卡 `LEICA / V-LUX 3` 累计 <strong>231 张</strong>；尼康单反 `NIKON D700` 累计 <strong>21 张</strong>。</p>
+<p style='margin:6px 0;'>• <strong>构图画幅比例</strong>：已落盘图片中竖图 <strong>9,449 张</strong>、横图 <strong>5,319 张</strong>、方图 <strong>1,032 张</strong>。</p>
+<p style='margin:6px 0;'>• <strong>光学中位参数</strong>（基于 <strong>4,525 张</strong>含完整 EXIF 实拍原图）：中位物理焦距 <strong>5.58 mm</strong>，中位光圈 <strong>f/1.8</strong>，中位感光度 <strong>ISO 200</strong>（第 90 百分位 <strong>ISO 1000</strong>）。</p>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>拍摄器材型号</th><th>实测张数</th></tr></thead><tbody>
+<tr><td>`HUAWEI / TAS-AN00`</td><td>8,836</td></tr>
+<tr><td>`HUAWEI / VIE-AL10`</td><td>288</td></tr>
+<tr><td>`LEICA / V-LUX 3`</td><td>231</td></tr>
+<tr><td>`Layout from Instagram / 未知`</td><td>67</td></tr>
+<tr><td>`NIKON CORPORATION / NIKON D700`</td><td>21</td></tr>
+<tr><td>`HUAWEI / ANE-AL00`</td><td>7</td></tr>
+<tr><td>`Meitu / Meitu M8`</td><td>5</td></tr>
+<tr><td>`HUAWEI / HUAWEI NXT-AL10`</td><td>4</td></tr>
+<tr><td>`Xiaomi / Redmi Note 7 Pro`</td><td>4</td></tr>
+<tr><td>`Microsoft / Lumia 950`</td><td>3</td></tr>
+</tbody></table></div>
+<h3>焦段与快门曝光分桶明细</h3>
+<p style='margin:6px 0;'>• <strong>焦段分布</strong>：4.5-7.0mm(手机主摄) <strong>3,633 张</strong>；&lt;4.5mm(超广角) <strong>607 张</strong>；7.1-20mm(中焦/长焦手机) <strong>244 张</strong>；20.1-50mm(标准) <strong>49 张</strong>；&gt;50mm(长焦) <strong>18 张</strong>。</p>
+<p style='margin:6px 0;'>• <strong>快门分布</strong>：1/100s-1/25s <strong>2,174 张</strong>；1/1000s-1/100s <strong>1,548 张</strong>；&gt;1/25s(慢门/夜景) <strong>529 张</strong>；&lt;=1/1000s <strong>300 张</strong>。</p>
+<p style='margin:6px 0;'>• <strong>ISO 分布</strong>：ISO 101-400 <strong>1,914 张</strong>；ISO&lt;=100 <strong>1,475 张</strong>；ISO 401-800 <strong>657 张</strong>；ISO 801-1600 <strong>268 张</strong>；ISO&gt;1600 <strong>237 张</strong>。</p>
+<p>---</p>
+<h2 style="margin-top:28px;padding-top:12px;border-top:2px solid #111111;">四、三大统计假设检验结论</h2>
+<h3>4.1 深夜作息节律差异检验（截屏录屏 vs 相机实拍）</h3>
+<p style='margin:6px 0;'>• 在凌晨 <strong>`00:00-05:59`</strong> 窗口内，`截屏录屏` 共出现 <strong>1,670 / 6,976 张（23.94%）</strong>，`相机` 实拍出现 <strong>694 / 5,113 张（13.57%）</strong>。</p>
+<p style='margin:6px 0;'>• 截屏的深夜占比比相机高出 <strong>10.37 个百分点</strong>，优势比 <strong>`OR = 2.004`</strong>（卡方值 `200.88`，`p = 1.34e-45`）。按 100 张换算，每 100 张截屏约有 25 张产自凌晨零点至六点，而每 100 张相机实拍仅有约 15 张产自该时段。</p>
+<h3>4.2 后期创作审美定量检验（Snapseed 与 108leica 精修组 vs 手机相机直出组）</h3>
+<p>对比精修与徕卡创作组（`n = 717`）和手机相机直出组（`n = 4,811`），四个色彩光学维度均达到高度统计显著（`p &lt; 1e-6`），共同体现<strong>压低整体亮度、拉开明暗反差、色调偏向冷峻克制、小幅提升饱和度</strong>的审美选择。</p>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>光学色彩指标</th><th>精修创作组均值 (标准差)</th><th>手机直出组均值 (标准差)</th><th>均值差 (精修 - 直出)</th><th>Welch t 值</th><th>Welch p 值</th><th>Mann-Whitney p 值</th></tr></thead><tbody>
+<tr><td>**平均明度 (0-255)**</td><td>106.57 (47.41)</td><td>115.73 (37.06)</td><td>-9.16</td><td>-4.96</td><td>8.72e-07</td><td>1.01e-06</td></tr>
+<tr><td>**明暗反差标准差**</td><td>55.38 (20.18)</td><td>49.66 (12.55)</td><td>+5.72</td><td>7.38</td><td>4.07e-13</td><td>4.64e-24</td></tr>
+<tr><td>**色彩饱和度 (0-100)**</td><td>29.81 (20.09)</td><td>25.97 (16.35)</td><td>+3.84</td><td>4.88</td><td>1.27e-06</td><td>2.96e-05</td></tr>
+<tr><td>**红蓝冷暖指数**</td><td>1.98 (15.05)</td><td>4.89 (9.43)</td><td>-2.92</td><td>-5.04</td><td>5.66e-07</td><td>2.51e-20</td></tr>
+</tbody></table></div>
+<h3>4.3 跨档案相关性检验（华为云 Douban 存图 vs 豆瓣书影音月度标记）</h3>
+<p style='margin:6px 0;'>• 在 <strong>`2019-08 ~ 2023-01`</strong> 共 <strong>42 个月</strong>中，华为云 `Douban` 相册共保存 <strong>993 张</strong>图（当前已落盘 <strong>986 张</strong>），同期档案馆 `06_书影音精神档案` 共记录 <strong>2,534 条</strong>公开标记。</p>
+<p style='margin:6px 0;'>• 月度序列 Spearman 秩相关检验显示显著正相关：计划全量口径 <strong>`rho = 0.3503`</strong>（`p = 0.0229`），已落盘口径 <strong>`rho = 0.3843`</strong>（`p = 0.0120`），印证高频看片听歌月份与手机保存豆瓣图文的行为同步波动。</p>
+<p>---</p>
+<h2 style="margin-top:28px;padding-top:12px;border-top:2px solid #111111;">五、Apple Vision 神经网络实拍场景分类</h2>
+<p style='margin:6px 0;'>• <strong>抽样与模型口径</strong>：基于 macOS 原生 Apple Vision `VNClassifyImageRequest`（置信度阈值 `0.12`），从 <strong>5,044 张</strong>候选实拍原图中分层评估 <strong>1,001 张</strong>（覆盖全部 `108leica` 与小众相册、重点城市及 `Snapseed`/`相机` 按月等距抽样）。</p>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>视觉主题类别</th><th>样本张数</th><th>占比</th></tr></thead><tbody>
+<tr><td>**人像社交**</td><td>408</td><td>40.76%</td></tr>
+<tr><td>**自然山水天空**</td><td>236</td><td>23.58%</td></tr>
+<tr><td>**文档票据屏幕**</td><td>123</td><td>12.29%</td></tr>
+<tr><td>**建筑街景**</td><td>84</td><td>8.39%</td></tr>
+<tr><td>**其他日常器物**</td><td>41</td><td>4.10%</td></tr>
+<tr><td>**餐饮美食**</td><td>38</td><td>3.80%</td></tr>
+<tr><td>**演出展览黑胶文化**</td><td>29</td><td>2.90%</td></tr>
+<tr><td>**交通机窗旅途**</td><td>19</td><td>1.90%</td></tr>
+<tr><td>**校园室内家居**</td><td>14</td><td>1.40%</td></tr>
+<tr><td>**动物猫狗**</td><td>9</td><td>0.90%</td></tr>
+</tbody></table></div>
+<p>---</p>
+<h2 style="margin-top:28px;padding-top:12px;border-top:2px solid #111111;">六、离线 GPS 时空足迹、25 段历史出行与地图收藏碰撞</h2>
+<p style='margin:6px 0;'>• <strong>空间覆盖精度</strong>：已落盘照片中共检出 <strong>4,032 张</strong>有效 GPS 定位照片，成功解析至具体城市 <strong>4,032 张</strong>，城市识别率达到 <strong>100.00%</strong>，覆盖 中国（3,382 张）、英国（458 张）、柬埔寨（180 张）、丹麦（12 张） 共 <strong>50 座城市</strong>。</p>
+<p style='margin:6px 0;'>• <strong>北京生活圈细分布局</strong>：朝阳西大望路/后现代城 1,027 张、海淀/石景山 620 张、核心城区 430 张、丰台/大兴 174 张、远郊 73 张、通州/顺义 31 张。</p>
+<h3>2018 — 2022 自动聚类还原的 25 段城际与跨国出行</h3>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>序号</th><th>起止日期</th><th>天数</th><th>国家</th><th>途经城市</th><th>实测 GPS 照片数</th></tr></thead><tbody>
+<tr><td>#01</td><td>`2018-06-23 ~ 2018-06-24`</td><td>2</td><td>中国</td><td>台州</td><td>6</td></tr>
+<tr><td>#02</td><td>`2018-07-05 ~ 2018-07-05`</td><td>1</td><td>中国</td><td>宁波</td><td>1</td></tr>
+<tr><td>#03</td><td>`2018-07-18 ~ 2018-08-17`</td><td>31</td><td>英国</td><td>伦敦、剑桥、牛津</td><td>90</td></tr>
+<tr><td>#04</td><td>`2018-11-30 ~ 2018-11-30`</td><td>1</td><td>英国</td><td>伦敦</td><td>1</td></tr>
+<tr><td>#05</td><td>`2019-02-18 ~ 2019-02-18`</td><td>1</td><td>英国</td><td>牛津、伦敦</td><td>2</td></tr>
+<tr><td>#06</td><td>`2019-03-13 ~ 2019-03-13`</td><td>1</td><td>中国</td><td>衡阳</td><td>1</td></tr>
+<tr><td>#07</td><td>`2019-05-14 ~ 2019-05-16`</td><td>3</td><td>中国</td><td>上海、苏州</td><td>4</td></tr>
+<tr><td>#08</td><td>`2019-05-23 ~ 2019-05-23`</td><td>1</td><td>英国</td><td>伦敦</td><td>1</td></tr>
+<tr><td>#09</td><td>`2019-06-28 ~ 2019-06-29`</td><td>2</td><td>中国</td><td>黄山</td><td>5</td></tr>
+<tr><td>#10</td><td>`2019-10-03 ~ 2019-10-03`</td><td>1</td><td>中国</td><td>舟山</td><td>1</td></tr>
+<tr><td>#11</td><td>`2020-01-12 ~ 2020-01-12`</td><td>1</td><td>中国</td><td>西安</td><td>1</td></tr>
+<tr><td>#12</td><td>`2020-03-07 ~ 2020-03-07`</td><td>1</td><td>中国</td><td>西安</td><td>1</td></tr>
+<tr><td>#13</td><td>`2021-03-31 ~ 2021-03-31`</td><td>1</td><td>英国</td><td>利物浦</td><td>1</td></tr>
+<tr><td>#14</td><td>`2021-07-04 ~ 2021-07-06`</td><td>3</td><td>英国</td><td>伦敦、斯托克、伊斯特本、伯明翰</td><td>97</td></tr>
+<tr><td>#15</td><td>`2021-08-08 ~ 2021-08-08`</td><td>1</td><td>英国</td><td>利物浦</td><td>49</td></tr>
+<tr><td>#16</td><td>`2021-08-16 ~ 2021-08-17`</td><td>2</td><td>丹麦、中国</td><td>哥本哈根、北京</td><td>23</td></tr>
+<tr><td>#17</td><td>`2021-10-01 ~ 2021-10-04`</td><td>4</td><td>中国</td><td>杭州、滁州</td><td>91</td></tr>
+<tr><td>#18</td><td>`2021-12-17 ~ 2021-12-18`</td><td>2</td><td>中国</td><td>南昌、九江</td><td>51</td></tr>
+<tr><td>#19</td><td>`2022-01-30 ~ 2022-02-03`</td><td>5</td><td>中国</td><td>聊城、德州</td><td>47</td></tr>
+<tr><td>#20</td><td>`2022-06-16 ~ 2022-06-17`</td><td>2</td><td>中国</td><td>南京、蚌埠、德州、徐州、宿州</td><td>80</td></tr>
+<tr><td>#21</td><td>`2022-06-26 ~ 2022-08-08`</td><td>44</td><td>中国</td><td>成都、株洲、长沙、武汉、岳阳</td><td>209</td></tr>
+<tr><td>#22</td><td>`2022-09-19 ~ 2022-09-22`</td><td>4</td><td>中国</td><td>太原、保定</td><td>28</td></tr>
+<tr><td>#23</td><td>`2022-10-01 ~ 2022-10-05`</td><td>5</td><td>中国</td><td>泉州、三明、南昌、济南、蚌埠、莆田</td><td>99</td></tr>
+<tr><td>#24</td><td>`2022-10-25 ~ 2022-11-09`</td><td>16</td><td>中国</td><td>太原、保定</td><td>94</td></tr>
+<tr><td>#25</td><td>`2022-12-30 ~ 2022-12-31`</td><td>2</td><td>中国</td><td>广州、西安、佛山</td><td>61</td></tr>
+</tbody></table></div>
+<h3>与 Google Maps 收藏库 150 米半径球面碰撞（共命中 125 处地点、439 张照片）</h3>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>收藏地点名称</th><th>城市</th><th>命中照片数</th><th>最近实测距离 (米)</th><th>跨越日期数</th></tr></thead><tbody>
+<tr><td>Wilmslow Park - iQ Student Accommodation Manchester</td><td>曼彻斯特</td><td>128</td><td>36.4</td><td>2</td></tr>
+<tr><td>Lidl Manchester</td><td>曼彻斯特</td><td>127</td><td>9.6</td><td>2</td></tr>
+<tr><td>Post Office Manchester</td><td>曼彻斯特</td><td>127</td><td>11.7</td><td>2</td></tr>
+<tr><td>Poundland Manchester</td><td>曼彻斯特</td><td>127</td><td>13.3</td><td>2</td></tr>
+<tr><td>安菲尔德球场</td><td>利物浦</td><td>46</td><td>17.9</td><td>1</td></tr>
+<tr><td>大英博物馆</td><td>伦敦</td><td>34</td><td>9.0</td><td>3</td></tr>
+<tr><td>国家美术馆</td><td>伦敦</td><td>31</td><td>36.1</td><td>1</td></tr>
+<tr><td>Trafalgar Square</td><td>伦敦</td><td>27</td><td>98.4</td><td>1</td></tr>
+<tr><td>Manchester Chinatown</td><td>曼彻斯特</td><td>16</td><td>30.7</td><td>3</td></tr>
+<tr><td>Alan Gilbert Learning Commons</td><td>曼彻斯特</td><td>15</td><td>14.5</td><td>2</td></tr>
+<tr><td>惠特沃斯厅</td><td>曼彻斯特</td><td>15</td><td>16.9</td><td>2</td></tr>
+<tr><td>GC Tower</td><td>北京</td><td>14</td><td>22.1</td><td>2</td></tr>
+<tr><td>John Owens Building</td><td>曼彻斯特</td><td>14</td><td>39.4</td><td>2</td></tr>
+<tr><td>正宗杨凌蘸水面</td><td>西安</td><td>13</td><td>59.6</td><td>2</td></tr>
+<tr><td>Arch of Chinatown</td><td>曼彻斯特</td><td>12</td><td>10.9</td><td>2</td></tr>
+<tr><td>Student Services Centre</td><td>曼彻斯特</td><td>12</td><td>51.8</td><td>2</td></tr>
+<tr><td>泰特现代艺术馆</td><td>伦敦</td><td>11</td><td>11.5</td><td>1</td></tr>
+<tr><td>Happy Seasons Restaurant</td><td>曼彻斯特</td><td>11</td><td>36.0</td><td>2</td></tr>
+</tbody></table></div>
+<p>---</p>
+<h2 style="margin-top:28px;padding-top:12px;border-top:2px solid #111111;">七、全部 6,976 项截屏与录屏的 App 来源及深夜分布</h2>
+<p style='margin:6px 0;'>• <strong>全量规模</strong>：已完整落盘 <strong>6,976 项</strong>（图片截屏 <strong>6,931 张</strong>、手机录屏 <strong>45 个</strong>），其中 <strong>4,254 张</strong>携带华为原生 Android 应用包名后缀，已在看板「06 全部截屏与录屏」模块开放全量分页浏览与原图放大。</p>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>来源应用</th><th>截屏张数</th><th>占全部截屏比例</th><th>深夜 00-05时张数</th><th>该应用深夜占比</th></tr></thead><tbody>
+<tr><td>**早期系统截屏**</td><td>2,386</td><td>34.20%</td><td>688</td><td>28.8%</td></tr>
+<tr><td>**微信**</td><td>1,506</td><td>21.59%</td><td>199</td><td>13.2%</td></tr>
+<tr><td>**其他应用**</td><td>408</td><td>5.85%</td><td>85</td><td>20.8%</td></tr>
+<tr><td>**早期存图截屏**</td><td>291</td><td>4.17%</td><td>70</td><td>24.1%</td></tr>
+<tr><td>**微博**</td><td>233</td><td>3.34%</td><td>54</td><td>23.2%</td></tr>
+<tr><td>**Chrome**</td><td>201</td><td>2.88%</td><td>73</td><td>36.3%</td></tr>
+<tr><td>**豆瓣**</td><td>187</td><td>2.68%</td><td>40</td><td>21.4%</td></tr>
+<tr><td>**B站**</td><td>174</td><td>2.49%</td><td>92</td><td>52.9%</td></tr>
+<tr><td>**知乎**</td><td>168</td><td>2.41%</td><td>26</td><td>15.5%</td></tr>
+<tr><td>**小红书**</td><td>167</td><td>2.39%</td><td>18</td><td>10.8%</td></tr>
+<tr><td>**Instagram**</td><td>133</td><td>1.91%</td><td>58</td><td>43.6%</td></tr>
+<tr><td>**Twitter / X**</td><td>107</td><td>1.53%</td><td>30</td><td>28.0%</td></tr>
+<tr><td>**网易云音乐**</td><td>102</td><td>1.46%</td><td>16</td><td>15.7%</td></tr>
+<tr><td>**UC浏览器**</td><td>89</td><td>1.28%</td><td>28</td><td>31.5%</td></tr>
+<tr><td>**淘宝**</td><td>72</td><td>1.03%</td><td>9</td><td>12.5%</td></tr>
+<tr><td>**Reddit**</td><td>71</td><td>1.02%</td><td>38</td><td>53.5%</td></tr>
+<tr><td>**高德地图**</td><td>69</td><td>0.99%</td><td>0</td><td>0.0%</td></tr>
+<tr><td>**腾讯视频**</td><td>68</td><td>0.97%</td><td>33</td><td>48.5%</td></tr>
+</tbody></table></div>
+<p>---</p>
+<h2 style="margin-top:28px;padding-top:12px;border-top:2px solid #111111;">八、剩余未落盘文件分布与增量刷新说明</h2>
+<p>待浏览器将剩余文件全部下载完毕后，在老机重新运行 `07_华为云历史影像档案/scripts/analyze_huawei_cloud.py` 与本报告脚本即可自动刷新至 100% 终态口径。</p>
+<div style="overflow-x:auto;margin:14px 0;"><table><thead><tr><th>年月</th><th>相册展示名</th><th>当前待下载数</th></tr></thead><tbody>
+<tr><td>`2019-12`</td><td>QQ_Images</td><td>1</td></tr>
+<tr><td>`2020-02`</td><td>QQ_Images</td><td>1</td></tr>
+<tr><td>`2022-10`</td><td>Douban</td><td>2</td></tr>
+<tr><td>`2022-10`</td><td>截屏录屏</td><td>8</td></tr>
+<tr><td>`2022-10`</td><td>相机</td><td>8</td></tr>
+<tr><td>`2022-11`</td><td>Douban</td><td>5</td></tr>
+<tr><td>`2022-11`</td><td>截屏录屏</td><td>29</td></tr>
+<tr><td>`2022-11`</td><td>相机</td><td>22</td></tr>
+<tr><td>`2022-12`</td><td>人像收藏</td><td>2</td></tr>
+<tr><td>`2022-12`</td><td>截屏录屏</td><td>1</td></tr>
+<tr><td>`2022-12`</td><td>相机</td><td>4</td></tr>
+<tr><td>`2023-01`</td><td>相机</td><td>8</td></tr>
+</tbody></table></div>
+</main>
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../vendor/leaflet/leaflet.css"/>
 <script src="../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -57,47 +58,262 @@ th { background: #F6F6F3; font-weight: 500; }
   .kpi-v { font-size: 21px; }
   .g-3, .g-2 { grid-template-columns: 1fr; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -106,15 +322,27 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2026 年度出行与飞行轨迹全景分析 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div class="nav-grp">
+  <div class="nav-grp" style="align-items:center;">
     <a href="../index.html">← 返回「世界漫步」主看板</a>
     <a href="../flights/index.html">航旅纵横全量飞行总图</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
   </div>
   <div class="nav-grp"><a href="2026.html" style="color:#A84A52;font-weight:500;">2026 年度看板</a><a href="2025.html" >2025 年度看板</a><a href="2024.html" >2024 年度看板</a><a href="2023.html" >2023 年度看板</a></div>
 </nav>
 <main class="wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK ANNUAL ATLAS // 2026 // 24 FLIGHTS &amp; 10 TRIPS</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 航线与行程" data-title="2026 年度飞行航线图与 10 段地面行程">
+  <div class="spread-left">
   <header class="hero">
     <div class="tags">
       <span class="t-red">2026 年度飞行与漫步全景</span>
@@ -124,16 +352,34 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2026 年度飞行地图轨迹与世界漫步深度分析：驻荷收官、五次亚欧跨洲往返搬家与阶梯式归国新篇</h1>
     <p style="margin:0;color:#222222;">航线结构直接对应你 2026 年的人生坐标大迁移：上半年以荷兰为起点用廉航密集扫尾中东欧与东地中海（柏林、的里雅斯特、卢布尔雅那、斯科普里、拉纳卡、图兹拉、布拉迪斯拉发）；6 月至 8 月初围绕毕业收尾与回国入职北京 Apple 连续完成三次中欧往返（含 8 月初经法兰克福正式搬回北京）；十一长假飞回荷兰探访旧地后，设计出经雅典、库塔伊西、阿拉木图、阿斯塔纳、乌鲁木齐与石家庄的六段欧亚阶梯东归航线。</p>
   </header>
-
   <section class="kpis">
     <div class="kpi"><div class="kpi-l">2026 已飞航段数</div><div class="kpi-v red">24 趟</div></div>
     <div class="kpi"><div class="kpi-l">2026 累计飞行里程</div><div class="kpi-v">60,348 km</div></div>
     <div class="kpi"><div class="kpi-l">起降机场与廉航场次</div><div class="kpi-v">23 城 | 11 廉航</div></div>
     <div class="kpi"><div class="kpi-l">2026 归档主题旅行</div><div class="kpi-v">10 段</div></div>
   </section>
-
   <section class="sec">
-    <div class="sec-h"><h2><span class="sn">01</span>2026 年度航旅纵横飞行地图轨迹（Google Maps 大圆航线图）</h2><span>球面大圆航线与枢纽起降频次</span></div>
+    <div class="sec-h"><h2><span class="sn">02</span>2026 个人飞行特征深度分析</h2><span>基地与航司策略</span></div>
+    <div class="g-3">
+      <div class="box"><span class="p-tag c-red">常驻基地与机场枢纽布局</span><div>阿姆斯特丹史基浦 (AMS，9 次起降) 与北京大兴/首都 (PKX/PEK，8 次起降) 构成双核心洲际轴心；同时灵活启用埃因霍温 (EIN)、马斯特里赫特 (MST)、多特蒙德 (DTM) 与格鲁吉亚库塔伊西 (KUT) 四座次级廉航机场做区域跳板。</div></div>
+      <div class="box"><span class="p-tag c-blue">航司选择与长短途配比</span><div>全年已飞 24 趟（另有元旦前夕北京大兴飞海口美兰待飞），全服务航司回升至 13 趟（东航、南航、国航、荷航、汉莎、意航），低成本航司 11 趟（维兹 5 趟、瑞安 2 趟、飞狮 2 趟、易捷 1 趟）。单段平均航程达 2,515 公里，为四年最高。</div></div>
+      <div class="box"><span class="p-tag c-green">人生阶段与飞行节奏耦合</span><div>航线结构直接对应你 2026 年的人生坐标大迁移：上半年以荷兰为起点用廉航密集扫尾中东欧与东地中海（柏林、的里雅斯特、卢布尔雅那、斯科普里、拉纳卡、图兹拉、布拉迪斯拉发）；6 月至 8 月初围绕毕业收尾与回国入职北京 Apple 连续完成三次中欧往返（含 8 月初经法兰克福正式搬回北京）；十一长假飞回荷兰探访旧地后，设计出经雅典、库塔伊西、阿拉木图、阿斯塔纳、乌鲁木齐与石家庄的六段欧亚阶梯东归航线。</div></div>
+    </div>
+  </section>
+  
+  <section class="sec">
+    <div class="sec-h"><h2><span class="sn">03</span>2026 个人行旅精神画像与全年路线花费对冲复盘</h2><span>地面漫步与空中走廊联动</span></div>
+    <div class="g-2" style="margin-bottom:18px;">
+      <div class="box"><span class="p-tag c-red">作者电影、老黑胶与独立演出现场</span><div>连续第三年赴柏林国际电影节观看展映与德国电影资料馆映后交流；在的里雅斯特老城与雅典蒙纳斯提拉奇逛黑胶唱片店，深夜在雅典听现场爵士乐，并在卢布尔雅那梅特尔科娃与海牙福林登美术馆追踪先锋艺术。</div></div>
+      <div class="box"><span class="p-tag c-blue">地缘断层、分裂首都与冷战现代主义</span><div>选点高度聚焦帝国交界与现代史现场：步行穿越尼科西亚联合国缓冲区绿线，在萨拉热窝连看拉丁桥与围城战纪念馆，探访的里雅斯特二战碾米厂纪念馆、斯科普里震损老车站、布拉迪斯拉发倒金字塔广播大厦及阿拉木图苏式街区。</div></div>
+      <div class="box"><span class="p-tag c-green">跨空间的情感信物与街头温度</span><div>二月在卢布尔雅那城堡买下的两张小老鼠明信片一路揣过巴尔干带到塞浦路斯贴邮票寄出；十月回荷兰专程去斯洪霍芬探望两只宠物花枝鼠；在每座古城都留下了街头猫咪特写。</div></div>
+      <div class="box"><span class="p-tag c-ochre">去精致溢价的街头碳水与廉航跳板</span><div>借助马斯特里赫特、图兹拉、多特蒙德与库塔伊西次级机场廉航开口程压缩干线交通费，把预算投入核心美术馆与当地国民食物（巴尔干烤肉卷、北塞现烙薄饼、荷兰烤肉薯条盒、哈萨克马肉肠手抓肉配马奶酒）。</div></div>
+    </div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec">
+    <div class="sec-h"><h2><span class="sn">01</span>2026 年度航旅纵横飞行地图轨迹</h2><span>球面大圆航线与枢纽起降频次</span></div>
     <div class="box">
       
 <div class="gmap-toolbar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -149,7 +395,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <span style="color:#555555;">（圆圈大小代表起降频次，点击航线看航班号）</span>
   </div>
 </div>
-<div id="flmap-2026" style="width:100%;height:430px;border:1px solid #111111;background:#ECECE6;"></div>
+<div id="flmap-2026" style="width:100%;height:380px;border:1px solid #111111;background:#ECECE6;"></div>
 <script id="flmap-2026-data" type="application/json">{"airports": [{"iata": "PKX", "name": "北京大兴国际机场 (Beijing Daxing / PKX)", "city": "北京", "country": "中国", "lat": 39.5098, "lon": 116.4105, "cnt": 5}, {"iata": "HAK", "name": "海口美兰国际机场 (Haikou Meilan / HAK)", "city": "海口", "country": "中国", "lat": 19.9349, "lon": 110.459, "cnt": 1}, {"iata": "URC", "name": "乌鲁木齐地窝堡/天山机场 (Urumqi Tianshan / URC)", "city": "乌鲁木齐", "country": "中国", "lat": 43.9071, "lon": 87.4742, "cnt": 2}, {"iata": "SJW", "name": "石家庄正定国际机场 (Shijiazhuang Zhengding / SJW)", "city": "石家庄", "country": "中国", "lat": 38.2807, "lon": 114.697, "cnt": 1}, {"iata": "NQZ", "name": "阿斯塔纳纳扎尔巴耶夫国际机场 (Nursultan Nazarbayev Intl / NQZ)", "city": "阿斯塔纳", "country": "哈萨克斯坦", "lat": 51.0222, "lon": 71.4669, "cnt": 2}, {"iata": "ALA", "name": "阿拉木图国际机场 (Almaty Intl / ALA)", "city": "阿拉木图", "country": "哈萨克斯坦", "lat": 43.3521, "lon": 77.0405, "cnt": 2}, {"iata": "KUT", "name": "库塔伊西国际机场 (Kutaisi Intl / KUT)", "city": "库塔伊西", "country": "格鲁吉亚", "lat": 42.1767, "lon": 42.4826, "cnt": 2}, {"iata": "ATH", "name": "雅典埃莱夫塞里奥斯·韦尼泽洛斯机场 (Athens Intl / ATH)", "city": "雅典", "country": "希腊", "lat": 37.9364, "lon": 23.9445, "cnt": 2}, {"iata": "AMS", "name": "阿姆斯特丹史基浦机场 (Amsterdam Schiphol / AMS)", "city": "阿姆斯特丹", "country": "荷兰", "lat": 52.3105, "lon": 4.7683, "cnt": 7}, {"iata": "LIN", "name": "米兰利纳特机场 (Milan Linate / LIN)", "city": "米兰", "country": "意大利", "lat": 45.4451, "lon": 9.2767, "cnt": 1}, {"iata": "FRA", "name": "法兰克福国际机场 (Frankfurt Airport / FRA)", "city": "法兰克福", "country": "德国", "lat": 50.0379, "lon": 8.5622, "cnt": 2}, {"iata": "PVG", "name": "上海浦东国际机场 (Shanghai Pudong / PVG)", "city": "上海", "country": "中国", "lat": 31.1443, "lon": 121.8083, "cnt": 4}, {"iata": "PEK", "name": "北京首都国际机场 (Beijing Capital / PEK)", "city": "北京", "country": "中国", "lat": 40.0799, "lon": 116.6031, "cnt": 2}, {"iata": "HGH", "name": "杭州萧山国际机场 (Hangzhou Xiaoshan / HGH)", "city": "杭州", "country": "中国", "lat": 30.2295, "lon": 120.4344, "cnt": 2}, {"iata": "BTS", "name": "布拉迪斯拉发机场 (Bratislava Airport / BTS)", "city": "布拉迪斯拉发", "country": "斯洛伐克", "lat": 48.1702, "lon": 17.2127, "cnt": 2}, {"iata": "DTM", "name": "多特蒙德机场 (Dortmund Airport / DTM)", "city": "多特蒙德", "country": "德国", "lat": 51.5183, "lon": 7.6122, "cnt": 1}, {"iata": "EIN", "name": "埃因霍温机场 (Eindhoven Airport / EIN)", "city": "埃因霍温", "country": "荷兰", "lat": 51.4501, "lon": 5.3745, "cnt": 1}, {"iata": "TZL", "name": "图兹拉国际机场 (Tuzla Intl / TZL)", "city": "图兹拉", "country": "波黑", "lat": 44.4587, "lon": 18.7248, "cnt": 2}, {"iata": "MST", "name": "马斯特里赫特-亚琛机场 (Maastricht Aachen / MST)", "city": "马斯特里赫特", "country": "荷兰", "lat": 50.9117, "lon": 5.7701, "cnt": 2}, {"iata": "LCA", "name": "拉纳卡国际机场 (Larnaca Intl / LCA)", "city": "拉纳卡", "country": "塞浦路斯", "lat": 34.8751, "lon": 33.6249, "cnt": 2}, {"iata": "SKP", "name": "斯科普里国际机场 (Skopje Intl / SKP)", "city": "斯科普里", "country": "北马其顿", "lat": 41.9616, "lon": 21.6214, "cnt": 2}, {"iata": "LJU", "name": "卢布尔雅那约热·普奇尼克机场 (Ljubljana Airport / LJU)", "city": "卢布尔雅那", "country": "斯洛文尼亚", "lat": 46.2237, "lon": 14.4576, "cnt": 1}, {"iata": "BER", "name": "柏林勃兰登堡国际机场 (Berlin Brandenburg / BER)", "city": "柏林", "country": "德国", "lat": 52.3667, "lon": 13.5033, "cnt": 1}, {"iata": "TRS", "name": "的里雅斯特机场 (Trieste Airport / TRS)", "city": "的里雅斯特", "country": "意大利", "lat": 45.8275, "lon": 13.4722, "cnt": 1}], "routes": [{"yr": "2026", "dep": "北京 (PKX)", "arr": "海口 (HAK)", "km": 2250, "rtype": "中国境内航线", "arc": [[39.5098, 116.4105], [38.7005, 116.106], [37.8905, 115.8084], [37.0798, 115.5173], [36.2683, 115.2323], [35.4562, 114.9531], [34.6434, 114.6796], [33.8301, 114.4114], [33.0162, 114.1482], [32.2017, 113.8898], [31.3867, 113.6361], [30.5713, 113.3867], [29.7553, 113.1414], [28.9389, 112.9001], [28.1221, 112.6626], [27.3049, 112.4287], [26.4873, 112.1982], [25.6694, 111.971], [24.8511, 111.7469], [24.0325, 111.5257], [23.2135, 111.3073], [22.3943, 111.0915], [21.5747, 110.8783], [20.7549, 110.6675], [19.9349, 110.459]], "flights": ["2026-12-31 东方航空 MU6959"]}, {"yr": "2026", "dep": "乌鲁木齐 (URC)", "arr": "石家庄 (SJW)", "km": 2354, "rtype": "中国境内航线", "arc": [[43.9071, 87.4742], [43.8085, 88.6896], [43.697, 89.9008], [43.5728, 91.1072], [43.4359, 92.3083], [43.2866, 93.5039], [43.1248, 94.6933], [42.9509, 95.8762], [42.7648, 97.0522], [42.5667, 98.2209], [42.3568, 99.382], [42.1353, 100.5352], [41.9024, 101.6802], [41.6581, 102.8166], [41.4028, 103.9442], [41.1365, 105.0628], [40.8595, 106.1722], [40.5719, 107.2722], [40.274, 108.3625], [39.966, 109.4432], [39.648, 110.514], [39.3203, 111.5749], [38.983, 112.6257], [38.6364, 113.6664], [38.2807, 114.697]], "flights": ["2026-10-07 南方航空 CZ6954"]}, {"yr": "2026", "dep": "阿斯塔纳 (NQZ)", "arr": "乌鲁木齐 (URC)", "km": 1435, "rtype": "国际及区域航线", "arc": [[51.0222, 71.4669], [50.7738, 72.2233], [50.5206, 72.9717], [50.2626, 73.712], [50.0, 74.4442], [49.7328, 75.1684], [49.4612, 75.8846], [49.1852, 76.5929], [48.9049, 77.2932], [48.6204, 77.9857], [48.3318, 78.6704], [48.0392, 79.3472], [47.7426, 80.0164], [47.4422, 80.678], [47.1381, 81.332], [46.8302, 81.9785], [46.5188, 82.6177], [46.2039, 83.2495], [45.8855, 83.874], [45.5637, 84.4914], [45.2387, 85.1017], [44.9104, 85.7051], [44.579, 86.3015], [44.2446, 86.8912], [43.9071, 87.4742]], "flights": ["2026-10-07 南方航空 CZ6014"]}, {"yr": "2026", "dep": "阿拉木图 (ALA)", "arr": "阿斯塔纳 (NQZ)", "km": 951, "rtype": "国际及区域航线", "arc": [[43.3521, 77.0405], [43.6766, 76.8381], [44.0008, 76.6335], [44.3246, 76.4266], [44.648, 76.2175], [44.9711, 76.006], [45.2937, 75.7921], [45.616, 75.5758], [45.9378, 75.3569], [46.2592, 75.1355], [46.5802, 74.9116], [46.9007, 74.6849], [47.2208, 74.4555], [47.5404, 74.2233], [47.8595, 73.9883], [48.1782, 73.7504], [48.4963, 73.5095], [48.814, 73.2656], [49.1311, 73.0185], [49.4477, 72.7683], [49.7638, 72.5148], [50.0792, 72.258], [50.3942, 71.9978], [50.7085, 71.7341], [51.0222, 71.4669]], "flights": ["2026-10-06 飞狮航空 FS7337"]}, {"yr": "2026", "dep": "库塔伊西 (KUT)", "arr": "阿拉木图 (ALA)", "km": 2804, "rtype": "国际及区域航线", "arc": [[42.1767, 42.4826], [42.4315, 43.8608], [42.6697, 45.25], [42.8909, 46.6494], [43.095, 48.0585], [43.2817, 49.4766], [43.4508, 50.9031], [43.602, 52.3371], [43.7353, 53.7779], [43.8503, 55.2247], [43.9471, 56.6766], [44.0254, 58.1328], [44.0851, 59.5925], [44.1263, 61.0546], [44.1487, 62.5183], [44.1525, 63.9826], [44.1376, 65.4467], [44.104, 66.9095], [44.0517, 68.3703], [43.9809, 69.828], [43.8916, 71.2817], [43.7839, 72.7307], [43.658, 74.1741], [43.514, 75.6109], [43.3521, 77.0405]], "flights": ["2026-10-05 飞狮航空 FS7078"]}, {"yr": "2026", "dep": "雅典 (ATH)", "arr": "库塔伊西 (KUT)", "km": 1643, "rtype": "国际及区域航线", "arc": [[37.9364, 23.9445], [38.1697, 24.668], [38.3986, 25.396], [38.623, 26.1287], [38.8427, 26.8659], [39.0578, 27.6076], [39.2682, 28.3538], [39.4737, 29.1044], [39.6745, 29.8595], [39.8703, 30.6188], [40.0611, 31.3825], [40.2469, 32.1504], [40.4275, 32.9225], [40.603, 33.6987], [40.7733, 34.4789], [40.9383, 35.263], [41.098, 36.051], [41.2523, 36.8428], [41.4011, 37.6383], [41.5444, 38.4373], [41.6822, 39.2399], [41.8143, 40.0458], [41.9408, 40.855], [42.0616, 41.6673], [42.1767, 42.4826]], "flights": ["2026-10-05 维兹航空 W67928"]}, {"yr": "2026", "dep": "阿姆斯特丹 (AMS)", "arr": "雅典 (ATH)", "km": 2182, "rtype": "国际及区域航线", "arc": [[52.3105, 4.7683], [51.786, 5.7879], [51.2528, 6.7839], [50.7115, 7.7569], [50.1622, 8.7075], [49.6053, 9.6364], [49.0411, 10.5441], [48.47, 11.4314], [47.8922, 12.2988], [47.3081, 13.1469], [46.7178, 13.9765], [46.1216, 14.7879], [45.5199, 15.582], [44.9127, 16.3591], [44.3004, 17.1199], [43.6832, 17.865], [43.0612, 18.5948], [42.4346, 19.3099], [41.8037, 20.0108], [41.1687, 20.698], [40.5296, 21.372], [39.8867, 22.0331], [39.2401, 22.682], [38.5899, 23.319], [37.9364, 23.9445]], "flights": ["2026-10-02 荷兰皇家航空 KL1957"]}, {"yr": "2026", "dep": "阿姆斯特丹 (AMS)", "arr": "米兰 (LIN)", "km": 831, "rtype": "国际及区域航线", "arc": [[52.3105, 4.7683], [52.0282, 4.9829], [51.7456, 5.1948], [51.4625, 5.404], [51.1792, 5.6107], [50.8954, 5.8149], [50.6113, 6.0166], [50.3268, 6.2158], [50.042, 6.4127], [49.7569, 6.6073], [49.4715, 6.7995], [49.1857, 6.9896], [48.8997, 7.1775], [48.6133, 7.3632], [48.3266, 7.5468], [48.0397, 7.7284], [47.7525, 7.908], [47.465, 8.0856], [47.1772, 8.2612], [46.8891, 8.435], [46.6008, 8.6069], [46.3123, 8.777], [46.0234, 8.9453], [45.7344, 9.1119], [45.4451, 9.2767]], "flights": ["2026-09-30 意大利航空 AZ121"]}, {"yr": "2026", "dep": "北京 (PKX)", "arr": "阿姆斯特丹 (AMS)", "km": 7868, "rtype": "洲际长途航线", "arc": [[39.5098, 116.4105], [41.8405, 114.0288], [44.1183, 111.4692], [46.3344, 108.7071], [48.4784, 105.7157], [50.5382, 102.4657], [52.4994, 98.9263], [54.3453, 95.0667], [56.0568, 90.8581], [57.6122, 86.2775], [58.9877, 81.3123], [60.1582, 75.9665], [61.0985, 70.2666], [61.7854, 64.2662], [62.2001, 58.0473], [62.3302, 51.7154], [62.1717, 45.3895], [61.7294, 39.1878], [61.0165, 33.2139], [60.0524, 27.547], [58.8605, 22.238], [57.4662, 17.311], [55.8943, 12.7679], [54.1686, 8.5949], [52.3105, 4.7683]], "flights": ["2026-09-29 南方航空 CZ345"]}, {"yr": "2026", "dep": "法兰克福 (FRA)", "arr": "北京 (PKX)", "km": 7826, "rtype": "洲际长途航线", "arc": [[50.0379, 8.5622], [51.8173, 12.2617], [53.4712, 16.2542], [54.9816, 20.5556], [56.3289, 25.1743], [57.4923, 30.1067], [58.4513, 35.3341], [59.1867, 40.8191], [59.6819, 46.505], [59.9251, 52.3173], [59.91, 58.1697], [59.6371, 63.9716], [59.1132, 69.6376], [58.3508, 75.0952], [57.367, 80.2898], [56.1811, 85.1864], [54.8138, 89.7681], [53.2857, 94.0329], [51.6163, 97.9903], [49.8234, 101.657], [47.9233, 105.0542], [45.9302, 108.205], [43.8566, 111.133], [41.7134, 113.861], [39.5098, 116.4105]], "flights": ["2026-08-02 中国国航 CA958"]}, {"yr": "2026", "dep": "阿姆斯特丹 (AMS)", "arr": "法兰克福 (FRA)", "km": 366, "rtype": "国际及区域航线", "arc": [[52.3105, 4.7683], [52.2183, 4.934], [52.1259, 5.099], [52.0333, 5.2633], [51.9404, 5.427], [51.8473, 5.5899], [51.754, 5.7522], [51.6605, 5.9138], [51.5667, 6.0748], [51.4728, 6.2351], [51.3786, 6.3947], [51.2842, 6.5537], [51.1895, 6.712], [51.0947, 6.8697], [50.9996, 7.0267], [50.9044, 7.1831], [50.8089, 7.3389], [50.7133, 7.494], [50.6174, 7.6484], [50.5213, 7.8023], [50.425, 7.9555], [50.3285, 8.1081], [50.2319, 8.2601], [50.135, 8.4114], [50.0379, 8.5622]], "flights": ["2026-08-02 汉莎航空 LH993"]}, {"yr": "2026", "dep": "上海 (PVG)", "arr": "阿姆斯特丹 (AMS)", "km": 8910, "rtype": "洲际长途航线", "arc": [[31.1443, 121.8083], [33.9077, 119.5854], [36.6285, 117.2146], [39.299, 114.672], [41.9097, 111.9298], [44.4498, 108.9571], [46.9058, 105.7187], [49.2618, 102.1759], [51.4988, 98.2874], [53.5943, 94.0109], [55.5219, 89.3071], [57.2513, 84.1453], [58.7492, 78.5113], [59.9806, 72.4178], [60.9112, 65.9137], [61.5115, 59.0902], [61.7601, 52.0783], [61.6478, 45.0354], [61.1788, 38.1233], [60.3702, 31.4852], [59.2488, 25.2281], [57.8477, 19.4168], [56.2019, 14.0766], [54.3457, 9.2023], [52.3105, 4.7683]], "flights": ["2026-07-23 东方航空 MU771"]}, {"yr": "2026", "dep": "北京 (PEK)", "arr": "上海 (PVG)", "km": 1099, "rtype": "中国境内航线", "arc": [[40.0799, 116.6031], [39.7124, 116.8453], [39.3445, 117.0849], [38.9761, 117.322], [38.6071, 117.5566], [38.2378, 117.7888], [37.8679, 118.0187], [37.4977, 118.2463], [37.127, 118.4716], [36.7558, 118.6948], [36.3843, 118.9157], [36.0123, 119.1346], [35.64, 119.3515], [35.2673, 119.5663], [34.8942, 119.7791], [34.5207, 119.99], [34.1469, 120.1991], [33.7727, 120.4063], [33.3982, 120.6117], [33.0233, 120.8153], [32.6482, 121.0172], [32.2727, 121.2174], [31.8968, 121.416], [31.5207, 121.6129], [31.1443, 121.8083]], "flights": ["2026-07-23 东方航空 MU5152"]}, {"yr": "2026", "dep": "杭州 (HGH)", "arr": "北京 (PKX)", "km": 1095, "rtype": "中国境内航线", "arc": [[30.2295, 120.4344], [30.6186, 120.2835], [31.0075, 120.1313], [31.3963, 119.9779], [31.7848, 119.8233], [32.1732, 119.6673], [32.5614, 119.51], [32.9494, 119.3513], [33.3372, 119.1912], [33.7247, 119.0297], [34.1121, 118.8668], [34.4992, 118.7023], [34.8862, 118.5363], [35.2729, 118.3687], [35.6593, 118.1995], [36.0456, 118.0287], [36.4315, 117.8562], [36.8173, 117.682], [37.2027, 117.506], [37.5879, 117.3282], [37.9729, 117.1485], [38.3575, 116.967], [38.7419, 116.7835], [39.126, 116.598], [39.5098, 116.4105]], "flights": ["2026-07-19 东方航空 MU5192"]}, {"yr": "2026", "dep": "北京 (PKX)", "arr": "杭州 (HGH)", "km": 1095, "rtype": "中国境内航线", "arc": [[39.5098, 116.4105], [39.126, 116.598], [38.7419, 116.7835], [38.3575, 116.967], [37.9729, 117.1485], [37.5879, 117.3282], [37.2027, 117.506], [36.8173, 117.682], [36.4315, 117.8562], [36.0456, 118.0287], [35.6593, 118.1995], [35.2729, 118.3687], [34.8862, 118.5363], [34.4992, 118.7023], [34.1121, 118.8668], [33.7247, 119.0297], [33.3372, 119.1912], [32.9494, 119.3513], [32.5614, 119.51], [32.1732, 119.6673], [31.7848, 119.8233], [31.3963, 119.9779], [31.0075, 120.1313], [30.6186, 120.2835], [30.2295, 120.4344]], "flights": ["2026-07-16 东方航空 MU5193"]}, {"yr": "2026", "dep": "上海 (PVG)", "arr": "北京 (PEK)", "km": 1099, "rtype": "中国境内航线", "arc": [[31.1443, 121.8083], [31.5207, 121.6129], [31.8968, 121.416], [32.2727, 121.2174], [32.6482, 121.0172], [33.0233, 120.8153], [33.3982, 120.6117], [33.7727, 120.4063], [34.1469, 120.1991], [34.5207, 119.99], [34.8942, 119.7791], [35.2673, 119.5663], [35.64, 119.3515], [36.0123, 119.1346], [36.3843, 118.9157], [36.7558, 118.6948], [37.127, 118.4716], [37.4977, 118.2463], [37.8679, 118.0187], [38.2378, 117.7888], [38.6071, 117.5566], [38.9761, 117.322], [39.3445, 117.0849], [39.7124, 116.8453], [40.0799, 116.6031]], "flights": ["2026-06-19 东方航空 MU5161"]}, {"yr": "2026", "dep": "阿姆斯特丹 (AMS)", "arr": "上海 (PVG)", "km": 8910, "rtype": "洲际长途航线", "arc": [[52.3105, 4.7683], [54.3457, 9.2023], [56.2019, 14.0766], [57.8477, 19.4168], [59.2488, 25.2281], [60.3702, 31.4852], [61.1788, 38.1233], [61.6478, 45.0354], [61.7601, 52.0783], [61.5115, 59.0902], [60.9112, 65.9137], [59.9806, 72.4178], [58.7492, 78.5113], [57.2513, 84.1453], [55.5219, 89.3071], [53.5943, 94.0109], [51.4988, 98.2874], [49.2618, 102.1759], [46.9058, 105.7187], [44.4498, 108.9571], [41.9097, 111.9298], [39.299, 114.672], [36.6285, 117.2146], [33.9077, 119.5854], [31.1443, 121.8083]], "flights": ["2026-06-18 东方航空 MU772"]}, {"yr": "2026", "dep": "布拉迪斯拉发 (BTS)", "arr": "多特蒙德 (DTM)", "km": 782, "rtype": "国际及区域航线", "arc": [[48.1702, 17.2127], [48.3249, 16.8391], [48.4784, 16.4633], [48.6307, 16.0852], [48.7817, 15.7049], [48.9315, 15.3222], [49.0799, 14.9373], [49.2271, 14.55], [49.373, 14.1605], [49.5176, 13.7686], [49.6609, 13.3744], [49.8028, 12.9779], [49.9433, 12.5791], [50.0825, 12.178], [50.2203, 11.7745], [50.3566, 11.3687], [50.4916, 10.9606], [50.6251, 10.5502], [50.7572, 10.1374], [50.8878, 9.7224], [51.0169, 9.3049], [51.1445, 8.8852], [51.2707, 8.4632], [51.3952, 8.0388], [51.5183, 7.6122]], "flights": ["2026-05-09 维兹航空 W67039"]}, {"yr": "2026", "dep": "埃因霍温 (EIN)", "arr": "布拉迪斯拉发 (BTS)", "km": 923, "rtype": "国际及区域航线", "arc": [[51.4501, 5.3745], [51.3384, 5.8992], [51.2244, 6.4213], [51.1081, 6.9408], [50.9895, 7.4576], [50.8687, 7.9718], [50.7456, 8.4834], [50.6202, 8.9922], [50.4927, 9.4983], [50.3629, 10.0016], [50.2311, 10.5022], [50.097, 10.9999], [49.9609, 11.4949], [49.8227, 11.9871], [49.6824, 12.4764], [49.54, 12.963], [49.3956, 13.4466], [49.2492, 13.9274], [49.1009, 14.4054], [48.9505, 14.8804], [48.7982, 15.3527], [48.6441, 15.822], [48.488, 16.2884], [48.33, 16.752], [48.1702, 17.2127]], "flights": ["2026-05-06 瑞安航空 FR1870"]}, {"yr": "2026", "dep": "图兹拉 (TZL)", "arr": "马斯特里赫特 (MST)", "km": 1204, "rtype": "国际及区域航线", "arc": [[44.4587, 18.7248], [44.7546, 18.2468], [45.0485, 17.7638], [45.3403, 17.2759], [45.6301, 16.783], [45.9177, 16.2849], [46.2031, 15.7817], [46.4863, 15.2733], [46.7672, 14.7595], [47.0458, 14.2404], [47.322, 13.7159], [47.5958, 13.1858], [47.8671, 12.6502], [48.1359, 12.109], [48.4021, 11.5622], [48.6658, 11.0096], [48.9267, 10.4512], [49.185, 9.887], [49.4404, 9.3169], [49.693, 8.7409], [49.9428, 8.1589], [50.1895, 7.5708], [50.4333, 6.9767], [50.6741, 6.3765], [50.9117, 5.7701]], "flights": ["2026-04-24 维兹航空 W64241"]}, {"yr": "2026", "dep": "马斯特里赫特 (MST)", "arr": "图兹拉 (TZL)", "km": 1204, "rtype": "国际及区域航线", "arc": [[50.9117, 5.7701], [50.6741, 6.3765], [50.4333, 6.9767], [50.1895, 7.5708], [49.9428, 8.1589], [49.693, 8.7409], [49.4404, 9.3169], [49.185, 9.887], [48.9267, 10.4512], [48.6658, 11.0096], [48.4021, 11.5622], [48.1359, 12.109], [47.8671, 12.6502], [47.5958, 13.1858], [47.322, 13.7159], [47.0458, 14.2404], [46.7672, 14.7595], [46.4863, 15.2733], [46.2031, 15.7817], [45.9177, 16.2849], [45.6301, 16.783], [45.3403, 17.2759], [45.0485, 17.7638], [44.7546, 18.2468], [44.4587, 18.7248]], "flights": ["2026-04-20 维兹航空 W64242"]}, {"yr": "2026", "dep": "拉纳卡 (LCA)", "arr": "阿姆斯特丹 (AMS)", "km": 2991, "rtype": "国际及区域航线", "arc": [[34.8751, 33.6249], [35.7216, 32.7245], [36.5613, 31.8049], [37.3937, 30.8652], [38.2186, 29.9045], [39.0354, 28.9218], [39.8438, 27.9162], [40.6434, 26.8869], [41.4335, 25.8327], [42.2138, 24.7527], [42.9837, 23.6459], [43.7427, 22.5112], [44.4902, 21.3476], [45.2255, 20.154], [45.9481, 18.9294], [46.6573, 17.6728], [47.3523, 16.3831], [48.0325, 15.0593], [48.6971, 13.7006], [49.3453, 12.306], [49.9763, 10.8746], [50.5892, 9.4057], [51.1831, 7.8987], [51.7572, 6.353], [52.3105, 4.7683]], "flights": ["2026-02-25 欧洲易捷航空 EC7984"]}, {"yr": "2026", "dep": "斯科普里 (SKP)", "arr": "拉纳卡 (LCA)", "km": 1307, "rtype": "国际及区域航线", "arc": [[41.9616, 21.6214], [41.6925, 22.1707], [41.4209, 22.7155], [41.1466, 23.2556], [40.8699, 23.7913], [40.5908, 24.3225], [40.3092, 24.8492], [40.0252, 25.3715], [39.7389, 25.8895], [39.4504, 26.4032], [39.1596, 26.9127], [38.8666, 27.4179], [38.5714, 27.919], [38.2741, 28.4159], [37.9748, 28.9088], [37.6734, 29.3977], [37.3699, 29.8826], [37.0646, 30.3636], [36.7573, 30.8407], [36.4481, 31.314], [36.1371, 31.7835], [35.8242, 32.2493], [35.5096, 32.7114], [35.1932, 33.1699], [34.8751, 33.6249]], "flights": ["2026-02-21 维兹航空 W64767"]}, {"yr": "2026", "dep": "卢布尔雅那 (LJU)", "arr": "斯科普里 (SKP)", "km": 742, "rtype": "国际及区域航线", "arc": [[46.2237, 14.4576], [46.0555, 14.7773], [45.8863, 15.0951], [45.7163, 15.411], [45.5455, 15.7249], [45.3737, 16.0369], [45.2012, 16.347], [45.0278, 16.6553], [44.8535, 16.9617], [44.6785, 17.2662], [44.5026, 17.5689], [44.326, 17.8697], [44.1486, 18.1688], [43.9704, 18.4661], [43.7914, 18.7615], [43.6117, 19.0552], [43.4312, 19.3472], [43.25, 19.6374], [43.0681, 19.9259], [42.8854, 20.2127], [42.702, 20.4978], [42.518, 20.7812], [42.3332, 21.0629], [42.1477, 21.343], [41.9616, 21.6214]], "flights": ["2026-02-19 维兹航空 W64784"]}, {"yr": "2026", "dep": "柏林 (BER)", "arr": "的里雅斯特 (TRS)", "km": 727, "rtype": "国际及区域航线", "arc": [[52.3667, 13.5033], [52.0942, 13.5018], [51.8218, 13.5004], [51.5493, 13.4989], [51.2768, 13.4975], [51.0044, 13.4961], [50.7319, 13.4947], [50.4594, 13.4934], [50.187, 13.492], [49.9145, 13.4907], [49.642, 13.4893], [49.3696, 13.488], [49.0971, 13.4867], [48.8246, 13.4854], [48.5522, 13.4842], [48.2797, 13.4829], [48.0072, 13.4817], [47.7348, 13.4805], [47.4623, 13.4792], [47.1898, 13.478], [46.9174, 13.4768], [46.6449, 13.4757], [46.3724, 13.4745], [46.1, 13.4733], [45.8275, 13.4722]], "flights": ["2026-02-16 瑞安航空 FR6780"]}]}</script>
 <script>
 (function() {
@@ -214,7 +460,11 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
       mk.bindPopup('<b>' + ap.city + ' · ' + ap.iata + '</b><br/>' + ap.name + '<br/>起降频次：' + cnt + ' 次');
     });
 
-    if (pts.length >= 2) fmap.fitBounds(L.latLngBounds(pts), { padding: [28, 28], maxZoom: 6 });
+    if (pts.length >= 2) {
+      const fb = L.latLngBounds(pts);
+      fmap._fitTarget = fb;
+      fmap.fitBounds(fb, { padding: [28, 28], maxZoom: 6 });
+    }
   }
 
   window.filterFlightMap = function(yr, btn) {
@@ -225,29 +475,12 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     drawFlightSubset(yr);
   };
 
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(fmap);
   drawFlightSubset('ALL');
 })();
 </script>
 
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2><span class="sn">02</span>结合你个人经历的 2026 飞行特征深度分析</h2><span>常驻地变迁、机场群协同与航司策略</span></div>
-    <div class="g-3">
-      <div class="box"><span class="p-tag c-red">常驻基地与机场枢纽布局</span><div>阿姆斯特丹史基浦 (AMS，9 次起降) 与北京大兴/首都 (PKX/PEK，8 次起降) 构成双核心洲际轴心；同时灵活启用埃因霍温 (EIN)、马斯特里赫特 (MST)、多特蒙德 (DTM) 与格鲁吉亚库塔伊西 (KUT) 四座次级廉航机场做区域跳板。</div></div>
-      <div class="box"><span class="p-tag c-blue">航司选择与长短途配比</span><div>全年已飞 24 趟（另有元旦前夕北京大兴飞海口美兰待飞），全服务航司回升至 13 趟（东航、南航、国航、荷航、汉莎、意航），低成本航司 11 趟（维兹 5 趟、瑞安 2 趟、飞狮 2 趟、易捷 1 趟）。单段平均航程达 2,515 公里，为四年最高。</div></div>
-      <div class="box"><span class="p-tag c-green">人生阶段与飞行节奏耦合</span><div>航线结构直接对应你 2026 年的人生坐标大迁移：上半年以荷兰为起点用廉航密集扫尾中东欧与东地中海（柏林、的里雅斯特、卢布尔雅那、斯科普里、拉纳卡、图兹拉、布拉迪斯拉发）；6 月至 8 月初围绕毕业收尾与回国入职北京 Apple 连续完成三次中欧往返（含 8 月初经法兰克福正式搬回北京）；十一长假飞回荷兰探访旧地后，设计出经雅典、库塔伊西、阿拉木图、阿斯塔纳、乌鲁木齐与石家庄的六段欧亚阶梯东归航线。</div></div>
-    </div>
-  </section>
-  
-  <section class="sec">
-    <div class="sec-h"><h2><span class="sn">03</span>2026 个人行旅精神画像与全年路线花费对冲复盘</h2><span>地面漫步与空中走廊联动</span></div>
-    <div class="g-2" style="margin-bottom:18px;">
-      <div class="box"><span class="p-tag c-red">作者电影、老黑胶与独立演出现场</span><div>连续第三年赴柏林国际电影节观看展映与德国电影资料馆映后交流；在的里雅斯特老城与雅典蒙纳斯提拉奇逛黑胶唱片店，深夜在雅典听现场爵士乐，并在卢布尔雅那梅特尔科娃与海牙福林登美术馆追踪先锋艺术。</div></div>
-      <div class="box"><span class="p-tag c-blue">地缘断层、分裂首都与冷战现代主义</span><div>选点高度聚焦帝国交界与现代史现场：步行穿越尼科西亚联合国缓冲区绿线，在萨拉热窝连看拉丁桥与围城战纪念馆，探访的里雅斯特二战碾米厂纪念馆、斯科普里震损老车站、布拉迪斯拉发倒金字塔广播大厦及阿拉木图苏式街区。</div></div>
-      <div class="box"><span class="p-tag c-green">跨空间的情感信物与街头温度</span><div>二月在卢布尔雅那城堡买下的两张小老鼠明信片一路揣过巴尔干带到塞浦路斯贴邮票寄出；十月回荷兰专程去斯洪霍芬探望两只宠物花枝鼠；在每座古城都留下了街头猫咪特写。</div></div>
-      <div class="box"><span class="p-tag c-ochre">去精致溢价的街头碳水与廉航跳板</span><div>借助马斯特里赫特、图兹拉、多特蒙德与库塔伊西次级机场廉航开口程压缩干线交通费，把预算投入核心美术馆与当地国民食物（巴尔干烤肉卷、北塞现烙薄饼、荷兰烤肉薯条盒、哈萨克马肉肠手抓肉配马奶酒）。</div></div>
     </div>
   </section>
   <section class="sec">
@@ -257,16 +490,212 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
       <tbody><tr><td class="nw">#53</td><td class="nw">2026-10-05 至 2026-10-07</td><td><a href="../trips/2026/53_10_5_10_6_kazakhstan.html">2026年10月格鲁吉亚转机与哈萨克斯坦：库塔伊西、阿拉木图与阿斯塔纳</a></td><td>2026年十月初经格鲁吉亚库塔伊西与哈萨克斯坦双城东归的这段旅程，为你回北京开启人工智能工程师生涯后的首个十一跨洲长假完成了富有创造力的收尾。从荷兰运河、爱琴海卫城一路向东跨越里海与天山北麓回到北京，这条亲手打通的亚欧阶梯式航线既完成了对两年欧洲岁月的从容道别，也标志着你立足国内辐射欧亚腹地的全新探索阶段正式展开。</td><td class="nw"><a class="red-a" href="../trips/2026/53_10_5_10_6_kazakhstan.html">打开看板 →</a></td></tr><tr><td class="nw">#52</td><td class="nw">2026-10-03 至 2026-10-05</td><td><a href="../trips/2026/52_10_3_10_4_athens.html">2026年10月希腊雅典：雅典卫城与利卡维多斯山 (Mount Lycabettus)</a></td><td>2026年十月初的希腊雅典两日行，是你从北京重返荷兰叙旧之后踏上创意亚欧东归航线的关键一站。在古典神庙的大理石立柱、蒙纳斯提拉奇的黑胶唱片架与深夜爵士乐小号声之间，你用充沛的现场感受力把一段长途返程转机旅途过成了独立饱满的地中海秋日记忆。</td><td class="nw"><a class="red-a" href="../trips/2026/52_10_3_10_4_athens.html">打开看板 →</a></td></tr><tr><td class="nw">#51</td><td class="nw">2026-09-29 至 2026-10-02</td><td><a href="../trips/2026/51_9_29_10_2_nl.html">2026年9月至10月重返荷兰：阿姆斯特丹、莱顿、海牙与斯洪霍芬</a></td><td>2026年九月底至十月初的重返荷兰之行，是你同年八月回北京入职新岗位一个多月后对两年留荷求学与工作生活的一次温情回访。当你在斯洪霍芬捧起寄养的两只宠物花枝鼠并在莱顿运河边重温旧日饮食时，人生阶段虽已转向国内人工智能工程一线，你在荷兰建立的生活羁绊与审美习惯依然得到了妥善延续。</td><td class="nw"><a class="red-a" href="../trips/2026/51_9_29_10_2_nl.html">打开看板 →</a></td></tr><tr><td class="nw">#50</td><td class="nw">2026-05-06 至 2026-05-09</td><td><a href="../trips/2026/50_5_6_5_9_bratislava_vienna_dortmund.html">2026年5月布拉迪斯拉发、维也纳与多特蒙德</a></td><td>2026年五月上旬的布拉迪斯拉发、维也纳与多特蒙德四日跨国行，是你在欧洲工作阶段结束前最后一次典型的周末高机动性多国铁路与廉航联程探索。这段旅程将中欧历史建筑、分离派艺术真迹、欧洲社会学学术现场与德甲足球文化浓缩进四天行程之中，完整记录了你告别欧洲职场前充沛的行动力与多元文化视野。</td><td class="nw"><a class="red-a" href="../trips/2026/50_5_6_5_9_bratislava_vienna_dortmund.html">打开看板 →</a></td></tr><tr><td class="nw">#49</td><td class="nw">2026-04-20 至 2026-04-24</td><td><a href="../trips/2026/49_4_21_4_24_bosnia_herzegovina.html">2026年4月波黑与荷兰：图兹拉、萨拉热窝与马斯特里赫特</a></td><td>这趟2026年四月下旬的波黑与马斯特里赫特之行，是你旅居荷兰工作后期独立规划巴尔干历史实地探访的代表作。在同年八月结束欧洲生活回北京就职之前，你借助紧凑的春季假期完成了对萨拉热窝多元宗教共存与近代战争记忆的现场梳理，为欧洲阶段的东南欧行旅档案添上了扎实的一站。</td><td class="nw"><a class="red-a" href="../trips/2026/49_4_21_4_24_bosnia_herzegovina.html">打开看板 →</a></td></tr><tr><td class="nw">#48</td><td class="nw">2026-02-22 至 2026-02-25</td><td><a href="../trips/2026/48_2_22_2_25_cyprus.html">2026年2月塞浦路斯：拉纳卡与南北尼科西亚</a></td><td>从柏林国际电影节的冬夜银幕出发，经亚得里亚海港与巴尔干腹地一路向东南推进，最终在拉纳卡盐湖的火烈鸟群与尼科西亚绿线口岸完成了整趟十四天五国长线的闭环。在拉纳卡邮筒投出卢布尔雅那小老鼠明信片并飞越荷兰弗莱福兰省 (Flevoland) 风车农田降落的那一刻，这段横跨欧洲多国历史现场与东地中海暖阳的冬日远行平稳收官。</td><td class="nw"><a class="red-a" href="../trips/2026/48_2_22_2_25_cyprus.html">打开看板 →</a></td></tr><tr><td class="nw">#47</td><td class="nw">2026-02-19 至 2026-02-21</td><td><a href="../trips/2026/47_2_20_2_21_skopje.html">2026年2月北马其顿斯科普里：马其顿广场 (Macedonia Square)、斯科普里旧巴扎 (Old Bazaar) 与卡莱城堡要塞 (Skopje Fortress Kale)</a></td><td>斯科普里用定格在大地震时刻的残破车站挂钟、瓦尔达尔河畔密集耸立的青铜巨像与奥斯曼旧巴扎的石板街巷，展现了巴尔干新兴国家复杂的历史层叠与身份建构。城墙边晒太阳的流浪小狗与温热的炭烤牛肉饼，则让这座充满争议的巴尔干首都多了一份平实的市井温度。</td><td class="nw"><a class="red-a" href="../trips/2026/47_2_20_2_21_skopje.html">打开看板 →</a></td></tr><tr><td class="nw">#46</td><td class="nw">2026-02-17 至 2026-02-19</td><td><a href="../trips/2026/46_2_18_2_19_ljubljana.html">2026年2月斯洛文尼亚卢布尔雅那：普雷舍伦广场 (Prešeren Square)、梅特尔科娃自治文化中心 (Metelkova Mesto)、龙桥 (Dragon Bridge) 与卢布尔雅那城堡</a></td><td>卢布尔雅那在晴日雪山远景与冬雨现代主义广场之间，为你展示了中欧古典街区与前南地下自治艺术共存的城市面貌。在卢布尔雅那城堡买下并一路揣到地中海才寄出的那两张小老鼠明信片，也成了串联这趟五国冬日长线的一件随身纪念物。</td><td class="nw"><a class="red-a" href="../trips/2026/46_2_18_2_19_ljubljana.html">打开看板 →</a></td></tr><tr><td class="nw">#45</td><td class="nw">2026-02-16 至 2026-02-17</td><td><a href="../trips/2026/45_2_16_2_17_trieste.html">2026年2月意大利的里雅斯特：意大利统一广场 (Piazza Unità d&#x27;Italia)、奥达切码头 (Molo Audace) 与圣朱斯托城堡 (Castello di San Giusto)</a></td><td>的里雅斯特用晴朗的亚得里亚海蓝天、哈布斯堡时期的新古典广场建筑与沉重的二战碾米厂纪念馆，完成了你从日耳曼中欧向斯拉夫巴尔干过渡的空间转换。老城古玩店里意外翻出的华语老黑胶唱片与海风吹拂的奥达切码头长栈桥，让这座边境海港在整条冬日长线里留下了鲜明的个人印记。</td><td class="nw"><a class="red-a" href="../trips/2026/45_2_16_2_17_trieste.html">打开看板 →</a></td></tr><tr><td class="nw">#44</td><td class="nw">2026-02-12 至 2026-02-16</td><td><a href="../trips/2026/44_2_12_2_15_berlin.html">2026年2月德国柏林：柏林国际电影节、波茨坦广场、德国国会大厦与勃兰登堡门</a></td><td>作为连续三年冬日赴约的柏林国际电影节 (Berlinale) 记录，这一站既是你在荷兰工作期间保持观影习惯的年度固定节点，也是整趟欧洲东南向五国纵贯线的起点。波茨坦广场的银幕金熊标志、街头保留的柏林墙混凝土残片与那碗带辣椒红油的兰州牛肉面，构成了这段冬日行程最实在的开篇记忆。</td><td class="nw"><a class="red-a" href="../trips/2026/44_2_12_2_15_berlin.html">打开看板 →</a></td></tr></tbody>
     </table>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 航班全表" data-title="2026 年度全部 25 趟飞行记录明细">
+  <div class="spread-left">
   <section class="sec">
-    <div class="sec-h"><h2><span class="sn">05</span>2026 年度航旅纵横逐趟飞行记录表（共 25 趟）</h2><span>按时间倒序排列</span></div>
+    <div class="sec-h"><h2><span class="sn">05A</span>2026 年度飞行结构导读</h2><span>按时间倒序</span></div>
+    <div class="box">
+      <p style="margin:0;">右侧完整收录 2026 年度全部 25 趟航段明细（含航班号、起降三字码、时刻与大圆距离），可点击顶部年度链接横向对比四年航网演变。</p>
+    </div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec">
+    <div class="sec-h"><h2><span class="sn">05B</span>2026 年度航旅纵横逐趟飞行记录表（共 25 趟）</h2><span>按时间倒序排列</span></div>
     <table>
       <thead><tr><th>飞行日期</th><th>航空公司与航班号</th><th>起降城市与机场代码</th><th>起降时刻</th><th>大圆里程</th><th>航司属性</th></tr></thead>
       <tbody><tr data-fyr="2026"><td class="nw">2026-12-31 <span style="color:#A84A52;">[待飞]</span></td><td class="nw">东方航空 <strong>MU6959</strong></td><td>北京 (PKX) → 海口 (HAK)</td><td class="nw">16:10 → 20:10</td><td class="nw">2250 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-10-07</td><td class="nw">南方航空 <strong>CZ6954</strong></td><td>乌鲁木齐 (URC) → 石家庄 (SJW)</td><td class="nw">08:35 → 12:30</td><td class="nw">2354 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-10-07</td><td class="nw">南方航空 <strong>CZ6014</strong></td><td>阿斯塔纳 (NQZ) → 乌鲁木齐 (URC)</td><td class="nw">01:30 → 07:00</td><td class="nw">1435 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-10-06</td><td class="nw">飞狮航空 <strong>FS7337</strong></td><td>阿拉木图 (ALA) → 阿斯塔纳 (NQZ)</td><td class="nw">20:25 → 22:15</td><td class="nw">951 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-10-05</td><td class="nw">飞狮航空 <strong>FS7078</strong></td><td>库塔伊西 (KUT) → 阿拉木图 (ALA)</td><td class="nw">13:40 → 18:30</td><td class="nw">2804 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-10-05</td><td class="nw">维兹航空 <strong>W67928</strong></td><td>雅典 (ATH) → 库塔伊西 (KUT)</td><td class="nw">08:35 → 12:10</td><td class="nw">1643 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-10-02</td><td class="nw">荷兰皇家航空 <strong>KL1957</strong></td><td>阿姆斯特丹 (AMS) → 雅典 (ATH)</td><td class="nw">21:10 → 01:15+1</td><td class="nw">2182 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-09-30</td><td class="nw">意大利航空 <strong>AZ121</strong></td><td>阿姆斯特丹 (AMS) → 米兰 (LIN)</td><td class="nw">11:50 → 13:30</td><td class="nw">831 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-09-29</td><td class="nw">南方航空 <strong>CZ345</strong></td><td>北京 (PKX) → 阿姆斯特丹 (AMS)</td><td class="nw">14:15 → 18:40</td><td class="nw">7868 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-08-02</td><td class="nw">中国国航 <strong>CA958</strong></td><td>法兰克福 (FRA) → 北京 (PKX)</td><td class="nw">19:10 → 10:40+1</td><td class="nw">7826 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-08-02</td><td class="nw">汉莎航空 <strong>LH993</strong></td><td>阿姆斯特丹 (AMS) → 法兰克福 (FRA)</td><td class="nw">14:50 → 16:00</td><td class="nw">366 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-07-23</td><td class="nw">东方航空 <strong>MU771</strong></td><td>上海 (PVG) → 阿姆斯特丹 (AMS)</td><td class="nw">12:30 → 18:30</td><td class="nw">8910 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-07-23</td><td class="nw">东方航空 <strong>MU5152</strong></td><td>北京 (PEK) → 上海 (PVG)</td><td class="nw">08:30 → 10:35</td><td class="nw">1099 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-07-19</td><td class="nw">东方航空 <strong>MU5192</strong></td><td>杭州 (HGH) → 北京 (PKX)</td><td class="nw">16:55 → 19:30</td><td class="nw">1095 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-07-16</td><td class="nw">东方航空 <strong>MU5193</strong></td><td>北京 (PKX) → 杭州 (HGH)</td><td class="nw">07:30 → 09:30</td><td class="nw">1095 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-06-19</td><td class="nw">东方航空 <strong>MU5161</strong></td><td>上海 (PVG) → 北京 (PEK)</td><td class="nw">15:40 → 18:00</td><td class="nw">1099 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-06-18</td><td class="nw">东方航空 <strong>MU772</strong></td><td>阿姆斯特丹 (AMS) → 上海 (PVG)</td><td class="nw">20:15 → 13:15+1</td><td class="nw">8910 km</td><td class="nw">全服务航空</td></tr><tr data-fyr="2026"><td class="nw">2026-05-09</td><td class="nw">维兹航空 <strong>W67039</strong></td><td>布拉迪斯拉发 (BTS) → 多特蒙德 (DTM)</td><td class="nw">06:00 → 07:40</td><td class="nw">782 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-05-06</td><td class="nw">瑞安航空 <strong>FR1870</strong></td><td>埃因霍温 (EIN) → 布拉迪斯拉发 (BTS)</td><td class="nw">17:20 → 19:00</td><td class="nw">923 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-04-24</td><td class="nw">维兹航空 <strong>W64241</strong></td><td>图兹拉 (TZL) → 马斯特里赫特 (MST)</td><td class="nw">12:10 → 14:20</td><td class="nw">1204 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-04-20</td><td class="nw">维兹航空 <strong>W64242</strong></td><td>马斯特里赫特 (MST) → 图兹拉 (TZL)</td><td class="nw">20:20 → 22:25</td><td class="nw">1204 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-02-25</td><td class="nw">欧洲易捷航空 <strong>EC7984</strong></td><td>拉纳卡 (LCA) → 阿姆斯特丹 (AMS)</td><td class="nw">13:15 → 17:05</td><td class="nw">2991 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-02-21</td><td class="nw">维兹航空 <strong>W64767</strong></td><td>斯科普里 (SKP) → 拉纳卡 (LCA)</td><td class="nw">20:15 → 23:25</td><td class="nw">1307 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-02-19</td><td class="nw">维兹航空 <strong>W64784</strong></td><td>卢布尔雅那 (LJU) → 斯科普里 (SKP)</td><td class="nw">14:00 → 15:30</td><td class="nw">742 km</td><td class="nw">低成本航空</td></tr><tr data-fyr="2026"><td class="nw">2026-02-16</td><td class="nw">瑞安航空 <strong>FR6780</strong></td><td>柏林 (BER) → 的里雅斯特 (TRS)</td><td class="nw">06:00 → 07:35</td><td class="nw">727 km</td><td class="nw">低成本航空</td></tr></tbody>
     </table>
   </section>
-</main>
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
 
+</main>
+<script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
+
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -102,47 +103,262 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
   .hl-entry { grid-template-columns: 1fr; }
   .hl-thumb { width: 100%; height: 200px; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -151,12 +367,26 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2025年2月底至3月初阿尔巴尼亚首都地拉那城市漫游 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <a href="../../index.html">← 返回「世界漫步」主看板</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+  </div>
   <div class="nav-links"><a href="31_cologne_sofia_3_21_3_24.html">← 上一段（更新）</a><a href="29_berlin_2_15_2_16.html">下一段（更早） →</a></div>
 </nav>
 <main class="page-wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK TRIP #30 // 2025 // 阿尔巴尼亚</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 扉页与轨迹" data-title="行程总览、轨迹地图与核心看点">
+  <div class="spread-left">
   <header class="hero-box">
     <div class="tag-strip">
       <span class="tag-red">Travel 2025</span>
@@ -168,19 +398,14 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2025年2月底至3月初阿尔巴尼亚首都地拉那城市漫游</h1>
     <p class="summary-p">你乘维兹航空飞抵阿尔巴尼亚首都地拉那，喝了本地拉格啤酒 (Birra Tirana) 后在斯坎德培广场 (Skanderbeg Square)、国家歌剧芭蕾舞剧院、东正教基督复活主教座堂、地拉那金字塔 (Pyramid of Tirana) 与冷战碉堡纪念碑 (Postbllok Memorial) 之间夜游。随后两天你逛了露天百货市集，参观埃特姆贝清真寺 (Et&#x27;hem Bey Mosque)、地下核掩体博物馆 (Bunk&#x27;Art 2) 与四座宣礼塔高耸的纳马兹加清真寺 (Namazgah Mosque)，沿途拍下小王子 (The Little Prince) 电箱彩绘、趣味交通牌与街头猫狗，最后清晨从地拉那国际机场返程。</p>
   </header>
-
   <section class="kpi-strip">
     <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">100 项</div></div>
     <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">4 天</div></div>
     <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">7 处</div></div>
     <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">8 顿</div></div>
   </section>
-
-  <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：地拉那</span></div>
-    <div class="grid-5-7">
-      <div class="panel-box">
-        
+  <div class="panel-box">
+    
 <div class="gmap-toolbar">
   <div class="gmap-btns">
     <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
@@ -285,30 +510,60 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     const b = L.latLngBounds(latlngs);
     if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
   };
+  map._fitTarget = L.latLngBounds(raw.core);
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(map);
   fitCoreBounds();
 })();
 </script>
 
-        </div>
-      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/28/28c720707b19.webp" alt="斯坎德培广场与国家歌剧芭蕾舞剧院" onclick="openLb(this.src, '斯坎德培广场与国家歌剧芭蕾舞剧院')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>斯坎德培广场与国家歌剧芭蕾舞剧院</h3><div>在斯坎德培广场 (Sheshi Skënderbej) 与热情的当地长者合影，夜幕降临时观看亮起暖黄色灯光的国家歌剧院柱廊立面。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/84/84f3dfe718be.webp" alt="东正教基督复活主教座堂" onclick="openLb(this.src, '东正教基督复活主教座堂')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>东正教基督复活主教座堂</h3><div>夜晚走到圆形大穹顶的现代东正教主教座堂前，仰拍高耸独立钟楼上的圣像马赛克 (Mosaic Icons) 与十字架。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/e6/e68f59b6a1c5.webp" alt="Postbllok 冷战混凝土碉堡纪念碑 (Postbllok Checkpoint Memorial)" onclick="openLb(this.src, 'Postbllok 冷战混凝土碉堡纪念碑 (Postbllok Checkpoint Memorial)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>Postbllok 冷战混凝土碉堡纪念碑 (Postbllok Checkpoint Memorial)</h3><div>夜游地拉那街头公园，近距离察看保留在草坪上的灰白色蘑菇形冷战单兵混凝土暗堡。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/05/05939b6566cd.webp" alt="埃特姆贝清真寺" onclick="openLb(this.src, '埃特姆贝清真寺')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>埃特姆贝清真寺</h3><div>在斯坎德培广场一角参观奥斯曼时期石砌清真寺 (Xhamia e Et&#x27;hem Beut)，观看精致的拱廊植物壁画与细长石砌宣礼塔。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fc/fcace50e0ffe.webp" alt="Bunk&#x27;Art 2 地下核掩体博物馆 (Bunk&#x27;Art 2 Museum)" onclick="openLb(this.src, 'Bunk&#x27;Art 2 地下核掩体博物馆 (Bunk&#x27;Art 2 Museum)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>Bunk&#x27;Art 2 地下核掩体博物馆 (Bunk&#x27;Art 2 Museum)</h3><div>深入地拉那市中心地下的防核掩体展馆，观看阿尔巴尼亚历史档案照片、防护盔甲假人与地下兵舍铁床。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/27/2732eec9624f.webp" alt="纳马兹加清真寺" onclick="openLb(this.src, '纳马兹加清真寺')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>纳马兹加清真寺</h3><div>走到阿尔巴尼亚议会大厦 (Parliament of Albania) 附近，拍摄拥有四座高耸宣礼塔与层叠圆顶的纳马兹加清真寺 (Xhamia e Namazgjasë) 与玻璃幕墙高楼同框画面。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b0/b0158cf78a3c.webp" alt="改建后的地拉那金字塔" onclick="openLb(this.src, '改建后的地拉那金字塔')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>改建后的地拉那金字塔</h3><div>白天重访市中心地拉那金字塔，观看市民与游客沿着改造后的宽阔斜坡水泥台阶拾级而上。</div></div></div></div>
     </div>
-  </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
-    <div class="day-block"><div><div class="day-date">2025-02-28</div><h3>飞抵地拉那、畅饮本地啤酒与市中心地标夜游</h3><div>下午降落地拉那国际机场喝杯热拿铁后进城，先在户外喝本地拉格啤酒，入夜后依次逛国家歌剧芭蕾舞剧院、东正教基督复活主教座堂 (Resurrection of Christ Cathedral)、像素风雕塑步道、地拉那金字塔夜景与冷战碉堡纪念碑。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/61/61a1c5cf6af2.webp" alt="飞抵地拉那、畅饮本地啤酒与市中心地标夜游" onclick="openLb(this.src, '飞抵地拉那、畅饮本地啤酒与市中心地标夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6e/6e871cf59e63.webp" alt="飞抵地拉那、畅饮本地啤酒与市中心地标夜游" onclick="openLb(this.src, '飞抵地拉那、畅饮本地啤酒与市中心地标夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/28/28c720707b19.webp" alt="飞抵地拉那、畅饮本地啤酒与市中心地标夜游" onclick="openLb(this.src, '飞抵地拉那、畅饮本地啤酒与市中心地标夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/84/84f3dfe718be.webp" alt="飞抵地拉那、畅饮本地啤酒与市中心地标夜游" onclick="openLb(this.src, '飞抵地拉那、畅饮本地啤酒与市中心地标夜游')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-03-01</div><h3>露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺</h3><div>上午沿街看小王子电箱涂鸦与箱包日用品市集，中午参观埃特姆贝清真寺与地下核掩体博物馆，下午看双头鹰独立纪念碑、买香橙利口酒、拍纳马兹加清真寺，晚餐吃蛋炒饭。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/26/267b67ee2a88.webp" alt="露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺" onclick="openLb(this.src, '露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/05/05939b6566cd.webp" alt="露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺" onclick="openLb(this.src, '露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fc/fcace50e0ffe.webp" alt="露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺" onclick="openLb(this.src, '露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/27/2732eec9624f.webp" alt="露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺" onclick="openLb(this.src, '露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-03-02</div><h3>逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步</h3><div>下午在住所外看竹篮里熟睡的长毛橘白猫，随后出门拍摄创意禁行交通牌、白天的地拉那金字塔 (Piramida e Tiranës) 与巨幅亲子墙体壁画，傍晚逛商场并遇到啃骨头的大黄狗。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/c2/c21b2c4a0765.webp" alt="逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步" onclick="openLb(this.src, '逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f8/f8fc64785667.webp" alt="逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步" onclick="openLb(this.src, '逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b0/b0158cf78a3c.webp" alt="逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步" onclick="openLb(this.src, '逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0c/0c3a771b7de3.webp" alt="逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步" onclick="openLb(this.src, '逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-03-03</div><h3>破晓赶赴地拉那国际机场乘维兹航空返程</h3><div>清晨带着买好的香橙利口酒赶到地拉那国际机场，迎着朝霞走上维兹航空停机坪舷梯登机离开。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/d8/d86206f0acb2.webp" alt="破晓赶赴地拉那国际机场乘维兹航空返程" onclick="openLb(this.src, '破晓赶赴地拉那国际机场乘维兹航空返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4c/4cf29f6f2f2f.webp" alt="破晓赶赴地拉那国际机场乘维兹航空返程" onclick="openLb(this.src, '破晓赶赴地拉那国际机场乘维兹航空返程')"/ loading="lazy" decoding="async"></div></div>
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：地拉那</span></div>
+    <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/28/28c720707b19.webp" alt="斯坎德培广场与国家歌剧芭蕾舞剧院" onclick="openLb(this.src, '斯坎德培广场与国家歌剧芭蕾舞剧院')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>斯坎德培广场与国家歌剧芭蕾舞剧院</h3><div>在斯坎德培广场 (Sheshi Skënderbej) 与热情的当地长者合影，夜幕降临时观看亮起暖黄色灯光的国家歌剧院柱廊立面。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/84/84f3dfe718be.webp" alt="东正教基督复活主教座堂" onclick="openLb(this.src, '东正教基督复活主教座堂')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>东正教基督复活主教座堂</h3><div>夜晚走到圆形大穹顶的现代东正教主教座堂前，仰拍高耸独立钟楼上的圣像马赛克 (Mosaic Icons) 与十字架。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/e6/e68f59b6a1c5.webp" alt="Postbllok 冷战混凝土碉堡纪念碑 (Postbllok Checkpoint Memorial)" onclick="openLb(this.src, 'Postbllok 冷战混凝土碉堡纪念碑 (Postbllok Checkpoint Memorial)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>Postbllok 冷战混凝土碉堡纪念碑 (Postbllok Checkpoint Memorial)</h3><div>夜游地拉那街头公园，近距离察看保留在草坪上的灰白色蘑菇形冷战单兵混凝土暗堡。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/05/05939b6566cd.webp" alt="埃特姆贝清真寺" onclick="openLb(this.src, '埃特姆贝清真寺')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>埃特姆贝清真寺</h3><div>在斯坎德培广场一角参观奥斯曼时期石砌清真寺 (Xhamia e Et&#x27;hem Beut)，观看精致的拱廊植物壁画与细长石砌宣礼塔。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fc/fcace50e0ffe.webp" alt="Bunk&#x27;Art 2 地下核掩体博物馆 (Bunk&#x27;Art 2 Museum)" onclick="openLb(this.src, 'Bunk&#x27;Art 2 地下核掩体博物馆 (Bunk&#x27;Art 2 Museum)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>Bunk&#x27;Art 2 地下核掩体博物馆 (Bunk&#x27;Art 2 Museum)</h3><div>深入地拉那市中心地下的防核掩体展馆，观看阿尔巴尼亚历史档案照片、防护盔甲假人与地下兵舍铁床。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/27/2732eec9624f.webp" alt="纳马兹加清真寺" onclick="openLb(this.src, '纳马兹加清真寺')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>纳马兹加清真寺</h3><div>走到阿尔巴尼亚议会大厦 (Parliament of Albania) 附近，拍摄拥有四座高耸宣礼塔与层叠圆顶的纳马兹加清真寺 (Xhamia e Namazgjasë) 与玻璃幕墙高楼同框画面。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b0/b0158cf78a3c.webp" alt="改建后的地拉那金字塔" onclick="openLb(this.src, '改建后的地拉那金字塔')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>改建后的地拉那金字塔</h3><div>白天重访市中心地拉那金字塔，观看市民与游客沿着改造后的宽阔斜坡水泥台阶拾级而上。</div></div></div></div>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 逐日行程" data-title="分日动线与沿途实拍记录">
+  <div class="spread-left">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02A</span>逐日行程上卷</h2><span>按当地时区排列</span></div>
+    <div class="day-block"><div><div class="day-date">2025-02-28</div><h3>飞抵地拉那、畅饮本地啤酒与市中心地标夜游</h3><div>下午降落地拉那国际机场喝杯热拿铁后进城，先在户外喝本地拉格啤酒，入夜后依次逛国家歌剧芭蕾舞剧院、东正教基督复活主教座堂 (Resurrection of Christ Cathedral)、像素风雕塑步道、地拉那金字塔夜景与冷战碉堡纪念碑。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/61/61a1c5cf6af2.webp" alt="飞抵地拉那、畅饮本地啤酒与市中心地标夜游" onclick="openLb(this.src, '飞抵地拉那、畅饮本地啤酒与市中心地标夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6e/6e871cf59e63.webp" alt="飞抵地拉那、畅饮本地啤酒与市中心地标夜游" onclick="openLb(this.src, '飞抵地拉那、畅饮本地啤酒与市中心地标夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/28/28c720707b19.webp" alt="飞抵地拉那、畅饮本地啤酒与市中心地标夜游" onclick="openLb(this.src, '飞抵地拉那、畅饮本地啤酒与市中心地标夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/84/84f3dfe718be.webp" alt="飞抵地拉那、畅饮本地啤酒与市中心地标夜游" onclick="openLb(this.src, '飞抵地拉那、畅饮本地啤酒与市中心地标夜游')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-03-01</div><h3>露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺</h3><div>上午沿街看小王子电箱涂鸦与箱包日用品市集，中午参观埃特姆贝清真寺与地下核掩体博物馆，下午看双头鹰独立纪念碑、买香橙利口酒、拍纳马兹加清真寺，晚餐吃蛋炒饭。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/26/267b67ee2a88.webp" alt="露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺" onclick="openLb(this.src, '露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/05/05939b6566cd.webp" alt="露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺" onclick="openLb(this.src, '露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fc/fcace50e0ffe.webp" alt="露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺" onclick="openLb(this.src, '露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/27/2732eec9624f.webp" alt="露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺" onclick="openLb(this.src, '露天市集、埃特姆贝清真寺、核掩体博物馆与大清真寺')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02B</span>逐日行程下卷</h2><span>实地动线记录</span></div>
+    <div class="day-block"><div><div class="day-date">2025-03-02</div><h3>逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步</h3><div>下午在住所外看竹篮里熟睡的长毛橘白猫，随后出门拍摄创意禁行交通牌、白天的地拉那金字塔 (Piramida e Tiranës) 与巨幅亲子墙体壁画，傍晚逛商场并遇到啃骨头的大黄狗。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/c2/c21b2c4a0765.webp" alt="逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步" onclick="openLb(this.src, '逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f8/f8fc64785667.webp" alt="逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步" onclick="openLb(this.src, '逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b0/b0158cf78a3c.webp" alt="逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步" onclick="openLb(this.src, '逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0c/0c3a771b7de3.webp" alt="逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步" onclick="openLb(this.src, '逗弄小院橘白猫、白天登地拉那金字塔与街头壁画散步')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-03-03</div><h3>破晓赶赴地拉那国际机场乘维兹航空返程</h3><div>清晨带着买好的香橙利口酒赶到地拉那国际机场，迎着朝霞走上维兹航空停机坪舷梯登机离开。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/d8/d86206f0acb2.webp" alt="破晓赶赴地拉那国际机场乘维兹航空返程" onclick="openLb(this.src, '破晓赶赴地拉那国际机场乘维兹航空返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4c/4cf29f6f2f2f.webp" alt="破晓赶赴地拉那国际机场乘维兹航空返程" onclick="openLb(this.src, '破晓赶赴地拉那国际机场乘维兹航空返程')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+</article>
+<article class="spread-sheet" data-short="03 餐饮与画廊" data-title="在地风味实录与精选相纸画廊">
+  <div class="spread-left">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
     <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/9e/9e5c30ca5a0f.webp" alt="纸杯热拿铁咖啡 (Caffè Latte)" onclick="openLb(this.src, '纸杯热拿铁咖啡 (Caffè Latte)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-02-28 午餐 | 地拉那 (Tirana) 国际机场咖啡厅</div><h3>纸杯热拿铁咖啡 (Caffè Latte)</h3><div>黑色托盘上放着一杯白色纸杯装的热拿铁咖啡，表面带有奶泡拉花纹理，旁边放有一小包褐色蔗糖。 食材：意式浓缩咖啡 (Espresso)、蒸煮全脂牛奶与绵密奶泡，另附袋装黄糖 (Brown Sugar)，通过高压萃取与蒸汽打发工艺制成。 典故：拿铁在意大利语中原本仅指牛奶，点单时必须说出咖啡与牛奶的完整组合才不会只端来一杯热牛奶。阿尔巴尼亚受亚得里亚海对岸的意大利饮食文化影响很深，意式浓缩与奶咖已经融入当地日常出行与街头社交。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/6e/6e871cf59e63.webp" alt="地拉那皮尔森拉格啤酒 (Birra Tirana Pilsner Beer)" onclick="openLb(this.src, '地拉那皮尔森拉格啤酒 (Birra Tirana Pilsner Beer)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-02-28 下午小酌 | 地拉那 (Tirana) 市中心广场附近露天酒馆</div><h3>地拉那皮尔森拉格啤酒 (Birra Tirana Pilsner Beer)</h3><div>木质桌面上摆着一瓶绿色玻璃瓶装的地拉那本地啤酒，旁边高玻璃杯中盛有倒出的金黄色清澈酒液与白色泡沫。 食材：大麦芽 (Barley Malt)、啤酒花 (Hops)、酿造水与拉格酵母，采用低温底发酵 (Bottom-fermenting) 工艺酿制。 典故：这款绿瓶啤酒以首都地拉那命名，是当地历史最悠久也最常见的本土工业啤酒之一。阿尔巴尼亚人喜欢在午后坐在广场周边的露天咖啡馆或酒馆里，点上一瓶冰镇本地拉格，配合聊天度过漫长的下午时光。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/e4/e42b8ab96ec9.webp" alt="夹薯条脆皮肉排汉堡配脆豆零食 (Crispy Patty Burger with Fries)" onclick="openLb(this.src, '夹薯条脆皮肉排汉堡配脆豆零食 (Crispy Patty Burger with Fries)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-02-28 晚餐 | 地拉那 (Tirana) 市中心街头快餐店</div><h3>夹薯条脆皮肉排汉堡配脆豆零食 (Crispy Patty Burger with Fries)</h3><div>浅色木桌上放着一份用红白格纹纸包裹的汉堡，面包内夹着炸肉排、番茄片、黄芥末酱与炸薯条，旁边还有一个装满金黄色圆形脆豆零食的透明塑料盒。 食材：芝麻汉堡胚、油炸肉排、马铃薯炸薯条 (French Fries)、鲜番茄片与酱料，搭配烘焙调味的鹰嘴豆或坚果类脆粒零食。 典故：在巴尔干地区和地中海东岸的街头快餐店里，商家经常把炸薯条直接塞进汉堡或卷饼里一起吃，这样既能增加饱腹感又方便边走边拿。旁边的金黄色圆粒零食在当地集市很常见，常作为随手解馋的小吃。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/1b/1b1636c2c4be.webp" alt="森林浆果意式冰淇淋 (Mixed Berry Gelato)" onclick="openLb(this.src, '森林浆果意式冰淇淋 (Mixed Berry Gelato)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-03-01 上午甜点 | 地拉那 (Tirana) 市区街头甜品店</div><h3>森林浆果意式冰淇淋 (Mixed Berry Gelato)</h3><div>手中端着一杯白色纸杯装的紫粉色意式冰淇淋，表面可见质地绵软的挖勺纹路与深色浆果果肉颗粒。 食材：鲜牛奶、稀奶油、白砂糖与混合浆果果泥及果肉 (Mixed Berries)，采用低速搅拌与低温凝冻的意式手工制法。 典故：由于地理位置紧邻意大利，许多阿尔巴尼亚甜品师曾前往意大利学艺后回国开店，因此地拉那街头遍布水准颇高的手工冰淇淋店。意式冰淇淋的乳脂含量与空气充入量比美式冰淇淋低，吃起来果味更加浓厚绵密。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/8b/8b998c0b481e.webp" alt="阿尔巴尼亚香橙烈性甜酒 (Ponç Portokalli)" onclick="openLb(this.src, '阿尔巴尼亚香橙烈性甜酒 (Ponç Portokalli)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-03-01 午后饮品 | 地拉那 (Tirana) 市区商店</div><h3>阿尔巴尼亚香橙烈性甜酒 (Ponç Portokalli)</h3><div>手中拿着一瓶200毫升扁平透明玻璃瓶装的香橙酒，酒液呈清亮的琥珀橙黄色，标签上印有双头鹰徽记与橙子图案。 食材：蒸馏食用酒精、天然甜橙果皮提取物 (Orange Extract)、糖浆与纯净水，经浸泡调香工艺制成，酒精度达40度。 典故：这种名为香橙潘趣的酒虽然带有浓郁甜橙香气和糖分，酒精度却高达40度，兼具果味利口酒与烈酒的特点。在阿尔巴尼亚，这种扁平小瓶装酒常被放在小商店柜台显眼处，方便当地人或旅人随身携带小酌。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/e6/e6e9bc211db9.webp" alt="酱油什锦蛋炒饭配青红椒炒肉 (Soy Sauce Fried Rice and Stir-Fried Meat)" onclick="openLb(this.src, '酱油什锦蛋炒饭配青红椒炒肉 (Soy Sauce Fried Rice and Stir-Fried Meat)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-03-01 午餐 | 地拉那 (Tirana) 市区中餐馆</div><h3>酱油什锦蛋炒饭配青红椒炒肉 (Soy Sauce Fried Rice and Stir-Fried Meat)</h3><div>浅色桌布上摆着一大盘酱油色泽的什锦蛋炒饭，混有青豆、胡萝卜丁、葱花与蛋块，左侧白盘盛有一份带金属勺的青红椒洋葱炒肉。 食材：长粒白米饭、鸡蛋、青豆、胡萝卜丁、酱油与香葱经大火快炒；配菜为鸡肉或猪肉块、青红甜椒、洋葱，以酱油与蚝油爆炒勾芡。 典故：海外中餐馆为了兼顾欧洲食客与华人胃口，常把颗粒分明的酱油蛋炒饭作为主食基础，再搭配微甜咸香的彩椒小炒肉。在餐饮多以烤肉和意面为主的地拉那，热气腾腾的锅气中餐成为不少旅人的换味选择。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/bc/bc180c217660.webp" alt="什锦蔬菜蛋炒饭 (Vegetable and Egg Fried Rice)" onclick="openLb(this.src, '什锦蔬菜蛋炒饭 (Vegetable and Egg Fried Rice)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-03-01 晚餐 | 地拉那 (Tirana) 南部街区中餐馆</div><h3>什锦蔬菜蛋炒饭 (Vegetable and Egg Fried Rice)</h3><div>白色圆盘内盛着一份浅色清炒的米饭，里面拌有绿豌豆、胡萝卜丁、碎炒蛋以及几块深红色酱汁肉丁，盘边放有两小盅红油辣酱。 食材：蒸熟白米饭、鸡蛋、青豌豆、胡萝卜丁与少量肉丁或香肠丁，经中式铁锅旺火快炒，佐以辣椒酱 (Chili Sauce) 食用。 典故：青豆、胡萝卜和鸡蛋是海外中餐馆蛋炒饭最经典的三色搭配，既能保证蔬菜比例又显得色彩鲜亮。桌边配上的玻璃小盅辣椒油与甜辣酱，则是为了满足不同客人对辣度的额外需求。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/df/df3998597470.webp" alt="铁板杂蔬牛肉配白米饭 (Sizzling Beef with Vegetables and Rice)" onclick="openLb(this.src, '铁板杂蔬牛肉配白米饭 (Sizzling Beef with Vegetables and Rice)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-03-02 午餐 | 地拉那 (Tirana) 市区中餐馆</div><h3>铁板杂蔬牛肉配白米饭 (Sizzling Beef with Vegetables and Rice)</h3><div>木质隔热垫上的滚烫黑色铁板里盛满冒着热气的炒牛肉片、黑木耳、包菜、胡萝卜片与洋葱，旁边配有一碗白米饭和一把金属叉。 食材：腌制切片牛肉、黑木耳 (Wood Ear Mushroom)、卷心菜、胡萝卜、青红椒与洋葱，先滑油炒熟再倒入烧热的铸铁板 (Sizzling Iron Platter) 淋酱激香。 典故：铁板菜品上桌时自带滚烫的滋滋声和浓郁酱香蒸汽，在欧洲中餐馆里一直很受当地客人欢迎。用滚烫铸铁盘保温，可以让牛肉片和黑木耳在当地微凉的初春天气里从头吃到尾都保持温热口感。</div></div></div></div>
   </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：30_Tirana_2.28-3.2.md</span></div>
     <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/6e/6e871cf59e63.webp" alt="地拉那本土绿瓶皮尔森啤酒" onclick="openLb(this.src, '地拉那本土绿瓶皮尔森啤酒')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>地拉那本土绿瓶皮尔森啤酒</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/28/28c720707b19.webp" alt="斯坎德培广场亮灯的国家歌剧院" onclick="openLb(this.src, '斯坎德培广场亮灯的国家歌剧院')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>斯坎德培广场亮灯的国家歌剧院</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/84/84f3dfe718be.webp" alt="夜色中的东正教基督复活主教座堂" onclick="openLb(this.src, '夜色中的东正教基督复活主教座堂')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜色中的东正教基督复活主教座堂</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/09/0929a762eaa5.webp" alt="地拉那夜街成排的彩色方块人偶雕塑" onclick="openLb(this.src, '地拉那夜街成排的彩色方块人偶雕塑')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>地拉那夜街成排的彩色方块人偶雕塑</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e6/e68f59b6a1c5.webp" alt="保留在街心公园的冷战混凝土碉堡" onclick="openLb(this.src, '保留在街心公园的冷战混凝土碉堡')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>保留在街心公园的冷战混凝土碉堡</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/26/267b67ee2a88.webp" alt="街头配电箱上的小王子与狐狸彩绘" onclick="openLb(this.src, '街头配电箱上的小王子与狐狸彩绘')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>街头配电箱上的小王子与狐狸彩绘</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/05/05939b6566cd.webp" alt="埃特姆贝清真寺拱廊与高耸宣礼塔" onclick="openLb(this.src, '埃特姆贝清真寺拱廊与高耸宣礼塔')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>埃特姆贝清真寺拱廊与高耸宣礼塔</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/fc/fcace50e0ffe.webp" alt="地下核掩体博物馆展出的防护装备" onclick="openLb(this.src, '地下核掩体博物馆展出的防护装备')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>地下核掩体博物馆展出的防护装备</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/bb/bb77281e7aab.webp" alt="地拉那街头拉着小猫拖车的行人" onclick="openLb(this.src, '地拉那街头拉着小猫拖车的行人')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>地拉那街头拉着小猫拖车的行人</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/27/2732eec9624f.webp" alt="四座宣礼塔矗立的纳马兹加清真寺" onclick="openLb(this.src, '四座宣礼塔矗立的纳马兹加清真寺')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>四座宣礼塔矗立的纳马兹加清真寺</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/bc/bc180c217660.webp" alt="配红油辣酱的什锦蔬菜香肠蛋炒饭" onclick="openLb(this.src, '配红油辣酱的什锦蔬菜香肠蛋炒饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>配红油辣酱的什锦蔬菜香肠蛋炒饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f8/f8fc64785667.webp" alt="画着攀爬小人的趣味街头交通标志" onclick="openLb(this.src, '画着攀爬小人的趣味街头交通标志')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>画着攀爬小人的趣味街头交通标志</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b0/b0158cf78a3c.webp" alt="市民拾级而上的地拉那金字塔" onclick="openLb(this.src, '市民拾级而上的地拉那金字塔')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>市民拾级而上的地拉那金字塔</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b3/b39b2dad82b4.webp" alt="睡在蓝色毛巾藤篮里的长毛橘白猫" onclick="openLb(this.src, '睡在蓝色毛巾藤篮里的长毛橘白猫')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>睡在蓝色毛巾藤篮里的长毛橘白猫</span><span class="cat-pill">自然</span></div></div></div>
   </section>
-  
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
+
 </main>
 <div id="lightbox" onclick="this.style.display='none'">
   <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
@@ -320,8 +575,179 @@ function openLb(src, cap) {
   document.getElementById('lightbox-cap').textContent = cap || '';
   document.getElementById('lightbox').style.display = 'flex';
 }
-</script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
 
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

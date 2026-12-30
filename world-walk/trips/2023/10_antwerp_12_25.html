@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -102,47 +103,262 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
   .hl-entry { grid-template-columns: 1fr; }
   .hl-thumb { width: 100%; height: 200px; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -151,12 +367,26 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2023年12月比利时安特卫普与列日：大广场圣诞市集 (Grote Markt Christmas Market)、斯滕城堡 (Het Steen) 与安特卫普中央车站 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <a href="../../index.html">← 返回「世界漫步」主看板</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+  </div>
   <div class="nav-links"><a href="11_portugal_12_26_12_30.html">← 上一段（更新）</a><a href="09_barcelona_11_13_11_16.html">下一段（更早） →</a></div>
 </nav>
 <main class="page-wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK TRIP #10 // 2023 // 比利时</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 扉页与轨迹" data-title="行程总览、轨迹地图与核心看点">
+  <div class="spread-left">
   <header class="hero-box">
     <div class="tag-strip">
       <span class="tag-red">Travel 2023</span>
@@ -168,19 +398,14 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2023年12月比利时安特卫普与列日：大广场圣诞市集 (Grote Markt Christmas Market)、斯滕城堡 (Het Steen) 与安特卫普中央车站</h1>
     <p class="summary-p">你在圣诞节当天从荷兰乘火车冒雨抵达比利时安特卫普，吃完泰式炒面简餐后沿梅尔大街 (Meir) 逛到安特卫普圣母大教堂 (Cathedral of Our Lady)、斯海尔德河 (Scheldt River) 畔斯滕城堡与安特卫普大广场 (Grote Markt) 圣诞市集，和同行伙伴碰杯喝圣诞甜利口酒并看尼洛与义犬石雕 (Nello &amp; Patrasche Statue)。次日中午你参观安特卫普中央车站古典穹顶大厅，乘火车南下经停列日吉耶曼车站 (Liège-Guillemins Station)，转赴机场开启葡萄牙行程。</p>
   </header>
-
   <section class="kpi-strip">
     <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">40 项</div></div>
     <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">2 天</div></div>
     <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">6 处</div></div>
     <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">4 顿</div></div>
   </section>
-
-  <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：安特卫普、列日 (Liège)</span></div>
-    <div class="grid-5-7">
-      <div class="panel-box">
-        
+  <div class="panel-box">
+    
 <div class="gmap-toolbar">
   <div class="gmap-btns">
     <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
@@ -285,30 +510,60 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     const b = L.latLngBounds(latlngs);
     if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
   };
+  map._fitTarget = L.latLngBounds(raw.core);
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(map);
   fitCoreBounds();
 })();
 </script>
 
-        </div>
-      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/2e/2e298e516d2e.webp" alt="梅尔大街雨后暮色与安特卫普圣母大教堂" onclick="openLb(this.src, '梅尔大街雨后暮色与安特卫普圣母大教堂')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>梅尔大街雨后暮色与安特卫普圣母大教堂</h3><div>你沿着雨水打湿的梅尔商业街向西走到绿广场 (Groenplaats)，观看亮起金色灯光的安特卫普圣母大教堂 (Onze-Lieve-Vrouwekathedraal) 哥特式高塔。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/9b/9b085f88dd0e.webp" alt="斯滕城堡与斯海尔德河畔夜景" onclick="openLb(this.src, '斯滕城堡与斯海尔德河畔夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>斯滕城堡与斯海尔德河畔夜景</h3><div>你走到斯海尔德河 (Schelde) 岸边，参观夜间亮灯的中世纪石砌古堡斯滕城堡与门前的长瓦佩尔民间传说铜像 (Lange Wapper Statue)，并远眺对岸灯火。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/43/43aafb68f4e7.webp" alt="安特卫普大广场圣诞市集" onclick="openLb(this.src, '安特卫普大广场圣诞市集')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>安特卫普大广场圣诞市集</h3><div>你在阶梯山墙行会大楼 (Guildhouses) 与圣母大教堂塔楼环绕的安特卫普大广场逛圣诞木屋市集 (Kerstmarkt)，与同伴举杯品尝市集甜酒并观看布拉博喷泉 (Brabo Fountain) 青铜雕像。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0c/0c523335aab0.webp" alt="手套市集广场尼洛与义犬石雕 (Nello &amp; Patrasche Statue, Handschoenmarkt)" onclick="openLb(this.src, '手套市集广场尼洛与义犬石雕 (Nello &amp; Patrasche Statue, Handschoenmarkt)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>手套市集广场尼洛与义犬石雕 (Nello &amp; Patrasche Statue, Handschoenmarkt)</h3><div>你在圣母大教堂门前手套市集广场 (Handschoenmarkt) 的圣诞树旁，观看取材自小说《佛兰德斯的狗》 (A Dog of Flanders) 的少年尼洛与大狗帕特拉什 (Nello &amp; Patrasche) 相拥入眠的白色大理石雕像。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/81/81ce3a46bee9.webp" alt="安特卫普中央车站古典大厅 (Antwerpen-Centraal)" onclick="openLb(this.src, '安特卫普中央车站古典大厅 (Antwerpen-Centraal)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>安特卫普中央车站古典大厅 (Antwerpen-Centraal)</h3><div>你在离开安特卫普前进入安特卫普中央车站，仰拍多层站台挑高空间、古典石雕大钟与半圆拱形玻璃顶棚。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/18/18626d622322.webp" alt="列日吉耶曼火车站彩色流线拱顶 (Liège-Guillemins Railway Station)" onclick="openLb(this.src, '列日吉耶曼火车站彩色流线拱顶 (Liège-Guillemins Railway Station)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>列日吉耶曼火车站彩色流线拱顶 (Liège-Guillemins Railway Station)</h3><div>你乘火车南下抵达建筑师圣地亚哥卡拉特拉瓦 (Santiago Calatrava) 设计的列日吉耶曼车站 (Liège-Guillemins)，在站前广场观看贴满红黄蓝绿彩色半透明条纹的巨型白色钢结构流线拱顶。</div></div></div></div>
     </div>
-  </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
-    <div class="day-block"><div><div class="day-date">2023-12-25</div><h3>冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集</h3><div>你下午从荷兰乘跨国火车抵达细雨中的安特卫普，吃完泰式炒面外卖盒 (Thai Wok Noodles) 后逛梅尔大街、安特卫普圣母大教堂、斯滕城堡与斯海尔德河岸，入夜在大广场圣诞市集碰杯喝甜利口酒 (Sweet Jenever)、吃现烤汉堡并看尼洛与义犬石雕。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/2e/2e298e516d2e.webp" alt="冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集" onclick="openLb(this.src, '冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/9b/9b085f88dd0e.webp" alt="冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集" onclick="openLb(this.src, '冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/43/43aafb68f4e7.webp" alt="冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集" onclick="openLb(this.src, '冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0c/0c523335aab0.webp" alt="冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集" onclick="openLb(this.src, '冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-12-26</div><h3>安特卫普中央车站古典穹顶与列日吉耶曼车站中转</h3><div>你中午退房后参观安特卫普中央车站古典石雕大钟与多层挑高站厅，随后乘比利时国家铁路 (SNCB) 列车南下抵达列日吉耶曼车站观看彩色条纹玻璃拱顶。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/d2/d22136ed37b1.webp" alt="安特卫普中央车站古典穹顶与列日吉耶曼车站中转" onclick="openLb(this.src, '安特卫普中央车站古典穹顶与列日吉耶曼车站中转')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/81/81ce3a46bee9.webp" alt="安特卫普中央车站古典穹顶与列日吉耶曼车站中转" onclick="openLb(this.src, '安特卫普中央车站古典穹顶与列日吉耶曼车站中转')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/18/18626d622322.webp" alt="安特卫普中央车站古典穹顶与列日吉耶曼车站中转" onclick="openLb(this.src, '安特卫普中央车站古典穹顶与列日吉耶曼车站中转')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/62/624d33c386e2.webp" alt="安特卫普中央车站古典穹顶与列日吉耶曼车站中转" onclick="openLb(this.src, '安特卫普中央车站古典穹顶与列日吉耶曼车站中转')"/ loading="lazy" decoding="async"></div></div>
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：安特卫普、列日 (Liège)</span></div>
+    <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/2e/2e298e516d2e.webp" alt="梅尔大街雨后暮色与安特卫普圣母大教堂" onclick="openLb(this.src, '梅尔大街雨后暮色与安特卫普圣母大教堂')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>梅尔大街雨后暮色与安特卫普圣母大教堂</h3><div>你沿着雨水打湿的梅尔商业街向西走到绿广场 (Groenplaats)，观看亮起金色灯光的安特卫普圣母大教堂 (Onze-Lieve-Vrouwekathedraal) 哥特式高塔。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/9b/9b085f88dd0e.webp" alt="斯滕城堡与斯海尔德河畔夜景" onclick="openLb(this.src, '斯滕城堡与斯海尔德河畔夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>斯滕城堡与斯海尔德河畔夜景</h3><div>你走到斯海尔德河 (Schelde) 岸边，参观夜间亮灯的中世纪石砌古堡斯滕城堡与门前的长瓦佩尔民间传说铜像 (Lange Wapper Statue)，并远眺对岸灯火。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/43/43aafb68f4e7.webp" alt="安特卫普大广场圣诞市集" onclick="openLb(this.src, '安特卫普大广场圣诞市集')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>安特卫普大广场圣诞市集</h3><div>你在阶梯山墙行会大楼 (Guildhouses) 与圣母大教堂塔楼环绕的安特卫普大广场逛圣诞木屋市集 (Kerstmarkt)，与同伴举杯品尝市集甜酒并观看布拉博喷泉 (Brabo Fountain) 青铜雕像。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0c/0c523335aab0.webp" alt="手套市集广场尼洛与义犬石雕 (Nello &amp; Patrasche Statue, Handschoenmarkt)" onclick="openLb(this.src, '手套市集广场尼洛与义犬石雕 (Nello &amp; Patrasche Statue, Handschoenmarkt)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>手套市集广场尼洛与义犬石雕 (Nello &amp; Patrasche Statue, Handschoenmarkt)</h3><div>你在圣母大教堂门前手套市集广场 (Handschoenmarkt) 的圣诞树旁，观看取材自小说《佛兰德斯的狗》 (A Dog of Flanders) 的少年尼洛与大狗帕特拉什 (Nello &amp; Patrasche) 相拥入眠的白色大理石雕像。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/81/81ce3a46bee9.webp" alt="安特卫普中央车站古典大厅 (Antwerpen-Centraal)" onclick="openLb(this.src, '安特卫普中央车站古典大厅 (Antwerpen-Centraal)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>安特卫普中央车站古典大厅 (Antwerpen-Centraal)</h3><div>你在离开安特卫普前进入安特卫普中央车站，仰拍多层站台挑高空间、古典石雕大钟与半圆拱形玻璃顶棚。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/18/18626d622322.webp" alt="列日吉耶曼火车站彩色流线拱顶 (Liège-Guillemins Railway Station)" onclick="openLb(this.src, '列日吉耶曼火车站彩色流线拱顶 (Liège-Guillemins Railway Station)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>列日吉耶曼火车站彩色流线拱顶 (Liège-Guillemins Railway Station)</h3><div>你乘火车南下抵达建筑师圣地亚哥卡拉特拉瓦 (Santiago Calatrava) 设计的列日吉耶曼车站 (Liège-Guillemins)，在站前广场观看贴满红黄蓝绿彩色半透明条纹的巨型白色钢结构流线拱顶。</div></div></div></div>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 逐日行程" data-title="分日动线与沿途实拍记录">
+  <div class="spread-left">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02A</span>逐日行程上卷</h2><span>按当地时区排列</span></div>
+    <div class="day-block"><div><div class="day-date">2023-12-25</div><h3>冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集</h3><div>你下午从荷兰乘跨国火车抵达细雨中的安特卫普，吃完泰式炒面外卖盒 (Thai Wok Noodles) 后逛梅尔大街、安特卫普圣母大教堂、斯滕城堡与斯海尔德河岸，入夜在大广场圣诞市集碰杯喝甜利口酒 (Sweet Jenever)、吃现烤汉堡并看尼洛与义犬石雕。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/2e/2e298e516d2e.webp" alt="冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集" onclick="openLb(this.src, '冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/9b/9b085f88dd0e.webp" alt="冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集" onclick="openLb(this.src, '冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/43/43aafb68f4e7.webp" alt="冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集" onclick="openLb(this.src, '冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0c/0c523335aab0.webp" alt="冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集" onclick="openLb(this.src, '冒雨抵达安特卫普，夜游斯滕城堡与大广场圣诞市集')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02B</span>逐日行程下卷</h2><span>实地动线记录</span></div>
+    <div class="day-block"><div><div class="day-date">2023-12-26</div><h3>安特卫普中央车站古典穹顶与列日吉耶曼车站中转</h3><div>你中午退房后参观安特卫普中央车站古典石雕大钟与多层挑高站厅，随后乘比利时国家铁路 (SNCB) 列车南下抵达列日吉耶曼车站观看彩色条纹玻璃拱顶。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/d2/d22136ed37b1.webp" alt="安特卫普中央车站古典穹顶与列日吉耶曼车站中转" onclick="openLb(this.src, '安特卫普中央车站古典穹顶与列日吉耶曼车站中转')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/81/81ce3a46bee9.webp" alt="安特卫普中央车站古典穹顶与列日吉耶曼车站中转" onclick="openLb(this.src, '安特卫普中央车站古典穹顶与列日吉耶曼车站中转')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/18/18626d622322.webp" alt="安特卫普中央车站古典穹顶与列日吉耶曼车站中转" onclick="openLb(this.src, '安特卫普中央车站古典穹顶与列日吉耶曼车站中转')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/62/624d33c386e2.webp" alt="安特卫普中央车站古典穹顶与列日吉耶曼车站中转" onclick="openLb(this.src, '安特卫普中央车站古典穹顶与列日吉耶曼车站中转')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+</article>
+<article class="spread-sheet" data-short="03 餐饮与画廊" data-title="在地风味实录与精选相纸画廊">
+  <div class="spread-left">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
     <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/9f/9f3a17febf76.webp" alt="泰式炒面外卖盒 (Thai Wok / Stir-fried Noodles)" onclick="openLb(this.src, '泰式炒面外卖盒 (Thai Wok / Stir-fried Noodles)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-25 午餐 | 安特卫普中央车站附近 (Near Antwerp Central Station)</div><h3>泰式炒面外卖盒 (Thai Wok / Stir-fried Noodles)</h3><div>手拿一个印有红色中文谢谢光临与美味享受字样的白色折叠纸质外卖盒，木垫上放着纸巾与白色塑料叉勺，左侧还有另一个小号纸盒。 食材：泰式炒面通常以米粉或鸡蛋面为主料，搭配鸡蛋、豆芽、蔬菜及罗望子风味酱汁 (Tamarind Sauce) 在铁锅 (Wok) 中大火快炒制成，因纸盒闭合具体配菜无法辨识。 典故：这种印有红色中文字样的折叠纸盒最初是在美国发明用来盛装生蚝的外带容器，后来被北美与欧洲的亚洲餐馆广泛采用，展开后还能直接当作餐盘使用。20世纪中期泰国政府为了统一饮食风格并推广本地米粉消费，大力扶持街头铁锅炒面摊贩，逐渐塑造出甜酸咸鲜均衡的泰式炒面标准。如今这种快餐形式传入欧洲大城市，在安特卫普火车站旁的亚洲快餐店里非常常见。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/b4/b4db9da646a7.webp" alt="比利时风味甜杜松子利口酒 (Sweet Jenever Shots)" onclick="openLb(this.src, '比利时风味甜杜松子利口酒 (Sweet Jenever Shots)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-25 夜间小酌 | 安特卫普大广场圣诞市集 (Grote Markt Christmas Market, Antwerp)</div><h3>比利时风味甜杜松子利口酒 (Sweet Jenever Shots)</h3><div>蓝色夜景灯光下，三只手各自拿着一只半透明小塑料杯凑在一起碰杯，杯底盛着浅黄色的酒液。 食材：以谷物蒸馏酒 (Malt Wine) 为基底，加入杜松子 (Juniper Berries) 以及香草、水果或焦糖风味糖浆调配而成的甜型利口酒 (Sweet Jenever)。 典故：这种传统蒸馏酒最初由16世纪低地国家的药剂师使用麦芽酒与杜松子酿制，起初用于草药调理与驱寒。后来该酒传到英国，当地人根据其荷兰语名称简化读音，演变出了现代金酒的称呼。在比利时冬季圣诞市集上，摊贩通常会摆出苹果、香草或奶油等数十种口味的甜味小杯酒，让当地人与游客在寒冷夜色里边逛市集边碰杯取暖。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/17/173fdaa01a0a.webp" alt="市集现烤热汉堡 (Christmas Market Grilled Burger)" onclick="openLb(this.src, '市集现烤热汉堡 (Christmas Market Grilled Burger)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-25 晚餐 | 安特卫普大广场圣诞市集 (Grote Markt Christmas Market, Antwerp)</div><h3>市集现烤热汉堡 (Christmas Market Grilled Burger)</h3><div>在亮起灯饰的广场建筑与圣诞旋转塔前，右手举着一只用白色纸张包裹的现烤热汉堡，可见浅色面包胚与深色烤肉饼。 食材：上下两片烘烤小麦面包胚 (Burger Buns)，中间夹着现场煎烤的肉饼 (Grilled Patty)，具体酱料与蔬菜夹层被包装纸及深蓝光线遮挡。 典故：19世纪德国移民将汉堡风味碎牛肉饼的制法带到北美港口城市，当地摊贩为了让码头工人与赶路旅客单手拿着就能进食，将热肉饼夹进了对半切开的圆面包中。随着美式快餐文化在20世纪传回欧洲，方便手持的现烤汉堡也成了比利时冬季露天市集的常见热食。在冬夜零度左右的广场上，刚离烤架的热汉堡能让边走边逛的人们快速补充热量。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/1f/1f3dc45cff06.webp" alt="高脚杯起泡酒与柠檬水 (Sparkling Wine &amp; Lemon Water)" onclick="openLb(this.src, '高脚杯起泡酒与柠檬水 (Sparkling Wine &amp; Lemon Water)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-25 晚餐 | 安特卫普老城餐厅 (Old Town Restaurant, Antwerp)</div><h3>高脚杯起泡酒与柠檬水 (Sparkling Wine &amp; Lemon Water)</h3><div>室内木质餐桌上放着一杯带有密集气泡和顶部白沫的高脚杯起泡酒，旁边是一只装有柠檬片和金属吸管的透明玻璃水杯。 食材：起泡酒以葡萄汁经二次发酵 (Secondary Fermentation) 产生天然气泡酿成，搭配盛有清水与鲜切柠檬片 (Lemon Slice) 的玻璃水杯。 典故：早期欧洲北部葡萄酒常因冬季严寒而暂停发酵，开春升温后留在瓶里的酵母重新发酵产生二氧化碳，最初被视作会导致酒瓶爆裂的酿造失误，后来经17世纪修道院酿酒师改进软木塞与厚壁玻璃瓶工艺才成为节庆佳酿。在欧洲餐厅就餐时，点一杯冰镇起泡酒作为开胃饮品十分常见，旁边再配上一杯柠檬水可以随时清口解腻。细长的笛形高脚杯口小肚窄，有助于减缓杯中气泡消散的速度。</div></div></div></div>
   </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：10_Antwerp_12.25.md</span></div>
     <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/3b/3be0d994aa67.webp" alt="安特卫普中央车站外雨中撑伞的行人" onclick="openLb(this.src, '安特卫普中央车站外雨中撑伞的行人')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>安特卫普中央车站外雨中撑伞的行人</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/40/40a4741e9fd9.webp" alt="雨后亮灯的安特卫普梅尔商业街" onclick="openLb(this.src, '雨后亮灯的安特卫普梅尔商业街')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>雨后亮灯的安特卫普梅尔商业街</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/2e/2e298e516d2e.webp" alt="绿广场远眺安特卫普圣母大教堂夜色" onclick="openLb(this.src, '绿广场远眺安特卫普圣母大教堂夜色')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>绿广场远眺安特卫普圣母大教堂夜色</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9b/9b085f88dd0e.webp" alt="斯海尔德河畔亮灯的斯滕城堡与铜像" onclick="openLb(this.src, '斯海尔德河畔亮灯的斯滕城堡与铜像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>斯海尔德河畔亮灯的斯滕城堡与铜像</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/93/93e79a356872.webp" alt="斯海尔德河面与对岸冬夜灯火" onclick="openLb(this.src, '斯海尔德河面与对岸冬夜灯火')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>斯海尔德河面与对岸冬夜灯火</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/43/43aafb68f4e7.webp" alt="安特卫普大广场圣诞市集与大教堂尖塔" onclick="openLb(this.src, '安特卫普大广场圣诞市集与大教堂尖塔')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>安特卫普大广场圣诞市集与大教堂尖塔</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b4/b4db9da646a7.webp" alt="圣诞市集三人举杯品尝比利时甜酒" onclick="openLb(this.src, '圣诞市集三人举杯品尝比利时甜酒')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣诞市集三人举杯品尝比利时甜酒</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0c/0c523335aab0.webp" alt="圣母大教堂前的尼洛与义犬熟睡石雕" onclick="openLb(this.src, '圣母大教堂前的尼洛与义犬熟睡石雕')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣母大教堂前的尼洛与义犬熟睡石雕</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d2/d22136ed37b1.webp" alt="安特卫普中央车站多层挑高站厅" onclick="openLb(this.src, '安特卫普中央车站多层挑高站厅')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>安特卫普中央车站多层挑高站厅</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/81/81ce3a46bee9.webp" alt="安特卫普中央车站古典石雕大钟与玻璃穹顶" onclick="openLb(this.src, '安特卫普中央车站古典石雕大钟与玻璃穹顶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>安特卫普中央车站古典石雕大钟与玻璃穹顶</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/18/18626d622322.webp" alt="列日吉耶曼火车站彩色条纹流线拱顶" onclick="openLb(this.src, '列日吉耶曼火车站彩色条纹流线拱顶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>列日吉耶曼火车站彩色条纹流线拱顶</span><span class="cat-pill">地标</span></div></div></div>
   </section>
-  
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
+
 </main>
 <div id="lightbox" onclick="this.style.display='none'">
   <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
@@ -320,8 +575,179 @@ function openLb(src, cap) {
   document.getElementById('lightbox-cap').textContent = cap || '';
   document.getElementById('lightbox').style.display = 'flex';
 }
-</script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
 
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
 <script src="../../vendor/leaflet/leaflet.js"></script>
 <style>
+
 * { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0; padding: 0; background: #F6F6F3; color: #111111;
@@ -102,47 +103,262 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
   .hl-entry { grid-template-columns: 1fr; }
   .hl-thumb { width: 100%; height: 200px; }
 }
-</style>
-<style id="swiss-spacious-layout-css">
-/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
-:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
-body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
-p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
-th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
-h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
-.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
-.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
-.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
-.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
-.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
-.stage-grid{margin-top:20px!important;}
-.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
-.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
-.glossary-pane{padding:30px 34px!important;}
-.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
-.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
-h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
-.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
-.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
-.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
-.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.sec-num{font-size:54px!important;margin-bottom:14px!important;}
-.sec-num span{color:#A84A52!important;}
-.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
-.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
-.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
-.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
-.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
-.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
-.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
-.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
-.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
-.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
-.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
-.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
-.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
-.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
-table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+
+
+/* === 顶栏极简切换控件（画册跨页 / 长卷通览 + 换剧照） === */
+.folio-switcher {
+  display: inline-flex; gap: 0; border: 1px solid #111111; background: rgba(252,250,244,0.85); align-items: center;
+}
+.folio-mode-btn {
+  padding: 5px 13px; font-size: 13.5px; font-weight: 400; border: none; border-right: 1px solid #111111;
+  background: transparent; color: #1E2D3B; cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.folio-mode-btn:last-child { border-right: none; }
+.folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
+
+.still-credit-btn {
+  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 原生 View Transition 平滑跨页动效 */
+::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
+::view-transition-new(root) { animation: vtSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0.3; } }
+@keyframes vtSlideIn { from { opacity: 0.4; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+/* === 底层 100% 不透明高清贾木许原片剧照背景 === */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  display: block; opacity: 1 !important;
+  filter: saturate(1.02) contrast(1.03);
+  transition: opacity 0.4s ease;
+}
+header.top-bar, nav.top-nav {
+  position: sticky !important; top: 0; z-index: 60 !important;
+  background: rgba(250, 248, 242, 0.78) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+main.wrap, main.page-wrap {
+  position: relative; z-index: 2;
+}
+
+/* 极细低调滚动条，替代原先粗重的浏览器默认滚动条 */
+.spread-left::-webkit-scrollbar,
+.spread-right::-webkit-scrollbar { width: 5px; height: 5px; }
+.spread-left::-webkit-scrollbar-track,
+.spread-right::-webkit-scrollbar-track { background: transparent; }
+.spread-left::-webkit-scrollbar-thumb,
+.spread-right::-webkit-scrollbar-thumb { background: rgba(30, 45, 59, 0.28); }
+.spread-left::-webkit-scrollbar-thumb:hover,
+.spread-right::-webkit-scrollbar-thumb:hover { background: rgba(158, 71, 71, 0.65); }
+
+/* === 方案 B：主画册模块单层半透明透影（不叠加多层死白） === */
+body.folio-mode-b {
+  background: transparent !important;
+}
+body.folio-mode-b .folio-book-stage {
+  background: rgba(250, 247, 240, 0.66) !important;
+  backdrop-filter: blur(2.5px) saturate(1.06);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.06);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 18px 42px rgba(10, 16, 22, 0.34);
+  display: flex; flex-direction: column; position: relative;
+}
+.folio-book-running-head { display: none; }
+body.folio-mode-b .folio-book-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 24px; border-bottom: 1px solid rgba(30, 45, 59, 0.75);
+  background: linear-gradient(108deg, rgba(246,242,231,0.72) 0%, rgba(246,242,231,0.66) 58%, rgba(225,218,202,0.68) 58.2%, rgba(238,234,224,0.72) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.05em;
+}
+body.folio-mode-b .spread-sheet {
+  display: none; opacity: 1 !important;
+}
+body.folio-mode-b .spread-sheet.active {
+  display: grid; grid-template-columns: 5fr 7fr; flex: 1; min-height: 0; opacity: 1 !important;
+}
+/* 左右书页本身完全透明继承外框单层 0.62 半透明底，仅在中缝保留微立体脊线 */
+body.folio-mode-b .spread-left {
+  padding: 22px 26px 22px 28px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 95%, rgba(20,30,40,0.08) 100%);
+  min-width: 0;
+}
+body.folio-mode-b .spread-right {
+  padding: 22px 28px 22px 26px;
+  background: linear-gradient(90deg, rgba(20,30,40,0.07) 0%, rgba(255,255,255,0.02) 5%, rgba(255,255,255,0.06) 100%);
+  min-width: 0;
+}
+/* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
+body.folio-mode-b .panel,
+body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
+body.folio-mode-b .day-block,
+body.folio-mode-b .hl-entry,
+body.folio-mode-b .rev-box,
+body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
+body.folio-mode-b .todo-box,
+body.folio-mode-b .hero-meta-box,
+body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
+body.folio-mode-b .scr-pager,
+body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
+body.folio-mode-b .tbl-wrap,
+body.folio-mode-b table {
+  background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
+}
+body.folio-mode-b th {
+  background: rgba(242, 238, 228, 0.56) !important;
+}
+body.folio-mode-b svg > rect:first-child {
+  fill: rgba(255, 253, 248, 0.35) !important;
+}
+/* 文德斯相纸微透边框 */
+body.folio-mode-b .gal-box,
+body.folio-mode-b .food-box,
+body.folio-mode-b .day-img,
+body.folio-mode-b .hl-thumb {
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 6px 8px !important;
+  border: 1px solid #1E2D3B !important;
+}
+
+.folio-dock { display: none; }
+body.folio-mode-b .folio-dock {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 24px; border-top: 1px solid rgba(30, 45, 59, 0.75);
+  background: rgba(244, 240, 230, 0.74); font-size: 13.5px;
+}
+.folio-ch-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.folio-ch-btn {
+  padding: 4px 10px; font-size: 12.5px; border: 1px solid #1E2D3B; background: rgba(255,253,248,0.72);
+  color: #1E2D3B; cursor: pointer; font-family: 'SF Mono', 'Menlo', 'PingFang SC', sans-serif;
+}
+.folio-ch-btn.active { background: #1E2D3B; color: #FCFBF7; }
+.folio-nav-arrows { display: flex; gap: 8px; align-items: center; font-family: 'SF Mono', 'Menlo', monospace; }
+.folio-arrow-btn {
+  padding: 4px 13px; font-size: 13px; border: 1px solid #111111; background: rgba(255,255,255,0.8); color: #111111; cursor: pointer;
+}
+.folio-arrow-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+body.folio-mode-b .sec,
+body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
+body.folio-mode-b .hero-panel,
+body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-panel,
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+body.folio-mode-b #hw-map,
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
+body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+
+/* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
+@media (min-width: 901px) {
+  body.folio-mode-b { overflow: hidden !important; height: 100vh !important; }
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap {
+    max-width: 1420px !important; padding: 20px 44px 24px !important;
+    height: calc(100vh - 60px) !important; display: flex !important; flex-direction: column !important;
+  }
+  body:not(.).folio-mode-b main.wrap,
+  body:not(.).folio-mode-b main.page-wrap {
+    height: calc(100vh - 144px) !important;
+  }
+  body.folio-mode-b .folio-book-stage { flex: 1; min-height: 0; }
+  body.folio-mode-b .spread-left,
+  body.folio-mode-b .spread-right { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 900px) {
+  body.folio-mode-b main.wrap,
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
+  body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
+  body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
+  body.folio-mode-b .spread-right { padding: 18px 16px; }
+  body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
+}
+
+/* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
+body.folio-mode-scroll { background: transparent !important; }
+body.folio-mode-scroll .folio-book-stage {
+  background: rgba(250, 247, 240, 0.64) !important;
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  border: 2px solid #1E2D3B; padding: 24px 28px;
+}
+body.folio-mode-scroll .panel,
+body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
+body.folio-mode-scroll .hero-panel,
+body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
+body.folio-mode-scroll .kpi-panel,
+body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
+body.folio-mode-scroll .day-block,
+body.folio-mode-scroll .hl-entry,
+body.folio-mode-scroll .rev-box,
+body.folio-mode-scroll .todo-box,
+body.folio-mode-scroll table {
+  background: rgba(255, 253, 248, 0.44) !important;
+}
+body.folio-mode-scroll .folio-book-running-head,
+body.folio-mode-scroll .folio-dock { display: none !important; }
+body.folio-mode-scroll .spread-sheet { display: block !important; margin-bottom: 32px; }
+body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
@@ -151,12 +367,26 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <meta property="og:description" content="2023年11月西班牙巴塞罗那：圣家堂、巴塞罗那塔海滩 (Barceloneta Beach) 与卡梅尔堡 (Bunkers del Carmel) - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="folio-mode-b">
 <nav class="top-nav">
-  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <a href="../../index.html">← 返回「世界漫步」主看板</a>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+  </div>
   <div class="nav-links"><a href="10_antwerp_12_25.html">← 上一段（更新）</a><a href="08_berlin_9_16_9_18.html">下一段（更早） →</a></div>
 </nav>
 <main class="page-wrap">
+
+  <div id="jarmusch-bg-stage" aria-hidden="true">
+    <img id="jarmusch-bg-img" src="../../assets/img/c4/c4c39c231952.webp" alt=""/ loading="lazy" decoding="async">
+  </div>
+  <div class="folio-book-stage">
+    <div class="folio-book-running-head">
+      <span>WORLD WALK TRIP #09 // 2023 // 西班牙</span>
+      <span id="folio-head-chapter">-</span>
+    </div>
+    <article class="spread-sheet" data-short="01 扉页与轨迹" data-title="行程总览、轨迹地图与核心看点">
+  <div class="spread-left">
   <header class="hero-box">
     <div class="tag-strip">
       <span class="tag-red">Travel 2023</span>
@@ -168,19 +398,14 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <h1>2023年11月西班牙巴塞罗那：圣家堂、巴塞罗那塔海滩 (Barceloneta Beach) 与卡梅尔堡 (Bunkers del Carmel)</h1>
     <p class="summary-p">你飞抵巴塞罗那埃尔普拉特机场买交通卡进城，首晚夜游格拉西亚大道 (Passeig de Gràcia)、哥特区 (Gothic Quarter) 与旧港 (Port Vell) 棕榈步道。接下来三天你依次游览巴塞罗那凯旋门、城堡公园 (Parc de la Ciutadella)、巴塞罗那塔海滩，买票进入圣家堂内部仰望彩色玻璃花窗与分枝石柱，逛拉瓦尔区 (El Raval) 黑胶唱片店与波布塞克区 (El Poble-sec) 小吃街，并在最后一天清晨登上卡梅尔堡垒山顶看日出，随后参观巴塞罗那当代艺术博物馆 (MACBA) 与哥特区马赛克吻墙后返程。</p>
   </header>
-
   <section class="kpi-strip">
     <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">303 项</div></div>
     <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">4 天</div></div>
     <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">8 处</div></div>
     <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">11 顿</div></div>
   </section>
-
-  <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：巴塞罗那</span></div>
-    <div class="grid-5-7">
-      <div class="panel-box">
-        
+  <div class="panel-box">
+    
 <div class="gmap-toolbar">
   <div class="gmap-btns">
     <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
@@ -285,30 +510,60 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     const b = L.latLngBounds(latlngs);
     if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
   };
+  map._fitTarget = L.latLngBounds(raw.core);
+  window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
+  window.__LEAFLET_MAPS__.push(map);
   fitCoreBounds();
 })();
 </script>
 
-        </div>
-      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d0/d006fcbace9f.webp" alt="旧港海滨棕榈步道" onclick="openLb(this.src, '旧港海滨棕榈步道')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>旧港海滨棕榈步道</h3><div>你穿过哥特区 (Barri Gòtic) 街巷走到旧港码头，在两侧排列棕榈树与停泊游艇的海滨步道散步。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0d/0d3b0e563419.webp" alt="巴塞罗那凯旋门" onclick="openLb(this.src, '巴塞罗那凯旋门')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 上午</span><h3>巴塞罗那凯旋门</h3><div>你在晴朗蓝天下走到红砖砌筑的巴塞罗那凯旋门拱门前拍照留念。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ed/ed9b4dac076a.webp" alt="城堡公园与巴塞罗那塔海滩沙雕" onclick="openLb(this.src, '城堡公园与巴塞罗那塔海滩沙雕')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>城堡公园与巴塞罗那塔海滩沙雕</h3><div>你穿过城堡公园绿地走到地中海 (Mediterranean Sea) 边的巴塞罗那塔海滩 (Platja de la Barceloneta)，观看沙滩上堆出的城堡与小狗沙雕。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/48/480abb6f5e0e.webp" alt="圣家堂内部石柱与彩绘玻璃花窗" onclick="openLb(this.src, '圣家堂内部石柱与彩绘玻璃花窗')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>圣家堂内部石柱与彩绘玻璃花窗</h3><div>你走进安东尼高迪 (Antoni Gaudí) 设计的圣家堂大殿，仰望高耸的分枝造型石柱穹顶，阳光透过红橙黄绿渐变玻璃花窗 (Stained Glass Windows) 照亮整座教堂内部。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/7a/7aca7476ce20.webp" alt="拉瓦尔区黑胶唱片行" onclick="openLb(this.src, '拉瓦尔区黑胶唱片行')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚</span><h3>拉瓦尔区黑胶唱片行</h3><div>你在老城拉瓦尔区的独立唱片店里翻选电子音乐黑胶唱片 (Vinyl Records)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/cf/cfdc41ca82d4.webp" alt="卡梅尔堡垒山顶观景台日出" onclick="openLb(this.src, '卡梅尔堡垒山顶观景台日出')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 清晨</span><h3>卡梅尔堡垒山顶观景台日出</h3><div>你天亮前登上罗维拉山顶的卡梅尔堡垒，看漫天橙红色朝霞与晨光洒在松树林后的巴塞罗那全城屋顶上。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/be/bec361e6da83.webp" alt="巴塞罗那当代艺术博物馆" onclick="openLb(this.src, '巴塞罗那当代艺术博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 中午</span><h3>巴塞罗那当代艺术博物馆</h3><div>你在白色现代建筑展馆巴塞罗那当代艺术博物馆内观看导演让吕克戈达尔 (Jean-Luc Godard) 电影主题拼贴海报与显像管电视影像装置，窗外天使广场 (Plaça dels Àngels) 有人滑滑板。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/f8/f8ab5b6a2f88.webp" alt="哥特区马赛克瓷砖吻墙" onclick="openLb(this.src, '哥特区马赛克瓷砖吻墙')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 下午</span><h3>哥特区马赛克瓷砖吻墙</h3><div>你穿过老城狭窄石板巷来到哥特区伊西德罗诺内尔广场 (Plaça d&#x27;Isidre Nonell)，在由数千块彩色照片瓷砖拼成的巨幅亲吻壁画《世界始于每一个吻》 (The World Begins With Every Kiss) 前留影。</div></div></div></div>
     </div>
-  </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
-    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
-    <div class="day-block"><div><div class="day-date">2023-11-13</div><h3>抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港</h3><div>你下午抵达巴塞罗那埃尔普拉特机场在自助机买票进城，傍晚在扩展区 (Eixample) 街头散步，入夜后沿格拉西亚大道穿过哥特区涂鸦老街一直走到旧港海滨棕榈步道。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/43/43d637033351.webp" alt="抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港" onclick="openLb(this.src, '抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/aa/aa773f338a37.webp" alt="抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港" onclick="openLb(this.src, '抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/23/23789abe2d80.webp" alt="抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港" onclick="openLb(this.src, '抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d0/d006fcbace9f.webp" alt="抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港" onclick="openLb(this.src, '抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-11-14</div><h3>圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭</h3><div>你上午沿高迪大道 (Avinguda de Gaudí) 远望圣家堂塔尖，步行前往红砖巴塞罗那凯旋门留影并穿过城堡公园走到巴塞罗那塔海滩看沙雕，午后路过圣十字圣保罗医院周边红砖建筑，晚上在哥特区吃西班牙海鲜饭。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/e6/e65314093ac2.webp" alt="圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭" onclick="openLb(this.src, '圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0d/0d3b0e563419.webp" alt="圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭" onclick="openLb(this.src, '圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ed/ed9b4dac076a.webp" alt="圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭" onclick="openLb(this.src, '圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fc/fcff2a4529ab.webp" alt="圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭" onclick="openLb(this.src, '圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-11-15</div><h3>圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯</h3><div>你中午先去波布塞克区吃炸丸子塔帕斯 (Croquetas Tapas)，下午进入圣家堂大殿观看分枝造型立柱与彩色玻璃花窗，傍晚逛拉瓦尔区黑胶唱片店并在布莱街吃鲜虾鱼子法棍小食。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/80/80c1d594cfde.webp" alt="圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯" onclick="openLb(this.src, '圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/48/480abb6f5e0e.webp" alt="圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯" onclick="openLb(this.src, '圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a4/a4ec389a2962.webp" alt="圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯" onclick="openLb(this.src, '圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a4/a42d02ebd818.webp" alt="圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯" onclick="openLb(this.src, '圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-11-16</div><h3>卡梅尔堡日出、当代艺术馆与哥特区吻墙</h3><div>你清晨登上卡梅尔堡垒山顶看橙红朝霞与城市日出，上午路过诺坎普球场 (Camp Nou) 模型纪念品橱窗，中午参观巴塞罗那当代艺术博物馆，下午在哥特区马赛克吻墙留影后回住处取包赴机场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/60/607d7eed8478.webp" alt="卡梅尔堡日出、当代艺术馆与哥特区吻墙" onclick="openLb(this.src, '卡梅尔堡日出、当代艺术馆与哥特区吻墙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cf/cfdc41ca82d4.webp" alt="卡梅尔堡日出、当代艺术馆与哥特区吻墙" onclick="openLb(this.src, '卡梅尔堡日出、当代艺术馆与哥特区吻墙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/be/bec361e6da83.webp" alt="卡梅尔堡日出、当代艺术馆与哥特区吻墙" onclick="openLb(this.src, '卡梅尔堡日出、当代艺术馆与哥特区吻墙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f8/f8ab5b6a2f88.webp" alt="卡梅尔堡日出、当代艺术馆与哥特区吻墙" onclick="openLb(this.src, '卡梅尔堡日出、当代艺术馆与哥特区吻墙')"/ loading="lazy" decoding="async"></div></div>
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：巴塞罗那</span></div>
+    <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d0/d006fcbace9f.webp" alt="旧港海滨棕榈步道" onclick="openLb(this.src, '旧港海滨棕榈步道')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜晚</span><h3>旧港海滨棕榈步道</h3><div>你穿过哥特区 (Barri Gòtic) 街巷走到旧港码头，在两侧排列棕榈树与停泊游艇的海滨步道散步。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0d/0d3b0e563419.webp" alt="巴塞罗那凯旋门" onclick="openLb(this.src, '巴塞罗那凯旋门')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 上午</span><h3>巴塞罗那凯旋门</h3><div>你在晴朗蓝天下走到红砖砌筑的巴塞罗那凯旋门拱门前拍照留念。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ed/ed9b4dac076a.webp" alt="城堡公园与巴塞罗那塔海滩沙雕" onclick="openLb(this.src, '城堡公园与巴塞罗那塔海滩沙雕')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>城堡公园与巴塞罗那塔海滩沙雕</h3><div>你穿过城堡公园绿地走到地中海 (Mediterranean Sea) 边的巴塞罗那塔海滩 (Platja de la Barceloneta)，观看沙滩上堆出的城堡与小狗沙雕。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/48/480abb6f5e0e.webp" alt="圣家堂内部石柱与彩绘玻璃花窗" onclick="openLb(this.src, '圣家堂内部石柱与彩绘玻璃花窗')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>圣家堂内部石柱与彩绘玻璃花窗</h3><div>你走进安东尼高迪 (Antoni Gaudí) 设计的圣家堂大殿，仰望高耸的分枝造型石柱穹顶，阳光透过红橙黄绿渐变玻璃花窗 (Stained Glass Windows) 照亮整座教堂内部。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/7a/7aca7476ce20.webp" alt="拉瓦尔区黑胶唱片行" onclick="openLb(this.src, '拉瓦尔区黑胶唱片行')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚</span><h3>拉瓦尔区黑胶唱片行</h3><div>你在老城拉瓦尔区的独立唱片店里翻选电子音乐黑胶唱片 (Vinyl Records)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/cf/cfdc41ca82d4.webp" alt="卡梅尔堡垒山顶观景台日出" onclick="openLb(this.src, '卡梅尔堡垒山顶观景台日出')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 清晨</span><h3>卡梅尔堡垒山顶观景台日出</h3><div>你天亮前登上罗维拉山顶的卡梅尔堡垒，看漫天橙红色朝霞与晨光洒在松树林后的巴塞罗那全城屋顶上。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/be/bec361e6da83.webp" alt="巴塞罗那当代艺术博物馆" onclick="openLb(this.src, '巴塞罗那当代艺术博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 中午</span><h3>巴塞罗那当代艺术博物馆</h3><div>你在白色现代建筑展馆巴塞罗那当代艺术博物馆内观看导演让吕克戈达尔 (Jean-Luc Godard) 电影主题拼贴海报与显像管电视影像装置，窗外天使广场 (Plaça dels Àngels) 有人滑滑板。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/f8/f8ab5b6a2f88.webp" alt="哥特区马赛克瓷砖吻墙" onclick="openLb(this.src, '哥特区马赛克瓷砖吻墙')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 下午</span><h3>哥特区马赛克瓷砖吻墙</h3><div>你穿过老城狭窄石板巷来到哥特区伊西德罗诺内尔广场 (Plaça d&#x27;Isidre Nonell)，在由数千块彩色照片瓷砖拼成的巨幅亲吻壁画《世界始于每一个吻》 (The World Begins With Every Kiss) 前留影。</div></div></div></div>
   </section>
-
+</div>
+</article>
+<article class="spread-sheet" data-short="02 逐日行程" data-title="分日动线与沿途实拍记录">
+  <div class="spread-left">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02A</span>逐日行程上卷</h2><span>按当地时区排列</span></div>
+    <div class="day-block"><div><div class="day-date">2023-11-13</div><h3>抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港</h3><div>你下午抵达巴塞罗那埃尔普拉特机场在自助机买票进城，傍晚在扩展区 (Eixample) 街头散步，入夜后沿格拉西亚大道穿过哥特区涂鸦老街一直走到旧港海滨棕榈步道。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/43/43d637033351.webp" alt="抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港" onclick="openLb(this.src, '抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/aa/aa773f338a37.webp" alt="抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港" onclick="openLb(this.src, '抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/23/23789abe2d80.webp" alt="抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港" onclick="openLb(this.src, '抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d0/d006fcbace9f.webp" alt="抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港" onclick="openLb(this.src, '抵达巴塞罗那，夜游格拉西亚大道、哥特区与旧港')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-11-14</div><h3>圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭</h3><div>你上午沿高迪大道 (Avinguda de Gaudí) 远望圣家堂塔尖，步行前往红砖巴塞罗那凯旋门留影并穿过城堡公园走到巴塞罗那塔海滩看沙雕，午后路过圣十字圣保罗医院周边红砖建筑，晚上在哥特区吃西班牙海鲜饭。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/e6/e65314093ac2.webp" alt="圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭" onclick="openLb(this.src, '圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0d/0d3b0e563419.webp" alt="圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭" onclick="openLb(this.src, '圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ed/ed9b4dac076a.webp" alt="圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭" onclick="openLb(this.src, '圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fc/fcff2a4529ab.webp" alt="圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭" onclick="openLb(this.src, '圣家堂外景、巴塞罗那凯旋门、巴塞罗那塔海滩与海鲜饭')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+  <div class="spread-right">
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02B</span>逐日行程下卷</h2><span>实地动线记录</span></div>
+    <div class="day-block"><div><div class="day-date">2023-11-15</div><h3>圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯</h3><div>你中午先去波布塞克区吃炸丸子塔帕斯 (Croquetas Tapas)，下午进入圣家堂大殿观看分枝造型立柱与彩色玻璃花窗，傍晚逛拉瓦尔区黑胶唱片店并在布莱街吃鲜虾鱼子法棍小食。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/80/80c1d594cfde.webp" alt="圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯" onclick="openLb(this.src, '圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/48/480abb6f5e0e.webp" alt="圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯" onclick="openLb(this.src, '圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a4/a4ec389a2962.webp" alt="圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯" onclick="openLb(this.src, '圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a4/a42d02ebd818.webp" alt="圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯" onclick="openLb(this.src, '圣家堂内部彩窗、拉瓦尔黑胶唱片店与波布塞克塔帕斯')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-11-16</div><h3>卡梅尔堡日出、当代艺术馆与哥特区吻墙</h3><div>你清晨登上卡梅尔堡垒山顶看橙红朝霞与城市日出，上午路过诺坎普球场 (Camp Nou) 模型纪念品橱窗，中午参观巴塞罗那当代艺术博物馆，下午在哥特区马赛克吻墙留影后回住处取包赴机场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/60/607d7eed8478.webp" alt="卡梅尔堡日出、当代艺术馆与哥特区吻墙" onclick="openLb(this.src, '卡梅尔堡日出、当代艺术馆与哥特区吻墙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cf/cfdc41ca82d4.webp" alt="卡梅尔堡日出、当代艺术馆与哥特区吻墙" onclick="openLb(this.src, '卡梅尔堡日出、当代艺术馆与哥特区吻墙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/be/bec361e6da83.webp" alt="卡梅尔堡日出、当代艺术馆与哥特区吻墙" onclick="openLb(this.src, '卡梅尔堡日出、当代艺术馆与哥特区吻墙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f8/f8ab5b6a2f88.webp" alt="卡梅尔堡日出、当代艺术馆与哥特区吻墙" onclick="openLb(this.src, '卡梅尔堡日出、当代艺术馆与哥特区吻墙')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+</div>
+</article>
+<article class="spread-sheet" data-short="03 餐饮与画廊" data-title="在地风味实录与精选相纸画廊">
+  <div class="spread-left">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
     <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/ad/ad29bff43827.webp" alt="西班牙桑格利亚果酒 (Sangría)" onclick="openLb(this.src, '西班牙桑格利亚果酒 (Sangría)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-13 晚餐 | 巴塞罗那圣家堂附近餐厅 (Sagrada Família, Barcelona)</div><h3>西班牙桑格利亚果酒 (Sangría)</h3><div>蓝白格纹桌布上方，食客手持装有暗红色酒液、冰块、切片橙子及黑色吸管的透明玻璃杯。 食材：红葡萄酒 (Red Wine)、柑橘切片、糖浆、冰块与少量烈酒或苏打水混合冰镇调制。 典故：这种果酒的名称源自西班牙语中代表血液的词汇，用来形容酒液深红的色泽。早期伊比利亚半岛的葡萄酿酒技术有限，民众常往红酒中加入水果、蜂蜜与香料来改善口感并降低酒精度，这一饮品在1964年纽约世博会西班牙馆亮相后传播到世界各地。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/7e/7e073afec661.webp" alt="西班牙墨鱼汁海鲜饭 (Arroz Negro)" onclick="openLb(this.src, '西班牙墨鱼汁海鲜饭 (Arroz Negro)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-13 晚餐 | 巴塞罗那圣家堂附近餐厅 (Sagrada Família, Barcelona)</div><h3>西班牙墨鱼汁海鲜饭 (Arroz Negro)</h3><div>铺着蓝白格纹桌布的餐桌上，平底铁锅中盛放着漆黑发亮的米饭，表面点缀着一只整虾、多只开口蛤蜊，锅边搭着一把金属长勺。 食材：西班牙短粒米 (Bomba Rice)、墨鱼汁 (Squid Ink)、海鲜高汤、大虾、蛤蜊、鱿鱼丁与蒜蓉，经平底浅锅明火慢焖。 典故：这道黑米饭原本是地中海渔民在船上就地取材的家常饭，他们将不方便售卖的小鱼虾熬成浓汤，再把原本丢弃的墨鱼墨囊倒入锅中一起焖煮。墨鱼汁不仅让米饭呈现出乌黑光泽，还带来了浓郁的海洋鲜味，当地人吃的时候常会搭配蒜泥蛋黄酱来丰富口感。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/58/582bf593635f.webp" alt="菠菜蛋卷配烟熏三文鱼早午餐 (Spinach Omelette Brunch with Smoked Salmon)" onclick="openLb(this.src, '菠菜蛋卷配烟熏三文鱼早午餐 (Spinach Omelette Brunch with Smoked Salmon)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-14 早餐 | 巴塞罗那扩展区咖啡馆 (Eixample, Barcelona)</div><h3>菠菜蛋卷配烟熏三文鱼早午餐 (Spinach Omelette Brunch with Smoked Salmon)</h3><div>木质桌面上摆放着大白盘中的绿色菠菜蛋卷、两片乡村切片面包与拌着小番茄的生菜沙拉，一旁小碟盛着卷花烟熏三文鱼片，右下角配有黄色杯碟盛装的拉花拿铁咖啡。 食材：鸡蛋、嫩菠菜泥、冷熏三文鱼 (Smoked Salmon)、酸面团乡村面包 (Sourdough Bread)、混合生菜与意式浓缩牛奶咖啡。 典故：随着欧美旅居文化和旅游业在巴塞罗那的发展，过去以火腿面包和浓缩咖啡为主的西班牙传统早餐，逐渐融入了世界各地的早午餐形式。当地咖啡馆常用地中海常见的绿叶蔬菜融入蛋卷，再搭配冷切烟熏鱼肉和意式拉花咖啡，成为城市居民和游客上午聚餐的常见选择。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/fc/fcff2a4529ab.webp" alt="西班牙铁锅海鲜饭 (Paella de Marisco)" onclick="openLb(this.src, '西班牙铁锅海鲜饭 (Paella de Marisco)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-14 晚餐 | 巴塞罗那哥特区餐厅 (Barri Gòtic, Barcelona)</div><h3>西班牙铁锅海鲜饭 (Paella de Marisco)</h3><div>黑色双耳平底铁锅中盛满金黄色的焖饭，表面铺着一只大虾、多只青口贝、蛤蜊与青红彩椒条，锅边放有一块柠檬角，食客正手持叉子准备取食。 食材：西班牙圆粒米、藏红花 (Saffron)、海鲜高汤、大虾、青口贝 (Mussels)、蛤蜊、彩椒与橄榄油，使用传统双耳浅底铁锅敞口收汁。 典故：西班牙海鲜饭的名称在当地瓦伦西亚语中本来指的就是用来煮饭的宽口浅底平底锅。最初农夫们在田间干活时，用橘树枝烧火，将大米、藏红花和手边的食材一锅炖熟，后来传到海滨地区才逐渐发展出以鱼虾贝类为主的海鲜版本，吃前挤上柠檬汁是常见的习惯。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a5/a53b45ec7b7a.webp" alt="星牌达姆地中海拉格啤酒 (Estrella Damm)" onclick="openLb(this.src, '星牌达姆地中海拉格啤酒 (Estrella Damm)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-14 夜间小酌 | 巴塞罗那扩展区餐酒吧 (Eixample, Barcelona)</div><h3>星牌达姆地中海拉格啤酒 (Estrella Damm)</h3><div>木质桌面上方，一只手握着棕色玻璃瓶装啤酒，红色圆形酒标上印有金色五角星与西班牙文品名及1876年份字样。 食材：大麦芽、地中海大米 (Mediterranean Rice)、啤酒花与酵母，采用巴伐利亚传统下层发酵工艺酿造。 典故：19世纪下半叶，为躲避普法战争而迁居巴塞罗那的阿尔萨斯酿酒师，结合地中海气候酿造出了这款清爽型的拉格啤酒。为了适应炎热的当地夏季并在配方中体现地域特色，酿酒厂在麦芽中加入了当地出产的大米，酒标上的金色五角星也成为了巴塞罗那街头餐馆与球场看台常见的标志。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/9d/9deaf5e11bca.webp" alt="迷你汉堡与炸丸子塔帕斯拼盘 (Mini Burger &amp; Croquettes Tapas Platter)" onclick="openLb(this.src, '迷你汉堡与炸丸子塔帕斯拼盘 (Mini Burger &amp; Croquettes Tapas Platter)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-15 午餐 | 巴塞罗那波布塞克区餐馆 (Poble-sec, Barcelona)</div><h3>迷你汉堡与炸丸子塔帕斯拼盘 (Mini Burger &amp; Croquettes Tapas Platter)</h3><div>白色长方形瓷盘中盛放着一只插有红珠竹签的芝麻面包迷你牛肉汉堡，旁边小碟内有两枚淋了橙色酱汁的炸肉丸，左下方透明小杯中还有一枚配生菜与辣酱的炸土豆肉球。 食材：牛肉饼、芝麻小圆面包、生菜、火腿或鸡肉碎、白酱 (Béchamel)、土豆泥、面包糠、橄榄油油炸、蛋黄辣酱 (Salsa Brava) 典故：巴塞罗那的小酒馆习惯把经典大菜浓缩成一口大小的小食，方便食客点几盘搭配酒水分享。白酱炸肉丸原本是为了利用炖菜剩下的边角肉料而发明的家常做法，后来成为检验西班牙餐馆厨艺的常备菜。左下角小杯里的炸土豆肉球源自巴塞罗那巴塞罗内塔渔民区，是当地独具特色的街边小食。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/2b/2b8f07ca6b82.webp" alt="油煎帕德龙青椒 (Pimientos de Padrón)" onclick="openLb(this.src, '油煎帕德龙青椒 (Pimientos de Padrón)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-15 午餐 | 巴塞罗那波布塞克区餐馆 (Poble-sec, Barcelona)</div><h3>油煎帕德龙青椒 (Pimientos de Padrón)</h3><div>双耳小铁盘摆在白色餐盘上，里面盛满表皮起泡油亮的绿色小青椒，表面撒有白色粗海盐粒，并插着三根木签。 食材：帕德龙青椒 (Padrón Peppers)、特级初榨橄榄油 (Extra Virgin Olive Oil) 高温快煎、粗海盐 (Coarse Sea Salt) 典故：加利西亚民谚常说帕德龙青椒有的不辣有的辣，整盘青椒外观完全相同，吃的时候全凭运气才会咬到带辣味的那几颗。当地传统做法只用热橄榄油把整根青椒煎到表皮起皱，出锅后撒上一把粗海盐即可上桌。食客通常直接用竹签扎起或捏住椒蒂送入口中，是西班牙全国小酒馆最常见的开胃下酒菜。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/80/80c1d594cfde.webp" alt="西班牙炸丸子与酥皮卷塔帕斯拼盘 (Croquetas &amp; Crispy Rolls Platter)" onclick="openLb(this.src, '西班牙炸丸子与酥皮卷塔帕斯拼盘 (Croquetas &amp; Crispy Rolls Platter)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-15 午餐 | 巴塞罗那波布塞克区餐馆 (Poble-sec, Barcelona)</div><h3>西班牙炸丸子与酥皮卷塔帕斯拼盘 (Croquetas &amp; Crispy Rolls Platter)</h3><div>右侧垫着印花纸的金属提篮里装着五枚金黄椭圆形炸丸子并配一碟橙红蘸酱，左侧黑色石板上摆着斜切酥皮卷、白灰两色蛋黄酱、生菜丝、炸肉条与对半切开的小番茄。 食材：火腿或炖肉碎、牛奶面粉白酱 (Béchamel)、面包糠、酥皮、菠菜、山羊奶酪 (Goat Cheese)、鸡肉条、生菜、小番茄、蒜香蛋黄酱 (Aioli) 典故：西班牙炸丸子的外皮酥脆而内馅软滑，当地家庭习惯将吃剩的火腿骨边肉或炖鸡肉切碎拌入浓稠白酱，搓成椭圆裹粉油炸以节省食材。黑色石板上的脆皮卷则体现了巴塞罗那街区融合菜的风气，厨师用轻薄面皮包裹菠菜和奶酪炸脆，再配搭加泰罗尼亚常见的蒜香蛋黄酱解腻。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a4/a42d02ebd818.webp" alt="鲜虾黑鱼子烤红椒巴斯克小食 (Prawn &amp; Black Roe Pintxo)" onclick="openLb(this.src, '鲜虾黑鱼子烤红椒巴斯克小食 (Prawn &amp; Black Roe Pintxo)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-15 晚餐 | 巴塞罗那波布塞克区布莱街小酒馆 (Carrer de Blai, Barcelona)</div><h3>鲜虾黑鱼子烤红椒巴斯克小食 (Prawn &amp; Black Roe Pintxo)</h3><div>不锈钢餐台上方的白色圆盘中放着一片法棍面包，上面铺着大片暗红烤甜椒、白酱、一整只弯曲的去壳熟大虾仁以及中间一勺黑色鱼子。 食材：法棍切片 (Baguette)、烤皮基约红甜椒 (Piquillo Pepper)、去壳大虾仁、蛋黄酱 (Mayonnaise)、黑鱼子 (Black Fish Roe)、橄榄油 典故：巴斯克小食在西班牙酒吧中通常用牙签把食材固定在面包片上，食客吃完后把牙签留在盘中，结账时店员直接数签子算钱。布莱街是巴塞罗那一条专门汇集此类串签小食的步行街，吧台摆满数十种现做冷热组合，顾客可以沿街走进不同酒馆各挑一两样配酒品尝。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/c4/c4449a32af00.webp" alt="西班牙红椒酱炖牛肚 (Callos)" onclick="openLb(this.src, '西班牙红椒酱炖牛肚 (Callos)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-15 晚餐 | 巴塞罗那扩展区餐馆 (Eixample, Barcelona)</div><h3>西班牙红椒酱炖牛肚 (Callos)</h3><div>白色深盘里盛着切成小块的棕褐色炖牛肚，浸泡在油润浓稠的橙红色红椒番茄酱汁中，垫餐纸上印有加泰罗尼亚语祝食词。 食材：牛肚 (Beef Tripe)、猪蹄筋或牛蹄骨汤底、烟熏红椒粉 (Pimentón)、番茄酱、洋葱、大蒜、月桂叶、小火慢炖 典故：西班牙炖牛肚最初是肉铺旁小酒馆用价格低廉的牲畜内脏熬煮给体力劳动者果腹的平民热菜，19世纪末才逐渐进入城市正式餐馆菜单。加泰罗尼亚餐馆常把牛肚与牛蹄筋慢炖数小时，靠自然熬出的胶质让红椒汤汁变得浓稠顺口，当地食客最喜欢用面包块蘸光盘底剩下的红汁。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/50/501e047485b9.webp" alt="西班牙油条配热巧克力 (Churros con Chocolate)" onclick="openLb(this.src, '西班牙油条配热巧克力 (Churros con Chocolate)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-11-16 早餐 | 巴塞罗那哥特区 (Barri Gòtic, Barcelona)</div><h3>西班牙油条配热巧克力 (Churros con Chocolate)</h3><div>木桌上放着一小盘撒有白糖的炸油条，旁边白瓷杯里盛着浓稠热巧克力且插着一根油条，前景塑料盒里还装着金黄细脆的炸土豆条。 食材：油条使用小麦面粉、水与少许食盐调成面糊，经星形裱花嘴挤入热油炸至外酥内软后撒白糖 (Churros)；热巧克力以黑巧克力、牛奶与玉米淀粉慢煮浓缩 (Chocolate caliente)；盒装细土豆条切丝油炸撒盐 (Patatas paja)。 典故：早期西班牙牧羊人在山区放牧时难以获取新鲜面包，便将面粉与水调和后放入锅中油炸，造就了方便耐饿的油条雏形。其名称与当地一种羊角带有棱纹的绵羊品种有关，后来油条制作也保留了独特的星形截面纹路。可可随大航海时代从美洲传入西班牙后，当地人习惯将浓稠的热巧克力与现炸油条搭配，作为清晨或午后补充热量的传统点心。</div></div></div></div>
   </section>
-
+</div>
+  <div class="spread-right">
   <section class="sec-block">
     <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：09_Barcelona_11.13-11.16.md</span></div>
     <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/23/23789abe2d80.webp" alt="巴塞罗那格拉西亚大道街景夜色" onclick="openLb(this.src, '巴塞罗那格拉西亚大道街景夜色')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴塞罗那格拉西亚大道街景夜色</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d0/d006fcbace9f.webp" alt="旧港海滨棕榈步道夜景" onclick="openLb(this.src, '旧港海滨棕榈步道夜景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>旧港海滨棕榈步道夜景</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e6/e65314093ac2.webp" alt="晴空树影下的圣家堂外立面塔楼" onclick="openLb(this.src, '晴空树影下的圣家堂外立面塔楼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>晴空树影下的圣家堂外立面塔楼</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0d/0d3b0e563419.webp" alt="巴塞罗那红砖凯旋门前留影" onclick="openLb(this.src, '巴塞罗那红砖凯旋门前留影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴塞罗那红砖凯旋门前留影</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ed/ed9b4dac076a.webp" alt="巴塞罗那塔海滩上的小狗与古堡沙雕" onclick="openLb(this.src, '巴塞罗那塔海滩上的小狗与古堡沙雕')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴塞罗那塔海滩上的小狗与古堡沙雕</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/fc/fcff2a4529ab.webp" alt="双耳铁锅西班牙海鲜饭" onclick="openLb(this.src, '双耳铁锅西班牙海鲜饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>双耳铁锅西班牙海鲜饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/80/80c1d594cfde.webp" alt="西班牙炸丸子与酥皮卷塔帕斯" onclick="openLb(this.src, '西班牙炸丸子与酥皮卷塔帕斯')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>西班牙炸丸子与酥皮卷塔帕斯</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/48/480abb6f5e0e.webp" alt="圣家堂内部高耸立柱与绚丽彩窗" onclick="openLb(this.src, '圣家堂内部高耸立柱与绚丽彩窗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣家堂内部高耸立柱与绚丽彩窗</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a4/a4ec389a2962.webp" alt="圣家堂拱顶结构与暖色玻璃花窗" onclick="openLb(this.src, '圣家堂拱顶结构与暖色玻璃花窗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣家堂拱顶结构与暖色玻璃花窗</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a4/a42d02ebd818.webp" alt="巴斯克鲜虾黑鱼子烤红椒法棍小食" onclick="openLb(this.src, '巴斯克鲜虾黑鱼子烤红椒法棍小食')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴斯克鲜虾黑鱼子烤红椒法棍小食</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/60/607d7eed8478.webp" alt="卡梅尔堡山顶破晓时的橙红朝霞" onclick="openLb(this.src, '卡梅尔堡山顶破晓时的橙红朝霞')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卡梅尔堡山顶破晓时的橙红朝霞</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/cf/cfdc41ca82d4.webp" alt="卡梅尔堡垒山顶松林俯瞰巴塞罗那晨景" onclick="openLb(this.src, '卡梅尔堡垒山顶松林俯瞰巴塞罗那晨景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卡梅尔堡垒山顶松林俯瞰巴塞罗那晨景</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d6/d64be4a732fd.webp" alt="商店橱窗里的巴萨诺坎普球场模型" onclick="openLb(this.src, '商店橱窗里的巴萨诺坎普球场模型')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>商店橱窗里的巴萨诺坎普球场模型</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8d/8ddd03d1bc75.webp" alt="巴塞罗那哥特区狭窄石板巷与白鸽" onclick="openLb(this.src, '巴塞罗那哥特区狭窄石板巷与白鸽')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴塞罗那哥特区狭窄石板巷与白鸽</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f8/f8ab5b6a2f88.webp" alt="哥特区马赛克瓷砖吻墙前留影" onclick="openLb(this.src, '哥特区马赛克瓷砖吻墙前留影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>哥特区马赛克瓷砖吻墙前留影</span><span class="cat-pill">地标</span></div></div></div>
   </section>
-  
+</div>
+</article>
+    <footer class="folio-dock">
+      <div class="folio-ch-pills" id="folio-ch-pills"></div>
+      <div class="folio-nav-arrows">
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <span id="folio-page-num">-</span>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+      </div>
+    </footer>
+  </div>
+
 </main>
 <div id="lightbox" onclick="this.style.display='none'">
   <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
@@ -320,8 +575,179 @@ function openLb(src, cap) {
   document.getElementById('lightbox-cap').textContent = cap || '';
   document.getElementById('lightbox').style.display = 'flex';
 }
-</script>
+window.__STILL_BTN_SUFFIX__ = "[换剧照]";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
 
+// 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
+(function initFolioEngine() {
+  const sheets = Array.from(document.querySelectorAll('.spread-sheet'));
+  if (!sheets.length) return;
+  let curIdx = 0;
+  let curMode = 'b';
+  let wheelLock = false;
+
+  const pillBox = document.getElementById('folio-ch-pills');
+  const pageNumEl = document.getElementById('folio-page-num');
+  const headTitleEl = document.getElementById('folio-head-chapter');
+  const bgImgEl = document.getElementById('jarmusch-bg-img');
+  const stillBtnEl = document.getElementById('still-switch-btn');
+  const stills = window.__JARMUSCH_STILLS__ || [];
+  let curStillIdx = 0;
+
+  window.setBackdropStill = function(idx) {
+    if (!stills.length || !bgImgEl) return;
+    curStillIdx = (idx + stills.length) % stills.length;
+    const item = stills[curStillIdx];
+    if (bgImgEl.getAttribute('src') !== item.src) {
+      bgImgEl.src = item.src;
+    }
+    if (stillBtnEl) {
+      const sfx = window.__STILL_BTN_SUFFIX__ || '[换剧照]';
+      stillBtnEl.textContent = item.label + ' ' + sfx;
+    }
+  };
+
+  window.cycleStill = function() {
+    window.setBackdropStill(curStillIdx + 1);
+  };
+
+  if (pillBox) {
+    pillBox.innerHTML = sheets.map((s, idx) => {
+      const lbl = s.getAttribute('data-short') || ('0' + (idx + 1));
+      return `<button type="button" class="folio-ch-btn" data-idx="${idx}">${lbl}</button>`;
+    }).join('');
+    pillBox.querySelectorAll('.folio-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSpread(parseInt(btn.getAttribute('data-idx'), 10), false));
+    });
+  }
+
+  function refreshLeafletMaps() {
+    setTimeout(() => {
+      if (window.__LEAFLET_MAPS__) {
+        window.__LEAFLET_MAPS__.forEach(m => {
+          try {
+            m.invalidateSize();
+            if (m._fitTarget) m.fitBounds(m._fitTarget);
+          } catch (_) {}
+        });
+      }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
+      window.dispatchEvent(new Event('resize'));
+    }, 85);
+  }
+
+  function applySpreadDOM(targetIdx) {
+    curIdx = (targetIdx + sheets.length) % sheets.length;
+    sheets.forEach((s, i) => {
+      s.classList.toggle('active', i === curIdx);
+      if (i === curIdx) {
+        const l = s.querySelector('.spread-left');
+        const r = s.querySelector('.spread-right');
+        if (l) l.scrollTop = 0;
+        if (r) r.scrollTop = 0;
+      }
+    });
+    if (pillBox) {
+      pillBox.querySelectorAll('.folio-ch-btn').forEach((b, i) => b.classList.toggle('active', i === curIdx));
+    }
+    const activeSheet = sheets[curIdx];
+    const chTitle = activeSheet.getAttribute('data-title') || '';
+    const curStr = String(curIdx + 1).padStart(2, '0');
+    const totStr = String(sheets.length).padStart(2, '0');
+    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
+    window.setBackdropStill(curIdx);
+    refreshLeafletMaps();
+  }
+
+  window.goToSpread = function(targetIdx, skipEffect) {
+    if (curMode === 'scroll') return;
+    const nextIdx = (targetIdx + sheets.length) % sheets.length;
+    if (nextIdx === curIdx && !skipEffect) return;
+    if (document.startViewTransition && !skipEffect) {
+      document.startViewTransition(() => applySpreadDOM(nextIdx));
+    } else {
+      applySpreadDOM(nextIdx);
+    }
+  };
+
+  window.stepSpread = function(delta) {
+    window.goToSpread(curIdx + delta, false);
+  };
+
+  window.setFolioMode = function(mode) {
+    curMode = mode === 'scroll' ? 'scroll' : 'b';
+    document.body.classList.remove('folio-mode-b', 'folio-mode-scroll');
+    document.body.classList.add('folio-mode-' + curMode);
+    document.querySelectorAll('.folio-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === curMode);
+    });
+    if (curMode === 'b') {
+      applySpreadDOM(curIdx);
+    } else {
+      refreshLeafletMaps();
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (curMode === 'scroll') return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
+    if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      window.stepSpread(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.stepSpread(-1);
+    }
+  });
+
+  const stage = document.querySelector('.folio-book-stage');
+  if (stage) {
+    stage.addEventListener('wheel', e => {
+      if (curMode === 'scroll' || wheelLock) return;
+      if (Math.abs(e.deltaX) > 42 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
+        e.preventDefault();
+        wheelLock = true;
+        window.stepSpread(e.deltaX > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 460);
+      }
+    }, { passive: false });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (curMode === 'scroll') return;
+      const targetId = (a.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      const ownerIdx = sheets.findIndex(s => s.contains(targetEl));
+      if (ownerIdx >= 0) {
+        e.preventDefault();
+        window.goToSpread(ownerIdx, false);
+      }
+    });
+  });
+
+  const urlMode = new URLSearchParams(location.search).get('mode');
+  window.setBackdropStill(0);
+  window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
+})();
+
+</script>
 
 <style id="ww-share-style">
 .ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}

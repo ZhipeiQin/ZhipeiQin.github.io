@@ -65,20 +65,22 @@ main.wrap {
 h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: 0.02em; }
 .intro-sub { margin: 0; font-size: 15px; color: #26313B; font-weight: 300; }
 
-/* 双模块对开门户网格（左右书页脊线分隔） */
-.portal-dual-grid { display: grid; grid-template-columns: 1fr 1fr; }
+/* 三模块对开门户网格（书页脊线分隔） */
+.portal-dual-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .portal-pane {
-  display: flex; flex-direction: column; padding: 18px 28px 20px;
-  transition: background 0.22s ease; cursor: pointer;
+  display: flex; flex-direction: column; padding: 18px 22px 20px;
+  border-right: 1px solid rgba(30, 45, 59, 0.82);
+  transition: background 0.22s ease; cursor: pointer; min-width: 0;
 }
-.portal-pane:first-child { border-right: 1px solid rgba(30, 45, 59, 0.82); }
+.portal-pane:last-child { border-right: none; }
 .portal-pane:hover { background: rgba(255, 253, 248, 0.36); }
 
 .mod-kicker {
   font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #A84A52;
-  letter-spacing: 0.10em; margin-bottom: 6px; font-weight: 400;
+  letter-spacing: 0.08em; margin-bottom: 6px; font-weight: 400;
 }
 .portal-pane.world .mod-kicker { color: #52729C; }
+.portal-pane.huawei .mod-kicker { color: #528771; }
 
 .cover-frame {
   background: rgba(24, 33, 42, 0.86); border: 1px solid #1E2D3B; padding: 6px; margin-bottom: 12px;
@@ -113,10 +115,12 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
 }
 .portal-pane:hover .enter-bar { background: #A84A52; border-color: #A84A52; }
 .portal-pane.world:hover .enter-bar { background: #52729C; border-color: #52729C; }
+.portal-pane.huawei:hover .enter-bar { background: #528771; border-color: #528771; }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
   .portal-dual-grid { grid-template-columns: 1fr; }
-  .portal-pane:first-child { border-right: none; border-bottom: 1px solid rgba(30, 45, 59, 0.82); }
+  .portal-pane { border-right: none; border-bottom: 1px solid rgba(30, 45, 59, 0.82); }
+  .portal-pane:last-child { border-bottom: none; }
   main.wrap { padding: 16px 14px 48px; }
   .top-bar { padding: 10px 14px; }
   .stage-intro, .portal-pane { padding: 18px 16px; }
@@ -128,8 +132,8 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="书影音游走 & 世界漫步 — 个人精神与行旅档案门户">
-<meta property="og:description" content="吉姆·贾木许与爱德华·霍普美学门户：书影音游走（3,783 条标记与 16 篇长评）× 世界漫步（48 国 54 段旅途与 370 道美食考据）。">
+<meta property="og:title" content="书影音游走 / 世界漫步 / 华为云历史影像 — 个人数字档案馆">
+<meta property="og:description" content="书影音游走（3,783 条标记与 16 篇长评）× 世界漫步（50 国地区 54 段旅途与 370 道美食）× 华为云历史影像（35 城展厅与 2020–2026 逐年拆解）。">
 </head>
 <body>
 <div id="jarmusch-bg-stage" aria-hidden="true">
@@ -137,15 +141,15 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
 </div>
 
 <header class="top-bar">
-  <div class="brand-title">书影音游走 / 世界漫步</div>
-  <button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层贾木许电影剧照">-</button>
+  <div class="brand-title">书影音游走 / 世界漫步 / 华为云历史影像</div>
+  <button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层电影与摄影原片">-</button>
 </header>
 
 <main class="wrap">
   <section class="portal-stage">
     <div class="stage-head">
-      <span>JIM JARMUSCH &amp; EDWARD HOPPER EDITION</span>
-      <span>SELECT MODULE // 01 — 02</span>
+      <span>DIGITAL SELF ARCHIVE // JARMUSCH &amp; ALEX WEBB EDITION</span>
+      <span>SELECT MODULE // 01 — 03</span>
     </div>
     <div class="stage-intro">
       <h1>个人精神与行旅数字门户</h1>
@@ -189,8 +193,8 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
       <a class="portal-pane world" href="../world-walk/index.html">
         <div class="mod-kicker">MODULE 02 // GLOBAL FOOTPRINTS &amp; GASTRONOMY</div>
         <div class="cover-frame">
-          <div class="cover-img-wrap"><img class="cover-img" src="../culture-walk/assets/stills/06_noe_world_globe.webp" alt="世界漫步"/></div>
-          <div class="cover-cap"><span>NIGHT ON EARTH (1991) // FIVE TIME ZONES</span><span>WORLD WALK 2023—2026</span></div>
+          <div class="cover-img-wrap"><img class="cover-img" src="assets/webb_peru_1993.webp" alt="世界漫步"/></div>
+          <div class="cover-cap"><span>ALEX WEBB (1993) // PALMAPAMPA, PERU</span><span>WORLD WALK 2023—2026</span></div>
         </div>
         <h2 class="mod-title">世界漫步</h2>
         <p class="mod-desc">收录 2023 至 2026 跨国实拍行程看板、全量美食食材典故考据、爵士黑胶现场与全球地图收藏。</p>
@@ -217,6 +221,39 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
           </div>
         </div>
         <div class="enter-bar"><span>进入「世界漫步」看板</span><span>→</span></div>
+      </a>
+
+      <a class="portal-pane huawei" href="../huawei-cloud/index.html">
+        <div class="mod-kicker">MODULE 03 // 2015—2023 HISTORICAL ARCHIVE</div>
+        <div class="cover-frame">
+          <div class="cover-img-wrap"><img class="cover-img" src="../huawei-cloud/assets/city_highlights/uk_edinburgh_1.webp" alt="华为云历史影像"/></div>
+          <div class="cover-cap"><span>EDINBURGH LEICA &amp; SNAPSEED</span><span>ARCHIVE 2015—2023</span></div>
+        </div>
+        <h2 class="mod-title">华为云历史影像</h2>
+        <p class="mod-desc">收录本科、曼大留学与早期工作影像，含各城三联相册展厅、2020—2026 逐年深度拆解与本机加密截屏台。</p>
+        <div class="stat-matrix">
+          <div class="stat-box">
+            <div class="stat-lbl">历史影像总规模</div>
+            <div class="stat-num sage">16,169 项</div>
+            <div class="stat-foot">完成率 99.4%（共 21 相册）</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">到访城市相册展厅</div>
+            <div class="stat-num brick">35 组</div>
+            <div class="stat-foot">每城 3 幅代表作，GPS 解算 100%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">逐年独立深度拆解</div>
+            <div class="stat-num blue">2020—2026</div>
+            <div class="stat-foot">串联常驻变迁、行旅与五星书影音</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">截屏作息与本机锁</div>
+            <div class="stat-num ochre">6,976 项</div>
+            <div class="stat-foot">仅限原图所在当前设备密码解锁</div>
+          </div>
+        </div>
+        <div class="enter-bar"><span>进入「华为云历史影像」看板</span><span>→</span></div>
       </a>
     </div>
     
