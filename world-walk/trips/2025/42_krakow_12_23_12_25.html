@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2025年12月波兰克拉科夫：中央集市广场、辛德勒珐琅工厂博物馆 (Oskar Schindler&#x27;s Enamel Factory) 与瓦维尔皇家城堡 (Wawel Royal Castle) - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2025年12月波兰克拉科夫：中央集市广场、辛德勒珐琅工厂博物馆 (Oskar Schindler&#x27;s Enamel Factory) 与瓦维尔皇家城堡 (Wawel Royal Castle) - 世界漫步">
+<meta property="og:description" content="2025年12月波兰克拉科夫：中央集市广场、辛德勒珐琅工厂博物馆 (Oskar Schindler&#x27;s Enamel Factory) 与瓦维尔皇家城堡 (Wawel Royal Castle) - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="43_oslo_12_26_12_28.html">← 上一段（更新）</a><a href="41_swiss_germany_12_20_12_22.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2025</span>
+      <span class="tag-plain">2025-12-23 至 2025-12-25</span>
+      <span class="tag-plain">波兰</span>
+      <span class="tag-plain">把握度：高</span>
+      
+    </div>
+    <h1>2025年12月波兰克拉科夫：中央集市广场、辛德勒珐琅工厂博物馆 (Oskar Schindler&#x27;s Enamel Factory) 与瓦维尔皇家城堡 (Wawel Royal Castle)</h1>
+    <p class="summary-p">你午夜飞抵克拉科夫后，首日逛了老克莱帕兹农贸集市 (Stary Kleparz)、普兰蒂公园 (Planty Park)、中央集市广场、圣母圣殿 (St. Mary&#x27;s Basilica) 木雕祭坛与辛德勒珐琅工厂博物馆，傍晚走过维斯瓦河 (Vistula River) 拱桥并在卡齐米日区 (Kazimierz) 吃中式炒肉盖饭。第二天你登上城西柯斯丘什科山丘 (Kościuszko Mound) 俯瞰全城，下午游览圣伯多禄圣保禄教堂、瓦维尔皇家城堡庭院、瓦维尔主教座堂 (Wawel Cathedral) 与瓦维尔喷火龙雕像 (Wawel Dragon)，傍晚在圣诞集市喝波兰热红酒 (Grzaniec Galicyjski)，平安夜深夜品尝波兰水果蒸馏烈酒试饮组。圣诞节上午你在维斯瓦河边看鸽群后前往克拉科夫机场飞赴挪威奥斯陆。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">71 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">3 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">7 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">6 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：克拉科夫</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/50.074,19.802/50.063,19.937/50.048,19.962/50.053,19.949/50.055,19.894/50.055,19.938/50.054,19.937/50.063,19.94/50.073,19.8" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 12-23 00:07</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 12-25 12:35</span>
+  <span><i class="lg-line"></i>实测轨迹 43 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[50.074, 19.802, "12-23 00:07"], [50.068, 19.945, "12-23 01:18"], [50.066, 19.94, "12-23 12:18"], [50.067, 19.941, "12-23 12:34"], [50.066, 19.939, "12-23 13:38"], [50.063, 19.937, "12-23 13:44"], [50.062, 19.938, "12-23 13:59"], [50.062, 19.94, "12-23 14:07"], [50.058, 19.947, "12-23 14:26"], [50.047, 19.962, "12-23 15:42"], [50.048, 19.962, "12-23 16:04"], [50.047, 19.962, "12-23 16:09"], [50.048, 19.962, "12-23 16:39"], [50.047, 19.962, "12-23 17:02"], [50.049, 19.954, "12-23 17:52"], [50.053, 19.949, "12-23 18:16"], [50.058, 19.947, "12-23 18:52"], [50.055, 19.893, "12-24 13:02"], [50.054, 19.893, "12-24 13:24"], [50.054, 19.894, "12-24 13:26"], [50.055, 19.894, "12-24 13:29"], [50.055, 19.893, "12-24 13:34"], [50.055, 19.921, "12-24 14:10"], [50.057, 19.938, "12-24 14:30"], [50.056, 19.938, "12-24 14:39"], [50.055, 19.938, "12-24 15:12"], [50.053, 19.935, "12-24 15:18"], [50.053, 19.934, "12-24 15:20"], [50.054, 19.934, "12-24 15:21"], [50.054, 19.935, "12-24 15:23"], [50.054, 19.937, "12-24 15:26"], [50.062, 19.937, "12-24 15:51"], [50.062, 19.938, "12-24 15:58"], [50.067, 19.938, "12-24 16:12"], [50.062, 19.937, "12-24 21:55"], [50.063, 19.94, "12-24 22:28"], [50.065, 19.941, "12-24 23:38"], [50.068, 19.938, "12-24 23:43"], [50.069, 19.937, "12-24 23:47"], [50.069, 19.937, "12-25 10:35"], [50.055, 19.928, "12-25 11:30"], [50.072, 19.8, "12-25 12:18"], [50.073, 19.8, "12-25 12:35"]], "core": [[50.074, 19.802], [50.068, 19.945], [50.066, 19.94], [50.067, 19.941], [50.066, 19.939], [50.063, 19.937], [50.062, 19.938], [50.062, 19.94], [50.058, 19.947], [50.047, 19.962], [50.048, 19.962], [50.047, 19.962], [50.048, 19.962], [50.047, 19.962], [50.049, 19.954], [50.053, 19.949], [50.058, 19.947], [50.055, 19.893], [50.054, 19.893], [50.054, 19.894], [50.055, 19.894], [50.055, 19.893], [50.055, 19.921], [50.057, 19.938], [50.056, 19.938], [50.055, 19.938], [50.053, 19.935], [50.053, 19.934], [50.054, 19.934], [50.054, 19.935], [50.054, 19.937], [50.062, 19.937], [50.062, 19.938], [50.067, 19.938], [50.062, 19.937], [50.063, 19.94], [50.065, 19.941], [50.068, 19.938], [50.069, 19.937], [50.069, 19.937], [50.055, 19.928], [50.072, 19.8], [50.073, 19.8]], "pins": [{"lat": 50.0741, "lon": 19.8018, "hm": "12-23 00:07", "img": "../../assets/img/d5/d581bebb9500.webp", "cap": "午夜抵达克拉科夫国际机场停机坪"}, {"lat": 50.0668, "lon": 19.941, "hm": "12-23 12:34", "img": "../../assets/img/8c/8c862eebef6b.webp", "cap": "餐饮：竹笼鲜肉蒸饺 (Steamed Pork Dumplings)"}, {"lat": 50.0674, "lon": 19.9413, "hm": "12-23 13:14", "img": "../../assets/img/d6/d6a252cdaf32.webp", "cap": "克拉科夫老克莱帕兹农贸集市摊位"}, {"lat": 50.0627, "lon": 19.9369, "hm": "12-23 13:44", "img": "../../assets/img/03/031c21b423bb.webp", "cap": "克拉科夫中央集市广场与纺织会馆 (Cloth Hall)"}, {"lat": 50.0618, "lon": 19.9397, "hm": "12-23 14:07", "img": "../../assets/img/a9/a9df8fcc1976.webp", "cap": "圣母圣殿蓝色星穹与木雕主祭坛"}, {"lat": 50.0475, "lon": 19.9618, "hm": "12-23 16:39", "img": "../../assets/img/30/30a8c41df07d.webp", "cap": "辛德勒珐琅工厂博物馆"}, {"lat": 50.0488, "lon": 19.9538, "hm": "12-23 17:52", "img": "../../assets/img/0c/0c2e1598b327.webp", "cap": "维斯瓦河贝尔纳特卡神父人行拱桥 (Father Bernatek's Bridge) 夜景"}, {"lat": 50.0528, "lon": 19.9494, "hm": "12-23 18:16", "img": "../../assets/img/5f/5f4d1fd75c62.webp", "cap": "卡齐米日区街边橱窗里的小老鼠玩具屋"}, {"lat": 50.0583, "lon": 19.9465, "hm": "12-23 18:52", "img": "../../assets/img/40/401cca61914b.webp", "cap": "餐饮：时蔬炒肉盖浇饭 (Stir-fried Meat and Vegetables with Rice)"}, {"lat": 50.0542, "lon": 19.8937, "hm": "12-24 13:26", "img": "../../assets/img/b5/b5194ff67bd2.webp", "cap": "红砖堡垒之上的柯斯丘什科山丘"}, {"lat": 50.0549, "lon": 19.8934, "hm": "12-24 13:34", "img": "../../assets/img/ed/ed848d4cc0ea.webp", "cap": "柯斯丘什科山丘红砖堡垒与全城远眺"}, {"lat": 50.0571, "lon": 19.9383, "hm": "12-24 14:30", "img": "../../assets/img/32/3232716d2752.webp", "cap": "圣伯多禄圣保禄教堂与白色观光马车"}, {"lat": 50.0532, "lon": 19.9339, "hm": "12-24 15:20", "img": "../../assets/img/27/27431ab9015b.webp", "cap": "瓦维尔山脚下的喷火龙青铜雕像"}, {"lat": 50.0543, "lon": 19.9351, "hm": "12-24 15:23", "img": "../../assets/img/cd/cd3af2ac1f2c.webp", "cap": "瓦维尔主教座堂塔楼与金色礼拜堂穹顶"}, {"lat": 50.0545, "lon": 19.9366, "hm": "12-24 15:26", "img": "../../assets/img/ce/ce125ecf5530.webp", "cap": "瓦维尔皇家城堡拱廊庭院与喷火龙雕像"}, {"lat": 50.0621, "lon": 19.9366, "hm": "12-24 15:51", "img": "../../assets/img/88/88d5e1cd41ac.webp", "cap": "餐饮：波兰香料热红酒 (Grzaniec Galicyjski)"}, {"lat": 50.0623, "lon": 19.9378, "hm": "12-24 15:58", "img": "../../assets/img/fc/fcc853a096fb.webp", "cap": "中央集市广场夜色中亮灯的白色马车"}, {"lat": 50.0632, "lon": 19.9401, "hm": "12-24 22:28", "img": "../../assets/img/c6/c6dba58da59a.webp", "cap": "餐饮：朗茨科水果蒸馏烈酒试饮组 (Okowity Łąckie Tasting Flight)"}, {"lat": 50.0646, "lon": 19.9413, "hm": "12-24 23:38", "img": "../../assets/img/dd/ddda0e292fa7.webp", "cap": "夜色下的克拉科夫圣弗洛里安古城门"}, {"lat": 50.0553, "lon": 19.9281, "hm": "12-25 11:30", "img": "../../assets/img/6d/6db7bf322d18.webp", "cap": "Krakow 12.23-12.25"}, {"lat": 50.0552, "lon": 19.9281, "hm": "12-25 11:31", "img": "../../assets/img/16/16551e810d40.webp", "cap": "圣诞节上午维斯瓦河岸草地上的鸽群"}, {"lat": 50.0727, "lon": 19.7997, "hm": "12-25 12:35", "img": "../../assets/img/cf/cf18349b7ce0.webp", "cap": "Krakow 12.23-12.25"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/03/031c21b423bb.webp" alt="克拉科夫中央集市广场与纺织会馆 (Cloth Hall)" onclick="openLb(this.src, '克拉科夫中央集市广场与纺织会馆 (Cloth Hall)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>克拉科夫中央集市广场与纺织会馆 (Cloth Hall)</h3><div>穿过普兰蒂公园进入欧洲大型中世纪广场中央集市广场 (Rynek Główny)，观看文艺复兴风格的纺织会馆、高耸的圣母圣殿双塔、白色马车与圣诞集市木屋摊位。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/a9/a9df8fcc1976.webp" alt="圣母圣殿蓝色星穹与木雕主祭坛" onclick="openLb(this.src, '圣母圣殿蓝色星穹与木雕主祭坛')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>圣母圣殿蓝色星穹与木雕主祭坛</h3><div>走进圣母圣殿 (Kościół Mariacki) 内部，仰望深蓝色镶金星辰拱顶与哥特式彩绘镀金大型木雕主祭坛 (Veit Stoss Altarpiece)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/30/30a8c41df07d.webp" alt="辛德勒珐琅工厂博物馆" onclick="openLb(this.src, '辛德勒珐琅工厂博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>辛德勒珐琅工厂博物馆</h3><div>跨过维斯瓦河前往波德古热区 (Podgórze) 参观辛德勒珐琅工厂博物馆，观看二战占领期历史档案地图、战时实物橱窗与厂长办公室原貌。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0c/0c2e1598b327.webp" alt="维斯瓦河贝尔纳特卡神父人行拱桥 (Father Bernatek&#x27;s Bridge) 夜景" onclick="openLb(this.src, '维斯瓦河贝尔纳特卡神父人行拱桥 (Father Bernatek&#x27;s Bridge) 夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>维斯瓦河贝尔纳特卡神父人行拱桥 (Father Bernatek&#x27;s Bridge) 夜景</h3><div>天黑后沿维斯瓦河岸步行返回老城方向，拍摄河面上亮起蓝色灯光的钢结构贝尔纳特卡神父人行拱桥 (Kładka Ojca Bernatka)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ed/ed848d4cc0ea.webp" alt="柯斯丘什科山丘红砖堡垒与全城远眺" onclick="openLb(this.src, '柯斯丘什科山丘红砖堡垒与全城远眺')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>柯斯丘什科山丘红砖堡垒与全城远眺</h3><div>前往克拉科夫西郊的柯斯丘什科堡垒 (Fort Kościuszko)，沿螺旋步道登上人工纪念土丘柯斯丘什科山丘 (Kopiec Kościuszki) 顶端，观看山顶纪念碑并俯瞰冬日城市全貌。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/32/3232716d2752.webp" alt="圣伯多禄圣保禄教堂与白色观光马车" onclick="openLb(this.src, '圣伯多禄圣保禄教堂与白色观光马车')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>圣伯多禄圣保禄教堂与白色观光马车</h3><div>在克拉科夫老城皇家之路 (Royal Road) 的格罗兹卡街 (Grodzka Street) 仰望巴洛克石砌教堂立面与门前十二使徒石雕群像，街边停靠着白色观光马车。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ce/ce125ecf5530.webp" alt="瓦维尔皇家城堡拱廊庭院与喷火龙雕像" onclick="openLb(this.src, '瓦维尔皇家城堡拱廊庭院与喷火龙雕像')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>瓦维尔皇家城堡拱廊庭院与喷火龙雕像</h3><div>登上瓦维尔山 (Wawel Hill) 俯瞰维斯瓦河湾，观看山脚喷火龙青铜雕像 (Smok Wawelski)、瓦维尔主教座堂齐格蒙特礼拜堂金色穹顶以及皇家城堡三层文艺复兴拱廊内院。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2025-12-23</div><h3>抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆</h3><div>午夜乘瑞安航空抵达克拉科夫，中午吃完竹笼鲜肉蒸饺后逛老克莱帕兹农贸集市、中央集市广场与圣母圣殿，下午参观辛德勒珐琅工厂博物馆，傍晚看维斯瓦河拱桥夜景并在卡齐米日区吃时蔬炒肉片盖浇饭。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/8c/8c862eebef6b.webp" alt="抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆" onclick="openLb(this.src, '抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/03/031c21b423bb.webp" alt="抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆" onclick="openLb(this.src, '抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a9/a9df8fcc1976.webp" alt="抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆" onclick="openLb(this.src, '抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/30/30a8c41df07d.webp" alt="抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆" onclick="openLb(this.src, '抵达克拉科夫、中央集市广场、圣母圣殿与辛德勒珐琅工厂博物馆')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-12-24</div><h3>柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮</h3><div>中午登上柯斯丘什科山丘远眺克拉科夫全景，下午游览圣伯多禄圣保禄教堂、瓦维尔皇家城堡拱廊庭院与喷火龙铜像，傍晚逛圣诞集市喝波兰热红酒，深夜品尝四杯波兰水果蒸馏烈酒 (Łącka Śliwowica &amp; Nalewka) 并走过圣弗洛里安门 (St. Florian&#x27;s Gate)。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/ed/ed848d4cc0ea.webp" alt="柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮" onclick="openLb(this.src, '柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/32/3232716d2752.webp" alt="柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮" onclick="openLb(this.src, '柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ce/ce125ecf5530.webp" alt="柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮" onclick="openLb(this.src, '柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/c6/c6dba58da59a.webp" alt="柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮" onclick="openLb(this.src, '柯斯丘什科山丘、瓦维尔皇家城堡与平安夜波兰果酒试饮')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-12-25</div><h3>圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆</h3><div>退房后走到登布尼基桥 (Dębnicki Bridge) 旁的维斯瓦河岸远眺瓦维尔山并看草地上的大群灰鸽，中午赶赴克拉科夫国际机场登机飞往挪威奥斯陆。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/6d/6db7bf322d18.webp" alt="圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆" onclick="openLb(this.src, '圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/16/16551e810d40.webp" alt="圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆" onclick="openLb(this.src, '圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cf/cf18349b7ce0.webp" alt="圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆" onclick="openLb(this.src, '圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/de/de73cc0501d6.webp" alt="圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆" onclick="openLb(this.src, '圣诞节清晨维斯瓦河岸看鸽群并从克拉科夫机场飞往奥斯陆')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/8c/8c862eebef6b.webp" alt="竹笼鲜肉蒸饺 (Steamed Pork Dumplings)" onclick="openLb(this.src, '竹笼鲜肉蒸饺 (Steamed Pork Dumplings)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-12-23 午餐 | 克拉科夫老城北侧亚洲餐馆 (Kraków Old Town North)</div><h3>竹笼鲜肉蒸饺 (Steamed Pork Dumplings)</h3><div>竹制蒸笼内垫有防油纸，整齐摆放着十只半透明面皮的鲜肉蒸饺，左下角配有一小方碟浅褐色蘸汁。 食材：小麦面皮包裹猪肉馅料，放入竹笼以蒸汽蒸熟 (Steaming)，搭配酱油醋调制的蘸汁 (Soy-Vinegar Dip)。 典故：蒸饺是中国传统饺子做法之一，利用竹笼透气性使面皮保持柔韧且内馅保留肉汁。在东欧波兰，当地人本就喜爱水煮饺子，中式竹笼蒸饺因皮薄馅鲜而成为华人餐馆里颇受欢迎的招牌点心。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a4/a4d0640907c8.webp" alt="炒乌冬配肉块与花生碎 (Stir-fried Udon with Meat and Crushed Peanuts)" onclick="openLb(this.src, '炒乌冬配肉块与花生碎 (Stir-fried Udon with Meat and Crushed Peanuts)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-12-23 午餐 | 克拉科夫老城北侧亚洲餐馆 (Kraków Old Town North)</div><h3>炒乌冬配肉块与花生碎 (Stir-fried Udon with Meat and Crushed Peanuts)</h3><div>深灰色波纹圆盘盛放着粗条炒乌冬面与大块煎炒肉块，表面撒有大葱圈、红辣椒片与花生碎，旁配一小碗橙黄色腌萝卜片。 食材：粗条乌冬面 (Udon)、鸡肉或猪肉块、胡萝卜丝及大葱，经酱汁大火翻炒 (Stir-frying)，撒上烤花生碎与辣椒，佐以酸甜腌渍小菜。 典故：乌冬面以小麦粉、水与盐揉制切条，口感筋道爽滑，适合在铁锅中充分吸收酱汁。欧洲城市里的亚洲小馆常将日式粗面与中式爆炒及东南亚花生碎、酸辣腌菜结合，形成迎合当地食客口味的融合主食。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/40/401cca61914b.webp" alt="时蔬炒肉盖浇饭 (Stir-fried Meat and Vegetables with Rice)" onclick="openLb(this.src, '时蔬炒肉盖浇饭 (Stir-fried Meat and Vegetables with Rice)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-12-23 晚餐 | 克拉科夫卡齐米日区餐馆 (Kazimierz, Kraków)</div><h3>时蔬炒肉盖浇饭 (Stir-fried Meat and Vegetables with Rice)</h3><div>白色圆盘内一侧盛有半球形白米饭与卷心菜胡萝卜丝沙拉，另一侧铺满洋葱、胡萝卜、甜椒等时蔬炒肉片，顶部撒有炸干葱酥。 食材：猪牛肉片、洋葱、胡萝卜、卷心菜及甜椒，加酱油与调味汁快炒 (Wok Stir-fry)，搭配白米饭、炸干葱酥 (Crispy Fried Shallots) 与波兰式生菜丝沙拉 (Surówka)。 典故：波兰街头巷尾分布着众多由越南及华人经营的平价亚洲快餐店，盖浇饭以分量扎实和出餐迅速著称。为了让当地食客更有亲切感，这些餐馆常在炒菜与米饭旁搭配一份波兰传统的酸甜卷心菜胡萝卜丝沙拉。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/ba/ba371bcf3544.webp" alt="波兰传统水饺配红菜头清汤 (Pierogi with Barszcz Czerwony)" onclick="openLb(this.src, '波兰传统水饺配红菜头清汤 (Pierogi with Barszcz Czerwony)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-12-24 午餐 | 克拉科夫老城南侧餐馆 (Kraków Old Town South)</div><h3>波兰传统水饺配红菜头清汤 (Pierogi with Barszcz Czerwony)</h3><div>垫有牛皮纸的白盘里盛着多只水煮波兰饺子并浇有焦糖洋葱碎，左侧纸杯中装有深紫红色的红菜头清汤，桌面上放着印有饺子字样的餐单纸条。 食材：无酵小麦面皮包入土豆泥、白奶酪或肉馅水煮 (Boiling)，表面淋上黄油炒制的焦糖洋葱 (Caramelized Onions)；热汤以红菜头发酵汁熬煮而成 (Barszcz Czerwony)。 典故：在波兰平安夜传统中，饺子与清澈的红菜头汤是不可或缺的节日餐点，通常人们会用杯子直接捧着喝热汤来搭配主食。街头小吃店在冬季常将这两样组合成午间套餐，以纸杯盛汤方便食客取暖。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/88/88d5e1cd41ac.webp" alt="波兰香料热红酒 (Grzaniec Galicyjski)" onclick="openLb(this.src, '波兰香料热红酒 (Grzaniec Galicyjski)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-12-24 下午小酌 | 克拉科夫中央集市广场圣诞集市 (Rynek Główny Christmas Market, Kraków)</div><h3>波兰香料热红酒 (Grzaniec Galicyjski)</h3><div>手捧白色纸杯装满琥珀红色的温热红酒，液面漂浮着一片带皮鲜橙切片。 食材：红葡萄酒加入肉桂、丁香、生姜、蜂蜜与柑橘皮小火温煮 (Mulled Wine)，出杯前投入鲜橙片 (Fresh Orange Slice) 增香。 典故：加利西亚曾是涵盖克拉科夫在内的历史地区，当地冬季寒冷，人们习惯将红酒与甜香料同煮后饮用以驱寒。每年十二月，克拉科夫中央集市广场的木屋摊位都会整锅温热这种果香浓郁的红酒，成为圣诞季代表性街饮。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/c6/c6dba58da59a.webp" alt="朗茨科水果蒸馏烈酒试饮组 (Okowity Łąckie Tasting Flight)" onclick="openLb(this.src, '朗茨科水果蒸馏烈酒试饮组 (Okowity Łąckie Tasting Flight)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-12-24 夜间小酌 | 克拉科夫老城传统果酒馆 (Kraków Old Town)</div><h3>朗茨科水果蒸馏烈酒试饮组 (Okowity Łąckie Tasting Flight)</h3><div>浅色木制桨形托盘上印有波兰语酒名，凹槽内依次摆放着四小杯从透明、浅金到深琥珀色的水果烈酒。 食材：以波兰朗茨科产区李子、梨、苹果等新鲜水果发酵后经传统铜壶蒸馏而成 (Fruit Eau-de-vie / Okowita)，部分经过橡木桶陈酿或浸泡果干调色。 典故：波兰语中的奥科维塔源自拉丁语生命之水，特指不经稀释直接保留水果天然风味的纯正蒸馏酒。朗茨科山谷因气候适合李子与苹果生长而闻名，当地酒馆常以四杯组合盘供客人对比不同果味与桶陈年份的烈酒。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：42_Krakow_12.23-12.25.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/d5/d581bebb9500.webp" alt="午夜抵达克拉科夫国际机场停机坪" onclick="openLb(this.src, '午夜抵达克拉科夫国际机场停机坪')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>午夜抵达克拉科夫国际机场停机坪</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8c/8c862eebef6b.webp" alt="克拉科夫午餐竹笼鲜肉蒸饺" onclick="openLb(this.src, '克拉科夫午餐竹笼鲜肉蒸饺')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>克拉科夫午餐竹笼鲜肉蒸饺</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d6/d6a252cdaf32.webp" alt="克拉科夫老克莱帕兹农贸集市摊位" onclick="openLb(this.src, '克拉科夫老克莱帕兹农贸集市摊位')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>克拉科夫老克莱帕兹农贸集市摊位</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/03/031c21b423bb.webp" alt="中央集市广场圣母圣殿与纺织会馆" onclick="openLb(this.src, '中央集市广场圣母圣殿与纺织会馆')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>中央集市广场圣母圣殿与纺织会馆</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a9/a9df8fcc1976.webp" alt="圣母圣殿星穹拱顶与镀金木雕祭坛" onclick="openLb(this.src, '圣母圣殿星穹拱顶与镀金木雕祭坛')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣母圣殿星穹拱顶与镀金木雕祭坛</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/30/30a8c41df07d.webp" alt="辛德勒珐琅工厂博物馆展厅与历史地图" onclick="openLb(this.src, '辛德勒珐琅工厂博物馆展厅与历史地图')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>辛德勒珐琅工厂博物馆展厅与历史地图</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0c/0c2e1598b327.webp" alt="维斯瓦河贝尔纳特卡神父人行拱桥夜景" onclick="openLb(this.src, '维斯瓦河贝尔纳特卡神父人行拱桥夜景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>维斯瓦河贝尔纳特卡神父人行拱桥夜景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/5f/5f4d1fd75c62.webp" alt="卡齐米日区街边橱窗里的小老鼠玩具屋" onclick="openLb(this.src, '卡齐米日区街边橱窗里的小老鼠玩具屋')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卡齐米日区街边橱窗里的小老鼠玩具屋</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/40/401cca61914b.webp" alt="卡齐米日晚餐时蔬炒肉片配白米饭" onclick="openLb(this.src, '卡齐米日晚餐时蔬炒肉片配白米饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>卡齐米日晚餐时蔬炒肉片配白米饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b5/b5194ff67bd2.webp" alt="红砖堡垒之上的柯斯丘什科山丘" onclick="openLb(this.src, '红砖堡垒之上的柯斯丘什科山丘')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>红砖堡垒之上的柯斯丘什科山丘</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ed/ed848d4cc0ea.webp" alt="从柯斯丘什科山丘俯瞰克拉科夫全城" onclick="openLb(this.src, '从柯斯丘什科山丘俯瞰克拉科夫全城')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>从柯斯丘什科山丘俯瞰克拉科夫全城</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/32/3232716d2752.webp" alt="圣伯多禄圣保禄教堂巴洛克立面" onclick="openLb(this.src, '圣伯多禄圣保禄教堂巴洛克立面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣伯多禄圣保禄教堂巴洛克立面</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/27/27431ab9015b.webp" alt="瓦维尔山脚下的喷火龙青铜雕像" onclick="openLb(this.src, '瓦维尔山脚下的喷火龙青铜雕像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>瓦维尔山脚下的喷火龙青铜雕像</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/cd/cd3af2ac1f2c.webp" alt="瓦维尔主教座堂塔楼与金色礼拜堂穹顶" onclick="openLb(this.src, '瓦维尔主教座堂塔楼与金色礼拜堂穹顶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>瓦维尔主教座堂塔楼与金色礼拜堂穹顶</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ce/ce125ecf5530.webp" alt="瓦维尔皇家城堡三层文艺复兴拱廊庭院" onclick="openLb(this.src, '瓦维尔皇家城堡三层文艺复兴拱廊庭院')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>瓦维尔皇家城堡三层文艺复兴拱廊庭院</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/88/88d5e1cd41ac.webp" alt="中央集市广场圣诞集市鲜橙热红酒" onclick="openLb(this.src, '中央集市广场圣诞集市鲜橙热红酒')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>中央集市广场圣诞集市鲜橙热红酒</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/fc/fcc853a096fb.webp" alt="中央集市广场夜色中亮灯的白色马车" onclick="openLb(this.src, '中央集市广场夜色中亮灯的白色马车')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>中央集市广场夜色中亮灯的白色马车</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/c6/c6dba58da59a.webp" alt="平安夜波兰传统水果蒸馏酒四杯试饮组" onclick="openLb(this.src, '平安夜波兰传统水果蒸馏酒四杯试饮组')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>平安夜波兰传统水果蒸馏酒四杯试饮组</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/dd/ddda0e292fa7.webp" alt="夜色下的克拉科夫圣弗洛里安古城门" onclick="openLb(this.src, '夜色下的克拉科夫圣弗洛里安古城门')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜色下的克拉科夫圣弗洛里安古城门</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/16/16551e810d40.webp" alt="圣诞节上午维斯瓦河岸草地上的鸽群" onclick="openLb(this.src, '圣诞节上午维斯瓦河岸草地上的鸽群')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣诞节上午维斯瓦河岸草地上的鸽群</span><span class="cat-pill">自然</span></div></div></div>
+  </section>
+  
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

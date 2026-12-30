@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2025年1月克罗地亚萨格勒布周末之行 - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2025年1月克罗地亚萨格勒布周末之行 - 世界漫步">
+<meta property="og:description" content="2025年1月克罗地亚萨格勒布周末之行 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="28_girona_2_8_2_9.html">← 上一段（更新）</a><a href="26_new_york_1_10_1_13.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2025</span>
+      <span class="tag-plain">2025-01-25 至 2025-01-27</span>
+      <span class="tag-plain">荷兰、克罗地亚</span>
+      <span class="tag-plain">把握度：高</span>
+      
+    </div>
+    <h1>2025年1月克罗地亚萨格勒布周末之行</h1>
+    <p class="summary-p">你清早从荷兰埃因霍温飞抵克罗地亚首都萨格勒布，第一天穿过兹里涅瓦茨公园 (Zrinjevac Park)，登上萨格勒布上城区 (Upper Town) 俯瞰全城红瓦屋顶，细致参观失恋博物馆 (Museum of Broken Relationships)、中世纪石门 (Stone Gate) 与耶拉契奇总督广场 (Ban Jelačić Square) 夜景。第二天你逛不列颠广场 (Britanski trg) 周日露天古董市集，吃中餐配青岛啤酒 (Tsingtao Beer)，傍晚步行登上米罗戈伊公墓 (Mirogoj Cemetery) 偶遇横跨绿色铜穹顶的雨后彩虹。第三天破晓前你经过萨格勒布中央火车站与托米斯拉夫国王广场 (King Tomislav Square)，乘早班机返程。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">107 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">3 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">7 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">6 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：埃因霍温、萨格勒布</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/45.743,16.08/45.81,15.988/45.811,15.974/45.815,15.973/45.813,15.977/45.816,15.978/45.83,15.985/45.835,15.988/45.742,16.078" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 01-25 07:15</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 01-27 06:41</span>
+  <span><i class="lg-line"></i>实测轨迹 44 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[51.561, 5.097, "01-25 07:15"], [51.442, 5.48, "01-25 07:18"], [45.743, 16.08, "01-25 11:31"], [45.74, 16.083, "01-25 11:48"], [45.812, 16.0, "01-25 12:44"], [45.813, 15.997, "01-25 12:48"], [45.813, 15.996, "01-25 12:50"], [45.81, 15.988, "01-25 13:14"], [45.811, 15.984, "01-25 13:27"], [45.81, 15.984, "01-25 13:28"], [45.809, 15.979, "01-25 13:34"], [45.811, 15.978, "01-25 13:41"], [45.811, 15.974, "01-25 13:51"], [45.812, 15.972, "01-25 14:06"], [45.816, 15.974, "01-25 15:06"], [45.815, 15.973, "01-25 15:25"], [45.815, 15.974, "01-25 15:51"], [45.815, 15.973, "01-25 16:14"], [45.816, 15.976, "01-25 16:59"], [45.813, 15.973, "01-25 17:09"], [45.815, 15.976, "01-25 21:07"], [45.815, 15.977, "01-25 21:18"], [45.813, 15.977, "01-25 22:04"], [45.813, 15.965, "01-26 12:49"], [45.813, 15.962, "01-26 14:30"], [45.813, 15.966, "01-26 15:02"], [45.812, 15.974, "01-26 15:20"], [45.816, 15.978, "01-26 15:35"], [45.818, 15.978, "01-26 15:40"], [45.83, 15.98, "01-26 16:11"], [45.83, 15.982, "01-26 16:20"], [45.83, 15.983, "01-26 16:20"], [45.83, 15.985, "01-26 16:24"], [45.834, 15.984, "01-26 16:31"], [45.833, 15.984, "01-26 16:32"], [45.835, 15.984, "01-26 16:37"], [45.836, 15.985, "01-26 16:48"], [45.835, 15.988, "01-26 17:07"], [45.813, 15.976, "01-26 17:36"], [45.813, 15.976, "01-27 00:21"], [45.813, 15.973, "01-27 01:21"], [45.805, 15.979, "01-27 05:29"], [45.806, 15.979, "01-27 05:30"], [45.742, 16.078, "01-27 06:41"]], "core": [[45.743, 16.08], [45.74, 16.083], [45.812, 16.0], [45.813, 15.997], [45.813, 15.996], [45.81, 15.988], [45.811, 15.984], [45.81, 15.984], [45.809, 15.979], [45.811, 15.978], [45.811, 15.974], [45.812, 15.972], [45.816, 15.974], [45.815, 15.973], [45.815, 15.974], [45.815, 15.973], [45.816, 15.976], [45.813, 15.973], [45.815, 15.976], [45.815, 15.977], [45.813, 15.977], [45.813, 15.965], [45.813, 15.962], [45.813, 15.966], [45.812, 15.974], [45.816, 15.978], [45.818, 15.978], [45.83, 15.98], [45.83, 15.982], [45.83, 15.983], [45.83, 15.985], [45.834, 15.984], [45.833, 15.984], [45.835, 15.984], [45.836, 15.985], [45.835, 15.988], [45.813, 15.976], [45.813, 15.976], [45.813, 15.973], [45.805, 15.979], [45.806, 15.979], [45.742, 16.078]], "pins": [{"lat": 51.4418, "lon": 5.4796, "hm": "01-25 07:18", "img": "../../assets/img/03/03d353547b63.webp", "cap": "荷兰埃因霍温街头的双猫地砖喷绘"}, {"lat": 45.74, "lon": 16.0828, "hm": "01-25 11:48", "img": "../../assets/img/0e/0e9a606812fa.webp", "cap": "飞抵萨格勒布国际机场与下城区 (Donji Grad) 有轨电车街景"}, {"lat": 45.8129, "lon": 15.996, "hm": "01-25 13:01", "img": "../../assets/img/e1/e1313264ff59.webp", "cap": "餐饮：新鲜深红甜樱桃 (Fresh Dark Sweet Cherries)"}, {"lat": 45.8111, "lon": 15.9781, "hm": "01-25 13:41", "img": "../../assets/img/62/625cf303f271.webp", "cap": "萨格勒布下城区兹里涅瓦茨公园林荫道"}, {"lat": 45.8119, "lon": 15.9723, "hm": "01-25 14:06", "img": "../../assets/img/72/7277a5fb3e5a.webp", "cap": "餐饮：溏心煎蛋鲜虾炒饭 (Shrimp Fried Rice with Fried Egg)"}, {"lat": 45.8146, "lon": 15.9733, "hm": "01-25 15:25", "img": "../../assets/img/1e/1e210a869641.webp", "cap": "萨格勒布上城观景台 (Gornji Grad Viewpoint) 俯瞰红瓦屋顶"}, {"lat": 45.815, "lon": 15.9736, "hm": "01-25 15:52", "img": "../../assets/img/bb/bb0cf7de500d.webp", "cap": "萨格勒布失恋博物馆"}, {"lat": 45.8149, "lon": 15.9735, "hm": "01-25 16:14", "img": "../../assets/img/a9/a968c26dc532.webp", "cap": "失恋博物馆木夹悬挂的中文手写留言纸"}, {"lat": 45.8132, "lon": 15.9774, "hm": "01-25 22:04", "img": "../../assets/img/88/883ab3cfc524.webp", "cap": "上城中世纪石门还愿墙与耶拉契奇总督广场"}, {"lat": 45.8127, "lon": 15.9647, "hm": "01-26 12:57", "img": "../../assets/img/7a/7aa6a98446f8.webp", "cap": "不列颠广场周日露天古董市集"}, {"lat": 45.8126, "lon": 15.9618, "hm": "01-26 14:30", "img": "../../assets/img/9a/9aca946ea822.webp", "cap": "餐饮：菌菇笋片炒肉配青岛啤酒 (Stir-fried Pork with Mushrooms and Bamboo Shoots & Tsingtao Beer)"}, {"lat": 45.8353, "lon": 15.9837, "hm": "01-26 16:41", "img": "../../assets/img/bb/bb48bead221e.webp", "cap": "夕阳下的米罗戈伊公墓红砖拱廊圆顶"}, {"lat": 45.8354, "lon": 15.9837, "hm": "01-26 16:43", "img": "../../assets/img/e5/e5c18081b104.webp", "cap": "米罗戈伊公墓铜穹顶夕阳与雨后彩虹"}, {"lat": 45.813, "lon": 15.9757, "hm": "01-26 17:36", "img": "../../assets/img/36/361fe4f17bbb.webp", "cap": "餐饮：杏仁片苹果派与克罗地亚苹果酥皮卷配卡布奇诺 (Apple Pie & Croatian Savijača with Cappuccino)"}, {"lat": 45.8132, "lon": 15.9761, "hm": "01-27 00:21", "img": "../../assets/img/85/85f3f4c906c4.webp", "cap": "餐饮：酥炸鸡块配双味蘸酱 (Crispy Chicken Nuggets with Two Dipping Sauces)"}, {"lat": 45.8051, "lon": 15.9787, "hm": "01-27 05:29", "img": "../../assets/img/85/8517265418b8.webp", "cap": "破晓前亮灯的萨格勒布中央火车站"}, {"lat": 45.8059, "lon": 15.9791, "hm": "01-27 05:41", "img": "../../assets/img/55/55ea8cbc7307.webp", "cap": "破晓前的萨格勒布中央火车站与托米斯拉夫广场艺术馆 (Art Pavilion)"}, {"lat": 45.7419, "lon": 16.078, "hm": "01-27 06:41", "img": "../../assets/img/1d/1d5b7806dd0e.webp", "cap": "Zagreb 1.25-1.27"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0e/0e9a606812fa.webp" alt="飞抵萨格勒布国际机场与下城区 (Donji Grad) 有轨电车街景" onclick="openLb(this.src, '飞抵萨格勒布国际机场与下城区 (Donji Grad) 有轨电车街景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 中午</span><h3>飞抵萨格勒布国际机场与下城区 (Donji Grad) 有轨电车街景</h3><div>你从埃因霍温机场起飞中午降落波浪形玻璃屋顶的萨格勒布国际机场，进城后沿着铺有电车轨道的下城区 (Lower Town) 奥匈风格街区散步并穿过兹里涅瓦茨公园 (Park Zrinjevac)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/1e/1e210a869641.webp" alt="萨格勒布上城观景台 (Gornji Grad Viewpoint) 俯瞰红瓦屋顶" onclick="openLb(this.src, '萨格勒布上城观景台 (Gornji Grad Viewpoint) 俯瞰红瓦屋顶')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>萨格勒布上城观景台 (Gornji Grad Viewpoint) 俯瞰红瓦屋顶</h3><div>你吃完鲜虾炒饭后登上萨格勒布上城区观景步道，以连绵的下城红瓦屋顶与教堂尖塔为背景自拍留念。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/bb/bb0cf7de500d.webp" alt="萨格勒布失恋博物馆" onclick="openLb(this.src, '萨格勒布失恋博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>萨格勒布失恋博物馆</h3><div>你在上城区参观失恋博物馆，阅读来自德国科隆与克罗地亚各地展品背后的双语分手故事牌，以及用木夹挂起的各国游客手写留言纸。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/88/883ab3cfc524.webp" alt="上城中世纪石门还愿墙与耶拉契奇总督广场" onclick="openLb(this.src, '上城中世纪石门还愿墙与耶拉契奇总督广场')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚至夜间</span><h3>上城中世纪石门还愿墙与耶拉契奇总督广场</h3><div>你傍晚远眺修缮中的萨格勒布主教座堂双塔，穿过镶满白色大理石感恩牌匾的石门 (Kamenita vrata) 与胶卷相机老铺，夜间来到耶拉契奇总督广场 (Trg bana Josipa Jelačića) 拍骑马铜像。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/7a/7aa6a98446f8.webp" alt="不列颠广场周日露天古董市集" onclick="openLb(this.src, '不列颠广场周日露天古董市集')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>不列颠广场周日露天古董市集</h3><div>你在不列颠广场赶周日古董跳蚤市集，在摊位上查看老式发条胶片摄影机、石臼以及前南斯拉夫第纳尔旧硬币 (Yugoslav Dinar Coins)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/e5/e5c18081b104.webp" alt="米罗戈伊公墓铜穹顶夕阳与雨后彩虹" onclick="openLb(this.src, '米罗戈伊公墓铜穹顶夕阳与雨后彩虹')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 傍晚</span><h3>米罗戈伊公墓铜穹顶夕阳与雨后彩虹</h3><div>你北上登上米罗戈伊公墓 (Arkade Mirogoj)，在金色夕阳照射红砖拱廊时，拍到一道清晰彩虹高悬在成排绿色铜圆顶正上方。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/55/55ea8cbc7307.webp" alt="破晓前的萨格勒布中央火车站与托米斯拉夫广场艺术馆 (Art Pavilion)" onclick="openLb(this.src, '破晓前的萨格勒布中央火车站与托米斯拉夫广场艺术馆 (Art Pavilion)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 清晨</span><h3>破晓前的萨格勒布中央火车站与托米斯拉夫广场艺术馆 (Art Pavilion)</h3><div>你在天亮前赶赴机场大巴途中，拍下亮着暖黄色灯光的萨格勒布中央火车站正立面与托米斯拉夫国王广场 (Trg kralja Tomislava) 上的艺术馆 (Umjetnički paviljon)，随后去机场登机。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2025-01-25</div><h3>飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场</h3><div>清早从荷兰埃因霍温飞抵萨格勒布，穿过兹里涅瓦茨公园 (Zrinjevac) 吃完煎蛋鲜虾炒饭后登高俯瞰全城，参观失恋博物馆、中世纪石门与胶卷老店，夜间逛耶拉契奇总督广场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/0e/0e9a606812fa.webp" alt="飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场" onclick="openLb(this.src, '飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/72/7277a5fb3e5a.webp" alt="飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场" onclick="openLb(this.src, '飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/1e/1e210a869641.webp" alt="飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场" onclick="openLb(this.src, '飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/bb/bb0cf7de500d.webp" alt="飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场" onclick="openLb(this.src, '飞抵萨格勒布游览上城观景台、失恋博物馆与总督广场')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-01-26</div><h3>不列颠广场周日古董集市与米罗戈伊公墓彩虹</h3><div>中午逛不列颠广场周日古董市集看老相机与旧硬币，吃炒肉丝配青岛啤酒，傍晚在米罗戈伊公墓拍到铜穹顶上的夕阳彩虹，下山吃苹果派与酥皮卷 (Savijača) 喝热咖啡。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/7a/7aa6a98446f8.webp" alt="不列颠广场周日古董集市与米罗戈伊公墓彩虹" onclick="openLb(this.src, '不列颠广场周日古董集市与米罗戈伊公墓彩虹')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/9a/9aca946ea822.webp" alt="不列颠广场周日古董集市与米罗戈伊公墓彩虹" onclick="openLb(this.src, '不列颠广场周日古董集市与米罗戈伊公墓彩虹')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/bb/bb48bead221e.webp" alt="不列颠广场周日古董集市与米罗戈伊公墓彩虹" onclick="openLb(this.src, '不列颠广场周日古董集市与米罗戈伊公墓彩虹')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/e5/e5c18081b104.webp" alt="不列颠广场周日古董集市与米罗戈伊公墓彩虹" onclick="openLb(this.src, '不列颠广场周日古董集市与米罗戈伊公墓彩虹')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-01-27</div><h3>夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程</h3><div>凌晨吃完炸鸡块休息片刻，破晓前经过萨格勒布中央火车站与托米斯拉夫国王广场艺术馆，前往萨格勒布国际机场乘早班机返程。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/85/85f3f4c906c4.webp" alt="夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程" onclick="openLb(this.src, '夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/85/8517265418b8.webp" alt="夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程" onclick="openLb(this.src, '夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/55/55ea8cbc7307.webp" alt="夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程" onclick="openLb(this.src, '夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/1d/1d5b7806dd0e.webp" alt="夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程" onclick="openLb(this.src, '夜拍萨格勒布中央火车站与托米斯拉夫广场后早班机返程')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/e1/e1313264ff59.webp" alt="新鲜深红甜樱桃 (Fresh Dark Sweet Cherries)" onclick="openLb(this.src, '新鲜深红甜樱桃 (Fresh Dark Sweet Cherries)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-01-25 午间水果 | 萨格勒布 (Zagreb) 进城途中</div><h3>新鲜深红甜樱桃 (Fresh Dark Sweet Cherries)</h3><div>一只手托着蓝色塑料袋，袋中装着一颗带果梗的深红色大颗甜樱桃。 食材：新鲜深红甜樱桃 (Sweet Cherry)，直接清水洗净后生食，保留完整果梗以维持果肉水分与脆甜口感。 典故：樱桃的英文名称源于小亚细亚古城地名，古罗马军团在东征后将优质甜樱桃树种带回欧洲各地种植。冬季在克罗地亚街头市场见到的深红色大樱桃多从南半球反季空运而来，当地人习惯在集市按斤散装购买，装在轻便塑料袋中随时取食。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/72/7277a5fb3e5a.webp" alt="溏心煎蛋鲜虾炒饭 (Shrimp Fried Rice with Fried Egg)" onclick="openLb(this.src, '溏心煎蛋鲜虾炒饭 (Shrimp Fried Rice with Fried Egg)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-01-25 午餐 | 萨格勒布 (Zagreb) 下城区亚洲餐厅</div><h3>溏心煎蛋鲜虾炒饭 (Shrimp Fried Rice with Fried Egg)</h3><div>浅灰色圆盘中盛着一份压成圆形的酱色鲜虾炒饭，顶部盖着单面溏心煎蛋与香菜叶，盘边配有两片黄瓜和一小碟红葱头辣椒酱油。 食材：泰国香米饭 (Jasmine Rice)、鲜虾仁 (Shrimp)、鸡蛋、青豆、香菜与黄瓜片，采用猛火快炒 (Stir-frying) 技法烹制，搭配红葱头 (Shallot) 与辣椒浸泡的酱油蘸汁。 典故：在东南亚各地餐馆中，将炒饭压入圆碗倒扣装盘再盖上一枚单面煎蛋，是最常见的经典主食组合。萨格勒布下城区近年来开设了不少亚洲风味餐馆，厨师保留了南洋炒饭配生黄瓜片解腻和红葱头辣酱油提鲜的吃法，深受当地食客与游客喜爱。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/80/805003bd2876.webp" alt="泡菜蛋炒饭配虾片 (Kimchi Fried Rice with Prawn Crackers)" onclick="openLb(this.src, '泡菜蛋炒饭配虾片 (Kimchi Fried Rice with Prawn Crackers)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-01-25 晚餐 | 萨格勒布 (Zagreb) 市中心亚洲简餐店</div><h3>泡菜蛋炒饭配虾片 (Kimchi Fried Rice with Prawn Crackers)</h3><div>木质托盘上的黑色圆盘盛着盖有黑芝麻煎蛋与海苔葱花碎的橘红色炒饭，盘边点缀着带白芝麻的辣白菜，左侧配有一碗白色炸虾片和一小碟甜辣蘸酱。 食材：米饭、发酵辣白菜 (Kimchi)、鸡蛋、黑芝麻、葱花与海苔碎快炒成饭，佐以木薯淀粉与虾肉浆油炸膨化而成的虾片 (Prawn Crackers) 及甜辣酱 (Sweet Chili Sauce)。 典故：欧洲许多亚洲融合简餐店习惯将东亚与东南亚受欢迎的菜式组合在同一份托盘中供应。泡菜的酸辣咸香能迅速提升米饭风味，而源自东南亚的木薯虾片在热油中数秒即可膨大变脆，用来蘸取撒有芝麻的甜辣酱，正好平衡炒饭的热辣口感。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/9a/9aca946ea822.webp" alt="菌菇笋片炒肉配青岛啤酒 (Stir-fried Pork with Mushrooms and Bamboo Shoots &amp; Tsingtao Beer)" onclick="openLb(this.src, '菌菇笋片炒肉配青岛啤酒 (Stir-fried Pork with Mushrooms and Bamboo Shoots &amp; Tsingtao Beer)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-01-26 午餐 | 萨格勒布 (Zagreb) 西区中餐馆</div><h3>菌菇笋片炒肉配青岛啤酒 (Stir-fried Pork with Mushrooms and Bamboo Shoots &amp; Tsingtao Beer)</h3><div>青花瓷椭圆盘中盛着浓芡汁菌菇笋片蔬菜炒肉，旁配一碗白米饭、印有中文欢迎语的纸套筷子，以及一瓶绿色玻璃瓶装青岛啤酒。 食材：猪瘦肉片、切片蘑菇 (Mushrooms)、竹笋片 (Bamboo Shoots)、胡萝卜片、青豆与洋葱，以酱油、高汤及水淀粉勾芡 (Thickening) 快炒，佐以麦芽、大米与啤酒花酿造的青岛拉格啤酒 (Tsingtao Lager)。 典故：在中欧与巴尔干地区的老牌中餐馆里，蓝白青花瓷餐具和纸套卫生筷是极具代表性的餐桌配置。为了贴合当地食客习惯用浓酱汁拌饭的口味偏好，海外中餐厨师常将传统小炒的芡汁调得更加丰润，再配上一瓶中国最早销往海外市场的青岛啤酒，构成一套地道又亲切的中式午餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/36/361fe4f17bbb.webp" alt="杏仁片苹果派与克罗地亚苹果酥皮卷配卡布奇诺 (Apple Pie &amp; Croatian Savijača with Cappuccino)" onclick="openLb(this.src, '杏仁片苹果派与克罗地亚苹果酥皮卷配卡布奇诺 (Apple Pie &amp; Croatian Savijača with Cappuccino)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-01-26 下午甜点 | 萨格勒布 (Zagreb) 市中心烘焙咖啡馆</div><h3>杏仁片苹果派与克罗地亚苹果酥皮卷配卡布奇诺 (Apple Pie &amp; Croatian Savijača with Cappuccino)</h3><div>白色瓷盘上放着一块撒有烤杏仁片的三角形苹果派和一段撒着糖粉的传统酥皮卷，旁边配有一纸杯覆盖绵密奶泡的热卡布奇诺咖啡。 食材：派皮由黄油与小麦粉烤制，内馅为肉桂苹果片并点缀烤杏仁片 (Sliced Almonds)；克罗地亚酥皮卷 (Savijača) 采用手工拉薄的菲洛面皮 (Filo Dough) 卷入苹果馅烘烤，搭配意式浓缩咖啡 (Espresso) 与蒸汽奶泡制成卡布奇诺。 典故：在克罗地亚语中，将极薄面皮卷起水果或奶酪馅料烘烤而成的糕点统称为萨维亚查，当地烘焙坊常把这种传统酥卷与厚底杏仁苹果派并排陈列。萨格勒布市民十分重视午后在街头咖啡馆小坐的日常习惯，即便在冬季傍晚，人们也爱点上一份温热的苹果酥卷配卡布奇诺。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/85/85f3f4c906c4.webp" alt="酥炸鸡块配双味蘸酱 (Crispy Chicken Nuggets with Two Dipping Sauces)" onclick="openLb(this.src, '酥炸鸡块配双味蘸酱 (Crispy Chicken Nuggets with Two Dipping Sauces)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-01-27 夜宵 | 萨格勒布 (Zagreb) 市中心快餐店</div><h3>酥炸鸡块配双味蘸酱 (Crispy Chicken Nuggets with Two Dipping Sauces)</h3><div>红白相间的纸质餐盒内装着金黄酥炸鸡块并插着小木叉，盒侧红色托架上卡着黄绿咖喱风味酱与白色奶油蒜香酱两盒蘸料。 食材：鸡胸肉剁碎成型后裹上面糊与面包糠，经高温油炸 (Deep-frying) 至表皮金黄酥脆，搭配酸甜辛香的咖喱风味酱与蛋黄酱基底的奶油白酱 (Creamy Garlic Sauce)。 典故：最初研发无骨炸鸡块是为了解决禽肉冷冻保存与无骨便捷食用的问题，只需裹粉油炸便可用手或小木叉直接蘸酱食用，无需传统刀叉餐具。在欧洲城市的深夜时段，许多正餐餐馆已经歇业，市中心通宵营业的快餐店便成了夜间行人补充热量的便利选择，咖喱酱与蒜香白酱也是当地最受欢迎的经典双酱搭配。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：27_Zagreb_1.25-1.27.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/03/03d353547b63.webp" alt="荷兰埃因霍温街头的双猫地砖喷绘" onclick="openLb(this.src, '荷兰埃因霍温街头的双猫地砖喷绘')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>荷兰埃因霍温街头的双猫地砖喷绘</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0e/0e9a606812fa.webp" alt="晴空下的萨格勒布国际机场波浪形航站楼" onclick="openLb(this.src, '晴空下的萨格勒布国际机场波浪形航站楼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>晴空下的萨格勒布国际机场波浪形航站楼</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/62/625cf303f271.webp" alt="萨格勒布下城区兹里涅瓦茨公园林荫道" onclick="openLb(this.src, '萨格勒布下城区兹里涅瓦茨公园林荫道')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>萨格勒布下城区兹里涅瓦茨公园林荫道</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/72/7277a5fb3e5a.webp" alt="萨格勒布午餐溏心煎蛋鲜虾炒饭" onclick="openLb(this.src, '萨格勒布午餐溏心煎蛋鲜虾炒饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>萨格勒布午餐溏心煎蛋鲜虾炒饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1e/1e210a869641.webp" alt="在萨格勒布上城观景台俯瞰红瓦屋顶自拍" onclick="openLb(this.src, '在萨格勒布上城观景台俯瞰红瓦屋顶自拍')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>在萨格勒布上城观景台俯瞰红瓦屋顶自拍</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/bb/bb0cf7de500d.webp" alt="萨格勒布失恋博物馆展厅墙面英文字句" onclick="openLb(this.src, '萨格勒布失恋博物馆展厅墙面英文字句')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>萨格勒布失恋博物馆展厅墙面英文字句</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a9/a968c26dc532.webp" alt="失恋博物馆木夹悬挂的中文手写留言纸" onclick="openLb(this.src, '失恋博物馆木夹悬挂的中文手写留言纸')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>失恋博物馆木夹悬挂的中文手写留言纸</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/00/0040bb16f211.webp" alt="中世纪石门内镶满墙面的感恩石牌" onclick="openLb(this.src, '中世纪石门内镶满墙面的感恩石牌')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>中世纪石门内镶满墙面的感恩石牌</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/5e/5eec5018f0df.webp" alt="萨格勒布老相机店摆满彩色胶卷的橱窗" onclick="openLb(this.src, '萨格勒布老相机店摆满彩色胶卷的橱窗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>萨格勒布老相机店摆满彩色胶卷的橱窗</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/88/883ab3cfc524.webp" alt="夜色中的耶拉契奇总督广场骑马铜像" onclick="openLb(this.src, '夜色中的耶拉契奇总督广场骑马铜像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜色中的耶拉契奇总督广场骑马铜像</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/7a/7aa6a98446f8.webp" alt="不列颠广场周日古董市集上的老胶片摄影机" onclick="openLb(this.src, '不列颠广场周日古董市集上的老胶片摄影机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>不列颠广场周日古董市集上的老胶片摄影机</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9a/9aca946ea822.webp" alt="萨格勒布中餐馆肉丝炒菜配青岛啤酒" onclick="openLb(this.src, '萨格勒布中餐馆肉丝炒菜配青岛啤酒')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>萨格勒布中餐馆肉丝炒菜配青岛啤酒</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/bb/bb48bead221e.webp" alt="夕阳下的米罗戈伊公墓红砖拱廊圆顶" onclick="openLb(this.src, '夕阳下的米罗戈伊公墓红砖拱廊圆顶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夕阳下的米罗戈伊公墓红砖拱廊圆顶</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e5/e5c18081b104.webp" alt="米罗戈伊公墓绿色铜穹顶上空的雨后彩虹" onclick="openLb(this.src, '米罗戈伊公墓绿色铜穹顶上空的雨后彩虹')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>米罗戈伊公墓绿色铜穹顶上空的雨后彩虹</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/36/361fe4f17bbb.webp" alt="苹果派与克罗地亚酥皮卷配热奶泡咖啡" onclick="openLb(this.src, '苹果派与克罗地亚酥皮卷配热奶泡咖啡')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>苹果派与克罗地亚酥皮卷配热奶泡咖啡</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/49/490421bc6b90.webp" alt="暮色云层下的米罗戈伊公墓双圆顶" onclick="openLb(this.src, '暮色云层下的米罗戈伊公墓双圆顶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>暮色云层下的米罗戈伊公墓双圆顶</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/85/8517265418b8.webp" alt="破晓前亮灯的萨格勒布中央火车站" onclick="openLb(this.src, '破晓前亮灯的萨格勒布中央火车站')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>破晓前亮灯的萨格勒布中央火车站</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/55/55ea8cbc7307.webp" alt="托米斯拉夫国王广场艺术馆清晨灯景" onclick="openLb(this.src, '托米斯拉夫国王广场艺术馆清晨灯景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>托米斯拉夫国王广场艺术馆清晨灯景</span><span class="cat-pill">地标</span></div></div></div>
+  </section>
+  
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

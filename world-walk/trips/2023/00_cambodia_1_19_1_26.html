@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2023 春节柬埔寨七日跨城漫步：金边、吴哥窟与高龙撒冷岛 (Cambodia) - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', -apple-system, sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.72; letter-spacing: 0.02em;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 13px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; flex-wrap: wrap; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 80px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 26px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #444444; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 8px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.kpi-val.blue { color: #52729C; }
+.kpi-val.sage { color: #528771; }
+.sec-block { margin-bottom: 44px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+#kh-map { width: 100%; height: 430px; border: 1px solid #111111; background: #EFEFE9; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 4fr 8fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.day-meta { font-size: 13.5px; color: #52729C; margin-bottom: 10px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.placeholder-box {
+  background: #F6F6F3; border: 1px solid #111111; padding: 18px 16px; font-size: 14.5px; color: #444444;
+}
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 14.5px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.todo-box { background: #FFFFFF; border: 2px solid #111111; padding: 22px 26px; margin-top: 28px; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 15.5px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid, .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2023 春节柬埔寨七日跨城漫步：金边、吴哥窟与高龙撒冷岛 (Cambodia) - 世界漫步">
+<meta property="og:description" content="2023 春节柬埔寨七日跨城漫步：金边、吴哥窟与高龙撒冷岛 (Cambodia) - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links">
+    <a href="01_hk_3_4_3_6.html">下一段：香港 (2023-03) →</a>
+  </div>
+</nav>
+
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2023 第 48 国补档</span>
+      <span class="tag-plain">2023-01-19 至 2023-01-25</span>
+      <span class="tag-plain">柬埔寨 (Cambodia)</span>
+      <span class="tag-plain">数据来源：华为云相册全量备份实拍原片</span>
+    </div>
+    <h1>2023 春节柬埔寨七日跨城漫步：金边、吴哥窟与高龙撒冷岛 (Cambodia)</h1>
+    <p class="summary-p">2023 年农历春节期间自南宁启程直抵金边，完整走通“金边初抵 -&gt; 暹粒吴哥大圈、外圈女王宫与小圈日出日落 -&gt; 吴哥国家博物馆 -&gt; 西哈努克港渡船登高龙撒冷岛撒拉森湾 -&gt; 返抵金边”七日全境经典动线。全行程实拍归档 353 项影像与 180 个 GPS 定位点，并经逐帧视觉核验完整收录 13 道本地实拍餐食与海岛碳烤海鲜。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档影像总数</div><div class="kpi-val blue">353 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">覆盖行程天数</div><div class="kpi-val">7 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">实测 GPS 照片</div><div class="kpi-val accent">180 张</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍餐饮考据</div><div class="kpi-val sage">13 道</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2><span class="sec-num">01</span>柬埔寨空间轨迹与实测核心地标</h2>
+      <span>途经：金边 (Phnom Penh)、暹粒 / 吴哥窟 (Siem Reap / Angkor)、西哈努克港 (Sihanoukville)、高龙撒冷岛 (Koh Rong Samloem)</span>
+    </div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        <div id="kh-map"></div>
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fe/fe4c343fda10.webp" alt="金边河滨大道与夜市 (Sisowath Quay &amp; Night Market)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div><span class="meta-badge">2023-01-19 晚</span><h3>金边河滨大道与夜市 (Sisowath Quay &amp; Night Market)</h3><div>16:35 落地金边国际机场后入住市区，傍晚沿洞里萨河畔河滨街区步行至金边夜市与塔山寺周边，完成初抵柬埔寨的街头热身与首晚晚餐。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/53/53928e61c52b.webp" alt="吴哥大圈五座古寺连走 (Pre Rup / Neak Pean / Preah Khan)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div><span class="meta-badge">2023-01-20 全天</span><h3>吴哥大圈五座古寺连走 (Pre Rup / Neak Pean / Preah Khan)</h3><div>清晨 08:33 从红砖金字塔比粒寺出发，依次走完东梅奔寺、皇家浴池、班提喀黛、水中神庙涅槃宫与巨树盘根的圣剑寺，单日实拍 94 张照片。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/06/06786b1df61b.webp" alt="外圈粉红砂岩女王宫 (Banteay Srei)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div><span class="meta-badge">2023-01-21 上午</span><h3>外圈粉红砂岩女王宫 (Banteay Srei)</h3><div>深入暹粒东北外圈探访十世纪印度教湿婆神庙女王宫，细看高棉艺术中保存最完整的粉红色细砂岩门楣与壁面浮雕。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/07/07a805a73619.webp" alt="吴哥寺日出、巴戎寺微笑与巴肯山日落 (Angkor Wat &amp; Bayon)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div><span class="meta-badge">2023-01-22 全天</span><h3>吴哥寺日出、巴戎寺微笑与巴肯山日落 (Angkor Wat &amp; Bayon)</h3><div>清晨 06:03 守候吴哥寺莲花池日出，午后返场细逛小吴哥回廊与吴哥城中心四面佛巴戎寺，17:01 登顶巴肯山收官日落。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/74/74809f793469.webp" alt="吴哥国家博物馆 (Angkor National Museum)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div><span class="meta-badge">2023-01-23 中午</span><h3>吴哥国家博物馆 (Angkor National Museum)</h3><div>离暹粒前在吴哥国家博物馆系统串联前三天看过的印度教与大乘佛教石雕造像、千佛长廊与吴哥王朝编年史。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/7d/7d2fc5bca8bf.webp" alt="高龙撒冷岛撒拉森湾白沙滩 (Saracen Bay, Koh Rong Samloem)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div><span class="meta-badge">2023-01-24 至 01-25</span><h3>高龙撒冷岛撒拉森湾白沙滩 (Saracen Bay, Koh Rong Samloem)</h3><div>由西哈努克港码头乘快艇登岛，在撒拉森湾细白沙滩与清澈浅海放空休整两日，夜晚在海边享用碳烤鱿鱼、大虾与整条海鱼配贡布黑胡椒蘸水。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2><span class="sec-num">02</span>逐日行程梳理（金边 → 吴哥窟 → 西港与高龙海岛）</h2>
+      <span>按拍摄时间顺序排列</span>
+    </div>
+    <div class="day-block"><div><div class="day-date">2023-01-19</div><h3>南宁出发落地金边，洞里萨河畔与夜市初探</h3><div class="day-meta">照片 40 张 / 视频 25 个</div><div>下午 16:35 落地金边国际机场，入住市区后步行前往河滨街区、金边夜市与塔山寺周边；首晚在市区餐厅点水晶虾饺与酸辣鲜虾冬阴功配茉莉香米饭，夜晚沿街体验街头饮品。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/fe/fe4c343fda10.webp" alt="南宁出发落地金边，洞里萨河畔与夜市初探" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/56/56f707c1ce2d.webp" alt="南宁出发落地金边，洞里萨河畔与夜市初探" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/1e/1e31d6a83589.webp" alt="南宁出发落地金边，洞里萨河畔与夜市初探" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/2e/2e66d305d1f3.webp" alt="南宁出发落地金边，洞里萨河畔与夜市初探" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-01-20</div><h3>暹粒吴哥大圈高密度遗址巡礼</h3><div class="day-meta">照片 94 张 / 视频 10 个</div><div>清晨转抵暹粒后直接开启吴哥大圈，上午顺时针连刷比粒寺、东梅奔寺、皇家浴池、涅槃宫与圣剑寺五座风格迥异的古寺，傍晚回到老市场与酒吧街觅食。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/53/53928e61c52b.webp" alt="暹粒吴哥大圈高密度遗址巡礼" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/aa/aa0a3fac0631.webp" alt="暹粒吴哥大圈高密度遗址巡礼" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/aa/aa2e02a9c6e7.webp" alt="暹粒吴哥大圈高密度遗址巡礼" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-01-21</div><h3>外圈女王宫精雕石刻与暹粒慢节奏之夜</h3><div class="day-meta">照片 29 张 / 视频 5 个</div><div>上午专程赴外圈探访以精巧粉红砂岩雕刻闻名的女王宫（实测 14 个定位点），午后回市区休整，傍晚在老市场享用碳烤肉串皮塔饼拼盘与现榨青柠薄荷汁。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/06/06786b1df61b.webp" alt="外圈女王宫精雕石刻与暹粒慢节奏之夜" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cf/cfac9db328f9.webp" alt="外圈女王宫精雕石刻与暹粒慢节奏之夜" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8d/8db0bbd0d10b.webp" alt="外圈女王宫精雕石刻与暹粒慢节奏之夜" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-01-22</div><h3>吴哥寺日出、巴戎寺高棉微笑与巴肯山日落</h3><div class="day-meta">照片 33 张 / 视频 4 个</div><div>凌晨六点抵达吴哥寺守候日出，白天休整避开正午酷热后，14:34 二进吴哥寺细看浮雕，随后进入吴哥城打卡巴戎寺四面佛塔，傍晚登巴肯山喝青椰子汁看日落。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/07/07a805a73619.webp" alt="吴哥寺日出、巴戎寺高棉微笑与巴肯山日落" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f1/f142804b839b.webp" alt="吴哥寺日出、巴戎寺高棉微笑与巴肯山日落" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/c1/c1f03bd4bf9d.webp" alt="吴哥寺日出、巴戎寺高棉微笑与巴肯山日落" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-01-23</div><h3>暹粒泳池早餐与吴哥国家博物馆收束</h3><div class="day-meta">照片 29 张 / 视频 0 个</div><div>上午在酒店泳池畔慢享炒面、热带鲜果与黑咖啡，中午 12:11 进入吴哥国家博物馆对照前几日实景补齐吴哥王朝宗教与艺术脉络，随后启程南下西港。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/74/74809f793469.webp" alt="暹粒泳池早餐与吴哥国家博物馆收束" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/74/74c327bd0a62.webp" alt="暹粒泳池早餐与吴哥国家博物馆收束" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-01-24</div><h3>西哈努克港登船，高龙撒冷岛撒拉森湾海岛日</h3><div class="day-meta">照片 31 张 / 视频 6 个</div><div>清晨 06:26 抵达西哈努克港码头，09:39 顺利登上高龙撒冷岛撒拉森湾。白天白沙碧海配冰镇生啤、海鲜酸辣汤与香蕉水果冰沙，入夜在海边吃整盘碳烤海鲜盛宴。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/7d/7d2fc5bca8bf.webp" alt="西哈努克港登船，高龙撒冷岛撒拉森湾海岛日" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/77/7785befa3391.webp" alt="西哈努克港登船，高龙撒冷岛撒拉森湾海岛日" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ed/ed0c83d3cb76.webp" alt="西哈努克港登船，高龙撒冷岛撒拉森湾海岛日" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a3/a39d355f28aa.webp" alt="西哈努克港登船，高龙撒冷岛撒拉森湾海岛日" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-01-25</div><h3>撒拉森湾离岛返航，重返金边夜宵收官</h3><div class="day-meta">照片 38 张 / 视频 9 个</div><div>上午在海岛享用高棉嫩炒鸡肉饭与金黄炸春卷，下午 16:31 乘船离岛经西港返回金边市区，晚间经过塔山寺与吐斯廉街区，以一份高棉干炒牛肉河粉配沙嗲烤串结束七日全境环线。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/2b/2b826d2dc08b.webp" alt="撒拉森湾离岛返航，重返金边夜宵收官" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/08/08ce4c5d5b00.webp" alt="撒拉森湾离岛返航，重返金边夜宵收官" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/1a/1a9eb66c0b23.webp" alt="撒拉森湾离岛返航，重返金边夜宵收官" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/36/36efde861cb2.webp" alt="撒拉森湾离岛返航，重返金边夜宵收官" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2><span class="sec-num">03</span>实拍高棉餐饮记录（逐帧核验）</h2>
+      <span>全部源自实拍餐食画面，零虚构菜品</span>
+    </div>
+    <div class="food-grid"><div class="food-box"><div class="food-body"><div class="food-tag">2023-01-19 20:05 金边</div><h3>蒸水晶虾饺 (Har Gow)</h3><div>竹制蒸笼垫锡纸盛放 5 只半透明澄面虾饺，配小碟酱油蘸料。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>鲜虾仁、澄面淀粉外皮、酱油</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>金边华人聚居区茶楼文化深厚，落地首晚即在市区餐厅品尝。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/1e/1e31d6a83589.webp" alt="高棉与泰式冬阴功鲜虾酸辣汤配香米饭 (Tom Yum / Samlor Machu)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-01-19 20:08 金边</div><h3>高棉与泰式冬阴功鲜虾酸辣汤配香米饭 (Tom Yum / Samlor Machu)</h3><div>白色深碗盛橙红色酸辣汤，可见整只带尾大虾、切半草菇与小玉米笋，配压实茉莉香米饭。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>大虾、草菇、玉米笋、香茅南姜酸辣汤底、茉莉香米</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>中南半岛经典酸辣海鲜汤搭配本地盛产的柬埔寨茉莉香米。</div></div></div><div class="food-box"><div class="food-body"><div class="food-tag">2023-01-19 21:39 金边</div><h3>真露青葡萄味烧酒 (Jinro Green Grape Soju)</h3><div>绿色玻璃瓶青葡萄果味烧酒，于金边街头夜游时购买。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>蒸馏烧酒、青葡萄果汁调味</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>金边夜市与便利店常见佐餐低度果味酒饮。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/8d/8db0bbd0d10b.webp" alt="碳烤肉串皮塔饼拼盘配青柠薄荷汁 (Grilled Kebab Platter)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-01-21 18:41 暹粒老市场</div><h3>碳烤肉串皮塔饼拼盘配青柠薄荷汁 (Grilled Kebab Platter)</h3><div>椭圆形原木盘盛烤牛肉饼、牛肉串、鸡肉串、香肠、皮塔饼、炸薯角、鲜蔬沙拉与 4 小罐蘸酱，配新鲜薄荷叶青柠汁。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>牛肉串、鸡肉串、香肠、皮塔饼、薯角、鲜青柠、薄荷叶</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>暹粒老市场融合欧陆地中海碳烤与东南亚热带冰饮的代表晚餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/c1/c1f03bd4bf9d.webp" alt="新鲜青椰子汁 (Fresh Green Coconut)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-01-22 17:01 暹粒吴哥景区</div><h3>新鲜青椰子汁 (Fresh Green Coconut)</h3><div>两只现削三角顶盖的青皮鲜椰子，插黑色吸管直接饮用清甜椰水。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>柬埔寨本地鲜青椰子</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>吴哥古迹全天暴走补水解暑最常见街头鲜饮。</div></div></div><div class="food-box"><div class="food-body"><div class="food-tag">2023-01-23 09:10 暹粒</div><h3>暹粒泳池畔双盘早餐</h3><div>左侧葱花炒面配炒饭，右侧火龙果、木瓜、生菜、水煮蛋与丹麦酥皮卷，配白瓷杯黑咖啡。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>炒面、蛋炒饭、火龙果、木瓜、水煮蛋、酥皮卷、黑咖啡</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>暹粒度假酒店常见的亚洲热食与热带水果并行早餐组合。</div></div></div><div class="food-box"><div class="food-body"><div class="food-tag">2023-01-24 09:55 高龙撒冷岛</div><h3>撒拉森湾白沙滩冰镇生啤 (Chilled Draft Beer)</h3><div>细白沙滩上手举高脚杯冰镇金黄色拉格啤酒，背景为碧海木船。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>冰镇拉格啤酒</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>登岛后在撒拉森湾沙滩吧享用的海滨消暑酒饮。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/ed/ed0c83d3cb76.webp" alt="高棉海鲜酸辣汤 (Khmer Hot &amp; Sour Seafood Soup)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-01-24 13:43 高龙撒冷岛</div><h3>高棉海鲜酸辣汤 (Khmer Hot &amp; Sour Seafood Soup)</h3><div>白瓷碗盛红亮酸辣海鲜汤，内含去壳海鲜肉、整簇金针菇、番茄块、洋葱与大量香菜。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>海鲜、金针菇、番茄、洋葱、香菜、酸辣汤底</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>高龙海岛餐馆常见开胃热汤，兼有高棉酸汤与泰式香料特征。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a3/a39d355f28aa.webp" alt="热带水果冰奶昔 (Tropical Fruit Shake)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-01-24 13:54 高龙撒冷岛</div><h3>热带水果冰奶昔 (Tropical Fruit Shake)</h3><div>高脚玻璃杯盛乳白色浓稠鲜果冰沙，面向棕榈树影与撒拉森湾碧海。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>热带香蕉鲜果、碎冰、炼乳与椰奶</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>柬埔寨海岛与街头摊档招牌现打鲜果冰沙。</div></div></div><div class="food-box"><div class="food-body"><div class="food-tag">2023-01-24 18:55 高龙撒冷岛</div><h3>海岛碳烤海鲜双人盛宴 (Grilled Squid, Prawns &amp; Whole Fish)</h3><div>两只整条花刀碳烤鱿鱼、数只带头烤大虾、整条碳烤海鱼配烤玉米、菠萝块、包菜沙拉及贡布黑胡椒柠檬辣椒蘸碟。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>鱿鱼、海虾、整条海鱼、甜玉米、菠萝、贡布黑胡椒青柠汁</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>柬埔寨南部海岸标志性炭火海鲜夜宵，核心灵魂为贡布黑胡椒与青柠海鲜蘸水。</div></div></div><div class="food-box"><div class="food-body"><div class="food-tag">2023-01-25 10:43 高龙撒冷岛</div><h3>高棉嫩炒鸡肉配酸黄瓜茉莉香米饭 (Khmer Stir-fried Chicken)</h3><div>白盘盛蒜香嫩炒鸡片垫番茄片，配半球形茉莉香米饭与爽口腌酸黄瓜片。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>鸡胸肉片、番茄、腌酸黄瓜、葱花、茉莉香米</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>高棉日常简餐典型搭配，咸香炒肉辅以酸黄瓜解腻。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/08/08ce4c5d5b00.webp" alt="高棉金黄炸春卷配甜辣酱 (Crispy Fried Khmer Spring Rolls)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-01-25 11:51 高龙撒冷岛</div><h3>高棉金黄炸春卷配甜辣酱 (Crispy Fried Khmer Spring Rolls)</h3><div>白盘品字形摆放 3 条金黄酥脆炸春卷，配花边小碟橙红色甜辣酱。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>春卷皮、粉丝蔬菜馅、甜辣蘸酱</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>高棉与中南半岛代表性油炸街头点心 Nem Chien。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/36/36efde861cb2.webp" alt="高棉干炒牛肉河粉配沙嗲烤串与炸花生 (Khmer Beef Noodles)" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-01-25 22:25 金边</div><h3>高棉干炒牛肉河粉配沙嗲烤串与炸花生 (Khmer Beef Noodles)</h3><div>白盘盛油润饱满的干炒宽河粉配牛肉片、绿豆芽、胡萝卜丝与韭菜段，旁配 3 串沙嗲烤肉串与小碗油炸红皮花生。</div><div style="font-size:14px;color:#444444;"><strong>核心食材：</strong>宽河粉、牛肉片、豆芽、胡萝卜丝、韭菜、沙嗲烤串、红皮花生</div><div style="font-size:14px;color:#444444;"><strong>风味背景：</strong>回抵金边当晚大排档宵夜，融合潮汕粿条传统与高棉甜咸酱油炒粉工艺。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2><span class="sec-num">04</span>脱敏精选实拍画廊</h2>
+      <span>配套文档：00_Cambodia_1.19-1.26.md</span>
+    </div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/fe/fe4c343fda10.webp" alt="金边河滨与市区初印象" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>金边河滨与市区初印象</span><span class="cat-pill">城市街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1e/1e31d6a83589.webp" alt="金边首晚酸辣鲜虾汤与茉莉香米" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>金边首晚酸辣鲜虾汤与茉莉香米</span><span class="cat-pill">高棉餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/53/53928e61c52b.webp" alt="吴哥大圈古寺红砖与石雕" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>吴哥大圈古寺红砖与石雕</span><span class="cat-pill">古迹遗址</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/06/06786b1df61b.webp" alt="外圈女王宫粉红砂岩神庙" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>外圈女王宫粉红砂岩神庙</span><span class="cat-pill">古迹遗址</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8d/8db0bbd0d10b.webp" alt="暹粒老市场碳烤拼盘与薄荷青柠汁" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>暹粒老市场碳烤拼盘与薄荷青柠汁</span><span class="cat-pill">高棉餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/07/07a805a73619.webp" alt="吴哥寺清晨日出与护城河倒影" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>吴哥寺清晨日出与护城河倒影</span><span class="cat-pill">核心地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/c1/c1f03bd4bf9d.webp" alt="吴哥徒步解暑青椰子汁" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>吴哥徒步解暑青椰子汁</span><span class="cat-pill">高棉餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/74/74809f793469.webp" alt="吴哥国家博物馆石刻展陈" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>吴哥国家博物馆石刻展陈</span><span class="cat-pill">博物馆</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/7d/7d2fc5bca8bf.webp" alt="高龙撒冷岛撒拉森湾白沙碧海" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>高龙撒冷岛撒拉森湾白沙碧海</span><span class="cat-pill">海岛风光</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ed/ed0c83d3cb76.webp" alt="撒拉森湾海鲜酸辣热汤" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>撒拉森湾海鲜酸辣热汤</span><span class="cat-pill">高棉餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a3/a39d355f28aa.webp" alt="棕榈海景与热带鲜果冰沙" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>棕榈海景与热带鲜果冰沙</span><span class="cat-pill">高棉餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/36/36efde861cb2.webp" alt="金边收官干炒牛肉河粉与沙嗲串" onclick="openLb(this.src, this.alt)"/ loading="lazy" decoding="async"><div class="gal-cap"><span>金边收官干炒牛肉河粉与沙嗲串</span><span class="cat-pill">高棉餐饮</span></div></div></div>
+  </section>
+
+  <section class="sec-block" id="sec-deep-review">
+    <div class="sec-head">
+      <h2><span class="sec-num">05</span>行程深度总结与复盘</h2>
+      <span>个人视角 / 历史地理 / 路线与花费</span>
+    </div>
+    <div class="review-grid">
+      <div class="rev-box"><span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span><div>这是 2023 年农历春节开启“世界漫步”高频跨国行旅的第一站，完整保留了在华为手机时代用主摄记录遗址建筑细节与每晚街边热食的直观观察风格。</div></div>
+      <div class="rev-box"><span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span><div>七天内跨越洞里萨湖平原的吴哥王朝千年石构遗址群与暹罗湾南端离岛，既在女王宫与巴戎寺读懂印度教向大乘佛教转型的雕刻脉络，也在金边河滨与吐斯廉街区直面柬埔寨近现代城市肌理。</div></div>
+      <div class="rev-box"><span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span><div>行程按“首都金边过渡 -&gt; 暹粒大圈/外圈/小圈/博物馆四天深耕 -&gt; 西港乘船高龙撒冷岛两日纯放空 -&gt; 返回金边”展开，前紧后松、人文与海岛自然切换，节奏安排均衡合理。</div></div>
+      <div class="rev-box"><span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span><div>柬埔寨境内陆路、吴哥景区通票与高龙撒冷岛餐饮整体消费亲民，在撒拉森湾海边即可用高性价比吃到现烤整鱼、鱿鱼、大虾与贡布黑胡椒蘸料。</div></div>
+    </div>
+    <div class="verdict-box"><strong>核心归档结语：</strong>此份档案以 353 项华为云原片与 180 个实测定位点正式补齐全球足迹第 48 个主权国家，完成 2023—2026 四年全球漫步版图的完整闭环。</div>
+    </section>
+</main>
+
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+(function initKhMap() {
+  if (typeof L === 'undefined') return;
+  const pts = [[11.553112, 104.845993, "2023-01-19 16:35", "金边国际机场落地"], [11.571769, 104.928459, "2023-01-19 19:39", "金边河滨街区"], [11.574354, 104.927322, "2023-01-19 21:06", "金边夜市"], [13.440627, 103.921722, "2023-01-20 08:33", "暹粒 比粒寺"], [13.4412, 103.929535, "2023-01-20 08:35", "东梅奔寺"], [13.433468, 103.911224, "2023-01-20 09:05", "皇家浴池 / 班提喀黛"], [13.467155, 103.894753, "2023-01-20 10:12", "涅槃宫"], [13.466728, 103.868141, "2023-01-20 11:31", "圣剑寺"], [13.353378, 103.855175, "2023-01-20 20:04", "暹粒老市场与酒吧街"], [13.598877, 103.963242, "2023-01-21 10:18", "外圈 女王宫"], [13.411915, 103.861198, "2023-01-22 06:03", "吴哥寺日出"], [13.44125, 103.860359, "2023-01-22 16:01", "巴戎寺"], [13.423913, 103.859467, "2023-01-22 17:01", "巴肯山日落"], [13.366436, 103.860573, "2023-01-23 12:11", "吴哥国家博物馆"], [10.640006, 103.501644, "2023-01-24 08:34", "西哈努克港码头"], [10.583786, 103.304825, "2023-01-24 09:54", "高龙撒冷岛 撒拉森湾"], [10.643472, 103.501125, "2023-01-25 17:04", "返航西哈努克港"], [11.552617, 104.921161, "2023-01-25 21:57", "返抵金边市区收官"]];
+  const map = L.map('kh-map', { scrollWheelZoom: false }).setView([12.15, 104.2], 7);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 18, attribution: 'OpenStreetMap CARTO'
+  }).addTo(map);
+  const latlngs = [];
+  pts.forEach((p, idx) => {
+    const [lat, lon, dt, place] = p;
+    latlngs.push([lat, lon]);
+    const isEnd = (idx === 0 || idx === pts.length - 1);
+    L.circleMarker([lat, lon], {
+      radius: isEnd ? 7 : 5,
+      color: '#111111', weight: 1.2,
+      fillColor: isEnd ? '#A84A52' : '#52729C', fillOpacity: 0.85
+    }).bindPopup(`<strong>${place}</strong><br/>${dt}`).addTo(map);
+  });
+  if (latlngs.length > 1) {
+    const line = L.polyline(latlngs, { color: '#52729C', weight: 2.5, opacity: 0.85 }).addTo(map);
+    map.fitBounds(line.getBounds().pad(0.18));
+  }
+})();
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

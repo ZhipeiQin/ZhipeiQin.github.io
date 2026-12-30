@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2025年9月爱尔兰都柏林与英国布里斯托（经南安普顿 Southampton 返程） - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2025年9月爱尔兰都柏林与英国布里斯托（经南安普顿 Southampton 返程） - 世界漫步">
+<meta property="og:description" content="2025年9月爱尔兰都柏林与英国布里斯托（经南安普顿 Southampton 返程） - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="38_france_italy_9_27_10_4.html">← 上一段（更新）</a><a href="36_venice_8_28_9_6.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2025</span>
+      <span class="tag-plain">2025-09-16 至 2025-09-19</span>
+      <span class="tag-plain">爱尔兰、英国</span>
+      <span class="tag-plain">把握度：高</span>
+      
+    </div>
+    <h1>2025年9月爱尔兰都柏林与英国布里斯托（经南安普顿 Southampton 返程）</h1>
+    <p class="summary-p">你先在爱尔兰都柏林游览利菲河 (River Liffey) 畔的海关大楼 (The Custom House)、南郊海滨小镇邓莱里、圣三一学院老图书馆 (Trinity College Old Library) 蓝色地球装置、奥康奈尔街 (O&#x27;Connell Street) 尖塔与基督教会座堂 (Christ Church Cathedral)，并在当地酒吧看欧洲冠军联赛 (UEFA Champions League) 球赛、体验室内桌壶球 (Table Shuffleboard)。第四天清晨你从都柏林飞抵英国布里斯托，逛城堡公园、布里斯托座堂、市政厅 (Bristol City Hall) 与千禧广场 (Millennium Square) 银色镜面球天文馆，傍晚乘火车经罗姆西前往南安普顿机场乘机返程。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">88 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">4 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">7 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">6 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：都柏林、邓莱里 (Dún Laoghaire)、布里斯托、罗姆西 (Romsey)、南安普顿 (Southampton)</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/53.347,-6.253/53.344,-6.26/53.346,-6.263/53.343,-6.271/53.349,-6.243/53.421,-6.221/51.459,-2.59/51.452,-2.603/50.95,-1.363" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 09-16 12:36</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 09-19 20:46</span>
+  <span><i class="lg-line"></i>实测轨迹 55 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[53.347, -6.253, "09-16 12:36"], [53.346, -6.259, "09-16 12:59"], [53.291, -6.128, "09-16 14:06"], [53.293, -6.132, "09-16 17:34"], [53.345, -6.263, "09-16 18:26"], [53.34, -6.262, "09-16 20:03"], [53.344, -6.26, "09-17 11:56"], [53.344, -6.257, "09-17 13:17"], [53.343, -6.257, "09-17 13:53"], [53.344, -6.257, "09-17 14:21"], [53.344, -6.258, "09-17 14:22"], [53.341, -6.26, "09-17 15:39"], [53.346, -6.263, "09-17 16:13"], [53.349, -6.262, "09-17 16:27"], [53.346, -6.266, "09-17 16:56"], [53.346, -6.268, "09-17 17:09"], [53.343, -6.268, "09-17 17:16"], [53.343, -6.27, "09-17 17:25"], [53.343, -6.271, "09-17 17:29"], [53.34, -6.265, "09-17 19:48"], [53.341, -6.26, "09-17 20:16"], [53.34, -6.262, "09-17 21:18"], [53.348, -6.278, "09-18 11:54"], [53.352, -6.261, "09-18 13:00"], [53.349, -6.243, "09-18 15:01"], [53.35, -6.267, "09-18 20:16"], [53.346, -6.259, "09-18 21:56"], [53.347, -6.259, "09-18 22:56"], [53.348, -6.258, "09-18 22:59"], [53.416, -6.223, "09-18 23:30"], [53.421, -6.221, "09-18 23:30"], [53.431, -6.248, "09-19 05:34"], [51.997, -2.239, "09-19 06:40"], [51.386, -2.716, "09-19 06:52"], [51.386, -2.711, "09-19 07:01"], [51.387, -2.711, "09-19 07:06"], [51.459, -2.59, "09-19 08:15"], [51.455, -2.589, "09-19 09:27"], [51.454, -2.596, "09-19 09:45"], [51.452, -2.6, "09-19 09:50"], [51.452, -2.603, "09-19 12:10"], [51.452, -2.602, "09-19 12:12"], [51.452, -2.603, "09-19 12:13"], [51.452, -2.602, "09-19 12:28"], [51.451, -2.602, "09-19 12:40"], [51.45, -2.6, "09-19 12:45"], [51.45, -2.601, "09-19 12:48"], [51.45, -2.6, "09-19 12:48"], [51.452, -2.602, "09-19 12:59"], [51.453, -2.601, "09-19 13:00"], [51.456, -2.6, "09-19 13:51"], [51.454, -2.606, "09-19 14:20"], [51.457, -2.593, "09-19 15:36"], [50.993, -1.494, "09-19 19:12"], [50.95, -1.363, "09-19 20:46"]], "core": [[53.347, -6.253], [53.346, -6.259], [53.291, -6.128], [53.293, -6.132], [53.345, -6.263], [53.34, -6.262], [53.344, -6.26], [53.344, -6.257], [53.343, -6.257], [53.344, -6.257], [53.344, -6.258], [53.341, -6.26], [53.346, -6.263], [53.349, -6.262], [53.346, -6.266], [53.346, -6.268], [53.343, -6.268], [53.343, -6.27], [53.343, -6.271], [53.34, -6.265], [53.341, -6.26], [53.34, -6.262], [53.348, -6.278], [53.352, -6.261], [53.349, -6.243], [53.35, -6.267], [53.346, -6.259], [53.347, -6.259], [53.348, -6.258], [53.416, -6.223], [53.421, -6.221], [53.431, -6.248], [51.997, -2.239], [51.386, -2.716], [51.386, -2.711], [51.387, -2.711], [51.459, -2.59], [51.455, -2.589], [51.454, -2.596], [51.452, -2.6], [51.452, -2.603], [51.452, -2.602], [51.452, -2.603], [51.452, -2.602], [51.451, -2.602], [51.45, -2.6], [51.45, -2.601], [51.45, -2.6], [51.452, -2.602], [51.453, -2.601], [51.456, -2.6], [51.454, -2.606], [51.457, -2.593], [50.993, -1.494], [50.95, -1.363]], "pins": [{"lat": 53.3475, "lon": -6.2528, "hm": "09-16 12:36", "img": "../../assets/img/fb/fb194b9e9210.webp", "cap": "都柏林利菲河与海关大楼"}, {"lat": 53.3456, "lon": -6.2592, "hm": "09-16 12:59", "img": "../../assets/img/15/15b2fd8ac312.webp", "cap": "餐饮：日式咖喱炸肉排盖饭 (Katsu Curry)"}, {"lat": 53.2931, "lon": -6.1317, "hm": "09-16 17:34", "img": "../../assets/img/69/694a3f26ecfc.webp", "cap": "都柏林南郊邓莱里海滨公园绿地"}, {"lat": 53.3402, "lon": -6.2618, "hm": "09-16 21:52", "img": "../../assets/img/f9/f933793724e7.webp", "cap": "邓莱里海滨绿地 (Dún Laoghaire Seafront) 与都柏林酒吧欧冠之夜 (Champions League Pub Night)"}, {"lat": 53.3444, "lon": -6.2596, "hm": "09-17 11:56", "img": "../../assets/img/72/7213cdb77873.webp", "cap": "都柏林圣三一学院主校门"}, {"lat": 53.3439, "lon": -6.2568, "hm": "09-17 13:17", "img": "../../assets/img/fa/fa7dd8e5b01e.webp", "cap": "圣三一学院老图书馆与盖亚巨型地球装置 (Gaia Earth Installation)"}, {"lat": 53.344, "lon": -6.2568, "hm": "09-17 13:26", "img": "../../assets/img/4a/4a130196b74c.webp", "cap": "圣三一学院老图书馆长厅古籍木书架回廊"}, {"lat": 53.3445, "lon": -6.2579, "hm": "09-17 14:40", "img": "../../assets/img/e9/e9d2ffaa7187.webp", "cap": "圣三一学院广场学生社团迎新市集"}, {"lat": 53.3494, "lon": -6.262, "hm": "09-17 16:27", "img": "../../assets/img/04/04dbd9784ab1.webp", "cap": "都柏林尖塔 (The Spire)、都柏林城堡正义女神像与基督教会座堂"}, {"lat": 53.3433, "lon": -6.2675, "hm": "09-17 17:16", "img": "../../assets/img/83/83a1cd60304b.webp", "cap": "都柏林城堡屋顶手持天平的正义女神像"}, {"lat": 53.3432, "lon": -6.2714, "hm": "09-17 17:29", "img": "../../assets/img/10/104455ab5cd5.webp", "cap": "都柏林基督教会座堂石砌建筑与爱尔兰国旗"}, {"lat": 53.3411, "lon": -6.2596, "hm": "09-17 20:29", "img": "../../assets/img/1c/1cb7a8d45f0e.webp", "cap": "餐饮：陕西油泼辣子宽面 (Biangbiang Noodles)"}, {"lat": 53.3483, "lon": -6.2782, "hm": "09-18 12:26", "img": "../../assets/img/e5/e5512d193ef4.webp", "cap": "都柏林室内桌壶球与利菲河夜景海鸥"}, {"lat": 53.3489, "lon": -6.2431, "hm": "09-18 15:01", "img": "../../assets/img/37/375e046c986d.webp", "cap": "Dublin-Bristol 9.16-9.19"}, {"lat": 53.3463, "lon": -6.2591, "hm": "09-18 21:56", "img": "../../assets/img/7f/7f15ceffd6e7.webp", "cap": "餐饮：美式炸鸡卷饼配盒装炸食 (Crispy Chicken Snack Wrap and Boxed Fries)"}, {"lat": 53.3477, "lon": -6.2585, "hm": "09-18 22:59", "img": "../../assets/img/d1/d16c034ad397.webp", "cap": "深夜利菲河畔栏杆边的海鸥"}, {"lat": 53.4164, "lon": -6.2235, "hm": "09-18 23:30", "img": "../../assets/img/5d/5d35787a72a6.webp", "cap": "Dublin-Bristol 9.16-9.19"}, {"lat": 53.4307, "lon": -6.2483, "hm": "09-19 05:34", "img": "../../assets/img/6c/6c64ff6b50eb.webp", "cap": "清晨都柏林机场停机坪登乘瑞安航空客机"}, {"lat": 51.4552, "lon": -2.5889, "hm": "09-19 09:27", "img": "../../assets/img/46/46b63c4d6f87.webp", "cap": "布里斯托城堡公园圣彼得教堂遗址方塔"}, {"lat": 51.4513, "lon": -2.6019, "hm": "09-19 12:40", "img": "../../assets/img/d9/d9248f0018ec.webp", "cap": "布里斯托座堂与市政厅广场"}, {"lat": 51.4499, "lon": -2.6005, "hm": "09-19 12:48", "img": "../../assets/img/4e/4eb3a46e7a7e.webp", "cap": "布里斯托千禧广场镜面球体天文馆"}, {"lat": 51.4524, "lon": -2.6016, "hm": "09-19 12:59", "img": "../../assets/img/0f/0f174f56791f.webp", "cap": "布里斯托市政厅红砖主楼与门前水池"}, {"lat": 51.4555, "lon": -2.6004, "hm": "09-19 13:51", "img": "../../assets/img/97/9750c2cb7ee7.webp", "cap": "餐饮：香辣唐扬炸鸡块配白米饭 (Spicy Karaage Chicken with Steamed Rice)"}, {"lat": 50.9502, "lon": -1.3625, "hm": "09-19 20:46", "img": "../../assets/img/cd/cd6cba49f439.webp", "cap": "南安普顿机场停机坪登乘易捷航空客机"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fb/fb194b9e9210.webp" alt="都柏林利菲河与海关大楼" onclick="openLb(this.src, '都柏林利菲河与海关大楼')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 中午</span><h3>都柏林利菲河与海关大楼</h3><div>抵达都柏林市中心后沿利菲河南岸步行，隔河拍摄北岸绿色铜穹顶的新古典主义建筑都柏林海关大楼。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/f9/f933793724e7.webp" alt="邓莱里海滨绿地 (Dún Laoghaire Seafront) 与都柏林酒吧欧冠之夜 (Champions League Pub Night)" onclick="openLb(this.src, '邓莱里海滨绿地 (Dún Laoghaire Seafront) 与都柏林酒吧欧冠之夜 (Champions League Pub Night)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午至夜间</span><h3>邓莱里海滨绿地 (Dún Laoghaire Seafront) 与都柏林酒吧欧冠之夜 (Champions League Pub Night)</h3><div>下午前往都柏林湾 (Dublin Bay) 南岸的邓莱里公园 (Dún Laoghaire Park) 散步，晚上回到市中心传统爱尔兰酒吧 (Irish Pub) 抬头看多块屏幕实况转播欧洲冠军联赛足球赛。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fa/fa7dd8e5b01e.webp" alt="圣三一学院老图书馆与盖亚巨型地球装置 (Gaia Earth Installation)" onclick="openLb(this.src, '圣三一学院老图书馆与盖亚巨型地球装置 (Gaia Earth Installation)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>圣三一学院老图书馆与盖亚巨型地球装置 (Gaia Earth Installation)</h3><div>走进都柏林圣三一学院 (Trinity College Dublin) 老图书馆双层木书架长厅 (The Long Room)，仰看高拱木顶下悬挂发光的巨型蓝色地球装置 (Gaia)，并在校园钟楼广场 (Parliament Square) 遇到热闹的学生社团招新市集 (Freshers&#x27; Fair)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/04/04dbd9784ab1.webp" alt="都柏林尖塔 (The Spire)、都柏林城堡正义女神像与基督教会座堂" onclick="openLb(this.src, '都柏林尖塔 (The Spire)、都柏林城堡正义女神像与基督教会座堂')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>都柏林尖塔 (The Spire)、都柏林城堡正义女神像与基督教会座堂</h3><div>途经圣殿酒吧区 (Temple Bar) 与奥康奈尔街仰拍银色细长都柏林尖塔 (The Spire of Dublin)，再过利菲河游览都柏林城堡正义女神雕像 (Statue of Lady Justice)、贝德福德钟楼 (Bedford Tower) 与石砌哥特式基督教会座堂。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/e5/e5512d193ef4.webp" alt="都柏林室内桌壶球与利菲河夜景海鸥" onclick="openLb(this.src, '都柏林室内桌壶球与利菲河夜景海鸥')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 中午至夜间</span><h3>都柏林室内桌壶球与利菲河夜景海鸥</h3><div>中午在室内休闲馆体验长木台桌壶球 (Shuffleboard)，下午路过都柏林港区 (Dublin Docklands) 的爱尔兰国家学院 (National College of Ireland)，深夜在利菲河桥栏边拍停驻的海鸥后乘机场大巴赴都柏林机场。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d9/d9248f0018ec.webp" alt="布里斯托座堂与市政厅广场" onclick="openLb(this.src, '布里斯托座堂与市政厅广场')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 上午至中午</span><h3>布里斯托座堂与市政厅广场</h3><div>清晨飞抵布里斯托后依次走过城堡公园圣彼得教堂遗址古塔 (St Peter&#x27;s Church) 与圣斯蒂芬教堂 (St Stephen&#x27;s Church)，游览双塔哥特式布里斯托座堂及学院绿地 (College Green) 旁的弧形红砖市政厅，并翻阅《孤独星球》 (Lonely Planet) 英文旅行指南。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/4e/4eb3a46e7a7e.webp" alt="布里斯托千禧广场镜面球体天文馆" onclick="openLb(this.src, '布里斯托千禧广场镜面球体天文馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 中午</span><h3>布里斯托千禧广场镜面球体天文馆</h3><div>在布里斯托海港区 (Bristol Harbourside) 的千禧广场观看科学馆旁大型不锈钢镜面球体天文馆 (Planetarium)，傍晚乘火车赴南安普顿机场飞离。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2025-09-16</div><h3>抵达都柏林看海关大楼、游邓莱里与酒吧看球</h3><div>中午在都柏林看利菲河海关大楼并吃日式咖喱炸猪排饭 (Katsu Curry Rice)，下午前往南郊海滨邓莱里散步，夜间在都柏林酒吧观看欧冠足球直播。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/fb/fb194b9e9210.webp" alt="抵达都柏林看海关大楼、游邓莱里与酒吧看球" onclick="openLb(this.src, '抵达都柏林看海关大楼、游邓莱里与酒吧看球')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/15/15b2fd8ac312.webp" alt="抵达都柏林看海关大楼、游邓莱里与酒吧看球" onclick="openLb(this.src, '抵达都柏林看海关大楼、游邓莱里与酒吧看球')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/69/694a3f26ecfc.webp" alt="抵达都柏林看海关大楼、游邓莱里与酒吧看球" onclick="openLb(this.src, '抵达都柏林看海关大楼、游邓莱里与酒吧看球')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f9/f933793724e7.webp" alt="抵达都柏林看海关大楼、游邓莱里与酒吧看球" onclick="openLb(this.src, '抵达都柏林看海关大楼、游邓莱里与酒吧看球')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-17</div><h3>圣三一学院老图书馆、都柏林尖塔与油泼宽面</h3><div>全天漫步都柏林核心古迹，参观圣三一学院老图书馆巨型地球装置与校园社团招新摊位，游览奥康奈尔街尖塔、都柏林城堡雕像与基督教会座堂，晚餐吃红油油泼宽面 (Chili Oil Wide Noodles)。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/72/7213cdb77873.webp" alt="圣三一学院老图书馆、都柏林尖塔与油泼宽面" onclick="openLb(this.src, '圣三一学院老图书馆、都柏林尖塔与油泼宽面')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/fa/fa7dd8e5b01e.webp" alt="圣三一学院老图书馆、都柏林尖塔与油泼宽面" onclick="openLb(this.src, '圣三一学院老图书馆、都柏林尖塔与油泼宽面')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/04/04dbd9784ab1.webp" alt="圣三一学院老图书馆、都柏林尖塔与油泼宽面" onclick="openLb(this.src, '圣三一学院老图书馆、都柏林尖塔与油泼宽面')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/1c/1cb7a8d45f0e.webp" alt="圣三一学院老图书馆、都柏林尖塔与油泼宽面" onclick="openLb(this.src, '圣三一学院老图书馆、都柏林尖塔与油泼宽面')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-18</div><h3>都柏林桌壶球、港区漫步与深夜赴都柏林机场</h3><div>中午玩室内木台桌壶球，下午走过港区爱尔兰国家学院，夜间吃完外带汉堡卷饼在利菲河边看海鸥，深夜乘机场巴士前往都柏林机场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/e5/e5512d193ef4.webp" alt="都柏林桌壶球、港区漫步与深夜赴都柏林机场" onclick="openLb(this.src, '都柏林桌壶球、港区漫步与深夜赴都柏林机场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/37/375e046c986d.webp" alt="都柏林桌壶球、港区漫步与深夜赴都柏林机场" onclick="openLb(this.src, '都柏林桌壶球、港区漫步与深夜赴都柏林机场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d1/d16c034ad397.webp" alt="都柏林桌壶球、港区漫步与深夜赴都柏林机场" onclick="openLb(this.src, '都柏林桌壶球、港区漫步与深夜赴都柏林机场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/5d/5d35787a72a6.webp" alt="都柏林桌壶球、港区漫步与深夜赴都柏林机场" onclick="openLb(this.src, '都柏林桌壶球、港区漫步与深夜赴都柏林机场')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-19</div><h3>飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿</h3><div>清晨乘瑞安航空飞抵布里斯托，上午至午后游览城堡公园、布里斯托座堂、千禧广场镜面球天文馆与市政厅，吃完日式唐扬炸鸡午餐后乘火车经罗姆西抵达南安普顿机场乘易捷航空离境。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/6c/6c64ff6b50eb.webp" alt="飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿" onclick="openLb(this.src, '飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d9/d9248f0018ec.webp" alt="飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿" onclick="openLb(this.src, '飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4e/4eb3a46e7a7e.webp" alt="飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿" onclick="openLb(this.src, '飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cd/cd6cba49f439.webp" alt="飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿" onclick="openLb(this.src, '飞抵布里斯托游览布里斯托座堂与千禧广场，晚赴南安普顿')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/15/15b2fd8ac312.webp" alt="日式咖喱炸肉排盖饭 (Katsu Curry)" onclick="openLb(this.src, '日式咖喱炸肉排盖饭 (Katsu Curry)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-16 午餐 | 都柏林市中心 (Dublin City Centre)</div><h3>日式咖喱炸肉排盖饭 (Katsu Curry)</h3><div>黑色圆碗中盛有切条的金黄炸肉排与米饭，浇满褐色浓稠日式咖喱酱，顶部撒有切碎的青葱与生菜丝。 食材：猪里脊或鸡肉裹面包糠 (Panko) 油炸制成肉排，搭配以炒面粉糊 (Roux)、洋葱与多种香料熬制的日式咖喱酱、白米饭、青葱及生菜丝。 典故：日式咖喱最初通过英国贸易商与海军军官传入日本，日本厨师用小麦面粉与黄油炒制糊状基底，降低了辛辣度并增加了甜润稠度。1948年东京银座一家西餐厅的厨师应棒球选手请求，将炸猪排直接铺在咖喱饭上以节省用餐时间，这道菜随之普及。如今该菜品在爱尔兰与英国街头十分流行，成为常见午间热食。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/4c/4c5add23b401.webp" alt="西安冰峰橙味汽水 (Ice Peak Orange Soda)" onclick="openLb(this.src, '西安冰峰橙味汽水 (Ice Peak Orange Soda)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-17 晚餐 | 都柏林市区中餐馆 (Dublin City Centre)</div><h3>西安冰峰橙味汽水 (Ice Peak Orange Soda)</h3><div>手掌托着一罐330毫升银橙相间易拉罐装的冰峰橙味汽水，罐身印有中文品名与橙子切片图案，背景为木质桌面。 食材：碳酸水、白砂糖、食用橙味香精、柠檬酸及食品级色素，采用传统充气灌装工艺制成。 典故：20世纪50年代西安食品厂生产出首批橙味汽水，因早年没有正式商标，人们看到汽水瓶上的雪山图案后习惯称其为冰峰。在西安本地饮食习惯中，它常与肉夹馍、凉皮共同组成固定餐桌搭配。随着海外陕西风味餐馆增多，这款老牌国产汽水也跟随冷链出口到了爱尔兰等欧洲城市。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/1c/1cb7a8d45f0e.webp" alt="陕西油泼辣子宽面 (Biangbiang Noodles)" onclick="openLb(this.src, '陕西油泼辣子宽面 (Biangbiang Noodles)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-17 晚餐 | 都柏林市区中餐馆 (Dublin City Centre)</div><h3>陕西油泼辣子宽面 (Biangbiang Noodles)</h3><div>白色深碗中盛有宽厚的手工扯面，表面铺满红油辣椒面、熟芝麻与蒜末，周围点缀西兰花、上海青、胡萝卜丁、青葱与紫甘蓝丝。 食材：高筋小麦粉手工揉制摔打成宽面条 (Hand-pulled Belt Noodles)，煮熟后铺上秦椒辣椒面、蒜末与熟芝麻，以滚烫菜籽油激香，搭配多种焯水蔬菜与酱醋汁。 典故：关中地区盛产优质冬小麦，当地人习惯将面团扯成宽厚的长条面片，出锅后用滚油泼在辣椒面上激发香气。这种面条在摔打案板与拉扯时会发出清脆声响，民间因而造出一个笔画极多的合体字来命名。海外中餐馆在保留油泼辣子基础风味的同时，通常会加入更多本地常见绿叶菜与紫甘蓝来丰富配菜。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/b9/b9010c012aec.webp" alt="中式个人小火锅配肥牛羊肉卷 (Chinese Individual Hot Pot with Sliced Beef and Lamb)" onclick="openLb(this.src, '中式个人小火锅配肥牛羊肉卷 (Chinese Individual Hot Pot with Sliced Beef and Lamb)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-18 午餐 | 都柏林帕内尔街中餐馆 (Parnell Street, Dublin)</div><h3>中式个人小火锅配肥牛羊肉卷 (Chinese Individual Hot Pot with Sliced Beef and Lamb)</h3><div>大理石纹路餐桌上摆放着三盘堆高的冻切肥牛与羊肉卷，旁侧配有电磁炉上的白色单人小锅、橘色水杯以及一碟切块橙子。 食材：机器刨制的薄切羊肉卷与肥牛卷 (Thinly Sliced Lamb and Beef Rolls)，在滚沸的清汤或麻辣底料中快速涮煮，配鲜橙作餐后解腻水果。 典故：中国北方地区在元明时期便已盛行将薄切羊肉放入沸水中涮煮的吃法，肉片薄厚均匀以便在数秒内烫熟。20世纪90年代后，餐饮业引入每人一口小锅的分餐模式，既方便食客自选口味又兼顾卫生。在都柏林帕内尔街的亚洲餐饮区，这类提供足量肉卷的自助小火锅深受留学生与旅居华人欢迎。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/7f/7f15ceffd6e7.webp" alt="美式炸鸡卷饼配盒装炸食 (Crispy Chicken Snack Wrap and Boxed Fries)" onclick="openLb(this.src, '美式炸鸡卷饼配盒装炸食 (Crispy Chicken Snack Wrap and Boxed Fries)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-18 晚餐 | 都柏林利菲河北岸快餐店 (North Liffey, Dublin)</div><h3>美式炸鸡卷饼配盒装炸食 (Crispy Chicken Snack Wrap and Boxed Fries)</h3><div>木质桌面上放着一份用印有快餐标志的白纸扭口包裹的鸡肉卷饼、一个红白条纹硬纸盒装炸食以及一个牛皮纸外带袋。 食材：小麦面饼 (Flour Tortilla) 包裹酥炸鸡柳、生菜与蛋黄酱，搭配高温油炸制成的薯条或鸡块类小食。 典故：20世纪30年代美国肯塔基州一名公路餐厅经营者研发出用高压锅快速炸制十一种香料裹粉鸡肉的方法，开启了美式炸鸡连锁业。为了满足现代城市通勤人群边走边吃的需求，快餐店将整块炸鸡拆分为鸡柳并卷入墨西哥薄饼中，制成单手可握的便携卷饼。这类标准化外带套餐在夜间交通枢纽周边十分常见，适合赶路前快速果腹。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/97/9750c2cb7ee7.webp" alt="香辣唐扬炸鸡块配白米饭 (Spicy Karaage Chicken with Steamed Rice)" onclick="openLb(this.src, '香辣唐扬炸鸡块配白米饭 (Spicy Karaage Chicken with Steamed Rice)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-19 午餐 | 布里斯托市中心餐厅 (Bristol City Centre)</div><h3>香辣唐扬炸鸡块配白米饭 (Spicy Karaage Chicken with Steamed Rice)</h3><div>公鸡造型的竹编小篮内垫白色吸油纸，盛有撒着白芝麻、葱花与干红辣椒的深色炸鸡块，旁边配有一满碗热白米饭。 食材：无骨鸡腿肉块以酱油、蒜姜汁腌制后裹淀粉 (Potato Starch) 油炸成唐扬炸鸡 (Karaage)，再与干红辣椒、白芝麻及青葱快炒或拌匀，配蒸白米饭。 典故：日语中的唐扬原本指从中国传入的油炸烹饪方式，20世纪20年代以后才逐渐专指用淀粉裹住腌制鸡肉块油炸的家常菜。随着亚洲餐饮在英国大学城普及，许多餐厅将日式唐扬炸鸡与中式干辣椒爆香手法结合，并装入公鸡造型竹篮以增加趣味性。配上一碗热白米饭的组合，让原本作下酒菜的炸鸡成为完整的午间正餐。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：37_Dublin-Bristol_9.16-9.19.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/fb/fb194b9e9210.webp" alt="都柏林利菲河北岸海关大楼" onclick="openLb(this.src, '都柏林利菲河北岸海关大楼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林利菲河北岸海关大楼</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/15/15b2fd8ac312.webp" alt="都柏林午餐日式咖喱炸猪排饭" onclick="openLb(this.src, '都柏林午餐日式咖喱炸猪排饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林午餐日式咖喱炸猪排饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/69/694a3f26ecfc.webp" alt="都柏林南郊邓莱里海滨公园绿地" onclick="openLb(this.src, '都柏林南郊邓莱里海滨公园绿地')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林南郊邓莱里海滨公园绿地</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f9/f933793724e7.webp" alt="都柏林传统酒吧转播欧冠足球赛" onclick="openLb(this.src, '都柏林传统酒吧转播欧冠足球赛')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林传统酒吧转播欧冠足球赛</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/72/7213cdb77873.webp" alt="都柏林圣三一学院主校门" onclick="openLb(this.src, '都柏林圣三一学院主校门')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林圣三一学院主校门</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/fa/fa7dd8e5b01e.webp" alt="圣三一学院老图书馆悬挂的蓝色地球装置" onclick="openLb(this.src, '圣三一学院老图书馆悬挂的蓝色地球装置')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣三一学院老图书馆悬挂的蓝色地球装置</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4a/4a130196b74c.webp" alt="圣三一学院老图书馆长厅古籍木书架回廊" onclick="openLb(this.src, '圣三一学院老图书馆长厅古籍木书架回廊')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣三一学院老图书馆长厅古籍木书架回廊</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e9/e9d2ffaa7187.webp" alt="圣三一学院广场学生社团迎新市集" onclick="openLb(this.src, '圣三一学院广场学生社团迎新市集')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣三一学院广场学生社团迎新市集</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/04/04dbd9784ab1.webp" alt="奥康奈尔街高耸的银色都柏林尖塔" onclick="openLb(this.src, '奥康奈尔街高耸的银色都柏林尖塔')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>奥康奈尔街高耸的银色都柏林尖塔</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/83/83a1cd60304b.webp" alt="都柏林城堡屋顶手持天平的正义女神像" onclick="openLb(this.src, '都柏林城堡屋顶手持天平的正义女神像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林城堡屋顶手持天平的正义女神像</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/10/104455ab5cd5.webp" alt="都柏林基督教会座堂石砌建筑与爱尔兰国旗" onclick="openLb(this.src, '都柏林基督教会座堂石砌建筑与爱尔兰国旗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林基督教会座堂石砌建筑与爱尔兰国旗</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1c/1cb7a8d45f0e.webp" alt="都柏林晚餐红油辣子油泼宽面" onclick="openLb(this.src, '都柏林晚餐红油辣子油泼宽面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林晚餐红油辣子油泼宽面</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e5/e5512d193ef4.webp" alt="都柏林室内休闲吧长木台桌壶球" onclick="openLb(this.src, '都柏林室内休闲吧长木台桌壶球')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>都柏林室内休闲吧长木台桌壶球</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d1/d16c034ad397.webp" alt="深夜利菲河畔栏杆边的海鸥" onclick="openLb(this.src, '深夜利菲河畔栏杆边的海鸥')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>深夜利菲河畔栏杆边的海鸥</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6c/6c64ff6b50eb.webp" alt="清晨都柏林机场停机坪登乘瑞安航空客机" onclick="openLb(this.src, '清晨都柏林机场停机坪登乘瑞安航空客机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>清晨都柏林机场停机坪登乘瑞安航空客机</span><span class="cat-pill">交通</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/46/46b63c4d6f87.webp" alt="布里斯托城堡公园圣彼得教堂遗址方塔" onclick="openLb(this.src, '布里斯托城堡公园圣彼得教堂遗址方塔')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>布里斯托城堡公园圣彼得教堂遗址方塔</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d9/d9248f0018ec.webp" alt="英国布里斯托座堂哥特式双塔正立面" onclick="openLb(this.src, '英国布里斯托座堂哥特式双塔正立面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>英国布里斯托座堂哥特式双塔正立面</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4e/4eb3a46e7a7e.webp" alt="布里斯托千禧广场巨型镜面球体天文馆" onclick="openLb(this.src, '布里斯托千禧广场巨型镜面球体天文馆')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>布里斯托千禧广场巨型镜面球体天文馆</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0f/0f174f56791f.webp" alt="布里斯托市政厅红砖主楼与门前水池" onclick="openLb(this.src, '布里斯托市政厅红砖主楼与门前水池')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>布里斯托市政厅红砖主楼与门前水池</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/97/9750c2cb7ee7.webp" alt="布里斯托午餐竹篮唐扬炸鸡配米饭" onclick="openLb(this.src, '布里斯托午餐竹篮唐扬炸鸡配米饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>布里斯托午餐竹篮唐扬炸鸡配米饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/cd/cd6cba49f439.webp" alt="南安普顿机场停机坪登乘易捷航空客机" onclick="openLb(this.src, '南安普顿机场停机坪登乘易捷航空客机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>南安普顿机场停机坪登乘易捷航空客机</span><span class="cat-pill">交通</span></div></div></div>
+  </section>
+  
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

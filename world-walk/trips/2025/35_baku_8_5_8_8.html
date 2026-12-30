@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2025年8月阿塞拜疆：巴库与戈布斯坦（经乌鲁木齐 Urumqi 转机） - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2025年8月阿塞拜疆：巴库与戈布斯坦（经乌鲁木齐 Urumqi 转机） - 世界漫步">
+<meta property="og:description" content="2025年8月阿塞拜疆：巴库与戈布斯坦（经乌鲁木齐 Urumqi 转机） - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="36_venice_8_28_9_6.html">← 上一段（更新）</a><a href="34_budapest_8_2_8_4.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2025</span>
+      <span class="tag-plain">2025-08-05 至 2025-08-09</span>
+      <span class="tag-plain">阿塞拜疆、中国</span>
+      <span class="tag-plain">把握度：高</span>
+      
+    </div>
+    <h1>2025年8月阿塞拜疆：巴库与戈布斯坦（经乌鲁木齐 Urumqi 转机）</h1>
+    <p class="summary-p">你凌晨飞抵阿塞拜疆首都巴库后，先后游览了巴库老城 (Icherisheher)、里海海滨大道 (Baku Boulevard)、小威尼斯水道 (Little Venice)、少女塔 (Maiden Tower)、巴库书店 (Baku Book Center) 与阿塞拜疆国家图书馆 (National Library of Azerbaijan)。第三天你与同行伙伴前往南郊参观比比埃巴特清真寺 (Bibi-Heybat Mosque)、戈布斯坦史前岩画 (Gobustan Rock Art)、戈布斯坦泥火山群 (Gobustan Mud Volcanoes)、阿布歇隆火焰山 (Yanar Dag) 与巴库拜火教神庙 (Ateshgah Fire Temple)，第四天细逛希尔万沙宫殿 (Palace of the Shirvanshahs) 与高地公园后乘夜班机经乌鲁木齐转机回国。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">169 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">5 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">10 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">8 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：巴库、戈布斯坦 (Gobustan)、乌鲁木齐 (Urumqi)</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/40.456,50.1/40.366,49.831/40.362,49.835/40.37,49.837/40.309,49.821/40.416,50.009/40.366,49.834/40.366,49.832/40.48,50.064" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 08-05 03:39</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 08-09 04:31</span>
+  <span><i class="lg-line"></i>实测轨迹 83 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[40.456, 50.1, "08-05 03:39"], [40.463, 50.05, "08-05 04:21"], [40.462, 50.05, "08-05 06:52"], [40.439, 50.016, "08-05 07:57"], [40.422, 49.915, "08-05 08:11"], [40.422, 49.916, "08-05 08:13"], [40.422, 49.917, "08-05 08:15"], [40.422, 49.916, "08-05 08:22"], [40.422, 49.917, "08-05 08:27"], [40.366, 49.831, "08-05 08:52"], [40.367, 49.832, "08-05 08:56"], [40.367, 49.833, "08-05 08:59"], [40.367, 49.834, "08-05 09:03"], [40.367, 49.833, "08-05 09:04"], [40.366, 49.833, "08-05 09:06"], [40.367, 49.83, "08-05 16:54"], [40.364, 49.834, "08-05 17:12"], [40.363, 49.835, "08-05 17:26"], [40.362, 49.835, "08-05 17:29"], [40.363, 49.836, "08-05 17:31"], [40.362, 49.837, "08-05 17:33"], [40.361, 49.836, "08-05 17:40"], [40.362, 49.836, "08-05 17:41"], [40.365, 49.84, "08-05 17:49"], [40.368, 49.843, "08-05 18:09"], [40.368, 49.844, "08-05 18:18"], [40.368, 49.841, "08-05 18:27"], [40.37, 49.837, "08-05 19:07"], [40.369, 49.837, "08-05 20:29"], [40.369, 49.836, "08-05 20:52"], [40.366, 49.837, "08-05 20:58"], [40.37, 49.837, "08-06 13:30"], [40.371, 49.841, "08-06 14:32"], [40.374, 49.846, "08-06 15:31"], [40.379, 49.847, "08-06 20:35"], [40.309, 49.82, "08-07 09:50"], [40.309, 49.821, "08-07 09:55"], [40.302, 49.764, "08-07 10:04"], [40.112, 49.379, "08-07 10:48"], [40.112, 49.378, "08-07 10:56"], [40.113, 49.378, "08-07 11:01"], [40.112, 49.378, "08-07 11:07"], [40.111, 49.378, "08-07 11:28"], [39.994, 49.309, "08-07 11:56"], [39.995, 49.309, "08-07 12:11"], [40.502, 49.891, "08-07 13:49"], [40.42, 50.004, "08-07 14:42"], [40.416, 50.009, "08-07 15:26"], [40.368, 49.832, "08-07 16:46"], [40.372, 49.844, "08-07 23:57"], [40.365, 49.84, "08-08 00:37"], [40.367, 49.83, "08-08 11:58"], [40.366, 49.832, "08-08 13:05"], [40.366, 49.833, "08-08 13:08"], [40.367, 49.833, "08-08 13:24"], [40.367, 49.834, "08-08 13:43"], [40.366, 49.834, "08-08 13:50"], [40.367, 49.832, "08-08 13:55"], [40.366, 49.833, "08-08 14:03"], [40.367, 49.833, "08-08 14:04"], [40.366, 49.833, "08-08 14:07"], [40.367, 49.833, "08-08 14:07"], [40.366, 49.833, "08-08 14:10"], [40.366, 49.834, "08-08 14:15"], [40.366, 49.833, "08-08 14:22"], [40.366, 49.832, "08-08 14:54"], [40.37, 49.837, "08-08 15:17"], [40.366, 49.832, "08-08 16:00"], [40.37, 49.837, "08-08 16:35"], [40.358, 49.827, "08-08 18:46"], [40.356, 49.83, "08-08 18:52"], [40.356, 49.831, "08-08 18:59"], [40.358, 49.828, "08-08 19:07"], [40.358, 49.827, "08-08 19:09"], [40.375, 49.832, "08-08 19:33"], [40.465, 50.053, "08-08 20:59"], [40.48, 50.064, "08-08 22:50"], [43.919, 87.474, "08-09 02:56"], [43.919, 87.475, "08-09 02:57"], [43.919, 87.476, "08-09 03:05"], [43.912, 87.475, "08-09 04:04"], [43.911, 87.464, "08-09 04:28"], [43.911, 87.466, "08-09 04:31"]], "core": [[40.456, 50.1], [40.463, 50.05], [40.462, 50.05], [40.439, 50.016], [40.422, 49.915], [40.422, 49.916], [40.422, 49.917], [40.422, 49.916], [40.422, 49.917], [40.366, 49.831], [40.367, 49.832], [40.367, 49.833], [40.367, 49.834], [40.367, 49.833], [40.366, 49.833], [40.367, 49.83], [40.364, 49.834], [40.363, 49.835], [40.362, 49.835], [40.363, 49.836], [40.362, 49.837], [40.361, 49.836], [40.362, 49.836], [40.365, 49.84], [40.368, 49.843], [40.368, 49.844], [40.368, 49.841], [40.37, 49.837], [40.369, 49.837], [40.369, 49.836], [40.366, 49.837], [40.37, 49.837], [40.371, 49.841], [40.374, 49.846], [40.379, 49.847], [40.309, 49.82], [40.309, 49.821], [40.302, 49.764], [40.112, 49.379], [40.112, 49.378], [40.113, 49.378], [40.112, 49.378], [40.111, 49.378], [40.502, 49.891], [40.42, 50.004], [40.416, 50.009], [40.368, 49.832], [40.372, 49.844], [40.365, 49.84], [40.367, 49.83], [40.366, 49.832], [40.366, 49.833], [40.367, 49.833], [40.367, 49.834], [40.366, 49.834], [40.367, 49.832], [40.366, 49.833], [40.367, 49.833], [40.366, 49.833], [40.367, 49.833], [40.366, 49.833], [40.366, 49.834], [40.366, 49.833], [40.366, 49.832], [40.37, 49.837], [40.366, 49.832], [40.37, 49.837], [40.358, 49.827], [40.356, 49.83], [40.356, 49.831], [40.358, 49.828], [40.358, 49.827], [40.375, 49.832], [40.465, 50.053], [40.48, 50.064]], "pins": [{"lat": 40.4558, "lon": 50.1004, "hm": "08-05 03:39", "img": "../../assets/img/b8/b8a6ae0bb944.webp", "cap": "凌晨舷窗俯瞰巴库海湾夜景灯火"}, {"lat": 40.4621, "lon": 50.0496, "hm": "08-05 07:37", "img": "../../assets/img/6f/6f6fad70b2ce.webp", "cap": "巴库国际机场外人行道旁的狸花猫"}, {"lat": 40.4217, "lon": 49.9165, "hm": "08-05 08:22", "img": "../../assets/img/2b/2beb72f21a6a.webp", "cap": "餐饮：袋装烘烤面包配瓶装可乐 (Baked Bread with Bottled Cola)"}, {"lat": 40.3675, "lon": 49.8334, "hm": "08-05 09:00", "img": "../../assets/img/bf/bf4a692b3f19.webp", "cap": "巴库老城街巷与狮头彩绘门洞"}, {"lat": 40.3624, "lon": 49.8373, "hm": "08-05 17:33", "img": "../../assets/img/7f/7fd205457052.webp", "cap": "里海海滨大道与小威尼斯水道"}, {"lat": 40.3617, "lon": 49.8363, "hm": "08-05 17:41", "img": "../../assets/img/9f/9fa4e25a9f26.webp", "cap": "巴库海滨小威尼斯人工水道游船"}, {"lat": 40.3701, "lon": 49.8367, "hm": "08-05 19:07", "img": "../../assets/img/dd/dd5de160f5c7.webp", "cap": "餐饮：酱淋薄饼烤肉卷配烤蔬菜 (Lavash Meat Wrap with Grilled Vegetables)"}, {"lat": 40.3664, "lon": 49.837, "hm": "08-05 20:58", "img": "../../assets/img/3d/3d1cf21e19fc.webp", "cap": "巴库老城少女塔夜景"}, {"lat": 40.3713, "lon": 49.8413, "hm": "08-06 14:32", "img": "../../assets/img/c0/c055d2a14f5c.webp", "cap": "巴库书店双层挑高木质书廊"}, {"lat": 40.3738, "lon": 49.8461, "hm": "08-06 15:38", "img": "../../assets/img/90/90b5708c2fd4.webp", "cap": "巴库书店与阿塞拜疆国家图书馆"}, {"lat": 40.3793, "lon": 49.8475, "hm": "08-06 20:52", "img": "../../assets/img/54/547dcfc15a88.webp", "cap": "Baku 8.5-8.8"}, {"lat": 40.3085, "lon": 49.8203, "hm": "08-07 09:50", "img": "../../assets/img/8a/8ad246cf8f8e.webp", "cap": "比比埃巴特清真寺绿色镜面穹顶"}, {"lat": 40.1129, "lon": 49.3781, "hm": "08-07 11:04", "img": "../../assets/img/9f/9f1fc0240e28.webp", "cap": "戈布斯坦巨石上的史前动物岩刻"}, {"lat": 40.1119, "lon": 49.3781, "hm": "08-07 11:17", "img": "../../assets/img/57/572ec6986fe2.webp", "cap": "戈布斯坦史前岩画文化景观"}, {"lat": 39.9941, "lon": 49.309, "hm": "08-07 12:06", "img": "../../assets/img/6d/6d7309e13770.webp", "cap": "戈布斯坦泥火山群"}, {"lat": 40.5019, "lon": 49.8912, "hm": "08-07 13:51", "img": "../../assets/img/1a/1a10d8f5cfe8.webp", "cap": "阿布歇隆半岛长年燃烧的火焰山地火"}, {"lat": 40.4201, "lon": 50.004, "hm": "08-07 14:46", "img": "../../assets/img/da/da0b1ed897da.webp", "cap": "餐饮：藏红花抓饭配炭烤鸡肉串及阿伊兰酸奶 (Saffron Plov with Toyuq Kababi and Ayran)"}, {"lat": 40.4156, "lon": 50.0086, "hm": "08-07 15:38", "img": "../../assets/img/a5/a535ed58905d.webp", "cap": "阿布歇隆火焰山与巴库拜火教神庙"}, {"lat": 40.3666, "lon": 49.8331, "hm": "08-08 13:24", "img": "../../assets/img/9e/9e7854249ad7.webp", "cap": "希尔万沙宫殿古建群"}, {"lat": 40.3662, "lon": 49.8336, "hm": "08-08 13:50", "img": "../../assets/img/4f/4fb377a617cf.webp", "cap": "希尔万沙宫殿传统彩色几何玻璃花窗"}, {"lat": 40.3696, "lon": 49.8367, "hm": "08-08 15:25", "img": "../../assets/img/f0/f0e67c2791ee.webp", "cap": "餐饮：阿塞拜疆炭烤肉糜串配薄饼 (Lule Kabab with Lavash)"}, {"lat": 40.3581, "lon": 49.8271, "hm": "08-08 18:46", "img": "../../assets/img/d2/d2dbfc31356b.webp", "cap": "巴库高地公园国旗与长明火纪念亭 (Eternal Flame Memorial)"}, {"lat": 43.911, "lon": 87.4662, "hm": "08-09 04:33", "img": "../../assets/img/80/803d823c9ee6.webp", "cap": "Baku 8.5-8.8"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/bf/bf4a692b3f19.webp" alt="巴库老城街巷与狮头彩绘门洞" onclick="openLb(this.src, '巴库老城街巷与狮头彩绘门洞')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 上午</span><h3>巴库老城街巷与狮头彩绘门洞</h3><div>从巴库国际机场乘公共交通进入巴库老城周边，走过古典石砌钟楼街道，在绿植藤蔓环绕的狮子头墙绘门洞前驻足拍照。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/7f/7fd205457052.webp" alt="里海海滨大道与小威尼斯水道" onclick="openLb(this.src, '里海海滨大道与小威尼斯水道')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 傍晚</span><h3>里海海滨大道与小威尼斯水道</h3><div>沿着里海 (Caspian Sea) 岸边步道散步，远眺现代火焰塔 (Flame Towers) 与新月大厦 (Crescent Palace) 轮廓，顺路游览小威尼斯人工水道游船并在防波堤石堆旁看到成群野猫。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/3d/3d1cf21e19fc.webp" alt="巴库老城少女塔夜景" onclick="openLb(this.src, '巴库老城少女塔夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 夜间</span><h3>巴库老城少女塔夜景</h3><div>晚饭后步行至巴库老城边缘，仰拍夜间灯光照亮的中世纪石砌圆柱古迹少女塔 (Qız Qalası)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/90/90b5708c2fd4.webp" alt="巴库书店与阿塞拜疆国家图书馆" onclick="openLb(this.src, '巴库书店与阿塞拜疆国家图书馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>巴库书店与阿塞拜疆国家图书馆</h3><div>逛双层木质书架挑高空间的巴库书店，随后走进阿塞拜疆国家图书馆查看成排保存完好的木质抽屉式卡片目录柜 (Card Catalog Cabinets)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/8a/8ad246cf8f8e.webp" alt="比比埃巴特清真寺绿色镜面穹顶" onclick="openLb(this.src, '比比埃巴特清真寺绿色镜面穹顶')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 上午</span><h3>比比埃巴特清真寺绿色镜面穹顶</h3><div>出城南下途中参观里海边的比比埃巴特清真寺，仰望内部镶嵌细密绿色镜面马赛克 (Mirror Mosaic) 与金色阿拉伯文铭文的穹顶大厅。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/57/572ec6986fe2.webp" alt="戈布斯坦史前岩画文化景观" onclick="openLb(this.src, '戈布斯坦史前岩画文化景观')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 上午</span><h3>戈布斯坦史前岩画文化景观</h3><div>在戈布斯坦荒原山坡的巨石阵间查看远古人类刻下的动物与船只岩画 (Petroglyphs) 线条，并在岩洞前与同行伙伴及当地向导合影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/6d/6d7309e13770.webp" alt="戈布斯坦泥火山群" onclick="openLb(this.src, '戈布斯坦泥火山群')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 中午</span><h3>戈布斯坦泥火山群</h3><div>深入灰白色干裂土丘密布的戈布斯坦泥火山地貌区，近距离观看火山口持续翻涌冒泡的灰色冷泥浆。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/a5/a535ed58905d.webp" alt="阿布歇隆火焰山与巴库拜火教神庙" onclick="openLb(this.src, '阿布歇隆火焰山与巴库拜火教神庙')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>阿布歇隆火焰山与巴库拜火教神庙</h3><div>先在阿布歇隆半岛 (Absheron Peninsula) 看山坡岩缝间长年不灭的火焰山天然地火，随后前往苏拉哈尼 (Surakhani) 参观五边形石墙围合的拜火教神庙庭院与中央四角石亭圣火坛。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/9e/9e7854249ad7.webp" alt="希尔万沙宫殿古建群" onclick="openLb(this.src, '希尔万沙宫殿古建群')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 下午</span><h3>希尔万沙宫殿古建群</h3><div>在巴库老城高处游览中世纪王宫石砌穹顶、阿塞拜疆传统木格彩色几何玻璃花窗 (Shebeke)、藤蔓石刻浮雕与八角尖顶陵墓，远眺火焰塔同框。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d2/d2dbfc31356b.webp" alt="巴库高地公园国旗与长明火纪念亭 (Eternal Flame Memorial)" onclick="openLb(this.src, '巴库高地公园国旗与长明火纪念亭 (Eternal Flame Memorial)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 傍晚</span><h3>巴库高地公园国旗与长明火纪念亭 (Eternal Flame Memorial)</h3><div>傍晚登上高地公园瞻仰烈士长廊尽头的长明火纪念亭与飘扬的阿塞拜疆国旗，随后前往巴库国际机场乘夜航飞抵乌鲁木齐中转。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2025-08-05</div><h3>飞抵巴库、老城初探与里海海滨大道夜游</h3><div>凌晨乘机俯瞰巴库灯火落地取现，上午逛巴库老城街道与彩绘门洞，傍晚沿里海海滨大道游览小威尼斯水道、看防波堤野猫群，吃烤肉薄卷饼 (Lavash Kebab Wrap) 后夜观少女塔。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/b8/b8a6ae0bb944.webp" alt="飞抵巴库、老城初探与里海海滨大道夜游" onclick="openLb(this.src, '飞抵巴库、老城初探与里海海滨大道夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/bf/bf4a692b3f19.webp" alt="飞抵巴库、老城初探与里海海滨大道夜游" onclick="openLb(this.src, '飞抵巴库、老城初探与里海海滨大道夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/7f/7fd205457052.webp" alt="飞抵巴库、老城初探与里海海滨大道夜游" onclick="openLb(this.src, '飞抵巴库、老城初探与里海海滨大道夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/3d/3d1cf21e19fc.webp" alt="飞抵巴库、老城初探与里海海滨大道夜游" onclick="openLb(this.src, '飞抵巴库、老城初探与里海海滨大道夜游')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-08-06</div><h3>巴库书店、阿塞拜疆国家图书馆与商圈漫步</h3><div>下午前往巴库书店与阿塞拜疆国家图书馆参观老式木质目录柜，夜间在巴库火车站附近的现代商场中庭散步休息。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/c0/c055d2a14f5c.webp" alt="巴库书店、阿塞拜疆国家图书馆与商圈漫步" onclick="openLb(this.src, '巴库书店、阿塞拜疆国家图书馆与商圈漫步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/90/90b5708c2fd4.webp" alt="巴库书店、阿塞拜疆国家图书馆与商圈漫步" onclick="openLb(this.src, '巴库书店、阿塞拜疆国家图书馆与商圈漫步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/54/547dcfc15a88.webp" alt="巴库书店、阿塞拜疆国家图书馆与商圈漫步" onclick="openLb(this.src, '巴库书店、阿塞拜疆国家图书馆与商圈漫步')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-08-07</div><h3>比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙</h3><div>全天环游巴库周边，上午看比比埃巴特清真寺绿穹顶、戈布斯坦史前岩画与戈布斯坦泥火山 (Mud Volcanoes)，下午看火焰山天然地火、吃藏红花抓饭配烤鸡串 (Saffron Plov &amp; Chicken Shashlik) 并游览巴库拜火教神庙 (Ateshgah)，深夜乘巴库地铁。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/8a/8ad246cf8f8e.webp" alt="比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙" onclick="openLb(this.src, '比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/57/572ec6986fe2.webp" alt="比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙" onclick="openLb(this.src, '比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6d/6d7309e13770.webp" alt="比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙" onclick="openLb(this.src, '比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a5/a535ed58905d.webp" alt="比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙" onclick="openLb(this.src, '比比埃巴特清真寺、戈布斯坦岩画泥火山与火焰山拜火教神庙')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-08-08</div><h3>希尔万沙宫殿、炭烤肉串与高地公园</h3><div>中午从旅舍退房后细逛希尔万沙宫殿彩色玻璃花窗与石雕陵墓，午后吃薄饼炭烤牛羊肉串，傍晚登上巴库高地公园看国旗与长明火纪念亭，晚间赴巴库国际机场候机。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/9e/9e7854249ad7.webp" alt="希尔万沙宫殿、炭烤肉串与高地公园" onclick="openLb(this.src, '希尔万沙宫殿、炭烤肉串与高地公园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4f/4fb377a617cf.webp" alt="希尔万沙宫殿、炭烤肉串与高地公园" onclick="openLb(this.src, '希尔万沙宫殿、炭烤肉串与高地公园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f0/f0e67c2791ee.webp" alt="希尔万沙宫殿、炭烤肉串与高地公园" onclick="openLb(this.src, '希尔万沙宫殿、炭烤肉串与高地公园')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d2/d2dbfc31356b.webp" alt="希尔万沙宫殿、炭烤肉串与高地公园" onclick="openLb(this.src, '希尔万沙宫殿、炭烤肉串与高地公园')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-08-09</div><h3>凌晨飞抵新疆乌鲁木齐国际机场转机</h3><div>凌晨落地乌鲁木齐国际机场办理入境与国内航班中转手续，清晨在候机厅迎接停机坪日出并转乘早班机。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/99/990ad6d25c72.webp" alt="凌晨飞抵新疆乌鲁木齐国际机场转机" onclick="openLb(this.src, '凌晨飞抵新疆乌鲁木齐国际机场转机')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/80/803d823c9ee6.webp" alt="凌晨飞抵新疆乌鲁木齐国际机场转机" onclick="openLb(this.src, '凌晨飞抵新疆乌鲁木齐国际机场转机')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/2b/2beb72f21a6a.webp" alt="袋装烘烤面包配瓶装可乐 (Baked Bread with Bottled Cola)" onclick="openLb(this.src, '袋装烘烤面包配瓶装可乐 (Baked Bread with Bottled Cola)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-05 早餐 | 巴库 (Baku) 科罗格鲁交通枢纽 (Koroglu Transport Hub) 旁</div><h3>袋装烘烤面包配瓶装可乐 (Baked Bread with Bottled Cola)</h3><div>石质长椅台面上放着一只装有金黄色烘烤面包的透明塑料袋，旁边是一瓶带有红色标签和瓶盖的碳酸可乐。 食材：小麦面粉、酵母、食用油与盐经烤箱烘烤 (Oven-baked) 成面包，搭配碳酸水、蔗糖、焦糖色素与咖啡因调制的瓶装可乐。 典故：巴库街头小店和交通枢纽周边在清晨常售卖刚出炉的软面包，方便通勤者与长途旅客随时果腹。碳酸可乐最早由19世纪美国佐治亚州药剂师作为提神糖浆调制而成，后来成为全球旅行途中常见的便捷饮品。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/dd/dd5de160f5c7.webp" alt="酱淋薄饼烤肉卷配烤蔬菜 (Lavash Meat Wrap with Grilled Vegetables)" onclick="openLb(this.src, '酱淋薄饼烤肉卷配烤蔬菜 (Lavash Meat Wrap with Grilled Vegetables)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-05 晚餐 | 巴库 (Baku) 市中心餐厅</div><h3>酱淋薄饼烤肉卷配烤蔬菜 (Lavash Meat Wrap with Grilled Vegetables)</h3><div>蓝色陶盘中盛放着切块折叠并淋有深色糖浆与浅色酱汁的薄饼烤肉卷，一旁配着装有烤番茄与烤青椒的小陶碗及一杯深色可乐。 食材：牛羊肉块经炭火炙烤后卷入传统无酵薄饼 (Lavash)，表面淋上石榴浓缩糖浆 (Narsharab) 与酸奶酱 (Yogurt Sauce)，搭配整颗炭烤番茄与青椒。 典故：石榴浓缩糖浆在阿塞拜疆语中称为纳尔沙腊布，当地厨师喜欢用酸甜浓稠的石榴汁平衡烤肉的油脂感。无酵薄饼在2014年被列入联合国教科文组织非物质文化遗产名录，在当地既作主食也常用来包裹热烤肉。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/6e/6efbe58f8522.webp" alt="阿塞拜疆干果炖肉抓饭配红汤 (Turshu Qovurma Plov with Red Soup)" onclick="openLb(this.src, '阿塞拜疆干果炖肉抓饭配红汤 (Turshu Qovurma Plov with Red Soup)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-06 午餐 | 巴库 (Baku) 市中心餐厅</div><h3>阿塞拜疆干果炖肉抓饭配红汤 (Turshu Qovurma Plov with Red Soup)</h3><div>左侧棕色陶碗中铺着白色长粒米饭，上面盖有炖肉块、杏干、黄李子与黄油块，右侧白瓷碗中盛着带有香料碎的深红色热汤。 食材：长粒印度香米 (Basmati Rice) 蒸制，牛羊肉块与去核杏干 (Dried Apricots)、酸李子 (Sour Plums)、栗子及洋葱一同用澄化黄油炖煮 (Stewed)，配番茄肉汤。 典故：干果炖肉抓饭是阿塞拜疆最具代表性的节日和待客主食之一，当地人习惯将酸李子与甜杏干同肉块慢炖以制造酸甜交织的风味。在传统吃法中，米饭本身不直接混合肉汁烹煮，而是分别做好后再将炖菜浇在松散的长粒米饭上方。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/e9/e9c137a83cd6.webp" alt="香辣脆皮鸡腿汉堡 (Spicy Crispy Chicken Burger)" onclick="openLb(this.src, '香辣脆皮鸡腿汉堡 (Spicy Crispy Chicken Burger)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-06 晚餐 | 巴库 (Baku) 市中心商业区快餐店</div><h3>香辣脆皮鸡腿汉堡 (Spicy Crispy Chicken Burger)</h3><div>手中拿着一只裹在红色印刷包装纸内的芝麻面包汉堡，中间夹着厚实的金黄色炸鸡排与浅色酱汁。 食材：整块去骨鸡肉经辣味腌制并裹粉油炸 (Deep-fried)，夹入撒有黑白芝麻的烤汉堡胚，辅以蛋黄酱类调味酱汁。 典故：油炸裹粉鸡肉原本是美国南部家庭厨房的传统做法，20世纪中叶由肯塔基州餐饮创始人引入压力炸锅工艺实现标准化出餐。如今在巴库街头，这类使用清真认证鸡肉制作的香辣汉堡已成为年轻人和旅客常见的快捷晚餐选择。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/da/da0b1ed897da.webp" alt="藏红花抓饭配炭烤鸡肉串及阿伊兰酸奶 (Saffron Plov with Toyuq Kababi and Ayran)" onclick="openLb(this.src, '藏红花抓饭配炭烤鸡肉串及阿伊兰酸奶 (Saffron Plov with Toyuq Kababi and Ayran)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-07 午餐 | 巴库东郊苏拉哈尼 (Surakhani) 当地餐厅</div><h3>藏红花抓饭配炭烤鸡肉串及阿伊兰酸奶 (Saffron Plov with Toyuq Kababi and Ayran)</h3><div>黑白棋盘格花边长盘中铺满金黄色长粒藏红花米饭与胡萝卜丝，上方架着一整串带有焦痕的炭烤鸡肉块，右侧棕色陶罐里装着白色酸奶饮品与金属勺。 食材：长粒米加入藏红花水 (Saffron Infusion)、胡萝卜与黄油焖熟，鸡肉块以洋葱汁和香料腌渍后穿钎炭烤 (Charcoal-grilled)，配以发酵酸奶加冷水与盐搅打的阿伊兰 (Ayran)。 典故：巴库周边的沙质土壤和海风非常适合种植高品质藏红花，当地厨师习惯用温水浸泡花丝后浇在米饭上，使抓饭呈现明亮的金黄色并散发清香。搭配食用的陶罐咸酸奶阿伊兰源自古代游牧民族保存乳制品的方法，能有效缓解烤肉与黄油抓饭带来的油腻感。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/f4/f4572cc953db.webp" alt="阿塞拜疆香草炖肉抓饭 (Sabzi Qovurma Plov)" onclick="openLb(this.src, '阿塞拜疆香草炖肉抓饭 (Sabzi Qovurma Plov)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-08 午餐 | 巴库 (Baku) 老城外餐厅</div><h3>阿塞拜疆香草炖肉抓饭 (Sabzi Qovurma Plov)</h3><div>白色椭圆餐盘右半边盛着蓬松的白色长粒米饭并夹杂少量黄色米粒，左半边是与大量深绿色切碎香草共同炖煮的肉块。 食材：长粒香米蒸制后点缀藏红花饭，羊肉或牛肉块与大量龙蒿 (Tarragon)、香菜 (Cilantro)、韭葱及酸模叶 (Sorrel) 用黄油慢炖。 典故：阿塞拜疆语中的萨布齐意为绿色香草，当地人对新鲜草本植物的热爱在这道炖菜中体现得非常充分，一锅炖肉往往要用到四五种以上的切碎绿叶。酸模与青柠汁带来的自然酸度使肉质更加软嫩，同时让整盘米饭带有浓郁的草本清香。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/f0/f0e67c2791ee.webp" alt="阿塞拜疆炭烤肉糜串配薄饼 (Lule Kabab with Lavash)" onclick="openLb(this.src, '阿塞拜疆炭烤肉糜串配薄饼 (Lule Kabab with Lavash)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-08 午餐 | 巴库 (Baku) 老城外餐厅</div><h3>阿塞拜疆炭烤肉糜串配薄饼 (Lule Kabab with Lavash)</h3><div>整张微带烤斑的圆形薄饼平铺在餐桌上，上面整齐摆放着三条深褐色炭烤肉糜柱，前方配有切丝白洋葱、切碎绿叶和红色香料粉。 食材：牛羊肉混合羊尾油剁碎并加入洋葱碎、盐与黑胡椒反复摔打成泥，包裹在宽铁钎上炭火炙烤 (Charcoal-grilled)，配薄饼、洋葱丝、莳萝与漆树果粉 (Sumac)。 典故：卢莱在当地语言中指圆筒或管状物，厨师必须将肉糜在低温下反复揉打上劲并混入适量羊尾油，才能保证肉串在明火炙烤时不从铁钎上脱落。吃的时候将肉串用底层薄饼卷起，再夹入撒了酸味漆树果粉的生洋葱丝，既解腻又增加香气。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/75/75aeb09507e1.webp" alt="超大杯冰美式咖啡 (Venti Iced Americano)" onclick="openLb(this.src, '超大杯冰美式咖啡 (Venti Iced Americano)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-08 下午饮品 | 巴库 (Baku) 市中心连锁咖啡馆</div><h3>超大杯冰美式咖啡 (Venti Iced Americano)</h3><div>手握一只贴有白色打印订单标签的透明塑料大杯，杯中装满深褐色冰美式咖啡与冰块，背景桌面上放着一台黑色笔记本电脑。 食材：深烘咖啡豆经意式咖啡机高压萃取浓缩咖啡 (Espresso)，注入冰水与冰块稀释制成。 典故：传统意式浓缩咖啡口感浓烈，当年驻欧美军习惯兑入大量清水饮用，由此得名美式咖啡。在以红茶文化为主的巴库街头，现代美式连锁咖啡馆如今成为商务办公和旅途中补充咖啡因的常见休息站。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：35_Baku_8.5-8.8.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/b8/b8a6ae0bb944.webp" alt="凌晨舷窗俯瞰巴库海湾夜景灯火" onclick="openLb(this.src, '凌晨舷窗俯瞰巴库海湾夜景灯火')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>凌晨舷窗俯瞰巴库海湾夜景灯火</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6f/6f6fad70b2ce.webp" alt="巴库国际机场外人行道旁的狸花猫" onclick="openLb(this.src, '巴库国际机场外人行道旁的狸花猫')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴库国际机场外人行道旁的狸花猫</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/bf/bf4a692b3f19.webp" alt="巴库老城绿植藤蔓环绕的狮头墙绘" onclick="openLb(this.src, '巴库老城绿植藤蔓环绕的狮头墙绘')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴库老城绿植藤蔓环绕的狮头墙绘</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/7f/7fd205457052.webp" alt="里海海滨大道远眺火焰塔与新月大厦" onclick="openLb(this.src, '里海海滨大道远眺火焰塔与新月大厦')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>里海海滨大道远眺火焰塔与新月大厦</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9f/9fa4e25a9f26.webp" alt="巴库海滨小威尼斯人工水道游船" onclick="openLb(this.src, '巴库海滨小威尼斯人工水道游船')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴库海滨小威尼斯人工水道游船</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/dd/dd5de160f5c7.webp" alt="酸奶酱烤肉薄卷饼配烤番茄青椒" onclick="openLb(this.src, '酸奶酱烤肉薄卷饼配烤番茄青椒')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>酸奶酱烤肉薄卷饼配烤番茄青椒</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/3d/3d1cf21e19fc.webp" alt="夜间灯光照亮的巴库少女塔" onclick="openLb(this.src, '夜间灯光照亮的巴库少女塔')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜间灯光照亮的巴库少女塔</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/c0/c055d2a14f5c.webp" alt="巴库书店双层挑高木质书廊" onclick="openLb(this.src, '巴库书店双层挑高木质书廊')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴库书店双层挑高木质书廊</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/90/90b5708c2fd4.webp" alt="阿塞拜疆国家图书馆木质目录柜" onclick="openLb(this.src, '阿塞拜疆国家图书馆木质目录柜')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>阿塞拜疆国家图书馆木质目录柜</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8a/8ad246cf8f8e.webp" alt="比比埃巴特清真寺绿色马赛克穹顶" onclick="openLb(this.src, '比比埃巴特清真寺绿色马赛克穹顶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>比比埃巴特清真寺绿色马赛克穹顶</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9f/9f1fc0240e28.webp" alt="戈布斯坦巨石上的史前动物岩刻" onclick="openLb(this.src, '戈布斯坦巨石上的史前动物岩刻')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>戈布斯坦巨石上的史前动物岩刻</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/57/572ec6986fe2.webp" alt="戈布斯坦岩洞前与同行伙伴合影" onclick="openLb(this.src, '戈布斯坦岩洞前与同行伙伴合影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>戈布斯坦岩洞前与同行伙伴合影</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6d/6d7309e13770.webp" alt="戈布斯坦正在冒泡翻涌的泥火山口" onclick="openLb(this.src, '戈布斯坦正在冒泡翻涌的泥火山口')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>戈布斯坦正在冒泡翻涌的泥火山口</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/1a/1a10d8f5cfe8.webp" alt="阿布歇隆半岛长年燃烧的火焰山地火" onclick="openLb(this.src, '阿布歇隆半岛长年燃烧的火焰山地火')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>阿布歇隆半岛长年燃烧的火焰山地火</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/da/da0b1ed897da.webp" alt="藏红花抓饭配炭烤鸡肉串与陶罐咸酸奶" onclick="openLb(this.src, '藏红花抓饭配炭烤鸡肉串与陶罐咸酸奶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>藏红花抓饭配炭烤鸡肉串与陶罐咸酸奶</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a5/a535ed58905d.webp" alt="巴库拜火教神庙石亭中央圣火坛" onclick="openLb(this.src, '巴库拜火教神庙石亭中央圣火坛')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴库拜火教神庙石亭中央圣火坛</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9e/9e7854249ad7.webp" alt="希尔万沙宫殿古建筑与现代火焰塔同框" onclick="openLb(this.src, '希尔万沙宫殿古建筑与现代火焰塔同框')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>希尔万沙宫殿古建筑与现代火焰塔同框</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4f/4fb377a617cf.webp" alt="希尔万沙宫殿传统彩色几何玻璃花窗" onclick="openLb(this.src, '希尔万沙宫殿传统彩色几何玻璃花窗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>希尔万沙宫殿传统彩色几何玻璃花窗</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f0/f0e67c2791ee.webp" alt="薄饼垫底的阿塞拜疆炭烤牛羊肉串" onclick="openLb(this.src, '薄饼垫底的阿塞拜疆炭烤牛羊肉串')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>薄饼垫底的阿塞拜疆炭烤牛羊肉串</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d2/d2dbfc31356b.webp" alt="巴库高地公园长明火纪念亭与阿塞拜疆国旗" onclick="openLb(this.src, '巴库高地公园长明火纪念亭与阿塞拜疆国旗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴库高地公园长明火纪念亭与阿塞拜疆国旗</span><span class="cat-pill">地标</span></div></div></div>
+  </section>
+  
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

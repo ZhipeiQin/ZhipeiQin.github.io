@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2026年4月波黑与荷兰：图兹拉、萨拉热窝与马斯特里赫特 - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026年4月波黑与荷兰：图兹拉、萨拉热窝与马斯特里赫特 - 世界漫步">
+<meta property="og:description" content="2026年4月波黑与荷兰：图兹拉、萨拉热窝与马斯特里赫特 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="50_5_6_5_9_bratislava_vienna_dortmund.html">← 上一段（更新）</a><a href="48_2_22_2_25_cyprus.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2026</span>
+      <span class="tag-plain">2026-04-20 至 2026-04-24</span>
+      <span class="tag-plain">波黑、荷兰</span>
+      <span class="tag-plain">把握度：高</span>
+      <a class="tag-red" href="#sec-deep-review" style="border-bottom:1px solid #A84A52;">阅读深度总结 ↓</a>
+    </div>
+    <h1>2026年4月波黑与荷兰：图兹拉、萨拉热窝与马斯特里赫特</h1>
+    <p class="summary-p">你从荷兰马斯特里赫特亚琛机场乘机飞抵波黑图兹拉，游览图兹拉自由广场 (Trg Slobode)、中央公园 (Gradski Park) 与老城步行街 (Korzo) 彩色雨伞铜像后，乘城际大巴穿过山林抵达萨拉热窝。随后两天你在萨拉热窝参观南斯拉夫怀旧生活馆 (Sarajevo 80s Museum)、拉丁桥 (Latin Bridge)、萨拉热窝圣心主教座堂 (Sacred Heart Cathedral)、永恒之火 (Eternal Flame)、反人类罪与种族灭绝博物馆、科瓦奇烈士陵园 (Kovači Memorial Cemetery)、萨拉热窝市政厅 (Vijećnica) 与加齐胡斯雷夫贝格清真寺 (Gazi Husrev-beg Mosque)，最后回图兹拉乘机返抵马斯特里赫特并顺路逛了多米尼加教堂书店 (Boekhandel Dominicanen) 与马斯河 (Meuse River) 河畔。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">154 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">5 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">7 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">8 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：图兹拉 (Tuzla)、萨拉热窝、马斯特里赫特 (Maastricht)</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/44.463,18.71/44.539,18.674/44.538,18.673/44.126,18.58/43.859,18.424/43.859,18.427/43.861,18.438/43.858,18.43/44.464,18.71" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 04-20 20:07</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 04-24 19:49</span>
+  <span><i class="lg-line"></i>实测轨迹 73 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[50.916, 5.769, "04-20 20:07"], [44.463, 18.71, "04-20 22:19"], [44.54, 18.654, "04-20 22:48"], [44.54, 18.654, "04-21 10:59"], [44.54, 18.655, "04-21 11:51"], [44.539, 18.658, "04-21 11:56"], [44.541, 18.665, "04-21 13:05"], [44.542, 18.665, "04-21 13:08"], [44.54, 18.654, "04-21 13:50"], [44.539, 18.674, "04-21 14:40"], [44.539, 18.677, "04-21 14:44"], [44.538, 18.677, "04-21 14:45"], [44.538, 18.678, "04-21 14:50"], [44.539, 18.68, "04-21 14:53"], [44.538, 18.677, "04-21 16:07"], [44.538, 18.676, "04-21 16:08"], [44.539, 18.677, "04-21 16:13"], [44.538, 18.673, "04-21 16:24"], [44.538, 18.672, "04-21 16:26"], [44.538, 18.671, "04-21 16:27"], [44.538, 18.665, "04-21 16:33"], [44.535, 18.659, "04-21 16:56"], [44.242, 18.705, "04-21 18:34"], [44.241, 18.704, "04-21 18:34"], [44.225, 18.695, "04-21 18:37"], [44.126, 18.58, "04-21 19:01"], [43.859, 18.398, "04-21 20:15"], [43.86, 18.4, "04-21 20:21"], [43.857, 18.404, "04-21 20:30"], [43.856, 18.405, "04-21 20:33"], [43.857, 18.405, "04-21 20:59"], [43.859, 18.422, "04-21 22:07"], [43.859, 18.424, "04-21 22:34"], [43.859, 18.424, "04-22 10:23"], [43.859, 18.425, "04-22 11:10"], [43.859, 18.428, "04-22 11:14"], [43.858, 18.429, "04-22 11:25"], [43.857, 18.427, "04-22 12:08"], [43.859, 18.426, "04-22 12:16"], [43.86, 18.418, "04-22 14:10"], [43.859, 18.422, "04-22 15:40"], [43.859, 18.427, "04-22 16:09"], [43.859, 18.426, "04-22 16:11"], [43.859, 18.427, "04-22 17:01"], [43.859, 18.426, "04-22 17:17"], [43.86, 18.431, "04-22 18:01"], [43.861, 18.435, "04-22 18:54"], [43.861, 18.436, "04-22 18:58"], [43.861, 18.437, "04-22 19:04"], [43.861, 18.438, "04-22 19:12"], [43.86, 18.431, "04-22 19:25"], [43.859, 18.427, "04-22 19:35"], [43.858, 18.424, "04-22 19:41"], [43.86, 18.425, "04-23 16:42"], [43.86, 18.426, "04-23 17:37"], [43.859, 18.428, "04-23 19:16"], [43.858, 18.429, "04-23 19:19"], [43.858, 18.43, "04-23 19:24"], [43.858, 18.433, "04-23 19:27"], [43.858, 18.434, "04-23 19:31"], [43.86, 18.432, "04-23 19:41"], [43.859, 18.431, "04-23 19:46"], [43.859, 18.429, "04-23 19:51"], [43.859, 18.428, "04-23 20:02"], [43.858, 18.422, "04-23 20:33"], [43.859, 18.424, "04-24 07:47"], [44.02, 18.438, "04-24 08:35"], [44.464, 18.71, "04-24 10:17"], [50.85, 5.69, "04-24 17:17"], [50.85, 5.689, "04-24 18:00"], [50.844, 5.689, "04-24 18:33"], [50.844, 5.687, "04-24 18:35"], [50.852, 5.696, "04-24 19:49"]], "core": [[44.463, 18.71], [44.54, 18.654], [44.54, 18.654], [44.54, 18.655], [44.539, 18.658], [44.541, 18.665], [44.542, 18.665], [44.54, 18.654], [44.539, 18.674], [44.539, 18.677], [44.538, 18.677], [44.538, 18.678], [44.539, 18.68], [44.538, 18.677], [44.538, 18.676], [44.539, 18.677], [44.538, 18.673], [44.538, 18.672], [44.538, 18.671], [44.538, 18.665], [44.535, 18.659], [44.242, 18.705], [44.241, 18.704], [44.225, 18.695], [44.126, 18.58], [43.859, 18.398], [43.86, 18.4], [43.857, 18.404], [43.856, 18.405], [43.857, 18.405], [43.859, 18.422], [43.859, 18.424], [43.859, 18.424], [43.859, 18.425], [43.859, 18.428], [43.858, 18.429], [43.857, 18.427], [43.859, 18.426], [43.86, 18.418], [43.859, 18.422], [43.859, 18.427], [43.859, 18.426], [43.859, 18.427], [43.859, 18.426], [43.86, 18.431], [43.861, 18.435], [43.861, 18.436], [43.861, 18.437], [43.861, 18.438], [43.86, 18.431], [43.859, 18.427], [43.858, 18.424], [43.86, 18.425], [43.86, 18.426], [43.859, 18.428], [43.858, 18.429], [43.858, 18.43], [43.858, 18.433], [43.858, 18.434], [43.86, 18.432], [43.859, 18.431], [43.859, 18.429], [43.859, 18.428], [43.858, 18.422], [43.859, 18.424], [44.02, 18.438], [44.464, 18.71]], "pins": [{"lat": 50.9155, "lon": 5.7693, "hm": "04-20 20:07", "img": "../../assets/img/ea/ea03730b465e.webp", "cap": "马斯特里赫特亚琛机场停机坪上的威兹航空客机"}, {"lat": 44.5397, "lon": 18.6543, "hm": "04-20 22:58", "img": "../../assets/img/44/44b0d1377b6b.webp", "cap": "4.21-4.24 Bosnia-Herzegovina"}, {"lat": 44.5415, "lon": 18.6653, "hm": "04-21 13:05", "img": "../../assets/img/c2/c27b6f859227.webp", "cap": "餐饮：图兹拉热牛骨肉汁浇淋炭烤肉夹圆饼 (Tuzlanski Ćevapi u Somunu sa Poljevom)"}, {"lat": 44.5394, "lon": 18.6742, "hm": "04-21 14:40", "img": "../../assets/img/4d/4d0f9052ec76.webp", "cap": "图兹拉自由广场历史建筑群"}, {"lat": 44.5383, "lon": 18.6771, "hm": "04-21 16:07", "img": "../../assets/img/e8/e8be8c61fdee.webp", "cap": "图兹拉老城门前歇息的两只狸花猫"}, {"lat": 44.5376, "lon": 18.6728, "hm": "04-21 16:25", "img": "../../assets/img/c3/c367ad9fcf75.webp", "cap": "图兹拉自由广场与老城步行街彩色雨伞铜像"}, {"lat": 43.8574, "lon": 18.4036, "hm": "04-21 20:30", "img": "../../assets/img/56/56904f5c3b26.webp", "cap": "夜色中亮灯的萨拉热窝黄色假日酒店"}, {"lat": 43.8589, "lon": 18.4243, "hm": "04-22 10:41", "img": "../../assets/img/0a/0a46eccca7bb.webp", "cap": "萨拉热窝南斯拉夫怀旧生活馆"}, {"lat": 43.8583, "lon": 18.4287, "hm": "04-22 11:25", "img": "../../assets/img/17/17d188504161.webp", "cap": "餐饮：手工铜壶波斯尼亚咖啡配软糖与方糖 (Bosanska Kahva u Džezvi sa Rahat-Lokumom)"}, {"lat": 43.8591, "lon": 18.4256, "hm": "04-22 12:16", "img": "../../assets/img/52/5297a464d077.webp", "cap": "米利亚茨卡河 (Miljacka River) 拉丁桥与圣心主教座堂"}, {"lat": 43.8602, "lon": 18.4183, "hm": "04-22 14:29", "img": "../../assets/img/59/59dd9f5ec75e.webp", "cap": "餐饮：波斯尼亚黄油香煎厚蛋卷配鲜蔬 (Bosanski Omlet)"}, {"lat": 43.8589, "lon": 18.4217, "hm": "04-22 15:40", "img": "../../assets/img/57/57de54132bf5.webp", "cap": "萨拉热窝铁托大街的二战纪念永恒之火"}, {"lat": 43.8589, "lon": 18.4264, "hm": "04-22 16:17", "img": "../../assets/img/29/29418f842bbe.webp", "cap": "萨拉热窝永恒之火与反人类罪与种族灭绝博物馆"}, {"lat": 43.861, "lon": 18.4363, "hm": "04-22 18:58", "img": "../../assets/img/30/305828b76716.webp", "cap": "科瓦奇烈士陵园 (Kovači Martyrs' Memorial Cemetery) 与黄堡 (Yellow Bastion)"}, {"lat": 43.8597, "lon": 18.4258, "hm": "04-23 17:46", "img": "../../assets/img/db/dbc1300d06ea.webp", "cap": "4.21-4.24 Bosnia-Herzegovina"}, {"lat": 43.8581, "lon": 18.4305, "hm": "04-23 19:24", "img": "../../assets/img/df/df38d47e7fff.webp", "cap": "4.21-4.24 Bosnia-Herzegovina"}, {"lat": 43.8583, "lon": 18.4338, "hm": "04-23 19:31", "img": "../../assets/img/25/25b8a3175011.webp", "cap": "萨拉热窝市政厅、沙皇清真寺 (Emperor's Mosque) 与加齐胡斯雷夫贝格清真寺"}, {"lat": 43.8594, "lon": 18.4291, "hm": "04-23 19:51", "img": "../../assets/img/d4/d4b13e05622f.webp", "cap": "加齐胡斯雷夫贝格清真寺古树庭院"}, {"lat": 44.0202, "lon": 18.4376, "hm": "04-24 08:35", "img": "../../assets/img/d7/d7d0b3e8b192.webp", "cap": "4.21-4.24 Bosnia-Herzegovina"}, {"lat": 44.4641, "lon": 18.7105, "hm": "04-24 10:51", "img": "../../assets/img/cc/cceffa2c28a2.webp", "cap": "餐饮：图兹拉机场美式牛肉汉堡配粗炸薯条 (Classic Beef Burger & Fries)"}, {"lat": 50.8501, "lon": 5.6898, "hm": "04-24 17:34", "img": "../../assets/img/e4/e48138841e57.webp", "cap": "马斯特里赫特多米尼加教堂书店与马斯河 (Meuse)"}, {"lat": 50.8518, "lon": 5.6961, "hm": "04-24 19:49", "img": "../../assets/img/8f/8fd6ba27cef9.webp", "cap": "马斯特里赫特马斯河与圣塞尔瓦斯古桥"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/c3/c367ad9fcf75.webp" alt="图兹拉自由广场与老城步行街彩色雨伞铜像" onclick="openLb(this.src, '图兹拉自由广场与老城步行街彩色雨伞铜像')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>图兹拉自由广场与老城步行街彩色雨伞铜像</h3><div>你在图兹拉逛了石砖铺地的自由广场、绿树环绕的中央公园、二手收录机店铺与街头小猫，并在老城广场拍摄举着彩色雨伞的人物铜像。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/0a/0a46eccca7bb.webp" alt="萨拉热窝南斯拉夫怀旧生活馆" onclick="openLb(this.src, '萨拉热窝南斯拉夫怀旧生活馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 上午</span><h3>萨拉热窝南斯拉夫怀旧生活馆</h3><div>你参观还原南斯拉夫 (Yugoslavia) 时期家庭客厅与日常用品的展馆，观看印有南斯拉夫元首名号与各共和国徽章的地毯、老杂志、缝纫机广告及带有中文留言的留言簿。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/52/5297a464d077.webp" alt="米利亚茨卡河 (Miljacka River) 拉丁桥与圣心主教座堂" onclick="openLb(this.src, '米利亚茨卡河 (Miljacka River) 拉丁桥与圣心主教座堂')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 中午</span><h3>米利亚茨卡河 (Miljacka River) 拉丁桥与圣心主教座堂</h3><div>你在巴什察尔希亚老城 (Baščaršija) 喝完传统铜壶波斯尼亚咖啡 (Bosnian Coffee) 后走到拉丁桥 (Latinska Ćuprija) 河畔自拍，随后参观双塔尖顶的萨拉热窝圣心主教座堂 (Katedrala Srca Isusova) 及旁边的冬奥与围城主题纪念海报。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/29/29418f842bbe.webp" alt="萨拉热窝永恒之火与反人类罪与种族灭绝博物馆" onclick="openLb(this.src, '萨拉热窝永恒之火与反人类罪与种族灭绝博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 下午</span><h3>萨拉热窝永恒之火与反人类罪与种族灭绝博物馆</h3><div>你在铁托大街 (Maršala Tita Street) 观看持续燃烧的二战解放纪念永恒之火 (Vječna Vatra)，随后走进反人类罪与种族灭绝博物馆，查看防狙击手手写警示牌 (Pazi Snajper)、老式红色转盘电话与反战留言墙。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/30/305828b76716.webp" alt="科瓦奇烈士陵园 (Kovači Martyrs&#x27; Memorial Cemetery) 与黄堡 (Yellow Bastion)" onclick="openLb(this.src, '科瓦奇烈士陵园 (Kovači Martyrs&#x27; Memorial Cemetery) 与黄堡 (Yellow Bastion)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚</span><h3>科瓦奇烈士陵园 (Kovači Martyrs&#x27; Memorial Cemetery) 与黄堡 (Yellow Bastion)</h3><div>你沿老城东侧山坡登上科瓦奇烈士陵园 (Šehidsko Mezarje Kovači)，俯瞰成排白色墓碑与远处的萨拉热窝屋顶及宣礼塔，并在黄堡 (Žuta Tabija) 附近石子草地上拍到一只橘白猫。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/25/25b8a3175011.webp" alt="萨拉热窝市政厅、沙皇清真寺 (Emperor&#x27;s Mosque) 与加齐胡斯雷夫贝格清真寺" onclick="openLb(this.src, '萨拉热窝市政厅、沙皇清真寺 (Emperor&#x27;s Mosque) 与加齐胡斯雷夫贝格清真寺')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 傍晚</span><h3>萨拉热窝市政厅、沙皇清真寺 (Emperor&#x27;s Mosque) 与加齐胡斯雷夫贝格清真寺</h3><div>你参观完萨拉热窝围城 (Siege of Sarajevo) 时期联合国 (UN) 粮食援助箱与战地病床展品后，沿河游览塔什利汗古驿站遗址 (Tašlihan)、沙皇清真寺 (Careva Džamija)、红黄条纹外墙的市政厅 (Sarajevo City Hall) 与加齐胡斯雷夫贝格清真寺庭院。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/e4/e48138841e57.webp" alt="马斯特里赫特多米尼加教堂书店与马斯河 (Meuse)" onclick="openLb(this.src, '马斯特里赫特多米尼加教堂书店与马斯河 (Meuse)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 5 傍晚</span><h3>马斯特里赫特多米尼加教堂书店与马斯河 (Meuse)</h3><div>你飞返荷兰马斯特里赫特后走进由哥特式教堂改建的多米尼加书店，翻看英文旅游指南里的西安电影制片厂 (Xi&#x27;an Film Studio) 与夜生活介绍，傍晚在马斯河古桥圣塞尔瓦斯桥 (Sint Servaasbrug) 边散步。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2026-04-20</div><h3>从荷兰马斯特里赫特起飞夜抵波黑图兹拉</h3><div>傍晚你在马斯特里赫特亚琛机场搭乘威兹航空班机起飞，夜间降落图兹拉国际机场并入住市区民宿休息。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/ea/ea03730b465e.webp" alt="从荷兰马斯特里赫特起飞夜抵波黑图兹拉" onclick="openLb(this.src, '从荷兰马斯特里赫特起飞夜抵波黑图兹拉')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/44/44b0d1377b6b.webp" alt="从荷兰马斯特里赫特起飞夜抵波黑图兹拉" onclick="openLb(this.src, '从荷兰马斯特里赫特起飞夜抵波黑图兹拉')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-04-21</div><h3>游览图兹拉老城与乘大巴前往萨拉热窝</h3><div>中午你在图兹拉吃波斯尼亚肉汁烤肉夹饼，下午逛自由广场、中央公园与彩色雨伞铜像，傍晚在图兹拉汽车站乘大巴翻越山林夜抵萨拉热窝假日酒店一带。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/c2/c27b6f859227.webp" alt="游览图兹拉老城与乘大巴前往萨拉热窝" onclick="openLb(this.src, '游览图兹拉老城与乘大巴前往萨拉热窝')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4d/4d0f9052ec76.webp" alt="游览图兹拉老城与乘大巴前往萨拉热窝" onclick="openLb(this.src, '游览图兹拉老城与乘大巴前往萨拉热窝')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/c3/c367ad9fcf75.webp" alt="游览图兹拉老城与乘大巴前往萨拉热窝" onclick="openLb(this.src, '游览图兹拉老城与乘大巴前往萨拉热窝')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/56/56904f5c3b26.webp" alt="游览图兹拉老城与乘大巴前往萨拉热窝" onclick="openLb(this.src, '游览图兹拉老城与乘大巴前往萨拉热窝')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-04-22</div><h3>萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆</h3><div>上午你参观南斯拉夫怀旧生活馆并喝铜壶波斯尼亚咖啡，中午游览拉丁桥与圣心主教座堂后吃香煎蛋卷，下午看永恒之火与反人类罪与种族灭绝博物馆，傍晚登科瓦奇烈士陵园 (Kovači Cemetery) 远眺。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/0a/0a46eccca7bb.webp" alt="萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆" onclick="openLb(this.src, '萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/17/17d188504161.webp" alt="萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆" onclick="openLb(this.src, '萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/52/5297a464d077.webp" alt="萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆" onclick="openLb(this.src, '萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/30/305828b76716.webp" alt="萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆" onclick="openLb(this.src, '萨拉热窝南斯拉夫怀旧生活馆、拉丁桥与战争博物馆')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-04-23</div><h3>萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步</h3><div>下午你参观围城生存物资与战地医疗展厅，傍晚沿米利亚茨卡河依次游览塔什利汗遗址、沙皇清真寺、萨拉热窝市政厅与加齐胡斯雷夫贝格清真寺。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/db/dbc1300d06ea.webp" alt="萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步" onclick="openLb(this.src, '萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/df/df38d47e7fff.webp" alt="萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步" onclick="openLb(this.src, '萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/25/25b8a3175011.webp" alt="萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步" onclick="openLb(this.src, '萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d4/d4b13e05622f.webp" alt="萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步" onclick="openLb(this.src, '萨拉热窝围城展览与米利亚茨卡河畔清真寺市政厅散步')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-04-24</div><h3>返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店</h3><div>清晨你乘车穿过林区回到图兹拉国际机场吃牛肉汉堡配炸薯条，飞抵马斯特里赫特后逛多米尼加教堂书店看毛毡小老鼠玩偶与西安英文指南，傍晚漫步马斯河河畔。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/d7/d7d0b3e8b192.webp" alt="返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店" onclick="openLb(this.src, '返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/cc/cceffa2c28a2.webp" alt="返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店" onclick="openLb(this.src, '返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/e4/e48138841e57.webp" alt="返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店" onclick="openLb(this.src, '返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8f/8fd6ba27cef9.webp" alt="返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店" onclick="openLb(this.src, '返回图兹拉乘机回荷兰并逛马斯特里赫特多米尼加书店')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/c2/c27b6f859227.webp" alt="图兹拉热牛骨肉汁浇淋炭烤肉夹圆饼 (Tuzlanski Ćevapi u Somunu sa Poljevom)" onclick="openLb(this.src, '图兹拉热牛骨肉汁浇淋炭烤肉夹圆饼 (Tuzlanski Ćevapi u Somunu sa Poljevom)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-04-21 Day 2 午餐 | 图兹拉老城传统烤肉馆 (Tuzla)</div><h3>图兹拉热牛骨肉汁浇淋炭烤肉夹圆饼 (Tuzlanski Ćevapi u Somunu sa Poljevom)</h3><div>松软金黄的波斯尼亚发酵大圆饼上下两层浸透油润浓郁的热牛骨高汤，饼内夹满炭烤牛肉条，盘边配细白卷心菜丝。 食材：牛肉炭烤条 (Ćevapi)、波斯尼亚黑籽发酵空心圆饼 (Somun)、牛骨洋葱慢熬热肉汁 (Poljev) 与鲜切白卷心菜丝沙拉 (Kupus Salata)。 典故：波黑各地对烤肉夹饼吃法泾渭分明：萨拉热窝人只用炭火蒸汽熏软圆饼，而图兹拉流派独创了滚烫牛骨浓汤浇饼法 (Poljev)，上桌前将圆饼先浸入慢熬数小时的琥珀色牛肉原汤再上铁架略烤，咬下去整张面饼饱含浓香肉汁。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/5b/5b78fa415433.webp" alt="波黑超市热食柜自选四拼餐盒 (Bosnian Gotovo Toplo Jelo Deli Box)" onclick="openLb(this.src, '波黑超市热食柜自选四拼餐盒 (Bosnian Gotovo Toplo Jelo Deli Box)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-04-21 Day 2 晚餐 | 萨拉热窝马里因德沃尔熟食热柜 (Marijin Dvor, Sarajevo)</div><h3>波黑超市热食柜自选四拼餐盒 (Bosnian Gotovo Toplo Jelo Deli Box)</h3><div>白色保温打包盒内拼装酥炸鸡块、奶油口蘑通心粉、酱炒时蔬面条与酸菜丝姜黄米饭四样现做热熟食。 食材：脆皮炸鸡胸块、白酱口蘑螺旋意面 (Creamy Mushroom Pasta)、时蔬酱油炒面、姜黄米饭与巴尔干发酵酸圆白菜丝 (Kiseli Kupus)。 典故：在波黑与克罗地亚各大社区超市里，热食熟食柜台按百克称重现盛十余种家常炖菜、意面与烤肉，价格仅为正式餐厅三分之一；傍晚赶路归来自由混搭中欧奶油蘑菇意面、炸鸡与发酵酸菜米饭，是当地上班族与背包客最实在的晚餐方式。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/17/17d188504161.webp" alt="手工铜壶波斯尼亚咖啡配软糖与方糖 (Bosanska Kahva u Džezvi sa Rahat-Lokumom)" onclick="openLb(this.src, '手工铜壶波斯尼亚咖啡配软糖与方糖 (Bosanska Kahva u Džezvi sa Rahat-Lokumom)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-04-22 Day 3 上午茶歇 | 萨拉热窝巴什察尔希亚铜匠街咖啡馆 (Baščaršija, Sarajevo)</div><h3>手工铜壶波斯尼亚咖啡配软糖与方糖 (Bosanska Kahva u Džezvi sa Rahat-Lokumom)</h3><div>雕花银托盘上摆放手工锤纹长柄铜壶、无柄白瓷金边小杯、满盅白方糖、土耳其软糖与清口冰水。 食材：极细研磨深度烘焙阿拉比卡咖啡粉 (Finely Ground Coffee)、山泉水、甜菜白方糖 (Kocka Šećera) 与淀粉玫瑰露软糖 (Rahat-Lokum)。 典故：喝波斯尼亚咖啡绝不能把方糖直接丢进铜壶或瓷杯搅拌，地道老萨拉热窝做法是先喝一口清水净口，再拿一颗方糖蘸湿一角含在齿间，啜饮无柄小杯 (Fildžan) 里带厚厚金黄油脂泡沫 (Kajmak) 的苦醇黑咖啡，让咖啡在口中自然融化方糖。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/59/59dd9f5ec75e.webp" alt="波斯尼亚黄油香煎厚蛋卷配鲜蔬 (Bosanski Omlet)" onclick="openLb(this.src, '波斯尼亚黄油香煎厚蛋卷配鲜蔬 (Bosanski Omlet)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-04-22 Day 3 午餐前盘 | 萨拉热窝市中心传统小馆 (Centar, Sarajevo)</div><h3>波斯尼亚黄油香煎厚蛋卷配鲜蔬 (Bosanski Omlet)</h3><div>白瓷盘中央盛放用黄油煎至两面金黄微焦的半月形厚实蛋卷，旁配鲜脆绿生菜叶与切半红番茄。 食材：农场鲜鸡蛋、波黑本地黄油 (Maslac)、微量鲜奶油、现磨黑胡椒、绿叶生菜与鲜熟番茄。 典故：萨拉热窝城区素有东西文化分界线之称，向东几百米是奥斯曼烤肉铺，向西步入奥匈建筑街区则遍布供应黄油煎蛋卷与甜点的西式餐室；用焦香黄油猛火快煎出的厚蛋卷外层微脆、内层湿润，搭配当季生番茄格外清爽。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/c6/c698fe2efc3b.webp" alt="波斯尼亚铁钟慢烤小牛肉配金黄土豆 (Pečena Teletina ispod Sača)" onclick="openLb(this.src, '波斯尼亚铁钟慢烤小牛肉配金黄土豆 (Pečena Teletina ispod Sača)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-04-22 Day 3 午餐主菜 | 萨拉热窝传统家常菜馆 (Aščinca, Sarajevo)</div><h3>波斯尼亚铁钟慢烤小牛肉配金黄土豆 (Pečena Teletina ispod Sača)</h3><div>大片软嫩多汁的慢烤小牛肉切片搭配外焦里糯的大块金黄烤土豆，上方附一簇撒欧芹碎的细切白卷心菜生菜沙拉。 食材：带筋膜乳饲小牛肉 (Milk-Fed Veal / Teletina)、黄心大土豆块、牛油原汁、蒜头、迷迭香、欧芹碎与白卷心菜丝。 典故：菜名中的 Sač 指一口厚重的锻铁圆顶大钟盖：厨师把大块小牛肉与切块生土豆一同放进浅铁盘，扣上铁钟盖，再将烧红的山毛榉木炭直接铲到铁钟顶部和四周焖烤两小时以上；小牛肉渗出的鲜美油脂被底部土豆全部吸收，肉质用叉子轻轻一拨即散。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a7/a78e8f237f56.webp" alt="波斯尼亚红汤慢炖牛肉丸配黄油土豆泥 (Bosanske Ćufte u Crvenom Sosu)" onclick="openLb(this.src, '波斯尼亚红汤慢炖牛肉丸配黄油土豆泥 (Bosanske Ćufte u Crvenom Sosu)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-04-23 Day 4 下午正餐 | 萨拉热窝老城家常餐馆 (Ferhadija, Sarajevo)</div><h3>波斯尼亚红汤慢炖牛肉丸配黄油土豆泥 (Bosanske Ćufte u Crvenom Sosu)</h3><div>红白格桌布上的深蓝陶盘内盛着三颗大号炖牛肉丸与绵密黄油土豆泥，浸满浓郁番茄甜椒红肉汁，旁配薄荷绿搪瓷杯黑咖啡与切片面包。 食材：手打纯牛肉丸 (Minced Beef Meatballs)、浸牛奶面包糠、洋葱蒜末、慢熬番茄甜红椒浓汁 (Crveni Sos)、黄油牛奶土豆泥 (Pire Krompir) 与干香草。 典故：萨拉热窝传统小馆区分专做炭火烧烤的烤肉铺 (Ćevabdžinica) 与专做汤羹慢炖菜的熟食馆 (Aščinca)；红汤炖大肉丸正是熟食馆每日大锅文火慢煨的招牌菜，绵密土豆泥拌入酸甜微咸的红椒番茄牛肉原汤，是阴雨天最具家庭温度的一餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/fa/fa3ced013c12.webp" alt="奥斯曼巴尔干柠檬糖浆浸渍油炸甜条 (Tulumba)" onclick="openLb(this.src, '奥斯曼巴尔干柠檬糖浆浸渍油炸甜条 (Tulumba)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-04-23 Day 4 傍晚甜点 | 萨拉热窝巴什察尔希亚甜品铺 (Baščaršija, Sarajevo)</div><h3>奥斯曼巴尔干柠檬糖浆浸渍油炸甜条 (Tulumba)</h3><div>透明外带盒内盛放一根棱角分明的金琥珀色星纹粗面条状油炸甜点，外皮脆亮、内部吸满清亮柠檬糖浆。 食材：黄油烫面泡芙面团 (Unleavened Choux-Style Dough，含小麦粉、鸡蛋、黄油与玉米淀粉)、植物炸油及冷柠檬白砂糖浆 (Lemon Sugar Syrup)。 典故：Tulumba 在奥斯曼土耳其语中本义是水泵或注射筒，甜点匠人将温热面团装入带星形锯齿金属嘴的圆筒挤压器中，靠活塞推杆直接将带纵向深槽的面条挤进热油炸至金脆，再立刻捞进冰凉柠檬糖浆里，深棱槽让外壳保持酥脆的同时锁住冰甜糖汁。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/cc/cceffa2c28a2.webp" alt="图兹拉机场美式牛肉汉堡配粗炸薯条 (Classic Beef Burger &amp; Fries)" onclick="openLb(this.src, '图兹拉机场美式牛肉汉堡配粗炸薯条 (Classic Beef Burger &amp; Fries)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-04-24 Day 5 早午餐 | 图兹拉国际机场候机厅餐吧 (Tuzla International Airport)</div><h3>图兹拉机场美式牛肉汉堡配粗炸薯条 (Classic Beef Burger &amp; Fries)</h3><div>油纸半包芝麻汉堡面包夹烤牛肉饼、生菜与酸黄瓜酱，配金黄炸薯条与一碟番茄酱。 食材：芝麻圆汉堡包 (Sesame Bun)、铁板煎牛肉饼、生菜叶、番茄片、酸黄瓜蛋黄酱、炸土豆条与番茄沙司。 典故：图兹拉国际机场由昔日冷战军用机场与九十年代联合国维和空军基地改建为廉航客运站，候机厅面积不大却保留着巴尔干实诚的肉饼分量；返程登机前用一只现煎热牛肉汉堡配薯条垫肚，圆满结束四天波黑历史深访。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：49_4.21-4.24_Bosnia-Herzegovina.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/ea/ea03730b465e.webp" alt="马斯特里赫特亚琛机场停机坪上的威兹航空客机" onclick="openLb(this.src, '马斯特里赫特亚琛机场停机坪上的威兹航空客机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>马斯特里赫特亚琛机场停机坪上的威兹航空客机</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/c2/c27b6f859227.webp" alt="图兹拉波斯尼亚肉汁烤肉夹饼" onclick="openLb(this.src, '图兹拉波斯尼亚肉汁烤肉夹饼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>图兹拉波斯尼亚肉汁烤肉夹饼</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4d/4d0f9052ec76.webp" alt="图兹拉自由广场历史建筑群" onclick="openLb(this.src, '图兹拉自由广场历史建筑群')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>图兹拉自由广场历史建筑群</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e8/e8be8c61fdee.webp" alt="图兹拉老城门前歇息的两只狸花猫" onclick="openLb(this.src, '图兹拉老城门前歇息的两只狸花猫')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>图兹拉老城门前歇息的两只狸花猫</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/c3/c367ad9fcf75.webp" alt="图兹拉老城步行街举彩色雨伞的人物铜像" onclick="openLb(this.src, '图兹拉老城步行街举彩色雨伞的人物铜像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>图兹拉老城步行街举彩色雨伞的人物铜像</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/56/56904f5c3b26.webp" alt="夜色中亮灯的萨拉热窝黄色假日酒店" onclick="openLb(this.src, '夜色中亮灯的萨拉热窝黄色假日酒店')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜色中亮灯的萨拉热窝黄色假日酒店</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0a/0a46eccca7bb.webp" alt="萨拉热窝怀旧馆内的南斯拉夫主题地毯" onclick="openLb(this.src, '萨拉热窝怀旧馆内的南斯拉夫主题地毯')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>萨拉热窝怀旧馆内的南斯拉夫主题地毯</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/17/17d188504161.webp" alt="巴什察尔希亚老城传统铜壶波斯尼亚咖啡" onclick="openLb(this.src, '巴什察尔希亚老城传统铜壶波斯尼亚咖啡')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴什察尔希亚老城传统铜壶波斯尼亚咖啡</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/52/5297a464d077.webp" alt="萨拉热窝圣心主教座堂双塔立面" onclick="openLb(this.src, '萨拉热窝圣心主教座堂双塔立面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>萨拉热窝圣心主教座堂双塔立面</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/57/57de54132bf5.webp" alt="萨拉热窝铁托大街的二战纪念永恒之火" onclick="openLb(this.src, '萨拉热窝铁托大街的二战纪念永恒之火')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>萨拉热窝铁托大街的二战纪念永恒之火</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/29/29418f842bbe.webp" alt="战争博物馆展出的萨拉热窝防狙击手警示牌" onclick="openLb(this.src, '战争博物馆展出的萨拉热窝防狙击手警示牌')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>战争博物馆展出的萨拉热窝防狙击手警示牌</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/30/305828b76716.webp" alt="科瓦奇烈士陵园白色墓碑与老城远景" onclick="openLb(this.src, '科瓦奇烈士陵园白色墓碑与老城远景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>科瓦奇烈士陵园白色墓碑与老城远景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/25/25b8a3175011.webp" alt="米利亚茨卡河畔的萨拉热窝市政厅" onclick="openLb(this.src, '米利亚茨卡河畔的萨拉热窝市政厅')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>米利亚茨卡河畔的萨拉热窝市政厅</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d4/d4b13e05622f.webp" alt="加齐胡斯雷夫贝格清真寺古树庭院" onclick="openLb(this.src, '加齐胡斯雷夫贝格清真寺古树庭院')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>加齐胡斯雷夫贝格清真寺古树庭院</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e4/e48138841e57.webp" alt="马斯特里赫特多米尼加书店内的西安英文导览页" onclick="openLb(this.src, '马斯特里赫特多米尼加书店内的西安英文导览页')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>马斯特里赫特多米尼加书店内的西安英文导览页</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8f/8fd6ba27cef9.webp" alt="马斯特里赫特马斯河与圣塞尔瓦斯古桥" onclick="openLb(this.src, '马斯特里赫特马斯河与圣塞尔瓦斯古桥')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>马斯特里赫特马斯河与圣塞尔瓦斯古桥</span><span class="cat-pill">自然</span></div></div></div>
+  </section>
+  
+  <section class="sec-block" id="sec-deep-review">
+    <div class="sec-head"><h2><span class="sec-num">05</span>行程深度总结与复盘</h2><span>个人视角 / 历史地理 / 路线与花费</span></div>
+    <div class="review-grid">
+      <div class="rev-box">
+        <span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span>
+        <div>2026年四月下旬你在荷兰阿姆斯特丹任仕达 (Randstad N.V.) 担任数据科学研究员 (Data Science Researcher) 期间，利用春季长周末独自深入巴尔干半岛 (Balkans) 腹地探访波黑现代史现场。你在萨拉热窝先后走进南斯拉夫怀旧生活馆 (Sarajevo 80s Museum) 与反人类罪与种族灭绝博物馆 (Museum of Crimes Against Humanity and Genocide)，通过家庭日常旧物、防狙击手手写警示牌与联合国人道救援物资去理解宏大历史变迁对普通市民生活的真实冲击。在密集参观战争史展馆之余，你在图兹拉与萨拉热窝街头留意二手收录机铺子和歇息的街猫，还在返程落地的马斯特里赫特多米尼加书店 (Boekhandel Dominicanen) 里找见毛毡小老鼠玩偶与中国城市英文导览页。这种既严肃考察二十世纪地缘冲突现场、又在旅途细微处保持生活好奇心的观察方式，准确体现了你在欧洲工作阶段兼具社会科学视野与个人温和趣味的旅行习惯。</div>
+      </div>
+      <div class="rev-box">
+        <span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span>
+        <div>萨拉热窝坐落在迪纳拉山脉 (Dinaric Alps) 环抱的狭长河谷盆地中，米利亚茨卡河 (Miljacka River) 自东向西穿城而过，两侧陡峭山坡直接决定了城市沿河岸线线性延展的空间格局。数公里长的河岸街区内，东段的巴什察尔希亚老城 (Baščaršija) 保留着奥斯曼帝国 (Ottoman Empire) 时期的清真寺与铜匠街市，中段紧接着出现奥匈帝国 (Austro-Hungarian Empire) 统治时期兴建的天主教双塔座堂与摩尔复兴式市政厅 (Vijećnica)，西侧街区则分布着前南斯拉夫社会主义联邦 (Socialist Federal Republic of Yugoslavia) 时期的现代公寓与二战纪念设施。拉丁桥 (Latin Bridge) 旁发生的奥匈帝国皇储遇刺事件曾直接引发第一次世界大战，而二十世纪九十年代初长达近四年的萨拉热窝围城战 (Siege of Sarajevo) 又利用四周高山地形将河谷市区置于火力封锁之下，使山坡上的科瓦奇烈士陵园 (Kovači Memorial Cemetery) 成为这段近代创伤的实体见证。北部工业与盐业重镇图兹拉 (Tuzla) 则依托盆地盐矿资源发展出多族群混居传统，与返程途经的马斯河 (Meuse River) 畔中世纪古城马斯特里赫特 (Maastricht) 共同构成了从西欧低地河谷到西巴尔干山地社会的鲜明人文对比。</div>
+      </div>
+      <div class="rev-box">
+        <span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span>
+        <div>本次行程避开了阿姆斯特丹史基浦机场昂贵的转机航线，改从荷兰南部的马斯特里赫特亚琛机场 (Maastricht Aachen Airport) 搭乘威兹航空 (Wizz Air) 直飞波黑北部的图兹拉国际机场 (Tuzla International Airport)，再换乘城际大巴翻越山地进驻萨拉热窝。五天四晚的时间分配张弛有度，去程先在图兹拉老城停留半日休整并品尝当地饮食，随后将完整的两个白天与两个傍晚留给萨拉热窝河谷沿线的核心博物馆、宗教建筑与山坡观景台。返程航班于下午降落马斯特里赫特后，你又顺路利用回程火车前的傍晚空档游览了多米尼加教堂书店与圣塞尔瓦斯古桥 (Sint Servaasbrug)，让往返机场所在的边境古城也成为有效游览的一环。这一路线的客观代价在于图兹拉往返萨拉热窝必须承受单程数小时的盘山公路大巴颠簸，且最后一天清晨需要早起赶往图兹拉机场，对体力和早间作息提出了较高要求。</div>
+      </div>
+      <div class="rev-box">
+        <span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span>
+        <div>交通层面你选用西欧次级机场马斯特里赫特与波黑次级机场图兹拉之间的低成本直飞航线，配合波黑境内的城际公路班车，以较低的跨境交通支出打通了荷兰与西巴尔干内陆的直达通道。波黑本地餐饮与日常物价显著低于西欧水平，你在图兹拉传统餐馆品尝淋满热肉汤的波斯尼亚烤肉夹饼 (Ćevapi in Somun)，在萨拉热窝老城享用手工铜壶冲煮的波斯尼亚咖啡 (Bosnian Coffee)，均以平实日常开销获得了扎实的在地饮食体验。省下的机票与餐饮预算被集中投入到南斯拉夫怀旧生活馆、反人类罪与种族灭绝博物馆及围城历史展览等深度人文场馆门票中，让有限的出游经费直接转化为高密度的历史认知收获。返程在马斯特里赫特免费参观由哥特式教堂改建的公共书店并沿马斯河步道散步，同样在不增加额外门票负担的前提下丰富了整趟春季短途旅行的层次。</div>
+      </div>
+    </div>
+    <div class="verdict-box"><strong>核心归档结语：</strong>这趟2026年四月下旬的波黑与马斯特里赫特之行，是你旅居荷兰工作后期独立规划巴尔干历史实地探访的代表作。在同年八月结束欧洲生活回北京就职之前，你借助紧凑的春季假期完成了对萨拉热窝多元宗教共存与近代战争记忆的现场梳理，为欧洲阶段的东南欧行旅档案添上了扎实的一站。</div>
+  </section>
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

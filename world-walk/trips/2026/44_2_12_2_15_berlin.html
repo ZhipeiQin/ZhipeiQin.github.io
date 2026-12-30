@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2026年2月德国柏林：柏林国际电影节、波茨坦广场、德国国会大厦与勃兰登堡门 - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026年2月德国柏林：柏林国际电影节、波茨坦广场、德国国会大厦与勃兰登堡门 - 世界漫步">
+<meta property="og:description" content="2026年2月德国柏林：柏林国际电影节、波茨坦广场、德国国会大厦与勃兰登堡门 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="45_2_16_2_17_trieste.html">← 上一段（更新）</a><a href="../2025/43_oslo_12_26_12_28.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2026</span>
+      <span class="tag-plain">2026-02-12 至 2026-02-16</span>
+      <span class="tag-plain">德国</span>
+      <span class="tag-plain">把握度：高</span>
+      <a class="tag-red" href="#sec-deep-review" style="border-bottom:1px solid #A84A52;">阅读深度总结 ↓</a>
+    </div>
+    <h1>2026年2月德国柏林：柏林国际电影节、波茨坦广场、德国国会大厦与勃兰登堡门</h1>
+    <p class="summary-p">你清晨抵达柏林中央汽车站，上午前往波茨坦广场参加第 76 届柏林国际电影节评审团新闻发布会，近距离观看评审团主席与主创嘉宾亮相，晚上看柏林电影节宫 (Berlinale Palast) 开幕红毯灯光。随后几天你在柏林电影节多场展映与德国电影资料馆 (Deutsche Kinemathek) 映后交流之间，吃了兰州牛肉拉面配肉夹馍与番茄肉酱意大利面，并游览了柏林中央火车站、波茨坦广场柏林墙遗存段、德国国会大厦日落与勃兰登堡门夜景，最后从柏林勃兰登堡机场乘早班机飞往意大利的里雅斯特。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">46 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">5 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">6 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">4 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：柏林</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/52.507,13.28/52.508,13.373/52.508,13.373/52.507,13.374/52.51,13.376/52.51,13.376/52.514,13.381/52.517,13.378/52.368,13.509" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 02-12 06:31</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 02-16 07:25</span>
+  <span><i class="lg-line"></i>实测轨迹 29 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[52.507, 13.28, "02-12 06:31"], [52.508, 13.28, "02-12 07:30"], [52.506, 13.373, "02-12 08:42"], [52.508, 13.373, "02-12 09:51"], [52.507, 13.374, "02-12 11:51"], [52.507, 13.373, "02-12 19:24"], [52.508, 13.373, "02-12 19:26"], [52.509, 13.375, "02-12 19:59"], [52.526, 13.368, "02-13 14:07"], [52.507, 13.374, "02-13 14:35"], [52.508, 13.374, "02-13 19:23"], [52.526, 13.366, "02-14 17:04"], [52.51, 13.376, "02-14 17:38"], [52.501, 13.364, "02-14 22:04"], [52.497, 13.362, "02-14 22:26"], [52.51, 13.376, "02-15 14:22"], [52.51, 13.377, "02-15 14:26"], [52.513, 13.381, "02-15 14:33"], [52.514, 13.381, "02-15 14:48"], [52.519, 13.374, "02-15 16:59"], [52.52, 13.38, "02-15 17:40"], [52.517, 13.378, "02-15 17:48"], [52.509, 13.387, "02-15 20:16"], [52.508, 13.39, "02-15 20:23"], [52.365, 13.511, "02-15 22:31"], [52.364, 13.509, "02-15 23:45"], [52.364, 13.509, "02-16 02:13"], [52.368, 13.509, "02-16 05:34"], [45.823, 13.486, "02-16 07:25"]], "core": [[52.507, 13.28], [52.508, 13.28], [52.506, 13.373], [52.508, 13.373], [52.507, 13.374], [52.507, 13.373], [52.508, 13.373], [52.509, 13.375], [52.526, 13.368], [52.507, 13.374], [52.508, 13.374], [52.526, 13.366], [52.51, 13.376], [52.501, 13.364], [52.497, 13.362], [52.51, 13.376], [52.51, 13.377], [52.513, 13.381], [52.514, 13.381], [52.519, 13.374], [52.52, 13.38], [52.517, 13.378], [52.509, 13.387], [52.508, 13.39], [52.365, 13.511], [52.364, 13.509], [52.364, 13.509], [52.368, 13.509]], "pins": [{"lat": 52.5074, "lon": 13.2804, "hm": "02-12 06:31", "img": "../../assets/img/53/536517fec3f7.webp", "cap": "餐饮：碎白奶酪土耳其旋转烤肉三角夹饼 (Berlin Döner Kebab mit Schafskäse)"}, {"lat": 52.508, "lon": 13.3729, "hm": "02-12 10:01", "img": "../../assets/img/85/859ec6dec910.webp", "cap": "第 76 届柏林国际电影节新闻中心主背板"}, {"lat": 52.5079, "lon": 13.3729, "hm": "02-12 10:15", "img": "../../assets/img/c0/c073057b24ab.webp", "cap": "柏林电影节评审团主席在发布会现场发言"}, {"lat": 52.508, "lon": 13.3729, "hm": "02-12 10:52", "img": "../../assets/img/ab/ab3578e6eaaa.webp", "cap": "第 76 届柏林国际电影节评审团新闻发布会"}, {"lat": 52.5076, "lon": 13.3725, "hm": "02-12 19:26", "img": "../../assets/img/e3/e39e0b080dc7.webp", "cap": "波茨坦广场柏林电影节宫开幕红毯夜景"}, {"lat": 52.5087, "lon": 13.3754, "hm": "02-12 19:59", "img": "../../assets/img/4e/4e4ecb2bc056.webp", "cap": "餐饮：融化芝士烤肉长条面包卷 (Cheese Kebab Somun Roll)"}, {"lat": 52.5259, "lon": 13.3683, "hm": "02-13 14:10", "img": "../../assets/img/dc/dc858b5e043f.webp", "cap": "柏林中央火车站现代玻璃幕墙立面"}, {"lat": 52.5074, "lon": 13.3741, "hm": "02-13 14:35", "img": "../../assets/img/f0/f0db47c008cc.webp", "cap": "餐饮：兰州清汤牛肉拉面配现烤腊汁肉夹馍 (Lanzhou Beef Noodles & Roujiamo)"}, {"lat": 52.5085, "lon": 13.3742, "hm": "02-13 19:23", "img": "../../assets/img/24/242a616f6cbc.webp", "cap": "柏林国际电影节波茨坦广场影厅展映观影"}, {"lat": 52.5255, "lon": 13.3656, "hm": "02-14 17:04", "img": "../../assets/img/be/bea47d83039f.webp", "cap": "2.12-2.15 Berlin"}, {"lat": 52.5097, "lon": 13.3763, "hm": "02-14 17:38", "img": "../../assets/img/86/869330c59db2.webp", "cap": "波茨坦广场与莱比锡广场柏林墙遗存段"}, {"lat": 52.5008, "lon": 13.3639, "hm": "02-14 22:04", "img": "../../assets/img/0b/0b9fe266bd7e.webp", "cap": "2.12-2.15 Berlin"}, {"lat": 52.4971, "lon": 13.3618, "hm": "02-14 22:26", "img": "../../assets/img/97/97632afae45d.webp", "cap": "餐饮：意式经典番茄肉酱细长面 (Spaghetti alla Bolognese)"}, {"lat": 52.5098, "lon": 13.3758, "hm": "02-15 14:22", "img": "../../assets/img/e8/e83132433b79.webp", "cap": "2.12-2.15 Berlin"}, {"lat": 52.5104, "lon": 13.3766, "hm": "02-15 14:26", "img": "../../assets/img/5f/5f5332bf5915.webp", "cap": "莱比锡广场加拿大使馆巨幅风光橱窗"}, {"lat": 52.5185, "lon": 13.3745, "hm": "02-15 16:59", "img": "../../assets/img/7f/7fdf47efed1b.webp", "cap": "德国国会大厦与施普雷河岸日落"}, {"lat": 52.5195, "lon": 13.3798, "hm": "02-15 17:40", "img": "../../assets/img/86/86a3b5275286.webp", "cap": "施普雷河岸逆光远眺国会大厦穹顶"}, {"lat": 52.5165, "lon": 13.3784, "hm": "02-15 17:48", "img": "../../assets/img/f8/f82c4e15a47b.webp", "cap": "勃兰登堡门夜景与德国电影资料馆映后交流"}, {"lat": 52.5086, "lon": 13.3867, "hm": "02-15 20:16", "img": "../../assets/img/7e/7ea17ef00379.webp", "cap": "德国电影资料馆九十年代专题展映主创对谈"}, {"lat": 52.3676, "lon": 13.5087, "hm": "02-16 05:34", "img": "../../assets/img/c2/c2b14ed3d70a.webp", "cap": "清晨柏林勃兰登堡机场登上瑞安航空班机"}, {"lat": 45.8226, "lon": 13.4861, "hm": "02-16 07:25", "img": "../../assets/img/c6/c6088d8c2767.webp", "cap": "2.12-2.15 Berlin"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/ab/ab3578e6eaaa.webp" alt="第 76 届柏林国际电影节评审团新闻发布会" onclick="openLb(this.src, '第 76 届柏林国际电影节评审团新闻发布会')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 上午</span><h3>第 76 届柏林国际电影节评审团新闻发布会</h3><div>进入波茨坦广场新闻发布厅，现场观看评审团主席与主创嘉宾登台受访，并在台前记录影迷互动场面。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/e3/e39e0b080dc7.webp" alt="波茨坦广场柏林电影节宫开幕红毯夜景" onclick="openLb(this.src, '波茨坦广场柏林电影节宫开幕红毯夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 晚上</span><h3>波茨坦广场柏林电影节宫开幕红毯夜景</h3><div>夜幕降临后回到电影节主会场柏林电影节宫外，拍摄印有柏林金熊标志的红色围栏与紫色灯光下的红毯通道。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/24/242a616f6cbc.webp" alt="柏林国际电影节波茨坦广场影厅展映观影" onclick="openLb(this.src, '柏林国际电影节波茨坦广场影厅展映观影')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 晚上</span><h3>柏林国际电影节波茨坦广场影厅展映观影</h3><div>在波茨坦广场影院落座观看第 76 届柏林国际电影节展映影片，银幕亮起粉蓝配色的柏林熊电影节主视觉。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/86/869330c59db2.webp" alt="波茨坦广场与莱比锡广场柏林墙遗存段" onclick="openLb(this.src, '波茨坦广场与莱比锡广场柏林墙遗存段')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚</span><h3>波茨坦广场与莱比锡广场柏林墙遗存段</h3><div>驻足观看保留在波茨坦广场街头的柏林墙混凝土残墙与涂鸦文字，次日下午又在莱比锡广场阳光下查看露天历史展墙。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/7f/7fdf47efed1b.webp" alt="德国国会大厦与施普雷河岸日落" onclick="openLb(this.src, '德国国会大厦与施普雷河岸日落')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 傍晚</span><h3>德国国会大厦与施普雷河岸日落</h3><div>黄昏时走到德国国会大厦正门共和国广场 (Platz der Republik) 观看金色夕阳映照的古典柱廊，随后沿施普雷河岸远眺国会大厦玻璃穹顶剪影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/f8/f82c4e15a47b.webp" alt="勃兰登堡门夜景与德国电影资料馆映后交流" onclick="openLb(this.src, '勃兰登堡门夜景与德国电影资料馆映后交流')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 晚上</span><h3>勃兰登堡门夜景与德国电影资料馆映后交流</h3><div>天黑后游览亮起暖黄灯光的勃兰登堡门与门顶胜利女神四马战车雕塑 (Quadriga)，晚间前往德国电影资料馆参加九十年代专题展映及主创嘉宾映后对谈。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2026-02-12</div><h3>抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜</h3><div>清晨抵达柏林中央汽车站吃土耳其烤肉夹饼，上午进入波茨坦广场参加柏林电影节评审团主席与主创嘉宾新闻发布会并选购纪念邮票与帆布袋，晚间看柏林电影节宫开幕红毯灯光并吃芝士烤肉面包卷。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/53/536517fec3f7.webp" alt="抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜" onclick="openLb(this.src, '抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/85/859ec6dec910.webp" alt="抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜" onclick="openLb(this.src, '抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ab/ab3578e6eaaa.webp" alt="抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜" onclick="openLb(this.src, '抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/e3/e39e0b080dc7.webp" alt="抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜" onclick="openLb(this.src, '抵达柏林、第 76 届柏林电影节评审团发布会与红毯之夜')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-13</div><h3>柏林中央火车站、兰州牛肉拉面配肉夹馍与电影节展映</h3><div>下午经过玻璃拱顶结构的柏林中央火车站，回到波茨坦广场吃兰州牛肉拉面配肉夹馍，晚间进入影院观看柏林电影节展映场次。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/dc/dc858b5e043f.webp" alt="柏林中央火车站、兰州牛肉拉面配肉夹馍与电影节展映" onclick="openLb(this.src, '柏林中央火车站、兰州牛肉拉面配肉夹馍与电影节展映')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f0/f0db47c008cc.webp" alt="柏林中央火车站、兰州牛肉拉面配肉夹馍与电影节展映" onclick="openLb(this.src, '柏林中央火车站、兰州牛肉拉面配肉夹馍与电影节展映')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/24/242a616f6cbc.webp" alt="柏林中央火车站、兰州牛肉拉面配肉夹馍与电影节展映" onclick="openLb(this.src, '柏林中央火车站、兰州牛肉拉面配肉夹馍与电影节展映')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-14</div><h3>因瓦利登大街、柏林墙残片与舍嫩贝格区夜游</h3><div>傍晚从柏林中央火车站一带沿因瓦利登大街走到波茨坦广场观看柏林墙遗存墙体，夜间漫步舍嫩贝格区灯火街道并吃番茄肉酱意大利面。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/be/bea47d83039f.webp" alt="因瓦利登大街、柏林墙残片与舍嫩贝格区夜游" onclick="openLb(this.src, '因瓦利登大街、柏林墙残片与舍嫩贝格区夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/86/869330c59db2.webp" alt="因瓦利登大街、柏林墙残片与舍嫩贝格区夜游" onclick="openLb(this.src, '因瓦利登大街、柏林墙残片与舍嫩贝格区夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0b/0b9fe266bd7e.webp" alt="因瓦利登大街、柏林墙残片与舍嫩贝格区夜游" onclick="openLb(this.src, '因瓦利登大街、柏林墙残片与舍嫩贝格区夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/97/97632afae45d.webp" alt="因瓦利登大街、柏林墙残片与舍嫩贝格区夜游" onclick="openLb(this.src, '因瓦利登大街、柏林墙残片与舍嫩贝格区夜游')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-15</div><h3>德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆</h3><div>下午逛莱比锡广场柏林墙展区、加拿大驻德使馆 (Embassy of Canada) 外墙与威廉大街 (Wilhelmstraße)，傍晚看德国国会大厦金色夕阳、施普雷河 (Spree River) 与勃兰登堡门夜景，参加完德国电影资料馆主创嘉宾映后交流后赶赴机场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/e8/e83132433b79.webp" alt="德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆" onclick="openLb(this.src, '德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/7f/7fdf47efed1b.webp" alt="德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆" onclick="openLb(this.src, '德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f8/f82c4e15a47b.webp" alt="德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆" onclick="openLb(this.src, '德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/7e/7ea17ef00379.webp" alt="德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆" onclick="openLb(this.src, '德国国会大厦日落、勃兰登堡门夜景与德国电影资料馆')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2026-02-16</div><h3>柏林勃兰登堡机场早班机飞抵意大利的里雅斯特</h3><div>清晨在柏林勃兰登堡机场停机坪登上瑞安航空班机，跨越阿尔卑斯山脉 (Alps) 降落在意大利的里雅斯特机场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/c2/c2b14ed3d70a.webp" alt="柏林勃兰登堡机场早班机飞抵意大利的里雅斯特" onclick="openLb(this.src, '柏林勃兰登堡机场早班机飞抵意大利的里雅斯特')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/c6/c6088d8c2767.webp" alt="柏林勃兰登堡机场早班机飞抵意大利的里雅斯特" onclick="openLb(this.src, '柏林勃兰登堡机场早班机飞抵意大利的里雅斯特')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/53/536517fec3f7.webp" alt="碎白奶酪土耳其旋转烤肉三角夹饼 (Berlin Döner Kebab mit Schafskäse)" onclick="openLb(this.src, '碎白奶酪土耳其旋转烤肉三角夹饼 (Berlin Döner Kebab mit Schafskäse)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-12 Day 1 早餐 | 柏林中央汽车站街区烤肉店 (ZOB Berlin)</div><h3>碎白奶酪土耳其旋转烤肉三角夹饼 (Berlin Döner Kebab mit Schafskäse)</h3><div>外脆内软的芝麻三角烤饼内夹满现削旋转烤肉片与紫甘蓝生菜丝，顶层铺满细碎白色羊乳干酪。 食材：腌制小牛肉与火鸡旋转烤肉 (Spit-Roasted Veal &amp; Turkey)、土耳其三角发面烤饼 (Pide / Fladenbrot)、盐渍羊乳白奶酪 (Schafskäse)、生菜丝、番茄与香草酸奶蒜酱。 典故：奥斯曼传统旋转烤肉原本盛在盘中配米饭堂食。20 世纪 70 年代初，西柏林的土耳其裔劳工摊主观察到通勤工人需要单手拿着赶车的热食，便把烤肉、沙拉和酱汁一起塞进切开的四角发面大饼三角角里，意外造就了如今全德国年销量超十亿份的街头国民快餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/4e/4e4ecb2bc056.webp" alt="融化芝士烤肉长条面包卷 (Cheese Kebab Somun Roll)" onclick="openLb(this.src, '融化芝士烤肉长条面包卷 (Cheese Kebab Somun Roll)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-12 Day 1 晚餐 | 柏林波茨坦广场街区 (Potsdamer Platz)</div><h3>融化芝士烤肉长条面包卷 (Cheese Kebab Somun Roll)</h3><div>用铝箔纸严密包裹保温的长条烘烤软面包，内夹旋转烤肉片、烤青椒条与受热拉丝的马苏里拉芝士。 食材：土耳其长条白面包 (Somun Ekmek)、旋转烤牛肉片、甜青椒条 (Green Bell Pepper)、马苏里拉奶酪 (Mozzarella) 与微辣红椒酱。 典故：柏林冬季夜晚气温常低于零度，电影节散场观众在街头排队买热食时，普通敞口薄饼几分钟就会变冷。店家因此改用厚实的长条面包夹入滚烫烤肉与奶酪，再裹上铝箔纸锁住蒸汽，撕开一角即可吃到烫口的拉丝芝士。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/f0/f0db47c008cc.webp" alt="兰州清汤牛肉拉面配现烤腊汁肉夹馍 (Lanzhou Beef Noodles &amp; Roujiamo)" onclick="openLb(this.src, '兰州清汤牛肉拉面配现烤腊汁肉夹馍 (Lanzhou Beef Noodles &amp; Roujiamo)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-13 Day 2 午餐 | 柏林波茨坦广场中餐馆 (Potsdamer Platz)</div><h3>兰州清汤牛肉拉面配现烤腊汁肉夹馍 (Lanzhou Beef Noodles &amp; Roujiamo)</h3><div>青花大碗盛装清亮牛骨汤手拉面，铺大片卤牛肉、白萝卜片、香菜葱花与油泼辣子，旁配一只现烤白吉馍夹卤肉。 食材：高筋小麦粉加蓬灰手工拉面 (Hand-Pulled Wheat Noodles)、牛骨清汤、腱子卤牛肉、白萝卜片、油泼辣椒 (Chili Oil)，配白吉馍与五香慢炖猪肉。 典故：兰州牛肉面讲究一清二白三红四绿五黄五色标准，面团之所以能在一分钟内反复对折拉出细面而不断裂，靠的是传统西北戈壁蓬草烧制出的天然碱性蓬灰 (Penghui) 增强面筋延展性；搭配关中白吉馍，正好在柏林寒冬中午补充熟悉的家乡碳水与热汤。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/97/97632afae45d.webp" alt="意式经典番茄肉酱细长面 (Spaghetti alla Bolognese)" onclick="openLb(this.src, '意式经典番茄肉酱细长面 (Spaghetti alla Bolognese)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2026-02-14 Day 3 夜宵 | 柏林舍嫩贝格区意式简餐店 (Schöneberg)</div><h3>意式经典番茄肉酱细长面 (Spaghetti alla Bolognese)</h3><div>白瓷圆盘盛装裹满红润番茄碎牛肉酱的热腾腾杜兰小麦细长意面。 食材：杜兰硬粒小麦细圆面 (Durum Wheat Spaghetti)、牛瘦肉末、意式蔬菜三味基底洋葱胡萝卜芹菜碎 (Soffritto)、番茄膏、橄榄油与干牛至。 典故：在发源地博洛尼亚本地，传统慢炖肉酱 (Ragù) 只搭配鸡蛋宽扁面 (Tagliatelle)，当地市政商会甚至将宽面宽度标准存入档案；反而是二战后随着欧美餐饮普及，干制细圆面配番茄肉酱在意大利境外流传开来，成为全球最普及的深夜热食意面。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：44_2.12-2.15_Berlin.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/53/536517fec3f7.webp" alt="清晨抵达柏林吃的碎白奶酪土耳其烤肉夹饼" onclick="openLb(this.src, '清晨抵达柏林吃的碎白奶酪土耳其烤肉夹饼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>清晨抵达柏林吃的碎白奶酪土耳其烤肉夹饼</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/85/859ec6dec910.webp" alt="第 76 届柏林国际电影节新闻中心主背板" onclick="openLb(this.src, '第 76 届柏林国际电影节新闻中心主背板')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>第 76 届柏林国际电影节新闻中心主背板</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/c0/c073057b24ab.webp" alt="柏林电影节评审团主席在发布会现场发言" onclick="openLb(this.src, '柏林电影节评审团主席在发布会现场发言')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林电影节评审团主席在发布会现场发言</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ab/ab3578e6eaaa.webp" alt="评审团主席与主创嘉宾出席柏林电影节发布会" onclick="openLb(this.src, '评审团主席与主创嘉宾出席柏林电影节发布会')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>评审团主席与主创嘉宾出席柏林电影节发布会</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e3/e39e0b080dc7.webp" alt="波茨坦广场柏林电影节宫红毯通道夜景" onclick="openLb(this.src, '波茨坦广场柏林电影节宫红毯通道夜景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>波茨坦广场柏林电影节宫红毯通道夜景</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4e/4e4ecb2bc056.webp" alt="波茨坦广场晚餐芝士烤肉长面包卷" onclick="openLb(this.src, '波茨坦广场晚餐芝士烤肉长面包卷')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>波茨坦广场晚餐芝士烤肉长面包卷</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/dc/dc858b5e043f.webp" alt="柏林中央火车站现代玻璃幕墙立面" onclick="openLb(this.src, '柏林中央火车站现代玻璃幕墙立面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林中央火车站现代玻璃幕墙立面</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f0/f0db47c008cc.webp" alt="波茨坦广场中餐馆兰州牛肉拉面配肉夹馍" onclick="openLb(this.src, '波茨坦广场中餐馆兰州牛肉拉面配肉夹馍')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>波茨坦广场中餐馆兰州牛肉拉面配肉夹馍</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/24/242a616f6cbc.webp" alt="柏林电影节影厅银幕亮起金熊主视觉" onclick="openLb(this.src, '柏林电影节影厅银幕亮起金熊主视觉')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林电影节影厅银幕亮起金熊主视觉</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/86/869330c59db2.webp" alt="波茨坦广场保留的柏林墙涂鸦残片" onclick="openLb(this.src, '波茨坦广场保留的柏林墙涂鸦残片')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>波茨坦广场保留的柏林墙涂鸦残片</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/97/97632afae45d.webp" alt="柏林舍嫩贝格区夜宵番茄肉酱意大利面" onclick="openLb(this.src, '柏林舍嫩贝格区夜宵番茄肉酱意大利面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林舍嫩贝格区夜宵番茄肉酱意大利面</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/5f/5f5332bf5915.webp" alt="莱比锡广场加拿大使馆巨幅风光橱窗" onclick="openLb(this.src, '莱比锡广场加拿大使馆巨幅风光橱窗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>莱比锡广场加拿大使馆巨幅风光橱窗</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/7f/7fdf47efed1b.webp" alt="夕阳金光映照下的德国国会大厦" onclick="openLb(this.src, '夕阳金光映照下的德国国会大厦')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夕阳金光映照下的德国国会大厦</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/86/86a3b5275286.webp" alt="施普雷河岸逆光远眺国会大厦穹顶" onclick="openLb(this.src, '施普雷河岸逆光远眺国会大厦穹顶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>施普雷河岸逆光远眺国会大厦穹顶</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f8/f82c4e15a47b.webp" alt="夜色中亮起灯光的勃兰登堡门" onclick="openLb(this.src, '夜色中亮起灯光的勃兰登堡门')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜色中亮起灯光的勃兰登堡门</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/7e/7ea17ef00379.webp" alt="德国电影资料馆九十年代专题展映主创对谈" onclick="openLb(this.src, '德国电影资料馆九十年代专题展映主创对谈')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>德国电影资料馆九十年代专题展映主创对谈</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/c2/c2b14ed3d70a.webp" alt="清晨柏林勃兰登堡机场登上瑞安航空班机" onclick="openLb(this.src, '清晨柏林勃兰登堡机场登上瑞安航空班机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>清晨柏林勃兰登堡机场登上瑞安航空班机</span><span class="cat-pill">街景</span></div></div></div>
+  </section>
+  
+  <section class="sec-block" id="sec-deep-review">
+    <div class="sec-head"><h2><span class="sec-num">05</span>行程深度总结与复盘</h2><span>个人视角 / 历史地理 / 路线与花费</span></div>
+    <div class="review-grid">
+      <div class="rev-box">
+        <span class="rev-tag t1">个人兴趣与行旅视角 (Personal Lens)</span>
+        <div>这是你连续第三年冬天专程赶赴柏林国际电影节 (Berlinale)，把在阿姆斯特丹任仕达 (Randstad N.V.) 从事数据科学研究的日常工作暂时放下，直接切换到高密度的影迷观影节奏。你不仅在波茨坦广场 (Potsdamer Platz) 现场参加第 76 届评审团新闻发布会 (Jury Press Conference)，听德国新浪潮导演出身的评审团主席分享创作观点，还在夜间前往德国电影资料馆 (Deutsche Kinemathek) 参与九十年代专题展映的映后交流。观影间隙你特意驻足查看波茨坦广场与莱比锡广场 (Leipziger Platz) 的柏林墙遗存段 (Berlin Wall Remnants)，并在黄昏走到施普雷河畔 (Spree River) 看德国国会大厦 (Reichstag Building) 与勃兰登堡门 (Brandenburg Gate)，满足了你对冷战分裂历史现场的持续观察兴趣。冬日奔波看片之余，你用街头土耳其烤肉夹饼 (Döner Kebab)、兰州牛肉拉面配肉夹馍以及舍嫩贝格区 (Schöneberg) 的番茄肉酱意面解决三餐，贴合你重内容体验而轻餐饮排场的务实习惯。</div>
+      </div>
+      <div class="rev-box">
+        <span class="rev-tag t2">地理、历史与文化特质 (Place &amp; History)</span>
+        <div>柏林地处北德平原 (North German Plain) 施普雷河与哈弗尔河 (Havel River) 交汇地带，历史上既是普鲁士王国 (Kingdom of Prussia) 与德意志帝国的行政中枢，也是二十世纪二战终局与美苏冷战对峙的前沿分界点。你这几天反复经过的波茨坦广场在二十世纪二十年代曾是欧洲最繁忙的商业交通枢纽，二战轰炸与柏林墙 (Berlin Wall) 修建后沦为空旷的边境隔离区，两德统一后才由各国建筑团队重建为柏林国际电影节的核心驻地。从莱比锡广场八角形街区格局到威廉大街 (Wilhelmstraße) 沿线的历史建筑与使馆区，地面标线和混凝土残墙直接保留了东德与西德长达二十八年的空间阻隔痕迹。北侧的德国国会大厦在古典柱廊上方加建了现代透明玻璃穹顶 (Glass Dome)，与紧邻的勃兰登堡门共同呈现了这座城市从帝国扩张、战争废墟、东西分治走向现代议会体制的演变过程。</div>
+      </div>
+      <div class="rev-box">
+        <span class="rev-tag t3">行程动线合理性与取舍 (Itinerary Critique)</span>
+        <div>把柏林作为十四天五国冬日纵贯线的第一站十分合理顺畅，从荷兰阿姆斯特丹乘跨国长途大巴 (FlixBus) 夜间直达柏林中央汽车站 (Zentraler Omnibusbahnhof Berlin)，清晨下车就能直接衔接电影节首日上午的新闻发布会。四天四晚的停留时长在这整条东南向跨国长线里属于最充裕的一站，让你既有整块时间在波茨坦广场周边影院看展映和映后对谈，也能从容步行游览国会大厦与勃兰登堡门一带的核心历史街区。这种以电影节排片表为主轴的动线也存在明确取舍，你把活动范围集中在米特区 (Mitte) 西侧与舍嫩贝格区，主动舍弃了东边施普雷河沿岸的东边画廊 (East Side Gallery) 和博物馆岛 (Museum Island) 室内展馆。最后一晚看完德国电影资料馆夜场交流后直接赶往柏林勃兰登堡机场 (Berlin Brandenburg Airport) 搭乘清晨早班机南下意大利，虽然节省了一整段白天转场时间，但跨夜候机对体力的消耗确实不小。</div>
+      </div>
+      <div class="rev-box">
+        <span class="rev-tag t4">花费结构与性价比拆解 (Cost &amp; Value)</span>
+        <div>柏林是整趟五国行程里唯一处于西欧物价区间的首都城市，尤其在柏林国际电影节开幕期间，市中心酒店住宿与正式餐厅的开销普遍处于高位。你去程选择跨国夜间长途大巴从荷兰入境德国，离境时提前预订瑞安航空 (Ryanair) 清晨廉价航班单程直飞意大利东北部，用低成本点对点公共交通压低了跨国大跨度位移的交通支出。日常餐饮上你避开了波茨坦广场周边溢价明显的商务正餐，改用土耳其旋转烤肉夹饼、铝箔保温芝士烤肉卷 (Cheese Kebab Sub Roll)、大碗兰州牛肉拉面配肉夹馍以及街边意面补充热量，在寒冷的二月街头吃得扎实管饱且花费可控。把高消费的西欧电影节行程控制在四天之内，随后立刻转向亚得里亚海北岸与巴尔干半岛 (Balkans) 低物价城市，让整趟十四天长假在保证核心观影体验的同时实现了合理的预算分配。</div>
+      </div>
+    </div>
+    <div class="verdict-box"><strong>核心归档结语：</strong>作为连续三年冬日赴约的柏林国际电影节 (Berlinale) 记录，这一站既是你在荷兰工作期间保持观影习惯的年度固定节点，也是整趟欧洲东南向五国纵贯线的起点。波茨坦广场的银幕金熊标志、街头保留的柏林墙混凝土残片与那碗带辣椒红油的兰州牛肉面，构成了这段冬日行程最实在的开篇记忆。</div>
+  </section>
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

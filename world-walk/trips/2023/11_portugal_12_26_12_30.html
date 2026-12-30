@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2023年12月葡萄牙波尔图与里斯本：路易一世大桥 (Dom Luís I Bridge) 与特茹河畔商业广场 (Praça do Comércio) - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2023年12月葡萄牙波尔图与里斯本：路易一世大桥 (Dom Luís I Bridge) 与特茹河畔商业广场 (Praça do Comércio) - 世界漫步">
+<meta property="og:description" content="2023年12月葡萄牙波尔图与里斯本：路易一世大桥 (Dom Luís I Bridge) 与特茹河畔商业广场 (Praça do Comércio) - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="../2024/12_dusseldorf_1_12_1_13.html">← 上一段（更新）</a><a href="10_antwerp_12_25.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2023</span>
+      <span class="tag-plain">2023-12-26 至 2023-12-30</span>
+      <span class="tag-plain">葡萄牙</span>
+      <span class="tag-plain">把握度：高</span>
+      
+    </div>
+    <h1>2023年12月葡萄牙波尔图与里斯本：路易一世大桥 (Dom Luís I Bridge) 与特茹河畔商业广场 (Praça do Comércio)</h1>
+    <p class="summary-p">你从荷兰马斯特里赫特亚琛机场乘机飞抵波尔图，先住加亚新城，次日跨过路易一世大桥上层漫步波尔图老城，参观蓝白瓷砖 (Azulejos) 装饰的圣灵教堂 (Capela das Almas)、吃葡式海鲜泡饭 (Arroz de Marisco) 并在杜罗河 (Douro River) 岸仰望路易一世大桥。第三天你品尝葡萄牙酸樱桃利口酒 (Ginjinha) 后南下首都里斯本，夜游自由大道 (Avenida da Liberdade)、商业广场巨型圣诞树、奥古斯塔街凯旋门 (Arco da Rua Augusta) 与庞巴尔侯爵广场圣诞乐园，最后北返波尔图飞回荷兰。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">181 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">5 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">7 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">11 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：波尔图、加亚新城、里斯本</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/41.239,-8.673/41.137,-8.609/41.147,-8.616/41.151,-8.606/41.141,-8.61/38.742,-9.169/38.707,-9.143/38.705,-9.145/41.237,-8.67" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 12-26 15:22</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 12-30 14:56</span>
+  <span><i class="lg-line"></i>实测轨迹 96 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[50.916, 5.769, "12-26 15:22"], [50.915, 5.769, "12-26 17:11"], [41.239, -8.673, "12-26 20:06"], [41.237, -8.672, "12-26 20:18"], [41.233, -8.657, "12-26 20:47"], [41.187, -8.654, "12-26 21:01"], [41.152, -8.61, "12-26 21:16"], [41.128, -8.606, "12-26 21:30"], [41.129, -8.605, "12-26 22:08"], [41.128, -8.606, "12-27 06:44"], [41.128, -8.605, "12-27 08:13"], [41.128, -8.606, "12-27 08:16"], [41.133, -8.607, "12-27 08:28"], [41.137, -8.609, "12-27 08:51"], [41.138, -8.61, "12-27 08:53"], [41.138, -8.609, "12-27 08:56"], [41.141, -8.61, "12-27 09:00"], [41.142, -8.61, "12-27 09:02"], [41.145, -8.611, "12-27 09:08"], [41.146, -8.611, "12-27 09:11"], [41.146, -8.612, "12-27 09:13"], [41.146, -8.614, "12-27 09:15"], [41.146, -8.615, "12-27 09:19"], [41.147, -8.617, "12-27 09:25"], [41.147, -8.616, "12-27 09:29"], [41.148, -8.616, "12-27 09:36"], [41.148, -8.613, "12-27 09:41"], [41.147, -8.614, "12-27 09:42"], [41.146, -8.613, "12-27 09:45"], [41.145, -8.615, "12-27 09:47"], [41.147, -8.611, "12-27 09:54"], [41.146, -8.611, "12-27 10:22"], [41.146, -8.606, "12-27 12:06"], [41.15, -8.606, "12-27 12:19"], [41.15, -8.605, "12-27 12:22"], [41.151, -8.606, "12-27 12:32"], [41.15, -8.616, "12-27 13:41"], [41.15, -8.615, "12-27 14:27"], [41.147, -8.615, "12-27 14:36"], [41.146, -8.614, "12-27 14:42"], [41.145, -8.611, "12-27 14:55"], [41.142, -8.61, "12-27 15:03"], [41.141, -8.61, "12-27 15:13"], [41.142, -8.61, "12-27 15:37"], [41.136, -8.611, "12-27 16:04"], [41.139, -8.61, "12-27 16:11"], [41.141, -8.61, "12-27 16:22"], [41.146, -8.61, "12-27 16:56"], [41.146, -8.611, "12-27 17:10"], [41.15, -8.606, "12-27 17:46"], [41.15, -8.602, "12-27 18:00"], [41.15, -8.602, "12-28 08:17"], [41.149, -8.601, "12-28 09:53"], [41.149, -8.6, "12-28 09:57"], [41.15, -8.602, "12-28 10:32"], [40.193, -8.488, "12-28 12:51"], [38.74, -9.168, "12-28 15:53"], [38.742, -9.169, "12-28 16:10"], [38.742, -9.168, "12-28 16:17"], [38.725, -9.149, "12-28 16:25"], [38.725, -9.148, "12-28 16:31"], [38.724, -9.148, "12-28 16:31"], [38.721, -9.147, "12-28 16:56"], [38.72, -9.146, "12-28 16:59"], [38.717, -9.145, "12-28 17:11"], [38.717, -9.146, "12-28 18:27"], [38.715, -9.144, "12-28 18:32"], [38.714, -9.144, "12-28 18:39"], [38.707, -9.143, "12-28 19:02"], [38.706, -9.14, "12-28 19:30"], [38.707, -9.137, "12-28 19:36"], [38.707, -9.136, "12-28 19:40"], [38.708, -9.136, "12-28 19:42"], [38.708, -9.137, "12-28 19:53"], [38.709, -9.137, "12-28 20:16"], [38.712, -9.138, "12-28 20:39"], [38.713, -9.139, "12-28 20:53"], [38.712, -9.139, "12-28 21:14"], [38.707, -9.143, "12-28 21:59"], [38.705, -9.145, "12-28 22:58"], [38.706, -9.145, "12-28 23:04"], [38.707, -9.143, "12-28 23:25"], [38.708, -9.14, "12-28 23:36"], [38.721, -9.15, "12-29 14:22"], [38.725, -9.149, "12-29 18:58"], [38.725, -9.15, "12-29 19:00"], [38.73, -9.15, "12-29 19:43"], [38.713, -9.141, "12-29 20:23"], [38.724, -9.148, "12-30 02:00"], [41.143, -8.617, "12-30 07:57"], [41.152, -8.61, "12-30 08:53"], [41.237, -8.67, "12-30 09:27"], [50.915, 5.768, "12-30 12:59"], [50.916, 5.77, "12-30 13:22"], [51.002, 5.859, "12-30 14:52"], [51.002, 5.86, "12-30 14:56"]], "core": [[41.239, -8.673], [41.237, -8.672], [41.233, -8.657], [41.187, -8.654], [41.152, -8.61], [41.128, -8.606], [41.129, -8.605], [41.128, -8.606], [41.128, -8.605], [41.128, -8.606], [41.133, -8.607], [41.137, -8.609], [41.138, -8.61], [41.138, -8.609], [41.141, -8.61], [41.142, -8.61], [41.145, -8.611], [41.146, -8.611], [41.146, -8.612], [41.146, -8.614], [41.146, -8.615], [41.147, -8.617], [41.147, -8.616], [41.148, -8.616], [41.148, -8.613], [41.147, -8.614], [41.146, -8.613], [41.145, -8.615], [41.147, -8.611], [41.146, -8.611], [41.146, -8.606], [41.15, -8.606], [41.15, -8.605], [41.151, -8.606], [41.15, -8.616], [41.15, -8.615], [41.147, -8.615], [41.146, -8.614], [41.145, -8.611], [41.142, -8.61], [41.141, -8.61], [41.142, -8.61], [41.136, -8.611], [41.139, -8.61], [41.141, -8.61], [41.146, -8.61], [41.146, -8.611], [41.15, -8.606], [41.15, -8.602], [41.15, -8.602], [41.149, -8.601], [41.149, -8.6], [41.15, -8.602], [40.193, -8.488], [38.74, -9.168], [38.742, -9.169], [38.742, -9.168], [38.725, -9.149], [38.725, -9.148], [38.724, -9.148], [38.721, -9.147], [38.72, -9.146], [38.717, -9.145], [38.717, -9.146], [38.715, -9.144], [38.714, -9.144], [38.707, -9.143], [38.706, -9.14], [38.707, -9.137], [38.707, -9.136], [38.708, -9.136], [38.708, -9.137], [38.709, -9.137], [38.712, -9.138], [38.713, -9.139], [38.712, -9.139], [38.707, -9.143], [38.705, -9.145], [38.706, -9.145], [38.707, -9.143], [38.708, -9.14], [38.721, -9.15], [38.725, -9.149], [38.725, -9.15], [38.73, -9.15], [38.713, -9.141], [38.724, -9.148], [41.143, -8.617], [41.152, -8.61], [41.237, -8.67]], "pins": [{"lat": 50.9157, "lon": 5.769, "hm": "12-26 15:22", "img": "../../assets/img/db/db4d6cf78b96.webp", "cap": "荷兰马斯特里赫特亚琛机场航站楼"}, {"lat": 41.1521, "lon": -8.6098, "hm": "12-26 21:16", "img": "../../assets/img/5e/5e2338c113c2.webp", "cap": "Portugal 12.26-12.30"}, {"lat": 41.1294, "lon": -8.6054, "hm": "12-26 22:19", "img": "../../assets/img/f0/f0b793b30446.webp", "cap": "餐饮：麻婆豆腐 (Mapo Tofu)"}, {"lat": 41.1283, "lon": -8.6056, "hm": "12-27 07:57", "img": "../../assets/img/31/31fe55a9a1c9.webp", "cap": "加亚新城街头树影后的冬日朝霞"}, {"lat": 41.1376, "lon": -8.6098, "hm": "12-27 08:53", "img": "../../assets/img/07/07143e47a89c.webp", "cap": "加亚新城高地俯瞰杜罗河与波尔图老城"}, {"lat": 41.1467, "lon": -8.6111, "hm": "12-27 10:15", "img": "../../assets/img/56/566701f123f5.webp", "cap": "餐饮：芝麻面包牛肉芝士菠菜汉堡 (Beef, Cheese and Spinach Sesame Burger)"}, {"lat": 41.1498, "lon": -8.6058, "hm": "12-27 12:20", "img": "../../assets/img/a1/a1b0d141dd48.webp", "cap": "波尔图圣灵教堂蓝白瓷砖内殿"}, {"lat": 41.1498, "lon": -8.6156, "hm": "12-27 13:41", "img": "../../assets/img/6d/6dc1bd5dcad5.webp", "cap": "餐饮：葡式海鲜泡饭配炭烤海鲜 (Arroz de Marisco and Grilled Seafood)"}, {"lat": 41.1472, "lon": -8.6152, "hm": "12-27 14:36", "img": "../../assets/img/6c/6c965ad51a25.webp", "cap": "波尔图卡尔莫教堂旁的城市广场"}, {"lat": 41.1391, "lon": -8.6096, "hm": "12-27 16:11", "img": "../../assets/img/4f/4f44e5d238c8.webp", "cap": "加亚新城河岸仰望路易一世大桥"}, {"lat": 41.1501, "lon": -8.6018, "hm": "12-28 09:01", "img": "../../assets/img/a2/a292dc852b70.webp", "cap": "餐饮：葡萄牙酸樱桃利口酒 (Ginja Serra da Estrela)"}, {"lat": 38.742, "lon": -9.1686, "hm": "12-28 16:10", "img": "../../assets/img/96/962fac17a1ad.webp", "cap": "里斯本葡式碎石花纹路面与黄色公交卡"}, {"lat": 38.7174, "lon": -9.1451, "hm": "12-28 17:52", "img": "../../assets/img/f6/f6119e1c901c.webp", "cap": "餐饮：葡式炭烤整鱿鱼配水煮土豆与烤肉薯条 (Lulas Grelhadas e Carne Assada)"}, {"lat": 38.7155, "lon": -9.1439, "hm": "12-28 18:32", "img": "../../assets/img/fb/fb5a986e4fbe.webp", "cap": "里斯本圣佩德罗观景台一带俯瞰老城夜景"}, {"lat": 38.7079, "lon": -9.1361, "hm": "12-28 19:42", "img": "../../assets/img/2c/2cc2bfc875ae.webp", "cap": "里斯本商业广场巨型发光圣诞树"}, {"lat": 38.7082, "lon": -9.1366, "hm": "12-28 19:53", "img": "../../assets/img/44/444aacee25b4.webp", "cap": "特茹河畔商业广场圣诞树与奥古斯塔街凯旋门"}, {"lat": 38.7207, "lon": -9.1497, "hm": "12-29 14:22", "img": "../../assets/img/8e/8efd1245237d.webp", "cap": "Portugal 12.26-12.30"}, {"lat": 38.7248, "lon": -9.1494, "hm": "12-29 18:58", "img": "../../assets/img/02/02cf28b45be7.webp", "cap": "庞巴尔侯爵广场圣诞摩天轮与公园地铁站瓷砖画 (Parque Metro Station)"}, {"lat": 38.7296, "lon": -9.1502, "hm": "12-29 19:43", "img": "../../assets/img/42/42812b35ea18.webp", "cap": "里斯本公园地铁站蓝色星图瓷砖墙"}, {"lat": 38.7245, "lon": -9.148, "hm": "12-30 02:01", "img": "../../assets/img/e8/e832239035fc.webp", "cap": "Portugal 12.26-12.30"}, {"lat": 50.9152, "lon": 5.7684, "hm": "12-30 12:59", "img": "../../assets/img/e1/e10add64cd25.webp", "cap": "乘瑞安航空飞返荷兰马斯特里赫特亚琛机场"}, {"lat": 51.0023, "lon": 5.8598, "hm": "12-30 14:56", "img": "../../assets/img/ae/ae120f325052.webp", "cap": "Portugal 12.26-12.30"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/07/07143e47a89c.webp" alt="加亚新城高地俯瞰杜罗河与波尔图老城" onclick="openLb(this.src, '加亚新城高地俯瞰杜罗河与波尔图老城')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 上午</span><h3>加亚新城高地俯瞰杜罗河与波尔图老城</h3><div>你清晨从加亚新城住处走到山坡观景处，越过红瓦屋顶俯瞰杜罗河 (Rio Douro) 面与对岸排布的波尔图里贝拉老城区 (Ribeira District) 房屋。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/a1/a1b0d141dd48.webp" alt="波尔图圣灵教堂蓝白瓷砖内殿" onclick="openLb(this.src, '波尔图圣灵教堂蓝白瓷砖内殿')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 中午</span><h3>波尔图圣灵教堂蓝白瓷砖内殿</h3><div>你沿圣卡塔琳娜街 (Rua de Santa Catarina) 走进圣灵教堂 (Chapel of Souls)，观看室内两侧饰有葡萄牙传统蓝白瓷砖画的墙面与水晶吊灯。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/4f/4f44e5d238c8.webp" alt="加亚新城河岸仰望路易一世大桥" onclick="openLb(this.src, '加亚新城河岸仰望路易一世大桥')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>加亚新城河岸仰望路易一世大桥</h3><div>你回到杜罗河南岸加亚新城海滨步道 (Cais de Gaia)，近距离观看横跨河谷的路易一世双层大铁拱桥以及北岸山坡上的彩色老房子。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/fb/fb5a986e4fbe.webp" alt="里斯本圣佩德罗观景台一带俯瞰老城夜景" onclick="openLb(this.src, '里斯本圣佩德罗观景台一带俯瞰老城夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚</span><h3>里斯本圣佩德罗观景台一带俯瞰老城夜景</h3><div>你抵达里斯本吃完炭烤整鱿鱼 (Lulas Grelhadas) 晚餐后登上阿尔坎塔拉圣佩德罗观景台，俯瞰下城区 (Baixa) 灯火通明的古典街区与对面山头亮灯的圣若热城堡 (Castelo de São Jorge)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/44/444aacee25b4.webp" alt="特茹河畔商业广场圣诞树与奥古斯塔街凯旋门" onclick="openLb(this.src, '特茹河畔商业广场圣诞树与奥古斯塔街凯旋门')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 夜晚</span><h3>特茹河畔商业广场圣诞树与奥古斯塔街凯旋门</h3><div>你先到特茹河 (Tagus River) 边大理石码头石阶 (Cais das Colunas) 吹风看对岸灯光，随后回到商业广场仰望高耸的金色圣诞树与挂着蓝色圣诞灯饰的奥古斯塔街凯旋门 (Rua Augusta Arch)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/02/02cf28b45be7.webp" alt="庞巴尔侯爵广场圣诞摩天轮与公园地铁站瓷砖画 (Parque Metro Station)" onclick="openLb(this.src, '庞巴尔侯爵广场圣诞摩天轮与公园地铁站瓷砖画 (Parque Metro Station)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 夜晚</span><h3>庞巴尔侯爵广场圣诞摩天轮与公园地铁站瓷砖画 (Parque Metro Station)</h3><div>你在庞巴尔侯爵广场观看亮起葡语圣诞快乐 (Boas Festas) 字样的节日灯饰与爱德华七世公园奇幻圣诞乐园摩天轮，随后进入公园地铁站拍深蓝色几何星图瓷砖墙。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/e1/e10add64cd25.webp" alt="乘瑞安航空飞返荷兰马斯特里赫特亚琛机场" onclick="openLb(this.src, '乘瑞安航空飞返荷兰马斯特里赫特亚琛机场')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 5 中午</span><h3>乘瑞安航空飞返荷兰马斯特里赫特亚琛机场</h3><div>你连夜北上波尔图机场乘早班飞机返回荷兰马斯特里赫特亚琛机场，在停机坪阳光下走下瑞安航空客机并经锡塔德车站 (Sittard Station) 乘火车回家。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2023-12-26</div><h3>从马斯特里赫特飞抵波尔图入住加亚新城</h3><div>你下午到达荷兰马斯特里赫特亚琛机场乘机飞往葡萄牙，晚间降落波尔图机场，乘地铁经特林达德站 (Trindade Station) 过河入住加亚新城并吃麻婆豆腐晚餐。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/db/db4d6cf78b96.webp" alt="从马斯特里赫特飞抵波尔图入住加亚新城" onclick="openLb(this.src, '从马斯特里赫特飞抵波尔图入住加亚新城')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/5e/5e2338c113c2.webp" alt="从马斯特里赫特飞抵波尔图入住加亚新城" onclick="openLb(this.src, '从马斯特里赫特飞抵波尔图入住加亚新城')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f0/f0b793b30446.webp" alt="从马斯特里赫特飞抵波尔图入住加亚新城" onclick="openLb(this.src, '从马斯特里赫特飞抵波尔图入住加亚新城')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-12-27</div><h3>杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥</h3><div>你清晨在加亚新城看朝霞逛超市，从高处俯瞰杜罗河并走过路易一世大桥上层游览波尔图老城街巷与圣灵教堂，中午吃葡式海鲜泡饭，下午逛卡尔莫教堂 (Igreja do Carmo) 广场并回到南岸仰拍路易一世大桥全景。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/07/07143e47a89c.webp" alt="杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥" onclick="openLb(this.src, '杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a1/a1b0d141dd48.webp" alt="杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥" onclick="openLb(this.src, '杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6d/6dc1bd5dcad5.webp" alt="杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥" onclick="openLb(this.src, '杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4f/4f44e5d238c8.webp" alt="杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥" onclick="openLb(this.src, '杜罗河两岸、圣灵教堂、葡式海鲜泡饭与路易一世大桥')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-12-28</div><h3>南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门</h3><div>你上午离开波尔图乘车南下抵达里斯本办好黄色公交卡 (Carris) 入住，沿着自由大道去吃葡式炭烤鱿鱼，入夜俯瞰下城区夜景，走到特茹河岸、商业广场圣诞树、奥古斯塔街凯旋门与索德雷码头 (Cais do Sodré) 酒吧街。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/96/962fac17a1ad.webp" alt="南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门" onclick="openLb(this.src, '南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f6/f6119e1c901c.webp" alt="南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门" onclick="openLb(this.src, '南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/2c/2cc2bfc875ae.webp" alt="南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门" onclick="openLb(this.src, '南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/44/444aacee25b4.webp" alt="南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门" onclick="openLb(this.src, '南下首都里斯本，夜游商业广场与奥古斯塔街凯旋门')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-12-29</div><h3>里斯本碎石坡道、庞巴尔侯爵广场圣诞灯饰与公园地铁站</h3><div>你下午在里斯本城区起伏的葡式碎石坡道 (Calçada Portuguesa) 散步，入夜前往庞巴尔侯爵广场看圣诞摩天轮灯饰，并走进公园地铁站欣赏深蓝色星图瓷砖艺术墙。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/8e/8efd1245237d.webp" alt="里斯本碎石坡道、庞巴尔侯爵广场圣诞灯饰与公园地铁站" onclick="openLb(this.src, '里斯本碎石坡道、庞巴尔侯爵广场圣诞灯饰与公园地铁站')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/02/02cf28b45be7.webp" alt="里斯本碎石坡道、庞巴尔侯爵广场圣诞灯饰与公园地铁站" onclick="openLb(this.src, '里斯本碎石坡道、庞巴尔侯爵广场圣诞灯饰与公园地铁站')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/42/42812b35ea18.webp" alt="里斯本碎石坡道、庞巴尔侯爵广场圣诞灯饰与公园地铁站" onclick="openLb(this.src, '里斯本碎石坡道、庞巴尔侯爵广场圣诞灯饰与公园地铁站')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-12-30</div><h3>由里斯本经波尔图飞返马斯特里赫特并经锡塔德回程</h3><div>你凌晨从里斯本动身北返波尔图赶瑞安航空早班机，中午降落荷兰马斯特里赫特亚琛机场，随后到锡塔德火车站换乘列车返家。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/e8/e832239035fc.webp" alt="由里斯本经波尔图飞返马斯特里赫特并经锡塔德回程" onclick="openLb(this.src, '由里斯本经波尔图飞返马斯特里赫特并经锡塔德回程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/e1/e10add64cd25.webp" alt="由里斯本经波尔图飞返马斯特里赫特并经锡塔德回程" onclick="openLb(this.src, '由里斯本经波尔图飞返马斯特里赫特并经锡塔德回程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ae/ae120f325052.webp" alt="由里斯本经波尔图飞返马斯特里赫特并经锡塔德回程" onclick="openLb(this.src, '由里斯本经波尔图飞返马斯特里赫特并经锡塔德回程')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/f0/f0b793b30446.webp" alt="麻婆豆腐 (Mapo Tofu)" onclick="openLb(this.src, '麻婆豆腐 (Mapo Tofu)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-26 晚餐 | 加亚新城中餐馆 (Vila Nova de Gaia)</div><h3>麻婆豆腐 (Mapo Tofu)</h3><div>青花瓷椭圆大盘里盛着油亮酱红的麻婆豆腐块与肉末，一旁的小青花盘中挑着少量豆腐块并放着一双竹筷。 食材：嫩豆腐丁、肉末、豆瓣酱、豆豉、蒜末与青蒜花，经煸炒肉末后下酱料与高汤焖烧并勾芡制成。 典故：清末成都万福桥边常有挑夫和脚夫歇脚吃饭，铺子里的老板娘用菜籽油、豆瓣酱和牛肉末烧制廉价豆腐，逐渐形成这道菜。因店主脸上带有麻点，食客便将其烧制的豆腐称为麻婆豆腐。如今世界各地的中餐馆几乎都会保留这道川菜，搭配米饭食用十分常见。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/56/566701f123f5.webp" alt="芝麻面包牛肉芝士菠菜汉堡 (Beef, Cheese and Spinach Sesame Burger)" onclick="openLb(this.src, '芝麻面包牛肉芝士菠菜汉堡 (Beef, Cheese and Spinach Sesame Burger)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-27 午餐 | 波尔图自由广场附近快餐店 (Praça da Liberdade, Porto)</div><h3>芝麻面包牛肉芝士菠菜汉堡 (Beef, Cheese and Spinach Sesame Burger)</h3><div>白色印花包装纸内托着一只汉堡，顶部撒有黑白芝麻的面包胚下夹着绿叶菠菜、厚煎牛肉饼与白色芝士片。 食材：黑白芝麻汉堡胚 (Sesame Bun)、铁板煎制牛肉饼 (Beef Patty)、白芝士片与新鲜整叶菠菜，搭配酱汁夹合而成。 典故：汉堡随20世纪美式连锁快餐传入欧洲后，各地门店常会结合本地饮食偏好调整夹料。葡萄牙门店常选用整片嫩菠菜替代传统生菜，并搭配奶香较浓的白芝士片，让快餐汉堡呈现出更贴近南欧口味的清爽与厚实感。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/6d/6dc1bd5dcad5.webp" alt="葡式海鲜泡饭配炭烤海鲜 (Arroz de Marisco and Grilled Seafood)" onclick="openLb(this.src, '葡式海鲜泡饭配炭烤海鲜 (Arroz de Marisco and Grilled Seafood)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-27 午餐 | 波尔图卡尔莫区葡式餐厅 (Carmo, Porto)</div><h3>葡式海鲜泡饭配炭烤海鲜 (Arroz de Marisco and Grilled Seafood)</h3><div>左侧带耳铝锅内盛着橙红汤底、整只大虾与碎香菜的泡饭，右侧白盘中放着带炭烤焦痕的鱿鱼块，表面铺满红绿彩椒洋葱碎。 食材：短粒大米、整只海虾与番茄洋葱海鲜高汤慢炖而成的海鲜饭 (Arroz de Marisco)，搭配炭火直烤鱿鱼并淋以彩椒洋葱碎与橄榄油。 典故：与西班牙海鲜饭偏干的口感不同，正宗葡式海鲜泡饭保留了充沛汤汁，端上桌时常用铝锅直接盛装以维持热度。当地人吃烤海鲜时习惯配上一份切碎的青红椒、洋葱与香菜拌橄榄油，用清爽的蔬菜酸香来平衡炭烤海鲜的油润。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a2/a292dc852b70.webp" alt="葡萄牙酸樱桃利口酒 (Ginja Serra da Estrela)" onclick="openLb(this.src, '葡萄牙酸樱桃利口酒 (Ginja Serra da Estrela)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-28 早间饮品 | 波尔图住宿处 (Porto)</div><h3>葡萄牙酸樱桃利口酒 (Ginja Serra da Estrela)</h3><div>手掌托着一瓶扁方形深色玻璃酒瓶，黑色标签印有白色Ginja字样、埃什特雷拉山脉产地标识与红色樱桃图案。 食材：当地酸樱桃 (Morello Cherry / Ginja)、烈酒与蔗糖及香料，经长时间浸泡发酵并过滤装瓶制成，酒精度为19度。 典故：葡萄牙中部埃什特雷拉山脉海拔较高，出产酸度鲜明的野生樱桃。19世纪有修道士尝试将酸樱桃泡入烈酒并加糖调制甜酒，后来迅速成为葡萄牙街头和家庭常备的餐前餐后酒，不少旅人也会带上一小瓶在旅途中品尝。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/fe/fe2022e80715.webp" alt="葡式炸鳕鱼饼配三角咖喱角 (Pastel de Bacalhau and Chamuça)" onclick="openLb(this.src, '葡式炸鳕鱼饼配三角咖喱角 (Pastel de Bacalhau and Chamuça)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-28 早餐 | 波尔图住宿处 (Porto)</div><h3>葡式炸鳕鱼饼配三角咖喱角 (Pastel de Bacalhau and Chamuça)</h3><div>深色陶瓷盘上放着两块金黄油炸点心与一把金属叉，左侧是带香菜碎的大块炸鳕鱼饼，右侧是酥脆三角形炸角，桌边露出一瓶樱桃酒。 食材：咸干鳕鱼肉泥 (Bacalhau)、土豆泥、鸡蛋与欧芹碎揉合油炸而成的鳕鱼饼，以及小麦薄面皮包裹肉馅香料油炸而成的葡式三角酥角 (Chamuça)。 典故：葡萄牙街头的咖啡馆和面包店柜台里，炸鳕鱼饼与三角酥角总是摆在一起售卖。大航海时代葡萄牙船队将南亚的香料三角酥带回里斯本与波尔图，逐渐融入本土日常点心文化，常被当地人当作上午垫肚子的咸口小吃。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/0d/0de537a2728f.webp" alt="葡式蔬菜汤 (Sopa de Legumes)" onclick="openLb(this.src, '葡式蔬菜汤 (Sopa de Legumes)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-28 晚餐 | 里斯本自由大道 (Avenida da Liberdade) 附近传统葡菜餐厅</div><h3>葡式蔬菜汤 (Sopa de Legumes)</h3><div>一只白色陶瓷碗盛着浅黄绿色的浓稠蔬菜汤，汤面上飘着少量切碎的深绿色菜叶与胡萝卜小粒。 食材：土豆 (Potato)、胡萝卜 (Carrot)、羽衣甘蓝或卷心菜叶 (Couve)、洋葱与初榨橄榄油，经慢火炖煮并将部分根茎蔬菜捣碎成浓汤。 典故：在葡萄牙街头巷尾的小餐馆里，一碗热气腾腾的蔬菜汤几乎是每顿正餐固定的开胃前菜。当地人习惯用土豆打底煮出醇厚汤汁，再撒入切碎的甘蓝菜叶，最后滴几滴生橄榄油提香。即使在如今的快节奏生活里，许多里斯本家庭每天依然会煮上一大锅蔬菜汤分餐食用，既节省成本又符合清淡健康的饮食习惯。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/f6/f6119e1c901c.webp" alt="葡式炭烤整鱿鱼配水煮土豆与烤肉薯条 (Lulas Grelhadas e Carne Assada)" onclick="openLb(this.src, '葡式炭烤整鱿鱼配水煮土豆与烤肉薯条 (Lulas Grelhadas e Carne Assada)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-28 晚餐 | 里斯本自由大道 (Avenida da Liberdade) 附近传统葡菜餐厅</div><h3>葡式炭烤整鱿鱼配水煮土豆与烤肉薯条 (Lulas Grelhadas e Carne Assada)</h3><div>左侧白瓷盘中摆放着烤至微焦的整条鱿鱼、三块黄色水煮土豆、一片柠檬和生菜洋葱胡萝卜沙拉，右侧银色金属盘中盛着配菜烤肉与粗切炸薯条。 食材：整条鱿鱼 (Lulas)、黄心土豆 (Batata)、柠檬、生菜沙拉，以及炭烤牛肉块配炸薯条，采用葡式木炭明火直烤 (Grelhados na Brasa) 与白水整煮手法。 典故：面向大西洋的葡萄牙自古盛产新鲜头足类海鲜，当地厨师偏爱用最简单的方法处理鱿鱼，只刷一层橄榄油和海盐直接上炭火烤熟。盘中搭配的大块水煮黄心土豆不加过多调味，用来中和炭烤海鲜的焦香并吸收盘底的橄榄油和柠檬汁。海鲜与烤肉同时上桌的丰盛点菜方式，也体现了葡萄牙传统家庭餐馆重视分享与饱腹感的特点。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/1a/1a265ef8e069.webp" alt="葡式炭烤牛排配米饭与薯条 (Bife Grelhado com Arroz e Batatas Fritas)" onclick="openLb(this.src, '葡式炭烤牛排配米饭与薯条 (Bife Grelhado com Arroz e Batatas Fritas)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-28 晚餐 | 里斯本自由大道 (Avenida da Liberdade) 附近传统葡菜餐厅</div><h3>葡式炭烤牛排配米饭与薯条 (Bife Grelhado com Arroz e Batatas Fritas)</h3><div>餐桌中央的银色椭圆金属盘里剩有几块内里呈粉红色的切块烤牛肉、油炸粗薯条与松散的米饭，旁边白盘里放着水煮土豆，桌面上还有油醋瓶与面食篮。 食材：牛肉块 (Carne de Vaca)、长粒米 (Arroz)、粗切土豆条 (Batatas Fritas)、洋葱碎与大蒜，通过明火炭烤、高温油炸与黄油蒜蓉焖饭完成。 典故：葡萄牙是欧洲人均消耗大米最多的国家，传统餐馆端上烤肉主菜时，经常会同时配备炸薯条和白米饭这两种碳水主食。这种双份主食的搭配源自当地体力劳动者追求高热量饱腹感的旧日饮食风俗，如今已成为葡国菜最鲜明的餐桌标志之一。餐桌旁常备的橄榄油和红酒醋瓶则让食客能够随时为肉类和蔬菜调整酸度与风味。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/ef/ef732498094f.webp" alt="葡式蛋挞 (Pastel de Nata)" onclick="openLb(this.src, '葡式蛋挞 (Pastel de Nata)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-28 夜间甜点 | 里斯本拜萨区 (Baixa) 奥古斯塔街一带甜品店 (Manteigaria)</div><h3>葡式蛋挞 (Pastel de Nata)</h3><div>一只手拿着白纸袋包裹的单个葡式蛋挞，蛋挞表面带有标志性的深褐色焦糖斑点，背景是亮着白色灯光的门店玻璃橱窗。 食材：起酥塔皮 (Massa Folhada)、蛋黄、牛奶、淡奶油、白砂糖与少许柠檬皮或肉桂，经极高温烤箱快速烘烤至表皮起酥、蛋液焦化。 典故：中世纪的葡萄牙修道院曾大量使用鸡蛋清为修士和修女的袍子浆洗定型，同时也用蛋清澄清葡萄酒，因此厨房里每天都会留下大量多余的蛋黄。为了不浪费这些食材，修道院内的厨师将蛋黄与牛奶、糖混合填入酥皮烤制，意外创造出这一经典甜点。19世纪修道院关闭后，配方流向民间作坊，当地人吃蛋挞时通常习惯在表面撒上一点肉桂粉并配上一小杯浓缩咖啡。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/be/bed54b8fe9d8.webp" alt="葡式墨鱼汁饭配炸墨鱼 (Arroz Negro com Choco Frito)" onclick="openLb(this.src, '葡式墨鱼汁饭配炸墨鱼 (Arroz Negro com Choco Frito)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-29 午餐 | 里斯本自由大道北端广场 (Marquês de Pombal) 附近餐厅</div><h3>葡式墨鱼汁饭配炸墨鱼 (Arroz Negro com Choco Frito)</h3><div>带有细小斑点的白色浅盘中铺着浓稠乌黑的墨鱼汁烩饭，饭面中央堆着几块金黄酥脆的油炸墨鱼块，表面撒有新鲜切碎的绿色香菜叶。 食材：葡式短粒米 (Arroz Carolino)、墨鱼汁 (Tinta de Choco)、墨鱼肉块 (Choco)、裹粉炸衣、大蒜、洋葱、白葡萄酒与香菜 (Coentros)，采用高汤湿焖与高温油炸两种技法。 典故：早年葡萄牙渔民为了充分利用整条墨鱼，会把通常被丢弃的墨鱼墨囊留下来融入米汤中熬煮米饭，煮出的米饭不仅乌黑油亮，还带有浓郁的海洋鲜味。葡萄牙人做海鲜饭讲究保留汤汁的湿润质感，与相邻西班牙偏干的铁盘烤饭形成鲜明差异。再配上萨多河口一带传统的酥脆炸墨鱼块和一把清香的新鲜香菜，就成了一道兼顾浓郁与爽脆的地方海鲜主食。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/13/135dcc94e162.webp" alt="荷兰番茄浓汤配小圆面包 (Tomatensoep met Kaiserbroodje)" onclick="openLb(this.src, '荷兰番茄浓汤配小圆面包 (Tomatensoep met Kaiserbroodje)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-12-30 午餐 | 贝克镇餐饮区 (Beek, Limburg)</div><h3>荷兰番茄浓汤配小圆面包 (Tomatensoep met Kaiserbroodje)</h3><div>印有荷兰语文字的白色餐盘上，棕色陶碗内盛着浓稠红褐色的番茄汤并斜放着金属汤勺，碗旁配有一个表皮呈螺旋纹路的烘焙小圆面包，餐盘左侧另有一把长柄金属勺。 食材：熟番茄 (Tomatoes)、洋葱与香草慢火熬煮并搅打成泥制成浓汤 (Blended Tomato Soup)，搭配精制小麦粉发酵烘焙而成的螺旋纹小圆面包 (Kaiserbroodje)。 典故：在荷兰的街头咖啡馆、车站餐厅以及机场简餐区，一碗热汤搭配面包是非常经典的冬季午餐组合。食客通常会把外皮微脆、内里松软的小圆面包掰开，直接蘸着浓稠温热的番茄汤一起吃。这种简单暖胃的搭配顺应了低地国家冬日湿冷的气候，也延续了荷兰人讲究实用与便捷的日常餐桌习惯。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：11_Portugal_12.26-12.30.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/db/db4d6cf78b96.webp" alt="荷兰马斯特里赫特亚琛机场航站楼" onclick="openLb(this.src, '荷兰马斯特里赫特亚琛机场航站楼')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>荷兰马斯特里赫特亚琛机场航站楼</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f0/f0b793b30446.webp" alt="加亚新城中餐馆麻婆豆腐夜宵" onclick="openLb(this.src, '加亚新城中餐馆麻婆豆腐夜宵')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>加亚新城中餐馆麻婆豆腐夜宵</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/31/31fe55a9a1c9.webp" alt="加亚新城街头树影后的冬日朝霞" onclick="openLb(this.src, '加亚新城街头树影后的冬日朝霞')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>加亚新城街头树影后的冬日朝霞</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/07/07143e47a89c.webp" alt="加亚新城高处远眺杜罗河与波尔图老城" onclick="openLb(this.src, '加亚新城高处远眺杜罗河与波尔图老城')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>加亚新城高处远眺杜罗河与波尔图老城</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a1/a1b0d141dd48.webp" alt="波尔图圣灵教堂蓝白瓷砖内景" onclick="openLb(this.src, '波尔图圣灵教堂蓝白瓷砖内景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>波尔图圣灵教堂蓝白瓷砖内景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6d/6dc1bd5dcad5.webp" alt="葡式海鲜泡饭配炭烤海鲜拼盘" onclick="openLb(this.src, '葡式海鲜泡饭配炭烤海鲜拼盘')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>葡式海鲜泡饭配炭烤海鲜拼盘</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6c/6c965ad51a25.webp" alt="波尔图卡尔莫教堂旁的城市广场" onclick="openLb(this.src, '波尔图卡尔莫教堂旁的城市广场')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>波尔图卡尔莫教堂旁的城市广场</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/4f/4f44e5d238c8.webp" alt="杜罗河畔仰望路易一世双层铁拱桥" onclick="openLb(this.src, '杜罗河畔仰望路易一世双层铁拱桥')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>杜罗河畔仰望路易一世双层铁拱桥</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a2/a292dc852b70.webp" alt="葡萄牙传统酸樱桃利口酒" onclick="openLb(this.src, '葡萄牙传统酸樱桃利口酒')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>葡萄牙传统酸樱桃利口酒</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/96/962fac17a1ad.webp" alt="里斯本葡式碎石花纹路面与黄色公交卡" onclick="openLb(this.src, '里斯本葡式碎石花纹路面与黄色公交卡')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>里斯本葡式碎石花纹路面与黄色公交卡</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f6/f6119e1c901c.webp" alt="里斯本葡式炭烤整鱿鱼配水煮土豆晚餐" onclick="openLb(this.src, '里斯本葡式炭烤整鱿鱼配水煮土豆晚餐')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>里斯本葡式炭烤整鱿鱼配水煮土豆晚餐</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/2c/2cc2bfc875ae.webp" alt="里斯本商业广场巨型发光圣诞树" onclick="openLb(this.src, '里斯本商业广场巨型发光圣诞树')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>里斯本商业广场巨型发光圣诞树</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/44/444aacee25b4.webp" alt="商业广场仰望奥古斯塔街凯旋门夜景" onclick="openLb(this.src, '商业广场仰望奥古斯塔街凯旋门夜景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>商业广场仰望奥古斯塔街凯旋门夜景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/02/02cf28b45be7.webp" alt="庞巴尔侯爵广场圣诞灯饰与摩天轮" onclick="openLb(this.src, '庞巴尔侯爵广场圣诞灯饰与摩天轮')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>庞巴尔侯爵广场圣诞灯饰与摩天轮</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/42/42812b35ea18.webp" alt="里斯本公园地铁站蓝色星图瓷砖墙" onclick="openLb(this.src, '里斯本公园地铁站蓝色星图瓷砖墙')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>里斯本公园地铁站蓝色星图瓷砖墙</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/e1/e10add64cd25.webp" alt="飞抵马斯特里赫特停机坪的瑞安航空客机" onclick="openLb(this.src, '飞抵马斯特里赫特停机坪的瑞安航空客机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>飞抵马斯特里赫特停机坪的瑞安航空客机</span><span class="cat-pill">街景</span></div></div></div>
+  </section>
+  
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

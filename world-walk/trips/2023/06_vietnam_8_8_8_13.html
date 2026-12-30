@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2023年8月越南：芽庄海滩 (Nha Trang Beach)、胡志明市战争遗迹博物馆 (War Remnants Museum) 与河内转机 - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2023年8月越南：芽庄海滩 (Nha Trang Beach)、胡志明市战争遗迹博物馆 (War Remnants Museum) 与河内转机 - 世界漫步">
+<meta property="og:description" content="2023年8月越南：芽庄海滩 (Nha Trang Beach)、胡志明市战争遗迹博物馆 (War Remnants Museum) 与河内转机 - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="07_abu_dhabi_8_28_8_29.html">← 上一段（更新）</a><a href="05_singapore_8_4_8_8.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2023</span>
+      <span class="tag-plain">2023-08-08 至 2023-08-14</span>
+      <span class="tag-plain">越南</span>
+      <span class="tag-plain">把握度：高</span>
+      
+    </div>
+    <h1>2023年8月越南：芽庄海滩 (Nha Trang Beach)、胡志明市战争遗迹博物馆 (War Remnants Museum) 与河内转机</h1>
+    <p class="summary-p">你从新加坡飞抵越南胡志明市新山一国际机场后，当晚直接转乘越南国内航班前往海滨城市芽庄，在芽庄海滩、沉香塔 (Tram Huong Tower) 与海景咖啡店度过两天。随后你搭乘越南长途通宵卧铺大巴返回胡志明市第一郡 (District 1)，参观战争遗迹博物馆、逛范五老街与九二三公园 (September 23 Park)，最后飞往河内内排国际机场选购纪念徽章并于凌晨乘机返程。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">235 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">7 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">6 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">8 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：胡志明市、芽庄、河内</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/10.817,106.666/12.238,109.195/12.239,109.197/12.243,109.193/12.244,109.177/10.778,106.694/10.771,106.69/10.767,106.69/10.814,106.643" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 08-08 15:02</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 08-14 03:12</span>
+  <span><i class="lg-line"></i>实测轨迹 105 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[10.817, 106.666, "08-08 15:02"], [10.817, 106.664, "08-08 15:58"], [10.816, 106.664, "08-08 16:36"], [10.816, 106.663, "08-08 17:42"], [10.815, 106.663, "08-08 17:43"], [10.814, 106.663, "08-08 17:46"], [10.815, 106.662, "08-08 18:15"], [10.814, 106.663, "08-08 18:15"], [10.814, 106.653, "08-08 19:50"], [10.813, 106.652, "08-08 19:50"], [12.007, 109.216, "08-08 21:24"], [12.238, 109.195, "08-08 22:30"], [12.24, 109.194, "08-08 23:43"], [12.251, 109.187, "08-09 07:42"], [12.252, 109.188, "08-09 07:45"], [12.24, 109.194, "08-09 08:40"], [12.241, 109.194, "08-09 08:52"], [12.239, 109.194, "08-09 14:34"], [12.239, 109.197, "08-09 14:40"], [12.241, 109.196, "08-09 14:59"], [12.239, 109.195, "08-09 15:15"], [12.239, 109.196, "08-09 18:53"], [12.239, 109.197, "08-09 18:55"], [12.24, 109.196, "08-09 18:56"], [12.239, 109.196, "08-09 19:04"], [12.24, 109.196, "08-09 19:31"], [12.239, 109.197, "08-09 19:42"], [12.236, 109.195, "08-09 20:47"], [12.238, 109.194, "08-09 20:55"], [12.239, 109.193, "08-09 21:00"], [12.24, 109.194, "08-09 22:17"], [12.24, 109.194, "08-10 02:24"], [12.247, 109.189, "08-10 12:01"], [12.243, 109.193, "08-10 13:06"], [12.241, 109.196, "08-10 18:00"], [12.241, 109.197, "08-10 18:02"], [12.241, 109.198, "08-10 18:13"], [12.241, 109.197, "08-10 18:13"], [12.242, 109.197, "08-10 18:19"], [12.243, 109.197, "08-10 18:21"], [12.246, 109.197, "08-10 18:37"], [12.241, 109.197, "08-10 18:59"], [12.24, 109.196, "08-10 19:00"], [12.24, 109.194, "08-10 19:44"], [12.244, 109.177, "08-10 19:57"], [12.234, 109.18, "08-10 20:09"], [10.891, 107.898, "08-11 00:45"], [10.821, 107.72, "08-11 01:18"], [10.764, 106.69, "08-11 03:29"], [10.764, 106.689, "08-11 04:03"], [10.764, 106.69, "08-11 05:24"], [10.764, 106.691, "08-11 07:09"], [10.765, 106.69, "08-11 07:12"], [10.771, 106.689, "08-11 09:15"], [10.774, 106.694, "08-11 09:29"], [10.778, 106.694, "08-11 09:42"], [10.779, 106.693, "08-11 09:45"], [10.779, 106.692, "08-11 09:48"], [10.779, 106.699, "08-11 10:58"], [10.779, 106.7, "08-11 11:00"], [10.778, 106.7, "08-11 11:02"], [10.777, 106.7, "08-11 12:19"], [10.772, 106.695, "08-11 13:34"], [10.771, 106.694, "08-11 13:37"], [10.771, 106.692, "08-11 13:41"], [10.771, 106.691, "08-11 13:43"], [10.771, 106.69, "08-11 13:47"], [10.768, 106.688, "08-11 13:58"], [10.768, 106.695, "08-11 20:33"], [10.767, 106.694, "08-11 21:16"], [10.767, 106.693, "08-11 21:17"], [10.765, 106.69, "08-11 21:24"], [10.769, 106.69, "08-11 22:19"], [10.768, 106.688, "08-11 22:24"], [10.768, 106.688, "08-12 15:02"], [10.768, 106.686, "08-12 16:25"], [10.767, 106.688, "08-12 16:48"], [10.767, 106.69, "08-12 18:07"], [10.766, 106.689, "08-12 18:24"], [10.768, 106.688, "08-12 18:50"], [10.768, 106.688, "08-13 12:00"], [10.784, 106.683, "08-13 12:45"], [10.768, 106.688, "08-13 13:46"], [10.769, 106.687, "08-13 15:21"], [10.77, 106.686, "08-13 15:24"], [10.768, 106.691, "08-13 15:50"], [10.767, 106.691, "08-13 15:55"], [10.816, 106.664, "08-13 16:59"], [10.815, 106.664, "08-13 17:00"], [10.816, 106.664, "08-13 17:06"], [10.814, 106.662, "08-13 20:35"], [10.816, 106.647, "08-13 20:50"], [10.813, 106.65, "08-13 20:51"], [10.812, 106.65, "08-13 20:53"], [10.814, 106.643, "08-13 21:29"], [21.215, 105.804, "08-13 23:29"], [21.214, 105.804, "08-13 23:40"], [21.214, 105.802, "08-13 23:57"], [21.216, 105.795, "08-14 00:06"], [21.218, 105.792, "08-14 00:24"], [21.217, 105.793, "08-14 00:50"], [21.218, 105.792, "08-14 00:53"], [21.218, 105.793, "08-14 01:19"], [21.219, 105.791, "08-14 01:38"], [21.108, 106.475, "08-14 03:12"]], "core": [[10.817, 106.666], [10.817, 106.664], [10.816, 106.664], [10.816, 106.663], [10.815, 106.663], [10.814, 106.663], [10.815, 106.662], [10.814, 106.663], [10.814, 106.653], [10.813, 106.652], [12.007, 109.216], [12.238, 109.195], [12.24, 109.194], [12.251, 109.187], [12.252, 109.188], [12.24, 109.194], [12.241, 109.194], [12.239, 109.194], [12.239, 109.197], [12.241, 109.196], [12.239, 109.195], [12.239, 109.196], [12.239, 109.197], [12.24, 109.196], [12.239, 109.196], [12.24, 109.196], [12.239, 109.197], [12.236, 109.195], [12.238, 109.194], [12.239, 109.193], [12.24, 109.194], [12.24, 109.194], [12.247, 109.189], [12.243, 109.193], [12.241, 109.196], [12.241, 109.197], [12.241, 109.198], [12.241, 109.197], [12.242, 109.197], [12.243, 109.197], [12.246, 109.197], [12.241, 109.197], [12.24, 109.196], [12.24, 109.194], [12.244, 109.177], [12.234, 109.18], [10.891, 107.898], [10.821, 107.72], [10.764, 106.69], [10.764, 106.689], [10.764, 106.69], [10.764, 106.691], [10.765, 106.69], [10.771, 106.689], [10.774, 106.694], [10.778, 106.694], [10.779, 106.693], [10.779, 106.692], [10.779, 106.699], [10.779, 106.7], [10.778, 106.7], [10.777, 106.7], [10.772, 106.695], [10.771, 106.694], [10.771, 106.692], [10.771, 106.691], [10.771, 106.69], [10.768, 106.688], [10.768, 106.695], [10.767, 106.694], [10.767, 106.693], [10.765, 106.69], [10.769, 106.69], [10.768, 106.688], [10.768, 106.688], [10.768, 106.686], [10.767, 106.688], [10.767, 106.69], [10.766, 106.689], [10.768, 106.688], [10.768, 106.688], [10.784, 106.683], [10.768, 106.688], [10.769, 106.687], [10.77, 106.686], [10.768, 106.691], [10.767, 106.691], [10.816, 106.664], [10.815, 106.664], [10.816, 106.664], [10.814, 106.662], [10.816, 106.647], [10.813, 106.65], [10.812, 106.65], [10.814, 106.643]], "pins": [{"lat": 10.8174, "lon": 106.6658, "hm": "08-08 15:02", "img": "../../assets/img/49/49dcb9f3ffc9.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 10.8132, "lon": 106.6518, "hm": "08-08 19:52", "img": "../../assets/img/02/024dc397c776.webp", "cap": "胡志明市新山一机场转机飞抵芽庄"}, {"lat": 12.0073, "lon": 109.2155, "hm": "08-08 21:32", "img": "../../assets/img/eb/eb62c5b621ce.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 12.2403, "lon": 109.194, "hm": "08-08 23:47", "img": "../../assets/img/4e/4ed96b1eae92.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 12.2405, "lon": 109.194, "hm": "08-09 08:52", "img": "../../assets/img/10/10407377039d.webp", "cap": "芽庄背包客旅舍顶楼吧台与海景阳台"}, {"lat": 12.2388, "lon": 109.1957, "hm": "08-09 18:53", "img": "../../assets/img/0b/0b1bc3246505.webp", "cap": "芽庄夜街上的蜜雪冰城门店"}, {"lat": 12.2395, "lon": 109.1959, "hm": "08-09 19:10", "img": "../../assets/img/df/dfe756314225.webp", "cap": "餐饮：越式菠萝海鲜炒饭配椰奶冰沙 (Cơm Chiên Hải Sản Trái Thơm & Sinh Tố Dừa)"}, {"lat": 12.2404, "lon": 109.194, "hm": "08-09 22:31", "img": "../../assets/img/d0/d0e6ff3fb7ce.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 12.2432, "lon": 109.1933, "hm": "08-10 13:06", "img": "../../assets/img/c2/c24b8106adc6.webp", "cap": "餐饮：越式冰奶咖啡配提拉米苏 (Phin Sữa Đá & Tiramisu)"}, {"lat": 12.2408, "lon": 109.1963, "hm": "08-10 18:02", "img": "../../assets/img/63/635ea3c93f90.webp", "cap": "椰树成行的芽庄滨海大道"}, {"lat": 12.2406, "lon": 109.1967, "hm": "08-10 18:59", "img": "../../assets/img/b4/b4fa303e9cbc.webp", "cap": "芽庄海滩日落戏水与沉香塔夜景"}, {"lat": 12.2344, "lon": 109.1795, "hm": "08-10 20:09", "img": "../../assets/img/47/479377b6eed1.webp", "cap": "越南长途通宵卧铺大巴 (Vietnamese Overnight Sleeper Bus)"}, {"lat": 10.7638, "lon": 106.6899, "hm": "08-11 06:43", "img": "../../assets/img/bc/bc01c1afb716.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 10.7793, "lon": 106.6922, "hm": "08-11 09:48", "img": "../../assets/img/6b/6b40e05b9d78.webp", "cap": "战争遗迹博物馆院内穿白奥戴的学生"}, {"lat": 10.7792, "lon": 106.6925, "hm": "08-11 10:34", "img": "../../assets/img/b0/b0f37b06c17d.webp", "cap": "战争遗迹博物馆"}, {"lat": 10.7678, "lon": 106.6947, "hm": "08-11 20:33", "img": "../../assets/img/8e/8ef8942fee86.webp", "cap": "餐饮：越式脆炸豆腐配炒饭 (Đậu Hũ Chiên Giòn & Cơm Chiên)"}, {"lat": 10.7686, "lon": 106.6899, "hm": "08-11 22:19", "img": "../../assets/img/64/642c1ca79996.webp", "cap": "范五老街夜色与九二三公园"}, {"lat": 10.7682, "lon": 106.688, "hm": "08-12 15:25", "img": "../../assets/img/18/18050529770a.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 10.7674, "lon": 106.6897, "hm": "08-12 18:07", "img": "../../assets/img/f7/f70f5a2285f6.webp", "cap": "胡志明市九二三公园与绿色公交车"}, {"lat": 10.7683, "lon": 106.6879, "hm": "08-12 18:50", "img": "../../assets/img/94/94bd3acf71aa.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 10.7695, "lon": 106.6865, "hm": "08-13 15:24", "img": "../../assets/img/fb/fb839df60f99.webp", "cap": "胡志明市第一郡门前飘扬的越南国旗"}, {"lat": 10.8157, "lon": 106.6641, "hm": "08-13 17:06", "img": "../../assets/img/74/74839943006a.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 10.8165, "lon": 106.6474, "hm": "08-13 20:50", "img": "../../assets/img/94/945559d3a473.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 21.2141, "lon": 105.8037, "hm": "08-13 23:40", "img": "../../assets/img/19/19319bc496bc.webp", "cap": "Vietnam 8.8-8.13"}, {"lat": 21.2174, "lon": 105.7926, "hm": "08-14 00:50", "img": "../../assets/img/d6/d679a02cdbee.webp", "cap": "河内内排国际机场中转选购纪念章"}, {"lat": 21.108, "lon": 106.4745, "hm": "08-14 03:12", "img": "../../assets/img/d3/d3bb9e4948d7.webp", "cap": "Vietnam 8.8-8.13"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/02/024dc397c776.webp" alt="胡志明市新山一机场转机飞抵芽庄" onclick="openLb(this.src, '胡志明市新山一机场转机飞抵芽庄')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午至夜晚</span><h3>胡志明市新山一机场转机飞抵芽庄</h3><div>下午入境胡志明市新山一国际机场，晚间登上印有越南国旗的客机飞抵金兰国际机场并入住芽庄背包客青旅。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b4/b4fa303e9cbc.webp" alt="芽庄海滩日落戏水与沉香塔夜景" onclick="openLb(this.src, '芽庄海滩日落戏水与沉香塔夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚至夜晚</span><h3>芽庄海滩日落戏水与沉香塔夜景</h3><div>沿着椰树成行的芽庄滨海大道 (Nha Trang Beachfront Promenade) 散步，傍晚看成群市民游客在海里游泳，入夜游览亮灯的莲花造型沉香塔。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/47/479377b6eed1.webp" alt="越南长途通宵卧铺大巴 (Vietnamese Overnight Sleeper Bus)" onclick="openLb(this.src, '越南长途通宵卧铺大巴 (Vietnamese Overnight Sleeper Bus)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 夜晚</span><h3>越南长途通宵卧铺大巴 (Vietnamese Overnight Sleeper Bus)</h3><div>从芽庄登上双层蓝色灯光长途卧铺巴士，躺在下铺包厢连夜南下返回胡志明市。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b0/b0f37b06c17d.webp" alt="战争遗迹博物馆" onclick="openLb(this.src, '战争遗迹博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 上午</span><h3>战争遗迹博物馆</h3><div>在胡志明市第三郡参观战争遗迹博物馆户外美军直升机与战机展区，院内有许多身穿洁白传统奥戴 (Áo Dài) 的越南学生合影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/64/642c1ca79996.webp" alt="范五老街夜色与九二三公园" onclick="openLb(this.src, '范五老街夜色与九二三公园')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 夜晚至 Day 5 傍晚</span><h3>范五老街夜色与九二三公园</h3><div>夜晚在摩托车排满街道的范五老街散步，次日翻阅越南历史黑白摄影集并到九二三公园绿荫巴士站散步。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/d6/d679a02cdbee.webp" alt="河内内排国际机场中转选购纪念章" onclick="openLb(this.src, '河内内排国际机场中转选购纪念章')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 6 深夜至 Day 7 凌晨</span><h3>河内内排国际机场中转选购纪念章</h3><div>从胡志明市乘晚班机飞抵河内内排国际机场，在机场挑选印有越南国旗与传统斗笠 (Nón Lá) 地图的木质纪念冰箱贴后夜航返程。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2023-08-08</div><h3>飞抵胡志明市新山一机场并连夜转机赴芽庄</h3><div>下午从新加坡飞抵胡志明市入境，傍晚在机场候机转乘国内航班飞抵金兰机场，深夜入住芽庄青旅。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/49/49dcb9f3ffc9.webp" alt="飞抵胡志明市新山一机场并连夜转机赴芽庄" onclick="openLb(this.src, '飞抵胡志明市新山一机场并连夜转机赴芽庄')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/02/024dc397c776.webp" alt="飞抵胡志明市新山一机场并连夜转机赴芽庄" onclick="openLb(this.src, '飞抵胡志明市新山一机场并连夜转机赴芽庄')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/eb/eb62c5b621ce.webp" alt="飞抵胡志明市新山一机场并连夜转机赴芽庄" onclick="openLb(this.src, '飞抵胡志明市新山一机场并连夜转机赴芽庄')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/4e/4ed96b1eae92.webp" alt="飞抵胡志明市新山一机场并连夜转机赴芽庄" onclick="openLb(this.src, '飞抵胡志明市新山一机场并连夜转机赴芽庄')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-08-09</div><h3>芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭</h3><div>上午在青旅顶楼阳台休息，傍晚逛芽庄夜市街区路过蜜雪冰城与中文霓虹灯店招，吃越式菠萝海鲜炒饭配椰奶冰沙。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/10/10407377039d.webp" alt="芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭" onclick="openLb(this.src, '芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/0b/0b1bc3246505.webp" alt="芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭" onclick="openLb(this.src, '芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/df/dfe756314225.webp" alt="芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭" onclick="openLb(this.src, '芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d0/d0e6ff3fb7ce.webp" alt="芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭" onclick="openLb(this.src, '芽庄青旅天台休闲、逛街头蜜雪冰城与吃菠萝海鲜炒饭')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-08-10</div><h3>芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市</h3><div>下午在高原咖啡店 (Highlands Coffee) 喝越式冰奶咖啡吃提拉米苏，傍晚逛芽庄海滩与沉香塔夜景，晚上坐长途卧铺大巴前往胡志明市。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/c2/c24b8106adc6.webp" alt="芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市" onclick="openLb(this.src, '芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/63/635ea3c93f90.webp" alt="芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市" onclick="openLb(this.src, '芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b4/b4fa303e9cbc.webp" alt="芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市" onclick="openLb(this.src, '芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/47/479377b6eed1.webp" alt="芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市" onclick="openLb(this.src, '芽庄喝越式冰奶咖啡、海滩傍晚戏水与乘卧铺大巴赴胡志明市')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-08-11</div><h3>抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街</h3><div>凌晨抵达范五老街，上午参观战争遗迹博物馆战机展品，下午逛滨城市场 (Bến Thành Market) 周边，晚上吃越式脆炸豆腐配炒饭。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/bc/bc01c1afb716.webp" alt="抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街" onclick="openLb(this.src, '抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6b/6b40e05b9d78.webp" alt="抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街" onclick="openLb(this.src, '抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b0/b0f37b06c17d.webp" alt="抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街" onclick="openLb(this.src, '抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/8e/8ef8942fee86.webp" alt="抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街" onclick="openLb(this.src, '抵达胡志明市第一郡、参观战争遗迹博物馆与夜逛范五老街')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-08-12</div><h3>胡志明市翻阅越南历史摄影画册与九二三公园散步</h3><div>下午在胡志明市住处附近翻看越南历史纪实黑白摄影集，傍晚步行经过九二三公园公交总站。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/18/18050529770a.webp" alt="胡志明市翻阅越南历史摄影画册与九二三公园散步" onclick="openLb(this.src, '胡志明市翻阅越南历史摄影画册与九二三公园散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/f7/f70f5a2285f6.webp" alt="胡志明市翻阅越南历史摄影画册与九二三公园散步" onclick="openLb(this.src, '胡志明市翻阅越南历史摄影画册与九二三公园散步')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/94/94bd3acf71aa.webp" alt="胡志明市翻阅越南历史摄影画册与九二三公园散步" onclick="openLb(this.src, '胡志明市翻阅越南历史摄影画册与九二三公园散步')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-08-13</div><h3>告别胡志明市第一郡街巷并晚间飞抵河内内排机场</h3><div>下午走过挂着越南国旗的第一郡民居街巷，随后前往新山一国际机场乘晚班机飞抵河内内排国际机场。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/fb/fb839df60f99.webp" alt="告别胡志明市第一郡街巷并晚间飞抵河内内排机场" onclick="openLb(this.src, '告别胡志明市第一郡街巷并晚间飞抵河内内排机场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/74/74839943006a.webp" alt="告别胡志明市第一郡街巷并晚间飞抵河内内排机场" onclick="openLb(this.src, '告别胡志明市第一郡街巷并晚间飞抵河内内排机场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/94/945559d3a473.webp" alt="告别胡志明市第一郡街巷并晚间飞抵河内内排机场" onclick="openLb(this.src, '告别胡志明市第一郡街巷并晚间飞抵河内内排机场')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/19/19319bc496bc.webp" alt="告别胡志明市第一郡街巷并晚间飞抵河内内排机场" onclick="openLb(this.src, '告别胡志明市第一郡街巷并晚间飞抵河内内排机场')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-08-14</div><h3>河内内排国际机场买纪念冰箱贴并乘凌晨航班返程</h3><div>午夜在河内内排国际机场航站楼选购越南主题圆形木质冰箱贴，凌晨乘机升空返程。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/d6/d679a02cdbee.webp" alt="河内内排国际机场买纪念冰箱贴并乘凌晨航班返程" onclick="openLb(this.src, '河内内排国际机场买纪念冰箱贴并乘凌晨航班返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d3/d3bb9e4948d7.webp" alt="河内内排国际机场买纪念冰箱贴并乘凌晨航班返程" onclick="openLb(this.src, '河内内排国际机场买纪念冰箱贴并乘凌晨航班返程')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/f2/f293aa74e196.webp" alt="越式牛肉河粉配冰奶咖啡 (Phở Bò &amp; Cà Phê Sữa Đá)" onclick="openLb(this.src, '越式牛肉河粉配冰奶咖啡 (Phở Bò &amp; Cà Phê Sữa Đá)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-08-08 早餐 | 胡志明市新山一机场周边餐馆 (Ho Chi Minh City)</div><h3>越式牛肉河粉配冰奶咖啡 (Phở Bò &amp; Cà Phê Sữa Đá)</h3><div>黑色托盘上放着一大碗撒满葱花与洋葱丝的牛肉河粉和一小碟豆芽、九层塔及青柠，左上方配有一杯分层的越式冰奶咖啡。 食材：牛骨高汤、扁米河粉 (Rice Noodles)、牛肉片、洋葱、香葱、九层塔、绿豆芽与青柠，饮品由滴漏咖啡、炼乳 (Condensed Milk) 与冰块调制。 典故：越南河粉最早由北方流动摊贩挑担沿街叫卖，讲究用牛骨与多种香料慢火熬出清澈汤底。上世纪中期大量北方居民南迁后，南方人将生豆芽、九层塔和青柠挤汁加入热汤中，形成了西贡风味的经典配搭。旁边的冰奶咖啡则源自早年西方咖啡文化传入后，当地人改用炼乳调和黑咖啡的日常习惯。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/df/dfe756314225.webp" alt="越式菠萝海鲜炒饭配椰奶冰沙 (Cơm Chiên Hải Sản Trái Thơm &amp; Sinh Tố Dừa)" onclick="openLb(this.src, '越式菠萝海鲜炒饭配椰奶冰沙 (Cơm Chiên Hải Sản Trái Thơm &amp; Sinh Tố Dừa)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-08-09 午餐 | 芽庄海滨街区餐厅 (Nha Trang)</div><h3>越式菠萝海鲜炒饭配椰奶冰沙 (Cơm Chiên Hải Sản Trái Thơm &amp; Sinh Tố Dừa)</h3><div>半只挖空的菠萝壳内盛着金黄的虾仁蔬菜炒饭并点缀香菜，旁边手持的高脚杯中装着白色绵密的椰奶冰沙。 食材：长粒米、鲜虾仁、菠萝果肉、胡萝卜丁、葱花、鱼露 (Fish Sauce) 大火翻炒，冰沙以新鲜椰肉、椰奶与碎冰搅打制成。 典故：越南中南部海岸线盛产海鲜与热带水果，当地餐馆将整颗菠萝剖半挖空作为天然碗盏，借果壳的清香衬托炒饭的咸鲜。这种装盘方式最初常见于节庆宴席以增添丰盛感，如今已成为芽庄海滨餐厅的常见午餐菜式，配上一杯冰凉椰奶冰沙恰好能够消解热带午后的暑气。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/5d/5d406411006f.webp" alt="越南红毛丹 (Chôm Chôm)" onclick="openLb(this.src, '越南红毛丹 (Chôm Chôm)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-08-09 下午甜点 | 芽庄市区街巷 (Nha Trang)</div><h3>越南红毛丹 (Chôm Chôm)</h3><div>一只手捏着一颗表皮红绿相间且长满软刺的新鲜红毛丹，下方背景是一块显示日历页面的手机屏幕。 食材：鲜食热带水果红毛丹 (Rambutan)，外皮带有细长软刺，内部包裹着半透明白色多汁果肉与单颗果核。 典故：这种水果在马来语中本意是指长满毛发的事物，传入越南后被称为chôm chôm，在当地口语里也有蓬松乱发的意思。越南每年六月至八月正值红毛丹盛产季，街头菜市场和推车小贩常把成串红毛丹摆在摊位上售卖，剥开外皮直接吃果肉是当地人在午后解渴的常见水果。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/c2/c24b8106adc6.webp" alt="越式冰奶咖啡配提拉米苏 (Phin Sữa Đá &amp; Tiramisu)" onclick="openLb(this.src, '越式冰奶咖啡配提拉米苏 (Phin Sữa Đá &amp; Tiramisu)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-08-10 早餐 | 芽庄高原咖啡连锁店 (Highlands Coffee, Nha Trang)</div><h3>越式冰奶咖啡配提拉米苏 (Phin Sữa Đá &amp; Tiramisu)</h3><div>深色托盘上摆着一杯印有连锁品牌标志的越式冰奶咖啡，旁边白盘里放着一块淋有巧克力酱并点缀咖啡豆的方形提拉米苏蛋糕。 食材：深度烘焙罗布斯塔咖啡豆 (Robusta Coffee Beans)、甜炼乳、冰块，搭配马斯卡彭奶酪 (Mascarpone)、海绵蛋糕坯与可可粉制成的甜点。 典故：早年欧洲种植者将咖啡树带入越南高原地区，但当时鲜牛奶保存不易且价格高昂，当地人便改用罐装甜炼乳调和浓苦的罗布斯塔咖啡，意外创造出甜香厚重的经典风味。如今在越南遍布街头的本土连锁咖啡馆里，点一杯冰奶咖啡配一块西式蛋糕已成为城市居民与游客的日常选择。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/cd/cdae8c900f42.webp" alt="越式炒牛肉拌米粉配冰茶饮 (Bún Bò Xào &amp; Trà Đá)" onclick="openLb(this.src, '越式炒牛肉拌米粉配冰茶饮 (Bún Bò Xào &amp; Trà Đá)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-08-11 早餐 | 胡志明市第一郡餐馆 (District 1, Ho Chi Minh City)</div><h3>越式炒牛肉拌米粉配冰茶饮 (Bún Bò Xào &amp; Trà Đá)</h3><div>白色大碗中装着炒牛肉片、绿豆芽、胡萝卜丝、烤花生仁与炸葱酥，碗沿上方搁着一小碗深色鱼露蘸汁，旁配一纸杯浅黄色加冰茶饮。 食材：细圆米线 (Rice Vermicelli)、快炒牛肉片、生菜、绿豆芽、胡萝卜丝、碎花生、油炸红葱头，淋以鱼露、糖、蒜蓉与青柠调制的蘸汁 (Nước Chấm)。 典故：这道菜以滚水烫熟的米线铺底，再依次码上热炒牛肉、脆爽生蔬和香脆花生碎，吃的时候把小碗里的酸甜鱼露汁整碗浇入拌匀。相比热气腾腾的汤河粉，干拌米粉没有滚烫汤底，在湿热的越南南方清晨或午后吃起来更加利落爽口，桌旁通常都会配上一杯加冰清茶用来解腻。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/8e/8ef8942fee86.webp" alt="越式脆炸豆腐配炒饭 (Đậu Hũ Chiên Giòn &amp; Cơm Chiên)" onclick="openLb(this.src, '越式脆炸豆腐配炒饭 (Đậu Hũ Chiên Giòn &amp; Cơm Chiên)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-08-11 午餐 | 胡志明市第一郡餐厅 (District 1, Ho Chi Minh City)</div><h3>越式脆炸豆腐配炒饭 (Đậu Hũ Chiên Giòn &amp; Cơm Chiên)</h3><div>右侧白盘盛放压成半球形的蛋炒饭配生菜叶和黄瓜片，左侧白盘盛放金黄方块的炸豆腐配紫苏叶及甜辣酱与酱油双蘸碟，左上方有一杯冷饮。 食材：籼米饭 (long-grain rice)、鸡蛋 (eggs)、生菜 (lettuce)、黄瓜 (cucumber)、老豆腐块 (firm tofu) 油炸 (deep-frying)，搭配紫苏叶 (perilla leaves)、甜辣酱 (sweet chili sauce) 与酱油 (soy sauce)。 典故：豆腐制作与铁锅炒饭技术随华南移民传入越南后，逐渐融入当地街头小馆与家庭餐桌。越南人在吃油炸豆腐时习惯搭配新鲜香草叶与酸甜辣酱或酱油，以此平衡油炸食物的厚重口感。这种一饭一菜的简餐组合至今仍是胡志明市午间常见的平价套餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/c0/c0da15c7fe1b.webp" alt="越式碎米饭 (Cơm Tấm)" onclick="openLb(this.src, '越式碎米饭 (Cơm Tấm)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-08-12 早餐 | 胡志明市第一郡街头食肆 (District 1, Ho Chi Minh City)</div><h3>越式碎米饭 (Cơm Tấm)</h3><div>白色圆盘内盛放蒸熟的碎米饭，表面铺有切碎的葱油、猪皮丝与红褐色焦糖焖肉丁，旁配一小碟酸甜萝卜丝和一杯加勺冷饮。 食材：碎大米 (broken rice)、猪皮丝 (shredded pork skin) 拌炒米粉 (toasted rice powder)、葱油 (scallion oil)、焦糖卤肉 (caramelized pork)、腌白萝卜与胡萝卜丝 (pickled daikon and carrots)。 典故：碎米原本是稻谷脱壳和碾磨过程中断裂的残次米粒，过去因价格低廉且容易煮熟，常被越南南部的稻农和码头工人当作日常口粮。随着西贡城市化发展，街头摊贩开始在碎米饭上铺满烤肉、猪皮丝、葱油和鱼露，使其从普通劳动者的果腹食物演变为南越极具代表性的日常早餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/75/7596b9162187.webp" alt="越式香料炖牛肉粉 (Bò Kho)" onclick="openLb(this.src, '越式香料炖牛肉粉 (Bò Kho)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-08-13 早餐 | 胡志明市第一郡老式粉面店 (District 1, Ho Chi Minh City)</div><h3>越式香料炖牛肉粉 (Bò Kho)</h3><div>白色深碗中盛放红褐色的浓稠炖牛肉汤粉，汤面浮有切块牛腩、胡萝卜块、生洋葱丝和葱花，旁配一小碟生豆芽和一盘新鲜九层塔叶。 食材：牛腩 (beef brisket)、米粉 (rice noodles)、胡萝卜 (carrots)、洋葱 (onions)、香茅 (lemongrass)、八角 (star anise)、肉桂 (cinnamon)、红胭脂树籽油 (annatto oil) 慢炖 (slow stewing)，配绿豆芽 (bean sprouts) 与九层塔 (Thai basil)。 典故：这道菜诞生于越南殖民时期东西方饮食交汇的背景之下，当地厨师借鉴了法式红酒炖牛肉的慢炖理念，但将葡萄酒和黄油替换为香茅、八角、肉桂以及鱼露等本土调味料。炖得软烂的牛肉汤汁既可以蘸法棍食用，也可以搭配河粉或米粉，在胡志明市的早晨街头十分常见。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：06_Vietnam_8.8-8.13.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/02/024dc397c776.webp" alt="胡志明市新山一机场登机转飞芽庄" onclick="openLb(this.src, '胡志明市新山一机场登机转飞芽庄')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>胡志明市新山一机场登机转飞芽庄</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/10/10407377039d.webp" alt="芽庄背包客旅舍顶楼吧台与海景阳台" onclick="openLb(this.src, '芽庄背包客旅舍顶楼吧台与海景阳台')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>芽庄背包客旅舍顶楼吧台与海景阳台</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/0b/0b1bc3246505.webp" alt="芽庄夜街上的蜜雪冰城门店" onclick="openLb(this.src, '芽庄夜街上的蜜雪冰城门店')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>芽庄夜街上的蜜雪冰城门店</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/df/dfe756314225.webp" alt="芽庄越式菠萝海鲜炒饭配椰奶冰沙" onclick="openLb(this.src, '芽庄越式菠萝海鲜炒饭配椰奶冰沙')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>芽庄越式菠萝海鲜炒饭配椰奶冰沙</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/c2/c24b8106adc6.webp" alt="越式滴漏冰奶咖啡配提拉米苏蛋糕" onclick="openLb(this.src, '越式滴漏冰奶咖啡配提拉米苏蛋糕')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>越式滴漏冰奶咖啡配提拉米苏蛋糕</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/63/635ea3c93f90.webp" alt="椰树成行的芽庄滨海大道" onclick="openLb(this.src, '椰树成行的芽庄滨海大道')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>椰树成行的芽庄滨海大道</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/43/43d0b089aaf1.webp" alt="傍晚在芽庄海滩戏水纳凉的人群" onclick="openLb(this.src, '傍晚在芽庄海滩戏水纳凉的人群')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>傍晚在芽庄海滩戏水纳凉的人群</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b4/b4fa303e9cbc.webp" alt="夜间亮灯的芽庄海滨沉香塔" onclick="openLb(this.src, '夜间亮灯的芽庄海滨沉香塔')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜间亮灯的芽庄海滨沉香塔</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/47/479377b6eed1.webp" alt="越南长途通宵卧铺大巴下铺车厢" onclick="openLb(this.src, '越南长途通宵卧铺大巴下铺车厢')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>越南长途通宵卧铺大巴下铺车厢</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6b/6b40e05b9d78.webp" alt="战争遗迹博物馆院内穿白奥戴的学生" onclick="openLb(this.src, '战争遗迹博物馆院内穿白奥戴的学生')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>战争遗迹博物馆院内穿白奥戴的学生</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b0/b0f37b06c17d.webp" alt="胡志明市战争遗迹博物馆户外战机" onclick="openLb(this.src, '胡志明市战争遗迹博物馆户外战机')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>胡志明市战争遗迹博物馆户外战机</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8e/8ef8942fee86.webp" alt="胡志明市越式脆炸豆腐配炒饭" onclick="openLb(this.src, '胡志明市越式脆炸豆腐配炒饭')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>胡志明市越式脆炸豆腐配炒饭</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/64/642c1ca79996.webp" alt="范五老街夜晚停满街边的摩托车" onclick="openLb(this.src, '范五老街夜晚停满街边的摩托车')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>范五老街夜晚停满街边的摩托车</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f7/f70f5a2285f6.webp" alt="胡志明市九二三公园与绿色公交车" onclick="openLb(this.src, '胡志明市九二三公园与绿色公交车')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>胡志明市九二三公园与绿色公交车</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/fb/fb839df60f99.webp" alt="胡志明市第一郡门前飘扬的越南国旗" onclick="openLb(this.src, '胡志明市第一郡门前飘扬的越南国旗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>胡志明市第一郡门前飘扬的越南国旗</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/d6/d679a02cdbee.webp" alt="河内内排机场选购的越南木质冰箱贴" onclick="openLb(this.src, '河内内排机场选购的越南木质冰箱贴')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>河内内排机场选购的越南木质冰箱贴</span><span class="cat-pill">人文</span></div></div></div>
+  </section>
+  
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

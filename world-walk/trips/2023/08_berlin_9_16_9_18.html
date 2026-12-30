@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2023年9月德国柏林：东边画廊、勃兰登堡门与柏林未来博物馆 (Futurium) - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2023年9月德国柏林：东边画廊、勃兰登堡门与柏林未来博物馆 (Futurium) - 世界漫步">
+<meta property="og:description" content="2023年9月德国柏林：东边画廊、勃兰登堡门与柏林未来博物馆 (Futurium) - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="09_barcelona_11_13_11_16.html">← 上一段（更新）</a><a href="07_abu_dhabi_8_28_8_29.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2023</span>
+      <span class="tag-plain">2023-09-16 至 2023-09-18</span>
+      <span class="tag-plain">德国</span>
+      <span class="tag-plain">把握度：高</span>
+      
+    </div>
+    <h1>2023年9月德国柏林：东边画廊、勃兰登堡门与柏林未来博物馆 (Futurium)</h1>
+    <p class="summary-p">你抵达柏林勃兰登堡机场后先买热美式咖啡进城，沿施普雷河 (Spree River) 畔步行游览东边画廊柏林墙涂鸦、梅赛德斯奔驰体育馆 (Mercedes-Benz Arena) 外广场、查理检查站与柏林画廊 (Berlinische Galerie) 现代艺术展。次日你参观立柱刚被喷涂橙色油漆的勃兰登堡门、欧洲被害犹太人纪念碑、国会大厦 (Reichstag) 河岸与柏林未来博物馆，夜间在米特区 (Mitte) 看柏林电视塔 (Berlin TV Tower) 夜景并品尝当地啤酒，第三天清晨在柏林中央车站吃完三明治后乘机返程。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">154 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">3 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">8 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">7 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：柏林</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/52.363,13.511/52.505,13.441/52.506,13.438/52.507,13.39/52.501,13.378/52.516,13.378/52.52,13.405/52.522,13.411/52.363,13.508" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 09-16 10:47</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 09-18 09:15</span>
+  <span><i class="lg-line"></i>实测轨迹 81 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[52.363, 13.511, "09-16 10:47"], [52.507, 13.449, "09-16 11:49"], [52.506, 13.45, "09-16 11:51"], [52.505, 13.449, "09-16 11:53"], [52.502, 13.447, "09-16 11:58"], [52.503, 13.446, "09-16 11:58"], [52.503, 13.445, "09-16 12:01"], [52.504, 13.444, "09-16 12:06"], [52.504, 13.443, "09-16 12:07"], [52.504, 13.442, "09-16 12:19"], [52.505, 13.441, "09-16 12:23"], [52.505, 13.439, "09-16 12:25"], [52.504, 13.442, "09-16 12:27"], [52.505, 13.439, "09-16 12:27"], [52.506, 13.438, "09-16 12:29"], [52.506, 13.437, "09-16 12:33"], [52.507, 13.437, "09-16 12:39"], [52.508, 13.436, "09-16 12:43"], [52.508, 13.435, "09-16 12:44"], [52.507, 13.436, "09-16 12:49"], [52.506, 13.438, "09-16 12:52"], [52.504, 13.443, "09-16 13:04"], [52.504, 13.442, "09-16 13:05"], [52.505, 13.442, "09-16 13:07"], [52.505, 13.443, "09-16 13:17"], [52.505, 13.449, "09-16 13:31"], [52.506, 13.45, "09-16 13:33"], [52.52, 13.388, "09-16 14:04"], [52.508, 13.39, "09-16 14:36"], [52.508, 13.391, "09-16 14:37"], [52.507, 13.39, "09-16 14:37"], [52.504, 13.395, "09-16 14:50"], [52.503, 13.396, "09-16 14:54"], [52.504, 13.398, "09-16 15:13"], [52.503, 13.398, "09-16 16:50"], [52.504, 13.398, "09-16 16:52"], [52.504, 13.399, "09-16 17:03"], [52.504, 13.398, "09-16 17:05"], [52.511, 13.377, "09-16 18:53"], [52.51, 13.377, "09-16 19:32"], [52.501, 13.378, "09-16 20:39"], [52.522, 13.413, "09-17 00:14"], [52.527, 13.369, "09-17 00:25"], [52.525, 13.369, "09-17 00:27"], [52.529, 13.364, "09-17 01:17"], [52.526, 13.369, "09-17 13:17"], [52.516, 13.379, "09-17 13:31"], [52.516, 13.378, "09-17 13:31"], [52.517, 13.378, "09-17 13:38"], [52.514, 13.378, "09-17 13:45"], [52.516, 13.378, "09-17 13:58"], [52.517, 13.378, "09-17 14:01"], [52.518, 13.377, "09-17 14:05"], [52.519, 13.377, "09-17 14:07"], [52.524, 13.374, "09-17 14:29"], [52.524, 13.37, "09-17 16:14"], [52.526, 13.367, "09-17 19:19"], [52.522, 13.402, "09-17 19:45"], [52.523, 13.401, "09-17 19:51"], [52.523, 13.402, "09-17 19:55"], [52.52, 13.405, "09-17 20:08"], [52.518, 13.404, "09-17 20:11"], [52.517, 13.405, "09-17 20:13"], [52.523, 13.409, "09-17 20:54"], [52.522, 13.409, "09-17 20:59"], [52.52, 13.423, "09-17 21:40"], [52.521, 13.422, "09-17 23:28"], [52.52, 13.422, "09-17 23:28"], [52.521, 13.413, "09-17 23:42"], [52.523, 13.408, "09-17 23:57"], [52.522, 13.411, "09-18 01:39"], [52.523, 13.402, "09-18 01:43"], [52.526, 13.37, "09-18 01:46"], [52.526, 13.369, "09-18 01:47"], [52.525, 13.367, "09-18 01:48"], [52.526, 13.369, "09-18 01:48"], [52.529, 13.364, "09-18 01:58"], [52.526, 13.369, "09-18 04:19"], [52.525, 13.369, "09-18 04:32"], [52.365, 13.508, "09-18 06:08"], [52.363, 13.508, "09-18 09:15"]], "core": [[52.363, 13.511], [52.507, 13.449], [52.506, 13.45], [52.505, 13.449], [52.502, 13.447], [52.503, 13.446], [52.503, 13.445], [52.504, 13.444], [52.504, 13.443], [52.504, 13.442], [52.505, 13.441], [52.505, 13.439], [52.504, 13.442], [52.505, 13.439], [52.506, 13.438], [52.506, 13.437], [52.507, 13.437], [52.508, 13.436], [52.508, 13.435], [52.507, 13.436], [52.506, 13.438], [52.504, 13.443], [52.504, 13.442], [52.505, 13.442], [52.505, 13.443], [52.505, 13.449], [52.506, 13.45], [52.52, 13.388], [52.508, 13.39], [52.508, 13.391], [52.507, 13.39], [52.504, 13.395], [52.503, 13.396], [52.504, 13.398], [52.503, 13.398], [52.504, 13.398], [52.504, 13.399], [52.504, 13.398], [52.511, 13.377], [52.51, 13.377], [52.501, 13.378], [52.522, 13.413], [52.527, 13.369], [52.525, 13.369], [52.529, 13.364], [52.526, 13.369], [52.516, 13.379], [52.516, 13.378], [52.517, 13.378], [52.514, 13.378], [52.516, 13.378], [52.517, 13.378], [52.518, 13.377], [52.519, 13.377], [52.524, 13.374], [52.524, 13.37], [52.526, 13.367], [52.522, 13.402], [52.523, 13.401], [52.523, 13.402], [52.52, 13.405], [52.518, 13.404], [52.517, 13.405], [52.523, 13.409], [52.522, 13.409], [52.52, 13.423], [52.521, 13.422], [52.52, 13.422], [52.521, 13.413], [52.523, 13.408], [52.522, 13.411], [52.523, 13.402], [52.526, 13.37], [52.526, 13.369], [52.525, 13.367], [52.526, 13.369], [52.529, 13.364], [52.526, 13.369], [52.525, 13.369], [52.365, 13.508], [52.363, 13.508]], "pins": [{"lat": 52.3631, "lon": 13.5108, "hm": "09-16 10:47", "img": "../../assets/img/84/84e512fade08.webp", "cap": "餐饮：美式咖啡 (Americano)"}, {"lat": 52.503, "lon": 13.4455, "hm": "09-16 12:01", "img": "../../assets/img/39/39b9e08c1105.webp", "cap": "东边画廊德国国旗涂鸦墙前自拍"}, {"lat": 52.5039, "lon": 13.4429, "hm": "09-16 12:08", "img": "../../assets/img/5a/5ac8c01ddb88.webp", "cap": "奥伯鲍姆桥引桥与东边画廊柏林墙"}, {"lat": 52.504, "lon": 13.4426, "hm": "09-16 12:18", "img": "../../assets/img/8d/8dd086a4ac5a.webp", "cap": "柏林墙和平鸽主题彩绘"}, {"lat": 52.5044, "lon": 13.4423, "hm": "09-16 13:05", "img": "../../assets/img/5d/5d7c08e7ab13.webp", "cap": "梅赛德斯奔驰体育馆广场 (Mercedes-Benz Arena Plaza) 与红绿灯小人纪念品店 (Ampelmännchen Shop)"}, {"lat": 52.5198, "lon": 13.3883, "hm": "09-16 14:04", "img": "../../assets/img/b1/b1aed841b77f.webp", "cap": "餐饮：双层牛肉芝士生菜汉堡 (Double Beef Cheeseburger)"}, {"lat": 52.5076, "lon": 13.3906, "hm": "09-16 14:37", "img": "../../assets/img/17/17bc52482984.webp", "cap": "查理检查站街口"}, {"lat": 52.5039, "lon": 13.398, "hm": "09-16 16:17", "img": "../../assets/img/a0/a0d7c4aead1d.webp", "cap": "柏林画廊现代艺术博物馆"}, {"lat": 52.5102, "lon": 13.3766, "hm": "09-16 19:32", "img": "../../assets/img/a3/a34c1138d71a.webp", "cap": "餐饮：烤鸡胸肉红薯藜麦轻食碗 (Grilled Chicken & Quinoa Bowl)"}, {"lat": 52.5162, "lon": 13.3784, "hm": "09-17 13:31", "img": "../../assets/img/63/63c74f99bf71.webp", "cap": "巴黎广场 (Pariser Platz) 与勃兰登堡门"}, {"lat": 52.5161, "lon": 13.378, "hm": "09-17 13:34", "img": "../../assets/img/ee/ee854dd3fa3f.webp", "cap": "勃兰登堡门立柱上的橙色油漆痕迹"}, {"lat": 52.5138, "lon": 13.3781, "hm": "09-17 13:45", "img": "../../assets/img/b1/b1e178f40e22.webp", "cap": "欧洲被害犹太人纪念碑"}, {"lat": 52.5193, "lon": 13.3772, "hm": "09-17 14:09", "img": "../../assets/img/21/21276cceb72d.webp", "cap": "施普雷河岸联邦政府现代建筑群"}, {"lat": 52.5239, "lon": 13.374, "hm": "09-17 15:06", "img": "../../assets/img/3d/3deb4e60e583.webp", "cap": "柏林未来博物馆白色几何穹顶模型"}, {"lat": 52.524, "lon": 13.374, "hm": "09-17 15:54", "img": "../../assets/img/02/02be6ae5a8a2.webp", "cap": "施普雷河国会政府区 (Spreebogen Government District) 与柏林未来博物馆"}, {"lat": 52.5226, "lon": 13.4011, "hm": "09-17 19:51", "img": "../../assets/img/9c/9c405dec52c0.webp", "cap": "餐饮：柏林比尔森罐装啤酒 (Berliner Pilsner)"}, {"lat": 52.5183, "lon": 13.4039, "hm": "09-17 20:11", "img": "../../assets/img/27/279ce3924ae6.webp", "cap": "施普雷河桥头远眺柏林电视塔夜景 (Fernsehturm Berlin Night View)"}, {"lat": 52.5226, "lon": 13.4078, "hm": "09-17 23:57", "img": "../../assets/img/8b/8b351bb8b44a.webp", "cap": "餐饮：柏林莱姆克印度淡色艾尔精酿啤酒 (Lemke Berlin India Pale Ale)"}, {"lat": 52.5229, "lon": 13.4022, "hm": "09-18 01:43", "img": "../../assets/img/43/436fb6e8534c.webp", "cap": "Berlin 9.16-9.18"}, {"lat": 52.5256, "lon": 13.3689, "hm": "09-18 01:48", "img": "../../assets/img/ab/ab9db185619a.webp", "cap": "柏林中央车站内的彩绘柏林熊雕塑"}, {"lat": 52.5252, "lon": 13.3692, "hm": "09-18 04:32", "img": "../../assets/img/80/80c266419627.webp", "cap": "餐饮：德式黑麦鸡蛋芝士三明治 (Roggenbrot-Sandwich mit Ei und Käse)"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/5a/5ac8c01ddb88.webp" alt="奥伯鲍姆桥引桥与东边画廊柏林墙" onclick="openLb(this.src, '奥伯鲍姆桥引桥与东边画廊柏林墙')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 中午</span><h3>奥伯鲍姆桥引桥与东边画廊柏林墙</h3><div>你从华沙大街车站 (Warschauer Straße Station) 步行经过石砌拱桥奥伯鲍姆桥 (Oberbaumbrücke)，沿着东边画廊观看德国国旗和平墙、兄弟之吻 (Fraternal Kiss)、和平鸽与推倒高墙等柏林墙历史壁画并自拍留影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/5d/5d7c08e7ab13.webp" alt="梅赛德斯奔驰体育馆广场 (Mercedes-Benz Arena Plaza) 与红绿灯小人纪念品店 (Ampelmännchen Shop)" onclick="openLb(this.src, '梅赛德斯奔驰体育馆广场 (Mercedes-Benz Arena Plaza) 与红绿灯小人纪念品店 (Ampelmännchen Shop)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>梅赛德斯奔驰体育馆广场 (Mercedes-Benz Arena Plaza) 与红绿灯小人纪念品店 (Ampelmännchen Shop)</h3><div>你走到东边画廊对面的梅赛德斯奔驰体育馆露天广场，随后逛街边纪念品商店查看印有柏林红绿灯小人 (Ampelmännchen) 标志的小熊玩偶。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/17/17bc52482984.webp" alt="查理检查站街口" onclick="openLb(this.src, '查理检查站街口')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>查理检查站街口</h3><div>你在弗里德里希大街 (Friedrichstraße) 游览冷战时期的查理检查站旧址，现场可见高悬街心的盟军士兵肖像立牌与纪念花圈。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/a0/a0d7c4aead1d.webp" alt="柏林画廊现代艺术博物馆" onclick="openLb(this.src, '柏林画廊现代艺术博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 1 下午</span><h3>柏林画廊现代艺术博物馆</h3><div>你进入柏林画廊观看地面狐狸艺术装置、德国现代主义 (German Modernism) 油画、红色柏林建筑模型与几何铁艺雕塑，并在展厅顶镜下与同行伙伴合影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/63/63c74f99bf71.webp" alt="巴黎广场 (Pariser Platz) 与勃兰登堡门" onclick="openLb(this.src, '巴黎广场 (Pariser Platz) 与勃兰登堡门')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>巴黎广场 (Pariser Platz) 与勃兰登堡门</h3><div>你来到巴黎广场仰望勃兰登堡门顶部的四马战车铜像 (Quadriga)，当天门洞石柱上留有抗议活动喷涂的橙黄色油漆痕迹，现场有警察值守。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/b1/b1e178f40e22.webp" alt="欧洲被害犹太人纪念碑" onclick="openLb(this.src, '欧洲被害犹太人纪念碑')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>欧洲被害犹太人纪念碑</h3><div>你从勃兰登堡门南下走进高低错落的灰色混凝土碑林 (Field of Stelae) 通道参观。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/02/02be6ae5a8a2.webp" alt="施普雷河国会政府区 (Spreebogen Government District) 与柏林未来博物馆" onclick="openLb(this.src, '施普雷河国会政府区 (Spreebogen Government District) 与柏林未来博物馆')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午</span><h3>施普雷河国会政府区 (Spreebogen Government District) 与柏林未来博物馆</h3><div>你沿着施普雷河岸走过联邦政府现代建筑群 (Band des Bundes) 进入柏林未来博物馆，观看发光球体结构展品、白色网格穹顶模型，并伸手抚摸白色机器海豹 (PARO Robotic Seal)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/27/279ce3924ae6.webp" alt="施普雷河桥头远眺柏林电视塔夜景 (Fernsehturm Berlin Night View)" onclick="openLb(this.src, '施普雷河桥头远眺柏林电视塔夜景 (Fernsehturm Berlin Night View)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 夜晚</span><h3>施普雷河桥头远眺柏林电视塔夜景 (Fernsehturm Berlin Night View)</h3><div>你在米特区河岸桥边驻足观看亮灯的柏林电视塔与圣玛丽亚教堂 (St. Mary&#x27;s Church) 尖顶在水面的夜色倒影。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2023-09-16</div><h3>东边画廊柏林墙壁画、查理检查站与柏林画廊</h3><div>你上午飞抵柏林勃兰登堡机场喝美式咖啡进城，中午沿东边画廊细看柏林墙经典壁画与梅赛德斯奔驰体育馆广场，下午吃完双层芝士汉堡后游览查理检查站与柏林画廊现代艺术展，晚上在波茨坦广场吃烤鸡肉谷物碗 (Chicken Grain Bowl)。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/39/39b9e08c1105.webp" alt="东边画廊柏林墙壁画、查理检查站与柏林画廊" onclick="openLb(this.src, '东边画廊柏林墙壁画、查理检查站与柏林画廊')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/5a/5ac8c01ddb88.webp" alt="东边画廊柏林墙壁画、查理检查站与柏林画廊" onclick="openLb(this.src, '东边画廊柏林墙壁画、查理检查站与柏林画廊')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/17/17bc52482984.webp" alt="东边画廊柏林墙壁画、查理检查站与柏林画廊" onclick="openLb(this.src, '东边画廊柏林墙壁画、查理检查站与柏林画廊')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a0/a0d7c4aead1d.webp" alt="东边画廊柏林墙壁画、查理检查站与柏林画廊" onclick="openLb(this.src, '东边画廊柏林墙壁画、查理检查站与柏林画廊')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-09-17</div><h3>勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景</h3><div>你凌晨入住柏林中央车站旁青年旅舍，下午游览带有橙色油漆痕迹的勃兰登堡门、欧洲被害犹太人纪念碑与施普雷河岸政府建筑群，随后在柏林未来博物馆体验科技互动展品，入夜后到米特区看柏林电视塔 (Fernsehturm Berlin) 夜景并喝当地精酿啤酒 (Lemke Berlin IPA)。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/63/63c74f99bf71.webp" alt="勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景" onclick="openLb(this.src, '勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/b1/b1e178f40e22.webp" alt="勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景" onclick="openLb(this.src, '勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/02/02be6ae5a8a2.webp" alt="勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景" onclick="openLb(this.src, '勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/27/279ce3924ae6.webp" alt="勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景" onclick="openLb(this.src, '勃兰登堡门、犹太人纪念碑、柏林未来馆与电视塔夜景')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2023-09-18</div><h3>柏林中央车站彩绘熊与清晨赴机场返程</h3><div>你凌晨乘城铁 (S-Bahn) 返回柏林中央车站拍站内柏林彩绘熊雕塑 (Buddy Bear)，天亮前吃完黑麦鸡蛋三明治前往柏林勃兰登堡机场乘机离开。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/43/436fb6e8534c.webp" alt="柏林中央车站彩绘熊与清晨赴机场返程" onclick="openLb(this.src, '柏林中央车站彩绘熊与清晨赴机场返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ab/ab9db185619a.webp" alt="柏林中央车站彩绘熊与清晨赴机场返程" onclick="openLb(this.src, '柏林中央车站彩绘熊与清晨赴机场返程')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/80/80c266419627.webp" alt="柏林中央车站彩绘熊与清晨赴机场返程" onclick="openLb(this.src, '柏林中央车站彩绘熊与清晨赴机场返程')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/84/84e512fade08.webp" alt="美式咖啡 (Americano)" onclick="openLb(this.src, '美式咖啡 (Americano)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-09-16 早餐 | 柏林勃兰登堡机场 (Berlin Brandenburg Airport)</div><h3>美式咖啡 (Americano)</h3><div>手里拿着一只印有黑白咖啡图案和美式咖啡等英文字样的外带纸杯，杯中盛装热美式咖啡。 食材：意式浓缩咖啡 (Espresso)、热水，经高压萃取后直接兑水稀释。 典故：二战期间，驻扎在意大利的美国士兵不习惯当地浓烈苦涩的意式浓缩咖啡，便要求咖啡师在杯中加入大量热水稀释，以接近家乡滴滤咖啡的淡雅口感。意大利人将这种加了热水的做法戏称为美式咖啡，后来这一饮品名称传遍全球，成为各地机场与街头咖啡店的常见基础饮品。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/b1/b1aed841b77f.webp" alt="双层牛肉芝士生菜汉堡 (Double Beef Cheeseburger)" onclick="openLb(this.src, '双层牛肉芝士生菜汉堡 (Double Beef Cheeseburger)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-09-16 午餐 | 柏林弗里德里希大街附近 (Near Friedrichstraße, Berlin)</div><h3>双层牛肉芝士生菜汉堡 (Double Beef Cheeseburger)</h3><div>敞开的快餐纸盒内放着一只撒满白芝麻的三层汉堡，中间夹有两片煎牛肉饼、切丝生菜、融化芝士片和带酸黄瓜碎的黄色汉堡酱。 食材：白芝麻面包胚 (Sesame Bun)、煎牛肉饼 (Beef Patties)、切丝生菜、切达芝士片 (Cheddar Cheese)、酸黄瓜碎与蛋黄酱调制的酱汁。 典故：这种加入中层面包片以托住酱汁并防止双层肉饼滑脱的三层结构，最初是快餐店主为了满足成年劳动者对饱腹感的需求而设计的。上世纪七十年代该西式快餐品牌进入德国市场后，凭借标准化制作与快捷出餐，很快成为柏林商业街区与交通枢纽常见的午间快餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a3/a34c1138d71a.webp" alt="烤鸡胸肉红薯藜麦轻食碗 (Grilled Chicken &amp; Quinoa Bowl)" onclick="openLb(this.src, '烤鸡胸肉红薯藜麦轻食碗 (Grilled Chicken &amp; Quinoa Bowl)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-09-16 晚餐 | 柏林波茨坦广场附近餐厅 (Restaurant near Potsdamer Platz, Berlin)</div><h3>烤鸡胸肉红薯藜麦轻食碗 (Grilled Chicken &amp; Quinoa Bowl)</h3><div>白色圆碗中拼盛着切片烤鸡胸肉、烤红薯丁、熟西蓝花、青豆、藜麦、杏仁与石榴籽，右侧另配有一小杯棕褐色沙拉酱汁。 食材：烤鸡胸肉 (Grilled Chicken Breast)、红薯丁、西蓝花 (Broccoli)、藜麦 (Quinoa)、青豆、整粒杏仁、石榴籽与油醋风味酱汁 (Dressing)。 典故：这种将全谷物、烘烤根茎蔬菜与低脂肉类按比例码放在同一只深碗中的吃法，起源于城市上班族对营养均衡与点餐效率的双重需求。近年在柏林等德国大城市的商业写字楼区十分普遍，餐馆常将甜香的烤红薯搭配带果酸的石榴籽和酱汁，既保留热食温度，又兼顾了清爽口感。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/ae/aef5eedf56f0.webp" alt="亚洲风味炒面配脆皮酱汁鸡块 (Stir-fried Noodles with Crispy Chicken)" onclick="openLb(this.src, '亚洲风味炒面配脆皮酱汁鸡块 (Stir-fried Noodles with Crispy Chicken)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-09-17 午餐 | 柏林中央火车站内亚洲简餐厅 (Asian Eatery at Berlin Hauptbahnhof)</div><h3>亚洲风味炒面配脆皮酱汁鸡块 (Stir-fried Noodles with Crispy Chicken)</h3><div>白色椭圆形餐盘左半部分盛着配了包菜丝的炒面，右半部分是裹酱炸鸡块配红甜椒、洋葱和胡萝卜丝，中间铺有生菜丝、香菜与白芝麻。 食材：鸡蛋面条 (Egg Noodles)、裹粉油炸鸡肉块 (Crispy Chicken)、圆白菜、红甜椒、洋葱、生菜、香菜与酸甜风味酱汁 (Sweet and Sour Sauce)。 典故：在德国各大火车站与商业中心里，以炒面搭配脆皮炸鸡肉为代表的亚洲快餐是极常见的平价热食。早期来自东亚与东南亚的移民厨师发现德国食客偏爱酸甜微咸的浓稠酱汁与酥脆肉块，便将传统中式炒面和糖醋炸鸡组合在同一份托盘里，搭配生菜解腻，成为旅客途经车站时常选的快捷餐食。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/9c/9c405dec52c0.webp" alt="柏林比尔森罐装啤酒 (Berliner Pilsner)" onclick="openLb(this.src, '柏林比尔森罐装啤酒 (Berliner Pilsner)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-09-17 夜间小酌 | 柏林米特区商超 (Supermarket in Mitte, Berlin)</div><h3>柏林比尔森罐装啤酒 (Berliner Pilsner)</h3><div>手中横拿着一听绿底并印有红色柏林熊图案的罐装比尔森啤酒，背景货架上整齐码放着瓶装饮料。 食材：水、大麦麦芽 (Barley Malt)、啤酒花 (Hops) 与酵母，采用下层低温发酵工艺 (Lager Fermentation) 酿造。 典故：罐身上的直立黑熊轮廓源自柏林市徽，红绿撞色包装在柏林街头便利店和超市随处可见。德国酿酒业长期遵循古老的啤酒纯正法传统，只允许使用水、麦芽、啤酒花和酵母四种基础原料，这款柏林本地比尔森啤酒酒体清亮且带有明显啤酒花苦香，是当地居民日常聚会与街头漫步常买的平价酒饮。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/8b/8b351bb8b44a.webp" alt="柏林莱姆克印度淡色艾尔精酿啤酒 (Lemke Berlin India Pale Ale)" onclick="openLb(this.src, '柏林莱姆克印度淡色艾尔精酿啤酒 (Lemke Berlin India Pale Ale)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-09-17 夜间小酌 | 柏林米特区小馆 (Berlin-Mitte)</div><h3>柏林莱姆克印度淡色艾尔精酿啤酒 (Lemke Berlin India Pale Ale)</h3><div>棕色玻璃啤酒瓶摆放在浅色木质桌面上，瓶身贴有印着绿色酒花徽章与英文酒款名称的圆形酒标，背景为灯光柔和的酒吧吧台。 食材：以水、大麦麦芽 (Barley Malt)、大量啤酒花 (Hops) 及艾尔酵母 (Ale Yeast) 为核心原料，采用上层发酵工艺与冷萃酒花干投技法 (Dry Hopping) 酿造。 典故：早期英国酿酒师为防止啤酒在长途海运前往印度途中变质，刻意提高麦芽糖度并加入大量具有防腐作用的啤酒花，由此诞生了苦味与花果香气突出的印度淡色艾尔。德国传统酿酒业长期以《啤酒纯净法》下的拉格啤酒为主导，而柏林当地精酿酒厂则在1999年后将英美艾尔工艺引入城市酒吧，丰富了当地夜间的精酿选择。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/80/80c266419627.webp" alt="德式黑麦鸡蛋芝士三明治 (Roggenbrot-Sandwich mit Ei und Käse)" onclick="openLb(this.src, '德式黑麦鸡蛋芝士三明治 (Roggenbrot-Sandwich mit Ei und Käse)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2023-09-18 早餐 | 柏林中央车站 (Berlin Hauptbahnhof)</div><h3>德式黑麦鸡蛋芝士三明治 (Roggenbrot-Sandwich mit Ei und Käse)</h3><div>一只手握着对半切开并以牛皮纸包裹的黑麦杂粮三明治，切面清晰可见夹在深褐色面包片之间的切片水煮鸡蛋、淡黄色奶酪片、绿叶生菜与白色涂抹酱。 食材：采用富含膳食纤维的黑麦杂粮面包 (Roggenmischbrot)，夹入切片白煮鸡蛋 (Gekochtes Ei)、切片半硬质奶酪 (Schnittkäse)、新鲜生菜及奶油奶酪酱 (Frischkäse) 组合而成。 典故：德国拥有极为丰富的面包种类，其中酸香扎实且耐储存的黑麦杂粮面包是民众日常饮食的基础，搭配水煮蛋与奶酪片便是经典的德式通勤简餐。在德国各大铁路枢纽站内，通宵或凌晨营业的面包柜台会提前备好这类冷食三明治，方便赶早班列车或清晨航班的旅客快速果腹。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：08_Berlin_9.16-9.18.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/39/39b9e08c1105.webp" alt="东边画廊德国国旗涂鸦墙前自拍" onclick="openLb(this.src, '东边画廊德国国旗涂鸦墙前自拍')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>东边画廊德国国旗涂鸦墙前自拍</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/5a/5ac8c01ddb88.webp" alt="东边画廊兄弟之吻壁画前留影" onclick="openLb(this.src, '东边画廊兄弟之吻壁画前留影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>东边画廊兄弟之吻壁画前留影</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/8d/8dd086a4ac5a.webp" alt="柏林墙和平鸽主题彩绘" onclick="openLb(this.src, '柏林墙和平鸽主题彩绘')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林墙和平鸽主题彩绘</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/5d/5d7c08e7ab13.webp" alt="梅赛德斯奔驰体育馆外广场" onclick="openLb(this.src, '梅赛德斯奔驰体育馆外广场')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>梅赛德斯奔驰体育馆外广场</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b1/b1aed841b77f.webp" alt="芝麻面包双层芝士汉堡" onclick="openLb(this.src, '芝麻面包双层芝士汉堡')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>芝麻面包双层芝士汉堡</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/17/17bc52482984.webp" alt="查理检查站盟军士兵立牌街景" onclick="openLb(this.src, '查理检查站盟军士兵立牌街景')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>查理检查站盟军士兵立牌街景</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a0/a0d7c4aead1d.webp" alt="柏林画廊红色建筑模型展厅" onclick="openLb(this.src, '柏林画廊红色建筑模型展厅')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林画廊红色建筑模型展厅</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a3/a34c1138d71a.webp" alt="烤鸡胸肉红薯西蓝花谷物碗" onclick="openLb(this.src, '烤鸡胸肉红薯西蓝花谷物碗')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>烤鸡胸肉红薯西蓝花谷物碗</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/63/63c74f99bf71.webp" alt="巴黎广场路牌与勃兰登堡门" onclick="openLb(this.src, '巴黎广场路牌与勃兰登堡门')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>巴黎广场路牌与勃兰登堡门</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ee/ee854dd3fa3f.webp" alt="勃兰登堡门立柱上的橙色油漆痕迹" onclick="openLb(this.src, '勃兰登堡门立柱上的橙色油漆痕迹')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>勃兰登堡门立柱上的橙色油漆痕迹</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/b1/b1e178f40e22.webp" alt="欧洲被害犹太人纪念碑混凝土碑林" onclick="openLb(this.src, '欧洲被害犹太人纪念碑混凝土碑林')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>欧洲被害犹太人纪念碑混凝土碑林</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/21/21276cceb72d.webp" alt="施普雷河岸联邦政府现代建筑群" onclick="openLb(this.src, '施普雷河岸联邦政府现代建筑群')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>施普雷河岸联邦政府现代建筑群</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/3d/3deb4e60e583.webp" alt="柏林未来博物馆白色几何穹顶模型" onclick="openLb(this.src, '柏林未来博物馆白色几何穹顶模型')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林未来博物馆白色几何穹顶模型</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/02/02be6ae5a8a2.webp" alt="柏林未来博物馆抚摸白色机器海豹" onclick="openLb(this.src, '柏林未来博物馆抚摸白色机器海豹')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林未来博物馆抚摸白色机器海豹</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/27/279ce3924ae6.webp" alt="柏林电视塔与施普雷河岸夜色" onclick="openLb(this.src, '柏林电视塔与施普雷河岸夜色')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林电视塔与施普雷河岸夜色</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/ab/ab9db185619a.webp" alt="柏林中央车站内的彩绘柏林熊雕塑" onclick="openLb(this.src, '柏林中央车站内的彩绘柏林熊雕塑')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>柏林中央车站内的彩绘柏林熊雕塑</span><span class="cat-pill">人文</span></div></div></div>
+  </section>
+  
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

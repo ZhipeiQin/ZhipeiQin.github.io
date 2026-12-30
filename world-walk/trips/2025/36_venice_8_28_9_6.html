@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2025年8月至9月意大利威尼斯：威尼斯国际电影节 (Venice Film Festival)、建筑双年展 (Biennale Architettura) 与加尔达湖 (Lake Garda) - 世界漫步</title>
+<link rel="stylesheet" href="../../vendor/leaflet/leaflet.css"/>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.65;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-nav {
+  position: sticky; top: 0; z-index: 50; background: #FFFFFF;
+  border-bottom: 2px solid #111111; padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; font-weight: 400; }
+.page-wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 72px; }
+.hero-box { background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 28px; }
+.tag-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 400; }
+.tag-red { background: #F4EAEB; color: #A84A52; border: 1px solid #A84A52; padding: 2px 10px; }
+.tag-plain { background: #F6F6F3; color: #555555; border: 1px solid #111111; padding: 2px 10px; }
+h1 { margin: 0 0 12px; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; color: #111111; }
+h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
+.summary-p { margin: 0; color: #222222; max-width: 1120px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.kpi-box { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-label { font-size: 14px; color: #555555; font-weight: 400; margin-bottom: 4px; }
+.kpi-val { font-size: 28px; font-weight: 500; color: #111111; white-space: nowrap; }
+.kpi-val.accent { color: #A84A52; }
+.sec-block { margin-bottom: 42px; }
+.sec-head {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sec-num { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.panel-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px; }
+.gmap-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.gmap-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-btn { padding: 5px 11px; font-size: 13px; border: 1px solid #111111; background: #F6F6F3; color: #111111; cursor: pointer; }
+.gm-btn.active { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.gm-ext-link { font-size: 13.5px; color: #A84A52; border-bottom: 1px solid #A84A52; white-space: nowrap; }
+.gmap-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: #333333; align-items: center; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid #111111; margin-right: 5px; vertical-align: middle; }
+.lg-line { display: inline-block; width: 18px; height: 3px; background: #52729C; margin-right: 5px; vertical-align: middle; }
+.leaflet-container { z-index: 1 !important; font-family: inherit; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { border: none !important; }
+.hl-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-entry {
+  background: #FFFFFF; border: 1px solid #111111; padding: 14px 16px;
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+}
+.hl-entry.no-img { grid-template-columns: 1fr; }
+.hl-thumb { width: 150px; height: 112px; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.meta-badge { display: inline-block; font-size: 13.5px; color: #52729C; font-weight: 400; margin-bottom: 4px; }
+.day-block {
+  background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 3fr 9fr; gap: 24px; align-items: start;
+}
+.day-date { font-size: 15px; color: #A84A52; font-weight: 500; margin-bottom: 6px; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.day-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.food-box { background: #FFFFFF; border: 1px solid #111111; display: flex; flex-direction: column; }
+.food-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.food-body { padding: 16px 18px; }
+.food-tag { font-size: 13.5px; color: #528771; font-weight: 400; margin-bottom: 4px; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gal-box { background: #FFFFFF; border: 1px solid #111111; }
+.gal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 1px solid #111111; cursor: zoom-in; display: block; }
+.gal-cap { padding: 10px 14px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.cat-pill { font-size: 12.5px; color: #555555; border: 1px solid #CCCCCC; padding: 1px 6px; white-space: nowrap; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.rev-box { background: #FFFFFF; border: 1px solid #111111; padding: 20px 22px; }
+.rev-tag { display: inline-block; font-size: 13px; font-weight: 500; padding: 2px 9px; margin-bottom: 10px; border: 1px solid #111111; }
+.rev-tag.t1 { background: #F4EAEB; color: #A84A52; border-color: #A84A52; }
+.rev-tag.t2 { background: #EBF0F5; color: #52729C; border-color: #52729C; }
+.rev-tag.t3 { background: #EAF2EE; color: #528771; border-color: #528771; }
+.rev-tag.t4 { background: #F5EFE6; color: #A8824A; border-color: #A8824A; }
+.verdict-box { background: #FFFFFF; border: 1px solid #111111; border-left: 4px solid #A84A52; padding: 16px 22px; }
+.empty-note { background: #FFFFFF; border: 1px solid #111111; padding: 18px 20px; color: #555555; }
+.path-foot { margin-top: 12px; font-size: 14px; color: #555555; word-break: break-all; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 82vh; border: 2px solid #FFFFFF; }
+#lightbox-cap { color: #FFFFFF; margin-top: 12px; font-size: 16px; }
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-5-7, .day-block, .review-grid { grid-template-columns: 1fr; }
+  .hl-entry { grid-template-columns: 1fr; }
+  .hl-thumb { width: 100%; height: 200px; }
+}
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2025年8月至9月意大利威尼斯：威尼斯国际电影节 (Venice Film Festival)、建筑双年展 (Biennale Architettura) 与加尔达湖 (Lake Garda) - 世界漫步">
+<meta property="og:description" content="2025年8月至9月意大利威尼斯：威尼斯国际电影节 (Venice Film Festival)、建筑双年展 (Biennale Architettura) 与加尔达湖 (Lake Garda) - 世界漫步 · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="top-nav">
+  <div><a href="../../index.html">← 返回「世界漫步」主看板</a></div>
+  <div class="nav-links"><a href="37_dublin_bristol_9_16_9_19.html">← 上一段（更新）</a><a href="35_baku_8_5_8_8.html">下一段（更早） →</a></div>
+</nav>
+<main class="page-wrap">
+  <header class="hero-box">
+    <div class="tag-strip">
+      <span class="tag-red">Travel 2025</span>
+      <span class="tag-plain">2025-08-28 至 2025-09-06</span>
+      <span class="tag-plain">意大利</span>
+      <span class="tag-plain">把握度：高</span>
+      
+    </div>
+    <h1>2025年8月至9月意大利威尼斯：威尼斯国际电影节 (Venice Film Festival)、建筑双年展 (Biennale Architettura) 与加尔达湖 (Lake Garda)</h1>
+    <p class="summary-p">你傍晚飞抵意大利贝加莫后前往威尼斯，在丽都岛 (Lido di Venezia) 领取威尼斯国际电影节证件开启连续多日的观影与红毯现场行程。观影间隙你乘水上巴士往返威尼斯本岛游览圣马可广场、里亚托桥、黄金宫美术馆 (Ca&#x27; d&#x27;Oro) 与叹息桥 (Bridge of Sighs)，并参观了绿园城堡 (Giardini) 和军械库 (Arsenale) 两大展区的威尼斯国际建筑双年展，最后一天西行至加尔达湖东岸欣赏湖畔日落。</p>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">归档原图与视频</div><div class="kpi-val">291 项</div></div>
+    <div class="kpi-box"><div class="kpi-label">行程覆盖天数</div><div class="kpi-val">10 天</div></div>
+    <div class="kpi-box"><div class="kpi-label">核心看点记录</div><div class="kpi-val accent">9 处</div></div>
+    <div class="kpi-box"><div class="kpi-label">实拍饮食记录</div><div class="kpi-val">8 顿</div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">01</span>空间轨迹与去过的有趣地方</h2><span>途经：贝加莫 (Bergamo)、威尼斯、佩斯基耶拉 (Peschiera del Garda)</span></div>
+    <div class="grid-5-7">
+      <div class="panel-box">
+        
+<div class="gmap-toolbar">
+  <div class="gmap-btns">
+    <button type="button" class="gm-btn active" id="btn-gm-road" onclick="switchTile('road')">Google 街道图</button>
+    <button type="button" class="gm-btn" id="btn-gm-hyb" onclick="switchTile('hybrid')">Google 卫星图</button>
+    <button type="button" class="gm-btn" id="btn-gm-osm" onclick="switchTile('fallback')">备用底图</button>
+    <button type="button" class="gm-btn" onclick="fitCoreBounds()">聚焦核心区</button>
+    <button type="button" class="gm-btn" onclick="fitAllBounds()">全程视野</button>
+  </div>
+  <a class="gm-ext-link" href="https://www.google.com/maps/dir/45.442,12.321/45.405,12.368/45.439,12.319/45.405,12.363/45.405,12.363/45.437,12.335/45.433,12.352/45.441,12.322/45.405,12.364" target="_blank" rel="noopener">在 Google Maps 打开路线 ↗</a>
+</div>
+<div id="trip-gmap" style="width:100%;height:420px;border:1px solid #111111;background:#ECECE6;"></div>
+<div class="gmap-legend">
+  <span><i class="lg-dot" style="background:#528771;"></i>起点 08-28 21:02</span>
+  <span><i class="lg-dot" style="background:#A84A52;"></i>终点 09-06 20:06</span>
+  <span><i class="lg-line"></i>实测轨迹 143 点（点击圆点看实拍图）</span>
+</div>
+<script id="trip-gmap-data" type="application/json">{"pts": [[45.666, 9.701, "08-28 21:02"], [45.667, 9.7, "08-28 21:03"], [45.442, 12.321, "08-29 07:02"], [45.441, 12.321, "08-29 07:04"], [45.438, 12.336, "08-29 07:20"], [45.435, 12.336, "08-29 07:32"], [45.432, 12.341, "08-29 07:43"], [45.433, 12.347, "08-29 07:47"], [45.407, 12.368, "08-29 08:29"], [45.407, 12.369, "08-29 08:41"], [45.406, 12.369, "08-29 10:59"], [45.406, 12.368, "08-29 11:00"], [45.405, 12.367, "08-29 11:02"], [45.404, 12.366, "08-29 11:07"], [45.405, 12.367, "08-29 11:15"], [45.406, 12.368, "08-29 11:16"], [45.406, 12.369, "08-29 11:23"], [45.405, 12.369, "08-29 11:32"], [45.405, 12.368, "08-29 11:39"], [45.406, 12.369, "08-29 11:39"], [45.412, 12.368, "08-29 12:05"], [45.417, 12.368, "08-29 12:15"], [45.434, 12.341, "08-29 12:41"], [45.434, 12.34, "08-29 12:45"], [45.435, 12.339, "08-29 12:54"], [45.434, 12.34, "08-29 12:58"], [45.439, 12.319, "08-29 13:53"], [45.483, 12.236, "08-29 14:50"], [45.481, 12.239, "08-29 19:41"], [45.482, 12.24, "08-29 19:44"], [45.483, 12.241, "08-29 19:57"], [45.437, 12.32, "08-29 20:28"], [45.438, 12.32, "08-29 20:35"], [45.439, 12.32, "08-29 20:36"], [45.439, 12.319, "08-29 20:41"], [45.444, 12.325, "08-29 21:41"], [45.444, 12.331, "08-29 21:52"], [45.442, 12.333, "08-29 22:26"], [45.43, 12.309, "08-30 07:17"], [45.43, 12.31, "08-30 07:17"], [45.418, 12.369, "08-30 07:52"], [45.405, 12.363, "08-30 08:22"], [45.418, 12.369, "08-30 10:17"], [45.483, 12.241, "08-30 12:00"], [45.486, 12.242, "08-30 13:21"], [45.491, 12.243, "08-30 13:30"], [45.491, 12.241, "08-30 13:36"], [45.487, 12.233, "08-30 14:35"], [45.455, 12.293, "08-30 15:18"], [45.418, 12.369, "08-30 16:03"], [45.405, 12.363, "08-30 18:48"], [45.421, 12.365, "08-30 19:57"], [45.434, 12.344, "08-30 20:14"], [45.43, 12.357, "08-31 14:59"], [45.429, 12.358, "08-31 15:05"], [45.43, 12.358, "08-31 15:07"], [45.429, 12.358, "08-31 15:24"], [45.428, 12.358, "08-31 15:54"], [45.429, 12.358, "08-31 15:59"], [45.429, 12.357, "08-31 16:01"], [45.406, 12.361, "08-31 17:26"], [45.409, 12.36, "08-31 17:51"], [45.404, 12.363, "08-31 18:03"], [45.417, 12.37, "08-31 20:42"], [45.418, 12.37, "08-31 20:44"], [45.418, 12.369, "08-31 21:14"], [45.405, 12.363, "09-01 13:32"], [45.405, 12.362, "09-01 16:25"], [45.407, 12.368, "09-01 16:53"], [45.444, 12.325, "09-01 19:18"], [45.432, 12.329, "09-01 21:53"], [45.432, 12.338, "09-02 13:15"], [45.434, 12.34, "09-02 13:19"], [45.434, 12.339, "09-02 13:44"], [45.435, 12.34, "09-02 14:13"], [45.436, 12.338, "09-02 14:27"], [45.438, 12.338, "09-02 14:46"], [45.438, 12.336, "09-02 14:53"], [45.44, 12.332, "09-02 15:16"], [45.441, 12.332, "09-02 15:28"], [45.441, 12.331, "09-02 15:57"], [45.441, 12.332, "09-02 16:18"], [45.437, 12.335, "09-02 17:10"], [45.438, 12.337, "09-02 17:26"], [45.435, 12.341, "09-02 17:52"], [45.431, 12.343, "09-02 18:14"], [45.43, 12.343, "09-02 18:16"], [45.429, 12.343, "09-02 18:26"], [45.418, 12.369, "09-02 19:33"], [45.417, 12.368, "09-02 19:42"], [45.418, 12.369, "09-02 20:11"], [45.405, 12.367, "09-02 20:28"], [45.406, 12.368, "09-02 20:29"], [45.406, 12.367, "09-02 23:42"], [45.439, 12.316, "09-03 07:26"], [45.434, 12.346, "09-03 12:35"], [45.435, 12.35, "09-03 13:03"], [45.433, 12.351, "09-03 13:10"], [45.433, 12.352, "09-03 13:25"], [45.434, 12.352, "09-03 13:28"], [45.433, 12.353, "09-03 13:34"], [45.433, 12.354, "09-03 14:19"], [45.433, 12.353, "09-03 14:21"], [45.433, 12.354, "09-03 14:24"], [45.433, 12.352, "09-03 15:28"], [45.433, 12.35, "09-03 15:39"], [45.431, 12.334, "09-03 15:56"], [45.431, 12.335, "09-03 15:59"], [45.436, 12.342, "09-03 16:44"], [45.437, 12.341, "09-03 16:48"], [45.438, 12.342, "09-03 16:52"], [45.439, 12.337, "09-03 17:25"], [45.406, 12.368, "09-03 18:49"], [45.484, 12.233, "09-03 23:03"], [45.441, 12.322, "09-04 12:37"], [45.437, 12.338, "09-04 13:27"], [45.437, 12.339, "09-04 13:53"], [45.406, 12.368, "09-04 15:55"], [45.406, 12.367, "09-04 16:14"], [45.406, 12.368, "09-04 16:15"], [45.406, 12.367, "09-04 16:21"], [45.407, 12.368, "09-04 19:28"], [45.404, 12.366, "09-05 14:01"], [45.405, 12.367, "09-05 17:05"], [45.405, 12.368, "09-05 17:05"], [45.407, 12.368, "09-05 17:50"], [45.405, 12.367, "09-05 18:57"], [45.404, 12.367, "09-05 18:59"], [45.398, 12.362, "09-05 19:15"], [45.406, 12.363, "09-05 20:09"], [45.405, 12.364, "09-05 20:14"], [45.44, 10.699, "09-06 11:35"], [45.444, 10.694, "09-06 11:47"], [45.445, 10.694, "09-06 11:51"], [45.451, 10.697, "09-06 12:31"], [45.453, 10.698, "09-06 18:21"], [45.458, 10.704, "09-06 18:32"], [45.459, 10.705, "09-06 18:35"], [45.468, 10.713, "09-06 19:14"], [45.458, 10.704, "09-06 19:46"], [45.458, 10.703, "09-06 19:55"], [45.457, 10.702, "09-06 19:58"], [45.455, 10.699, "09-06 20:06"]], "core": [[45.442, 12.321], [45.441, 12.321], [45.438, 12.336], [45.435, 12.336], [45.432, 12.341], [45.433, 12.347], [45.407, 12.368], [45.407, 12.369], [45.406, 12.369], [45.406, 12.368], [45.405, 12.367], [45.404, 12.366], [45.405, 12.367], [45.406, 12.368], [45.406, 12.369], [45.405, 12.369], [45.405, 12.368], [45.406, 12.369], [45.412, 12.368], [45.417, 12.368], [45.434, 12.341], [45.434, 12.34], [45.435, 12.339], [45.434, 12.34], [45.439, 12.319], [45.483, 12.236], [45.481, 12.239], [45.482, 12.24], [45.483, 12.241], [45.437, 12.32], [45.438, 12.32], [45.439, 12.32], [45.439, 12.319], [45.444, 12.325], [45.444, 12.331], [45.442, 12.333], [45.43, 12.309], [45.43, 12.31], [45.418, 12.369], [45.405, 12.363], [45.418, 12.369], [45.483, 12.241], [45.486, 12.242], [45.491, 12.243], [45.491, 12.241], [45.487, 12.233], [45.455, 12.293], [45.418, 12.369], [45.405, 12.363], [45.421, 12.365], [45.434, 12.344], [45.43, 12.357], [45.429, 12.358], [45.43, 12.358], [45.429, 12.358], [45.428, 12.358], [45.429, 12.358], [45.429, 12.357], [45.406, 12.361], [45.409, 12.36], [45.404, 12.363], [45.417, 12.37], [45.418, 12.37], [45.418, 12.369], [45.405, 12.363], [45.405, 12.362], [45.407, 12.368], [45.444, 12.325], [45.432, 12.329], [45.432, 12.338], [45.434, 12.34], [45.434, 12.339], [45.435, 12.34], [45.436, 12.338], [45.438, 12.338], [45.438, 12.336], [45.44, 12.332], [45.441, 12.332], [45.441, 12.331], [45.441, 12.332], [45.437, 12.335], [45.438, 12.337], [45.435, 12.341], [45.431, 12.343], [45.43, 12.343], [45.429, 12.343], [45.418, 12.369], [45.417, 12.368], [45.418, 12.369], [45.405, 12.367], [45.406, 12.368], [45.406, 12.367], [45.439, 12.316], [45.434, 12.346], [45.435, 12.35], [45.433, 12.351], [45.433, 12.352], [45.434, 12.352], [45.433, 12.353], [45.433, 12.354], [45.433, 12.353], [45.433, 12.354], [45.433, 12.352], [45.433, 12.35], [45.431, 12.334], [45.431, 12.335], [45.436, 12.342], [45.437, 12.341], [45.438, 12.342], [45.439, 12.337], [45.406, 12.368], [45.484, 12.233], [45.441, 12.322], [45.437, 12.338], [45.437, 12.339], [45.406, 12.368], [45.406, 12.367], [45.406, 12.368], [45.406, 12.367], [45.407, 12.368], [45.404, 12.366], [45.405, 12.367], [45.405, 12.368], [45.407, 12.368], [45.405, 12.367], [45.404, 12.367], [45.398, 12.362], [45.406, 12.363], [45.405, 12.364]], "pins": [{"lat": 45.441, "lon": 12.3214, "hm": "08-29 07:04", "img": "../../assets/img/e5/e5c392b6fe04.webp", "cap": "清晨威尼斯大运河与小圣西门教堂绿顶"}, {"lat": 45.4071, "lon": 12.3677, "hm": "08-29 08:29", "img": "../../assets/img/38/3805c4204ed6.webp", "cap": "丽都岛威尼斯国际电影节主会场"}, {"lat": 45.417, "lon": 12.3681, "hm": "08-29 12:19", "img": "../../assets/img/38/38151e9b215d.webp", "cap": "丽都岛码头旁的金色圣马可飞狮雕像"}, {"lat": 45.4335, "lon": 12.3397, "hm": "08-29 13:02", "img": "../../assets/img/aa/aac197cff459.webp", "cap": "圣马可小广场 (Piazzetta San Marco) 飞狮石柱与宪法桥 (Ponte della Costituzione) 夜景"}, {"lat": 45.4386, "lon": 12.3198, "hm": "08-29 20:38", "img": "../../assets/img/9b/9b9a6a8cce0b.webp", "cap": "夜间横跨大运河的威尼斯宪法桥"}, {"lat": 45.4178, "lon": 12.3691, "hm": "08-30 07:52", "img": "../../assets/img/63/639261e5e75b.webp", "cap": "餐饮：意式卡布奇诺配纸托小蛋糕 (Cappuccino e Tortino)"}, {"lat": 45.4177, "lon": 12.3687, "hm": "08-30 16:07", "img": "../../assets/img/ae/ae3364d5083a.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.4336, "lon": 12.3437, "hm": "08-30 20:14", "img": "../../assets/img/3e/3e203cd8e67b.webp", "cap": "圣马可水道 (Bacino di San Marco) 与安康圣母大教堂日落"}, {"lat": 45.4304, "lon": 12.3565, "hm": "08-31 14:59", "img": "../../assets/img/92/922e227ba827.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.4292, "lon": 12.3581, "hm": "08-31 15:31", "img": "../../assets/img/a1/a1375d6b350f.webp", "cap": "威尼斯建筑双年展绿园城堡展区 (Biennale Architettura - Giardini)"}, {"lat": 45.4284, "lon": 12.3579, "hm": "08-31 15:57", "img": "../../assets/img/54/547db885607f.webp", "cap": "绿园城堡国家馆内的圆桌与枯枝装置"}, {"lat": 45.4287, "lon": 12.3575, "hm": "08-31 16:03", "img": "../../assets/img/21/214aae769eba.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.4181, "lon": 12.3695, "hm": "08-31 20:44", "img": "../../assets/img/e0/e04b06185afb.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.4073, "lon": 12.3682, "hm": "09-01 16:53", "img": "../../assets/img/2a/2a34f3e5510d.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.434, "lon": 12.339, "hm": "09-02 13:53", "img": "../../assets/img/6a/6a7eecadd1f7.webp", "cap": "圣马可钟楼 (St Mark's Campanile) 远眺与里亚托桥大运河"}, {"lat": 45.438, "lon": 12.3359, "hm": "09-02 14:53", "img": "../../assets/img/94/944f73f6bf5d.webp", "cap": "里亚托桥俯拍大运河游船与贡多拉"}, {"lat": 45.4411, "lon": 12.332, "hm": "09-02 16:27", "img": "../../assets/img/9d/9dff0483b28e.webp", "cap": "黄金宫美术馆展出的古典金饰藏品"}, {"lat": 45.435, "lon": 12.3407, "hm": "09-02 17:52", "img": "../../assets/img/00/00ddab7c3ede.webp", "cap": "黄金宫美术馆与叹息桥"}, {"lat": 45.4179, "lon": 12.3687, "hm": "09-02 20:11", "img": "../../assets/img/96/963722eb28a1.webp", "cap": "丽都岛码头傍晚橙红色晚霞海面"}, {"lat": 45.4057, "lon": 12.3673, "hm": "09-02 23:42", "img": "../../assets/img/dc/dcb522a6def5.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.4334, "lon": 12.3531, "hm": "09-03 13:56", "img": "../../assets/img/3f/3f96f2fec36d.webp", "cap": "威尼斯建筑双年展军械库展区 (Biennale Architettura - Arsenale)"}, {"lat": 45.4334, "lon": 12.3534, "hm": "09-03 14:21", "img": "../../assets/img/a8/a8b148b93640.webp", "cap": "军械库展出的红土雕花圆形建筑模型"}, {"lat": 45.4333, "lon": 12.3545, "hm": "09-03 14:46", "img": "../../assets/img/63/635d55edd940.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.4379, "lon": 12.3423, "hm": "09-03 16:56", "img": "../../assets/img/6d/6d80a85ce340.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.406, "lon": 12.3678, "hm": "09-03 21:21", "img": "../../assets/img/65/650130148907.webp", "cap": "丽都岛电影宫红毯与深夜影厅放映"}, {"lat": 45.4373, "lon": 12.3392, "hm": "09-04 13:53", "img": "../../assets/img/4b/4b056169b3ab.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.4057, "lon": 12.3678, "hm": "09-04 16:10", "img": "../../assets/img/93/93f2a6db64f8.webp", "cap": "丽都岛红毯近距离抓拍电影节嘉宾"}, {"lat": 45.4065, "lon": 12.3683, "hm": "09-05 17:50", "img": "../../assets/img/ab/abb3b92f928e.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.4063, "lon": 12.3632, "hm": "09-05 20:09", "img": "../../assets/img/d1/d10b732804f8.webp", "cap": "Venice 8.28-9.6"}, {"lat": 45.453, "lon": 10.6979, "hm": "09-06 18:21", "img": "../../assets/img/f5/f5641b9b5bca.webp", "cap": "加尔达湖东岸碎石滩与日落栈道"}, {"lat": 45.4576, "lon": 10.7032, "hm": "09-06 19:55", "img": "../../assets/img/07/07e73ca8b159.webp", "cap": "加尔达湖畔芦苇木栈道日落"}]}</script>
+<script>
+(function() {
+  if (typeof L === 'undefined') return;
+  const raw = JSON.parse(document.getElementById('trip-gmap-data').textContent);
+  const map = L.map('trip-gmap', { preferCanvas: true, zoomControl: true });
+
+  const layers = {
+    road: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Map data &copy; Google'
+    }),
+    hybrid: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=zh-CN&x={x}&y={y}&z={z}', {
+      subdomains: ['0','1','2','3'], maxZoom: 20, attribution: 'Imagery &copy; Google'
+    }),
+    fallback: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO'
+    })
+  };
+
+  let curLayer = layers.road;
+  curLayer.addTo(map);
+
+  window.switchTile = function(mode) {
+    if (curLayer) map.removeLayer(curLayer);
+    curLayer = (mode === 'hybrid') ? layers.hybrid : (mode === 'fallback' ? layers.fallback : layers.road);
+    curLayer.addTo(map);
+    document.getElementById('btn-gm-road').classList.toggle('active', mode === 'road');
+    document.getElementById('btn-gm-hyb').classList.toggle('active', mode === 'hybrid');
+    document.getElementById('btn-gm-osm').classList.toggle('active', mode === 'fallback');
+  };
+
+  // 若当前网络未开代理导致 Google 瓦片超时，自动平滑切至备用街道底图防止空白
+  const probe = new Image();
+  let settled = false;
+  const timer = setTimeout(function() {
+    if (!settled && curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  }, 6000);
+  probe.onload = function() { settled = true; clearTimeout(timer); };
+  probe.onerror = function() {
+    settled = true; clearTimeout(timer);
+    if (curLayer === layers.road) {
+      switchTile('fallback');
+    }
+  };
+  probe.src = 'https://mt1.google.com/vt/lyrs=m&x=1&y=1&z=1';
+
+  const latlngs = raw.pts.map(function(p) { return [p[0], p[1]]; });
+  if (latlngs.length >= 2) {
+    L.polyline(latlngs, { color: '#FFFFFF', weight: 5.5, opacity: 0.85 }).addTo(map);
+    L.polyline(latlngs, { color: '#52729C', weight: 3.2, opacity: 0.95 }).addTo(map);
+  }
+
+  // 绘制沿途实拍照片锚点（点击弹出照片缩略图与 Google Maps 单点外链）
+  raw.pins.forEach(function(pin) {
+    const m = L.circleMarker([pin.lat, pin.lon], {
+      radius: 5.5, fillColor: '#A84A52', color: '#FFFFFF', weight: 1.5, fillOpacity: 0.9
+    }).addTo(map);
+    const imgHtml = pin.img
+      ? '<img src="' + pin.img + '" style="width:190px;height:130px;object-fit:cover;border:1px solid #111;display:block;margin-bottom:6px;cursor:zoom-in;" onclick="openLb(this.src, \'' + (pin.cap || '').replace(/'/g, '') + '\')"/ loading="lazy" decoding="async">'
+      : '';
+    const gUrl = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lon;
+    m.bindPopup(
+      '<div style="font-size:13px;line-height:1.45;min-width:190px;">' +
+      imgHtml +
+      '<div style="color:#52729C;font-size:12px;">' + pin.hm + '</div>' +
+      '<div style="font-weight:500;color:#111;margin:2px 0 4px;">' + pin.cap + '</div>' +
+      '<a href="' + gUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:#A84A52;">在 Google Maps 查看此点 ↗</a>' +
+      '</div>'
+    );
+  });
+
+  // 绘制起点（鼠尾草绿）与终点（低饱和砖红）
+  const sp = raw.pts[0], ep = raw.pts[raw.pts.length - 1];
+  L.circleMarker([sp[0], sp[1]], { radius: 7.5, fillColor: '#528771', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程起点</b><br/>时间：' + sp[2] + '<br/>坐标：' + sp[0] + ', ' + sp[1]).addTo(map);
+  L.circleMarker([ep[0], ep[1]], { radius: 7.5, fillColor: '#A84A52', color: '#111111', weight: 2, fillOpacity: 1 })
+    .bindPopup('<b>行程终点</b><br/>时间：' + ep[2] + '<br/>坐标：' + ep[0] + ', ' + ep[1]).addTo(map);
+
+  window.fitCoreBounds = function() {
+    const b = L.latLngBounds(raw.core);
+    if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
+  };
+  window.fitAllBounds = function() {
+    const b = L.latLngBounds(latlngs);
+    if (b.isValid()) map.fitBounds(b, { padding: [28, 28], maxZoom: 14 });
+  };
+  fitCoreBounds();
+})();
+</script>
+
+        </div>
+      <div class="hl-list"><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/38/3805c4204ed6.webp" alt="丽都岛威尼斯国际电影节主会场" onclick="openLb(this.src, '丽都岛威尼斯国际电影节主会场')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 上午</span><h3>丽都岛威尼斯国际电影节主会场</h3><div>从圣卢西亚火车站外乘水上巴士登上丽都岛，领好威尼斯国际电影节绿色挂绳证件与ACTV水上交通卡，在码头金色圣马可飞狮雕像 (Lion of Saint Mark) 与亚得里亚海 (Adriatic Sea) 海滩边漫步。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/aa/aac197cff459.webp" alt="圣马可小广场 (Piazzetta San Marco) 飞狮石柱与宪法桥 (Ponte della Costituzione) 夜景" onclick="openLb(this.src, '圣马可小广场 (Piazzetta San Marco) 飞狮石柱与宪法桥 (Ponte della Costituzione) 夜景')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 2 下午至夜间</span><h3>圣马可小广场 (Piazzetta San Marco) 飞狮石柱与宪法桥 (Ponte della Costituzione) 夜景</h3><div>在威尼斯本岛仰拍高耸花岗岩柱顶端的圣马可飞狮雕像，入夜后欣赏横跨大运河 (Grand Canal) 的宪法桥灯光与红光映照的老城水巷。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/3e/3e203cd8e67b.webp" alt="圣马可水道 (Bacino di San Marco) 与安康圣母大教堂日落" onclick="openLb(this.src, '圣马可水道 (Bacino di San Marco) 与安康圣母大教堂日落')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 3 傍晚</span><h3>圣马可水道 (Bacino di San Marco) 与安康圣母大教堂日落</h3><div>乘水上巴士经过圣马可水道，抓拍橙金色晚霞下安康圣母大教堂圆顶与威尼斯海关大楼 (Punta della Dogana) 的剪影。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/a1/a1375d6b350f.webp" alt="威尼斯建筑双年展绿园城堡展区 (Biennale Architettura - Giardini)" onclick="openLb(this.src, '威尼斯建筑双年展绿园城堡展区 (Biennale Architettura - Giardini)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 4 下午</span><h3>威尼斯建筑双年展绿园城堡展区 (Biennale Architettura - Giardini)</h3><div>持双年展门票进入绿园城堡 (Giardini della Biennale) 各国国家馆 (National Pavilions)，观看木条立面展馆、拼木圆桌枯枝装置与现代主义半户外白纱庭院。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/6a/6a7eecadd1f7.webp" alt="圣马可钟楼 (St Mark&#x27;s Campanile) 远眺与里亚托桥大运河" onclick="openLb(this.src, '圣马可钟楼 (St Mark&#x27;s Campanile) 远眺与里亚托桥大运河')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 6 下午</span><h3>圣马可钟楼 (St Mark&#x27;s Campanile) 远眺与里亚托桥大运河</h3><div>从高处俯瞰威尼斯泻湖 (Venetian Lagoon) 对岸的圣乔治马焦雷岛 (San Giorgio Maggiore) 教堂，随后走上里亚托桥观看大运河里往来的贡多拉 (Gondola) 与汽船。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/00/00ddab7c3ede.webp" alt="黄金宫美术馆与叹息桥" onclick="openLb(this.src, '黄金宫美术馆与叹息桥')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 6 下午</span><h3>黄金宫美术馆与叹息桥</h3><div>参观大运河畔黄金宫美术馆内的青铜雕塑与金饰古家具，傍晚走到麦秆桥 (Ponte della Paglia) 远望总督宫 (Doge&#x27;s Palace) 旁的白色石砌叹息桥 (Ponte dei Sospiri)。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/3f/3f96f2fec36d.webp" alt="威尼斯建筑双年展军械库展区 (Biennale Architettura - Arsenale)" onclick="openLb(this.src, '威尼斯建筑双年展军械库展区 (Biennale Architettura - Arsenale)')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 7 下午</span><h3>威尼斯建筑双年展军械库展区 (Biennale Architettura - Arsenale)</h3><div>深入军械库 (Arsenale di Venezia) 红砖老船厂展馆，依次观看悬挂式空调外机阵列、巨型白色编织网空间装置、红土雕花圆形建筑模型与水滴状声学墙面。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/65/650130148907.webp" alt="丽都岛电影宫红毯与深夜影厅放映" onclick="openLb(this.src, '丽都岛电影宫红毯与深夜影厅放映')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 6 至 Day 8</span><h3>丽都岛电影宫红毯与深夜影厅放映</h3><div>在丽都岛威尼斯电影节场馆 (Festival Venues at Lido) 内观看深夜场电影放映，并在红毯围栏旁近距离拍摄身着红西装为影迷签名互动的主创嘉宾。</div></div></div><div class="hl-entry"><img class="hl-thumb" src="../../assets/img/f5/f5641b9b5bca.webp" alt="加尔达湖东岸碎石滩与日落栈道" onclick="openLb(this.src, '加尔达湖东岸碎石滩与日落栈道')"/ loading="lazy" decoding="async"><div><span class="meta-badge">Day 10 傍晚</span><h3>加尔达湖东岸碎石滩与日落栈道</h3><div>离开威尼斯前往加尔达湖 (Lago di Garda) 东岸佩斯基耶拉至拉齐塞 (Lazise) 一带，在清澈湖水碎石滩散步并沿芦苇木栈道欣赏湖面落日。</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">02</span>逐日行程图文梳理</h2><span>按当地时区时间顺序排列</span></div>
+    <div class="day-block"><div><div class="day-date">2025-08-28</div><h3>傍晚乘机穿过云海飞抵意大利米兰贝加莫机场</h3><div>傍晚乘航班欣赏云层之上的金色落日余晖，夜间降落意大利贝加莫机场开启行程。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/7c/7c544c9b1ab5.webp" alt="傍晚乘机穿过云海飞抵意大利米兰贝加莫机场" onclick="openLb(this.src, '傍晚乘机穿过云海飞抵意大利米兰贝加莫机场')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-08-29</div><h3>抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游</h3><div>清晨抵达威尼斯大运河畔，上丽都岛领好威尼斯电影节证件并看亚得里亚海沙滩与金色飞狮，下午逛圣马可小广场，夜间看宪法桥与水巷红灯。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/e5/e5c392b6fe04.webp" alt="抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游" onclick="openLb(this.src, '抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/38/3805c4204ed6.webp" alt="抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游" onclick="openLb(this.src, '抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/38/38151e9b215d.webp" alt="抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游" onclick="openLb(this.src, '抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/aa/aac197cff459.webp" alt="抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游" onclick="openLb(this.src, '抵达威尼斯、丽都岛领威尼斯电影节证件与水城夜游')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-08-30</div><h3>丽都岛意式卡布奇诺早餐、梅斯特雷往返与安康圣母大教堂日落</h3><div>早晨在丽都岛喝卡布奇诺咖啡配纸托小蛋糕，午后往返大陆梅斯特雷 (Mestre) 住处与丽都岛码头，傍晚在水上巴士上欣赏安康圣母大教堂 (Santa Maria della Salute) 日落。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/63/639261e5e75b.webp" alt="丽都岛意式卡布奇诺早餐、梅斯特雷往返与安康圣母大教堂日落" onclick="openLb(this.src, '丽都岛意式卡布奇诺早餐、梅斯特雷往返与安康圣母大教堂日落')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/ae/ae3364d5083a.webp" alt="丽都岛意式卡布奇诺早餐、梅斯特雷往返与安康圣母大教堂日落" onclick="openLb(this.src, '丽都岛意式卡布奇诺早餐、梅斯特雷往返与安康圣母大教堂日落')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/3e/3e203cd8e67b.webp" alt="丽都岛意式卡布奇诺早餐、梅斯特雷往返与安康圣母大教堂日落" onclick="openLb(this.src, '丽都岛意式卡布奇诺早餐、梅斯特雷往返与安康圣母大教堂日落')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-08-31</div><h3>威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞</h3><div>下午前往绿园城堡展区参观第 19 届威尼斯国际建筑双年展多座国家馆及庭院装置，傍晚回丽都岛隔威尼斯泻湖远眺本岛暮色。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/92/922e227ba827.webp" alt="威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞" onclick="openLb(this.src, '威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/a1/a1375d6b350f.webp" alt="威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞" onclick="openLb(this.src, '威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/21/214aae769eba.webp" alt="威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞" onclick="openLb(this.src, '威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/e0/e04b06185afb.webp" alt="威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞" onclick="openLb(this.src, '威尼斯建筑双年展绿园城堡国家馆与泻湖晚霞')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-01</div><h3>丽都岛威尼斯国际电影节场馆观影日程</h3><div>全天主要在丽都岛电影节核心区域活动，查看木板张贴的展映排片单并乘船往返威尼斯本岛。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/2a/2a34f3e5510d.webp" alt="丽都岛威尼斯国际电影节场馆观影日程" onclick="openLb(this.src, '丽都岛威尼斯国际电影节场馆观影日程')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-02</div><h3>圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥</h3><div>下午在威尼斯本岛登高俯瞰圣乔治马焦雷岛，走过里亚托桥参观黄金宫美术馆与叹息桥，傍晚回丽都岛看橙红晚霞并参加电影节深夜场放映。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/6a/6a7eecadd1f7.webp" alt="圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥" onclick="openLb(this.src, '圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/94/944f73f6bf5d.webp" alt="圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥" onclick="openLb(this.src, '圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/00/00ddab7c3ede.webp" alt="圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥" onclick="openLb(this.src, '圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/dc/dcb522a6def5.webp" alt="圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥" onclick="openLb(this.src, '圣乔治马焦雷岛远眺、里亚托桥、黄金宫与叹息桥')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-03</div><h3>建筑双年展军械库展区、摇滚书摊与电影节夜间红毯</h3><div>下午参观军械库老船厂内的大型建筑与艺术装置，顺路逛巴洛克教堂与摇滚乐队主题书摊，夜间在丽都岛电影节红毯 (Red Carpet) 拍摄主创签名互动。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/3f/3f96f2fec36d.webp" alt="建筑双年展军械库展区、摇滚书摊与电影节夜间红毯" onclick="openLb(this.src, '建筑双年展军械库展区、摇滚书摊与电影节夜间红毯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/63/635d55edd940.webp" alt="建筑双年展军械库展区、摇滚书摊与电影节夜间红毯" onclick="openLb(this.src, '建筑双年展军械库展区、摇滚书摊与电影节夜间红毯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/6d/6d80a85ce340.webp" alt="建筑双年展军械库展区、摇滚书摊与电影节夜间红毯" onclick="openLb(this.src, '建筑双年展军械库展区、摇滚书摊与电影节夜间红毯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/65/650130148907.webp" alt="建筑双年展军械库展区、摇滚书摊与电影节夜间红毯" onclick="openLb(this.src, '建筑双年展军械库展区、摇滚书摊与电影节夜间红毯')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-04</div><h3>威尼斯街巷意式冰淇淋老店与电影节白昼红毯</h3><div>中午在威尼斯本岛逛街经过手工意式冰淇淋老店 (Artisanal Gelateria)，下午回到丽都岛红毯区近距离拍摄出席威尼斯电影节的电影嘉宾。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/4b/4b056169b3ab.webp" alt="威尼斯街巷意式冰淇淋老店与电影节白昼红毯" onclick="openLb(this.src, '威尼斯街巷意式冰淇淋老店与电影节白昼红毯')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/93/93f2a6db64f8.webp" alt="威尼斯街巷意式冰淇淋老店与电影节白昼红毯" onclick="openLb(this.src, '威尼斯街巷意式冰淇淋老店与电影节白昼红毯')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-05</div><h3>丽都岛红色影厅广场与威尼斯双年展银狮标志收官</h3><div>在丽都岛红色影厅外的露天伞座休息看片，夜间拍摄威尼斯双年展 (La Biennale di Venezia) 银色飞狮徽标告别电影节。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/ab/abb3b92f928e.webp" alt="丽都岛红色影厅广场与威尼斯双年展银狮标志收官" onclick="openLb(this.src, '丽都岛红色影厅广场与威尼斯双年展银狮标志收官')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/d1/d10b732804f8.webp" alt="丽都岛红色影厅广场与威尼斯双年展银狮标志收官" onclick="openLb(this.src, '丽都岛红色影厅广场与威尼斯双年展银狮标志收官')"/ loading="lazy" decoding="async"></div></div><div class="day-block"><div><div class="day-date">2025-09-06</div><h3>西行游览加尔达湖东岸碎石滩与日落栈道</h3><div>离开威尼斯前往佩斯基耶拉一带的加尔达湖东南岸，沿着碎石湖滩与木栈道散步，欣赏群山环抱的湖面金色日落。</div></div><div class="photo-strip"><img class="day-img" src="../../assets/img/f5/f5641b9b5bca.webp" alt="西行游览加尔达湖东岸碎石滩与日落栈道" onclick="openLb(this.src, '西行游览加尔达湖东岸碎石滩与日落栈道')"/ loading="lazy" decoding="async"><img class="day-img" src="../../assets/img/07/07e73ca8b159.webp" alt="西行游览加尔达湖东岸碎石滩与日落栈道" onclick="openLb(this.src, '西行游览加尔达湖东岸碎石滩与日落栈道')"/ loading="lazy" decoding="async"></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">03</span>旅途餐饮实录（吃了什么）</h2><span>依据实拍餐食画面整理</span></div>
+    <div class="food-grid"><div class="food-box"><img class="food-img" src="../../assets/img/ea/ea50687006ff.webp" alt="番茄大虾意面配红酒 (Spaghetti ai Gamberoni)" onclick="openLb(this.src, '番茄大虾意面配红酒 (Spaghetti ai Gamberoni)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-29 午餐 | 威尼斯梅斯特雷地区餐厅 (Mestre, Venice)</div><h3>番茄大虾意面配红酒 (Spaghetti ai Gamberoni)</h3><div>白色宽边深盘中盛放着卷好的番茄大虾意面，周围摆着四只带壳大虾和两颗圣女果，表面撒有欧芹碎，旁侧配有一杯深红色葡萄酒和刀叉。 食材：硬粒小麦长意面 (Spaghetti)、带头大虾 (Gamberoni)、樱桃番茄 (Pomodorini)、新鲜欧芹 (Prezzemolo)、大蒜及橄榄油，采取煮面后与炒香的海鲜番茄酱汁拌匀收汁的烹调手法，佐以红葡萄酒。 典故：在威尼斯及亚得里亚海沿岸餐馆中，厨师习惯用带头壳的整只大虾直接煎炒，让虾头里的汁液融入橄榄油与番茄酱中为意面增鲜。当地传统习惯用白葡萄酒搭配海鲜面食，但现代餐桌上直接点一杯红葡萄酒佐餐也十分常见。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a3/a35ddaea184a.webp" alt="海鲜炒饭 (Riso Saltato ai Frutti di Mare)" onclick="openLb(this.src, '海鲜炒饭 (Riso Saltato ai Frutti di Mare)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-29 晚餐 | 威尼斯主岛中餐馆 (Venice)</div><h3>海鲜炒饭 (Riso Saltato ai Frutti di Mare)</h3><div>白色方形浅盘中盛满炒得粒粒分明的海鲜炒饭，可见整只虾仁、白色鱿鱼片、青豆、碎炒蛋和葱花，盘边放着一把金属汤勺。 食材：长粒米饭、虾仁、鱿鱼、鸡蛋、青豆、葱花及食盐等调味料，采用中式旺火快炒 (Wok-frying) 手法将米饭与海鲜鸡蛋炒散炒香。 典故：在意大利各地的中餐馆菜单上，加入青豆、鸡蛋与肉类或海鲜同炒的米饭通常被称为广式炒饭。华裔厨师结合国内炒饭技法与当地顾客喜爱的海鲜食材进行改良，使这类热气腾腾的炒饭成为威尼斯晚间餐桌上的常见主食。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/63/639261e5e75b.webp" alt="意式卡布奇诺配纸托小蛋糕 (Cappuccino e Tortino)" onclick="openLb(this.src, '意式卡布奇诺配纸托小蛋糕 (Cappuccino e Tortino)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-08-30 早餐 | 威尼斯丽都岛码头咖啡馆 (Lido di Venezia)</div><h3>意式卡布奇诺配纸托小蛋糕 (Cappuccino e Tortino)</h3><div>大理石圆桌上摆放着一杯奶泡绵密的卡布奇诺咖啡、一张消费小票，以及一个装在白色褶皱纸托中的金黄色烘焙小蛋糕。 食材：深度烘焙意式浓缩咖啡 (Espresso) 与蒸汽打发全脂牛奶奶泡 (Steamed Milk Foam)，搭配面粉、鸡蛋、黄油与砂糖烘烤而成的海绵纸托蛋糕 (Tortino)。 典故：卡布奇诺的名字来源于天主教修会修士所穿的深褐色连帽长袍，因为浓缩咖啡混合牛奶与奶泡后的色泽与该服饰颜色相近。在意大利饮食习俗中，本地人通常只在上午十一点前饮用卡布奇诺，并习惯搭配小蛋糕或牛角包作为轻便早餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/5f/5ffd940ba585.webp" alt="土耳其旋转烤肉夹饼 (Döner Kebab)" onclick="openLb(this.src, '土耳其旋转烤肉夹饼 (Döner Kebab)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-02 午餐 | 威尼斯主岛街头快餐店 (Venice)</div><h3>土耳其旋转烤肉夹饼 (Döner Kebab)</h3><div>一只印有红色字母的白色纸袋中包裹着切开的面饼，里面夹着层层烤肉片，表面淋有白色酸奶蒜蓉酱和红色辣味番茄酱。 食材：烘烤蓬松的圆口袋面饼 (Pita)、垂直炭火旋转烤熟的肉片、酸奶大蒜白酱 (Yogurt Garlic Sauce) 及辣味红酱，采用现片烤肉夹入热面饼并淋酱的制作方式。 典故：土耳其语中的多纳意为旋转，指将腌制好的肉片叠穿在垂直铁签上边转动边烤熟，外层焦香后再用长刀片下。这种价廉饱腹的街头快餐在威尼斯等欧洲旅游城市随处可见，是赶路游客与当地上班族常见的便捷午餐。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/39/3962cad8c094.webp" alt="意式蛤蜊意面 (Spaghetti alle Vongole)" onclick="openLb(this.src, '意式蛤蜊意面 (Spaghetti alle Vongole)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-02 午后简餐 | 威尼斯主岛街区餐馆 (Venice)</div><h3>意式蛤蜊意面 (Spaghetti alle Vongole)</h3><div>白色椭圆形大盘中盛着蛤蜊意面，面条间混有十余颗带壳花蛤及切碎的绿色欧芹，盘底留有清亮的蒜香橄榄油汁。 食材：硬粒小麦意大利直面 (Spaghetti)、带壳新鲜蛤蜊 (Vongole)、大蒜、特级初榨橄榄油、干白葡萄酒与新鲜欧芹，采用橄榄油爆香蒜末后焖煮蛤蜊至开口再拌入面条的做法。 典故：烹制这道经典海鲜意面时，蛤蜊在锅中受热吐出的咸鲜汤汁会与白葡萄酒、橄榄油融合成清鲜酱汁，紧贴在有嚼劲的面条表面。意大利传统做法讲究不加番茄也不撒奶酪粉，以完整保留贝类自身的鲜甜风味。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/ce/ce80318bb330.webp" alt="铁板大虾 (Gamberoni alla Piastra)" onclick="openLb(this.src, '铁板大虾 (Gamberoni alla Piastra)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-03 夜宵 | 威尼斯梅斯特雷地区中餐馆 (Mestre, Venice)</div><h3>铁板大虾 (Gamberoni alla Piastra)</h3><div>木托盘上的黑色铸铁盘内盛着红亮勾芡的铁板大虾，虾仁与胡萝卜片、青葱段、洋葱块及黑木耳在酱汁中冒着油亮光泽。 食材：大虾仁、胡萝卜、青葱、洋葱、黑木耳及酱油淀粉调制的芡汁，先将食材大火爆炒调味，再倒入烧热的厚底铸铁盘中持续保温呈上。 典故：服务员端菜上桌前会先把厚重铁板烧至高温，再淋入炒好的菜肴与浓郁芡汁，让食物在食客面前发出滋滋声响并散发焦香。威尼斯主岛之外的梅斯特雷城区聚集了多家面向游客与当地居民的中餐馆，夜间仍能吃到这类热气饱满的中式铁板菜。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/a7/a71fc3d1c8d2.webp" alt="意式手工冰淇淋甜筒 (Gelato Artigianale)" onclick="openLb(this.src, '意式手工冰淇淋甜筒 (Gelato Artigianale)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-04 下午甜点 | 威尼斯主岛街区手工冰淇淋店 (Venice)</div><h3>意式手工冰淇淋甜筒 (Gelato Artigianale)</h3><div>手拿一只脆皮甜筒，上面抹着奶白色夹杂细碎巧克力屑的意式冰淇淋，顶部斜插着一片印有店铺图案的圆形薄脆威化饼干。 食材：鲜牛奶、稀奶油、白砂糖及细碎黑巧克力屑 (Stracciatella)，搭配烤制的酥脆蛋卷甜筒 (Cono) 与印字圆形威化饼 (Cialda)，采取低速慢搅并控制空气含量的传统工艺制成。 典故：与工业生产的普通冰淇淋相比，意式手工冰淇淋在搅拌过程中混入的空气更少，脂肪含量相对较低且储存温度略高，因此入口更加绵密顺滑。威尼斯街头店铺常在甜筒顶部插上一片印有自家标志的脆威化饼，既方便舀取冰淇淋又能作为点心食用。</div></div></div><div class="food-box"><img class="food-img" src="../../assets/img/d8/d8e8b9acbc91.webp" alt="炸肉排配薯条 (Cotoletta con Patatine Fritte)" onclick="openLb(this.src, '炸肉排配薯条 (Cotoletta con Patatine Fritte)')"/ loading="lazy" decoding="async"><div class="food-body"><div class="food-tag">2025-09-06 午餐 | 加尔达湖佩斯基耶拉餐厅 (Peschiera del Garda)</div><h3>炸肉排配薯条 (Cotoletta con Patatine Fritte)</h3><div>彩色几何花纹方形餐盘中放着一大块炸至金黄酥脆的裹粉肉排，旁边堆着大量金黄炸薯条，右上角配有一瓣新鲜黄柠檬。 食材：拍打松软的猪排或小牛肉排、鸡蛋液、面包糠、食用油、切条土豆及鲜柠檬，肉排经裹蛋液沾面包糠油炸 (Cotoletta)，搭配油炸薯条 (Patatine Fritte) 装盘。 典故：传统意北炸肉排讲究将肉锤薄后均匀裹上细面包糠炸至外酥里嫩，吃之前挤上几滴新鲜柠檬汁能有效化解油炸后的腻感。在加尔达湖畔的佩斯基耶拉等度假小镇，将大块炸肉排与薯条同盘供应是当地餐厅深受游客和家庭喜爱的经典餐食。</div></div></div></div>
+  </section>
+
+  <section class="sec-block">
+    <div class="sec-head"><h2><span class="sec-num">04</span>精选实拍画廊（点击放大）</h2><span>配套文档：36_Venice_8.28-9.6.md</span></div>
+    <div class="gal-grid"><div class="gal-box"><img class="gal-img" src="../../assets/img/e5/e5c392b6fe04.webp" alt="清晨威尼斯大运河与小圣西门教堂绿顶" onclick="openLb(this.src, '清晨威尼斯大运河与小圣西门教堂绿顶')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>清晨威尼斯大运河与小圣西门教堂绿顶</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/38/3805c4204ed6.webp" alt="威尼斯国际电影节证件与水上交通卡" onclick="openLb(this.src, '威尼斯国际电影节证件与水上交通卡')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>威尼斯国际电影节证件与水上交通卡</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/38/38151e9b215d.webp" alt="丽都岛码头旁的金色圣马可飞狮雕像" onclick="openLb(this.src, '丽都岛码头旁的金色圣马可飞狮雕像')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>丽都岛码头旁的金色圣马可飞狮雕像</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/aa/aac197cff459.webp" alt="圣马可小广场花岗岩柱顶飞狮剪影" onclick="openLb(this.src, '圣马可小广场花岗岩柱顶飞狮剪影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>圣马可小广场花岗岩柱顶飞狮剪影</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9b/9b9a6a8cce0b.webp" alt="夜间横跨大运河的威尼斯宪法桥" onclick="openLb(this.src, '夜间横跨大运河的威尼斯宪法桥')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>夜间横跨大运河的威尼斯宪法桥</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/63/639261e5e75b.webp" alt="丽都岛咖啡馆卡布奇诺与纸托蛋糕早餐" onclick="openLb(this.src, '丽都岛咖啡馆卡布奇诺与纸托蛋糕早餐')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>丽都岛咖啡馆卡布奇诺与纸托蛋糕早餐</span><span class="cat-pill">餐饮</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/3e/3e203cd8e67b.webp" alt="晚霞中的安康圣母大教堂剪影" onclick="openLb(this.src, '晚霞中的安康圣母大教堂剪影')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>晚霞中的安康圣母大教堂剪影</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a1/a1375d6b350f.webp" alt="威尼斯建筑双年展绿园城堡木构展馆" onclick="openLb(this.src, '威尼斯建筑双年展绿园城堡木构展馆')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>威尼斯建筑双年展绿园城堡木构展馆</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/54/547db885607f.webp" alt="绿园城堡国家馆内的圆桌与枯枝装置" onclick="openLb(this.src, '绿园城堡国家馆内的圆桌与枯枝装置')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>绿园城堡国家馆内的圆桌与枯枝装置</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/6a/6a7eecadd1f7.webp" alt="高处俯瞰圣乔治马焦雷岛与威尼斯泻湖" onclick="openLb(this.src, '高处俯瞰圣乔治马焦雷岛与威尼斯泻湖')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>高处俯瞰圣乔治马焦雷岛与威尼斯泻湖</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/94/944f73f6bf5d.webp" alt="里亚托桥俯拍大运河游船与贡多拉" onclick="openLb(this.src, '里亚托桥俯拍大运河游船与贡多拉')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>里亚托桥俯拍大运河游船与贡多拉</span><span class="cat-pill">街景</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/9d/9dff0483b28e.webp" alt="黄金宫美术馆展出的古典金饰藏品" onclick="openLb(this.src, '黄金宫美术馆展出的古典金饰藏品')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>黄金宫美术馆展出的古典金饰藏品</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/00/00ddab7c3ede.webp" alt="横跨水道的威尼斯白色石砌叹息桥" onclick="openLb(this.src, '横跨水道的威尼斯白色石砌叹息桥')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>横跨水道的威尼斯白色石砌叹息桥</span><span class="cat-pill">地标</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/96/963722eb28a1.webp" alt="丽都岛码头傍晚橙红色晚霞海面" onclick="openLb(this.src, '丽都岛码头傍晚橙红色晚霞海面')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>丽都岛码头傍晚橙红色晚霞海面</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/3f/3f96f2fec36d.webp" alt="军械库红砖大厅巨型白色编织网装置" onclick="openLb(this.src, '军械库红砖大厅巨型白色编织网装置')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>军械库红砖大厅巨型白色编织网装置</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/a8/a8b148b93640.webp" alt="军械库展出的红土雕花圆形建筑模型" onclick="openLb(this.src, '军械库展出的红土雕花圆形建筑模型')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>军械库展出的红土雕花圆形建筑模型</span><span class="cat-pill">展览</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/65/650130148907.webp" alt="威尼斯电影节夜间红毯主创签名现场" onclick="openLb(this.src, '威尼斯电影节夜间红毯主创签名现场')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>威尼斯电影节夜间红毯主创签名现场</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/93/93f2a6db64f8.webp" alt="丽都岛红毯近距离抓拍电影节嘉宾" onclick="openLb(this.src, '丽都岛红毯近距离抓拍电影节嘉宾')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>丽都岛红毯近距离抓拍电影节嘉宾</span><span class="cat-pill">人文</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/f5/f5641b9b5bca.webp" alt="加尔达湖东岸清澈湖水与远山" onclick="openLb(this.src, '加尔达湖东岸清澈湖水与远山')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>加尔达湖东岸清澈湖水与远山</span><span class="cat-pill">自然</span></div></div><div class="gal-box"><img class="gal-img" src="../../assets/img/07/07e73ca8b159.webp" alt="加尔达湖畔芦苇木栈道日落" onclick="openLb(this.src, '加尔达湖畔芦苇木栈道日落')"/ loading="lazy" decoding="async"><div class="gal-cap"><span>加尔达湖畔芦苇木栈道日落</span><span class="cat-pill">自然</span></div></div></div>
+  </section>
+  
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview"/ loading="lazy" decoding="async">
+  <div id="lightbox-cap"></div>
+</div>
+<script>
+function openLb(src, cap) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>
