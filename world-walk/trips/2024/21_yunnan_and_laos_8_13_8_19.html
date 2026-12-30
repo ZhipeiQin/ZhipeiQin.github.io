@@ -117,29 +117,42 @@ h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 500; color: #111111; }
 .folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
 
 .still-credit-btn {
-  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
-  padding: 5px 12px; font-family: 'American Typewriter', 'Courier New', 'SF Mono', monospace; font-size: 12.5px;
-  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(252,250,244,0.68); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'American Typewriter', 'Courier New', 'SF Mono', monospace; font-size: 12.5px;
+  cursor: pointer; letter-spacing: 0.02em; white-space: nowrap;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.still-credit-btn .still-hint {
+  border-left: 1px solid rgba(30, 45, 59, 0.35); padding-left: 8px;
+  font-size: 11px; opacity: 0.72; letter-spacing: 0.03em;
 }
 .still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+.still-credit-btn:hover .still-hint { border-left-color: rgba(255,255,255,0.45); opacity: 0.95; }
 
-/* 顶栏最左侧 Mimi 真身花枝鼠（深黑棕背毛 + 飞象耳 + 白肚皮条纹 + 粉鼻粉爪）返回总门户图标 */
+/* 顶栏最左侧 Mimi 真身花枝鼠半透明返回徽章（图标正下方附「点我返回」注释） */
 .mimi-brand-wrap { display: inline-flex; align-items: center; gap: 11px; }
 a.mimi-home-link {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; padding: 2px;
-  background: rgba(252, 250, 244, 0.94) !important;
-  border: 1.5px solid #1E2D3B !important;
-  text-decoration: none !important;
-  cursor: pointer; flex-shrink: 0;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 3px 6px 2px; gap: 1px;
+  background: rgba(252, 250, 244, 0.44) !important;
+  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  border: 1.2px solid rgba(30, 45, 59, 0.72) !important;
+  text-decoration: none !important; color: #1E2D3B !important;
+  cursor: pointer; flex-shrink: 0; line-height: 1;
   transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
 }
 a.mimi-home-link:hover {
-  transform: translateY(-1.5px) scale(1.04);
+  transform: translateY(-1px);
   border-color: #A84A52 !important;
-  background: #FFFDF8 !important;
+  background: rgba(255, 253, 248, 0.72) !important;
+  color: #A84A52 !important;
 }
-a.mimi-home-link svg { display: block; width: 32px; height: 32px; }
+a.mimi-home-link svg { display: block; width: 28px; height: 28px; }
+a.mimi-home-link .mimi-cap {
+  font-size: 10px !important; line-height: 1.15 !important; letter-spacing: 0.04em !important;
+  white-space: nowrap; font-weight: 500 !important;
+}
 
 /* 原生 View Transition 平滑跨页动效 */
 ::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
@@ -388,9 +401,9 @@ body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
 <body class="folio-mode-b">
 <nav class="top-nav">
   <div class="mimi-brand-wrap" style="flex-wrap:wrap;">
-    <a class="mimi-home-link" href="../../../archive/index.html" title="点击返回档案馆主看板" aria-label="点击返回档案馆主看板"><svg viewBox="0 0 44 44" width="32" height="32" role="img" aria-label="Mimi"><path d="M29 38 Q39 37 39 29 Q39 24 34 23" fill="none" stroke="#C8989A" stroke-width="2.3" stroke-linecap="round"/><ellipse cx="8.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(-18 8.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="8.8" cy="16.8" rx="4.0" ry="2.9" transform="rotate(-18 8.8 16.8)" fill="#D49EA2"/><ellipse cx="35.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(18 35.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="35.2" cy="16.8" rx="4.0" ry="2.9" transform="rotate(18 35.2 16.8)" fill="#D49EA2"/><path d="M12 24 C10.5 31 12.5 39.5 22 39.5 C31.5 39.5 33.5 31 32 24 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M17.2 26.5 Q22 24.8 26.8 26.5 L24.6 32.2 L23.1 38.2 L20.9 38.2 L19.4 32.2 Z" fill="#F7F4EC"/><path d="M12.5 15.5 C12.5 9.2 31.5 9.2 31.5 15.5 C31.5 21.8 26.8 26.2 22 26.2 C17.2 26.2 12.5 21.8 12.5 15.5 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M18.2 22.8 Q22 26.4 25.8 22.8 Q22 24.2 18.2 22.8 Z" fill="#F7F4EC"/><circle cx="17.3" cy="16.6" r="2.1" fill="#111111"/><circle cx="16.7" cy="15.9" r="0.7" fill="#FFFFFF"/><circle cx="26.7" cy="16.6" r="2.1" fill="#111111"/><circle cx="26.1" cy="15.9" r="0.7" fill="#FFFFFF"/><ellipse cx="22" cy="21.5" rx="2.3" ry="1.65" fill="#CE7E84"/><path d="M13 20.2 L5.5 19.2 M13 21.6 L6.2 22.2 M31 20.2 L38.5 19.2 M31 21.6 L37.8 22.2" stroke="#6E625F" stroke-width="0.9" stroke-linecap="round"/><ellipse cx="17.8" cy="29.5" rx="2.5" ry="1.6" transform="rotate(15 17.8 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/><ellipse cx="26.2" cy="29.5" rx="2.5" ry="1.6" transform="rotate(-15 26.2 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/></svg></a>
+    <a class="mimi-home-link" href="../../../archive/index.html" title="点我返回主看板" aria-label="点我返回主看板"><svg viewBox="0 0 44 44" width="32" height="32" role="img" aria-label="Mimi"><path d="M29 38 Q39 37 39 29 Q39 24 34 23" fill="none" stroke="#C8989A" stroke-width="2.3" stroke-linecap="round"/><ellipse cx="8.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(-18 8.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="8.8" cy="16.8" rx="4.0" ry="2.9" transform="rotate(-18 8.8 16.8)" fill="#D49EA2"/><ellipse cx="35.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(18 35.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="35.2" cy="16.8" rx="4.0" ry="2.9" transform="rotate(18 35.2 16.8)" fill="#D49EA2"/><path d="M12 24 C10.5 31 12.5 39.5 22 39.5 C31.5 39.5 33.5 31 32 24 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M17.2 26.5 Q22 24.8 26.8 26.5 L24.6 32.2 L23.1 38.2 L20.9 38.2 L19.4 32.2 Z" fill="#F7F4EC"/><path d="M12.5 15.5 C12.5 9.2 31.5 9.2 31.5 15.5 C31.5 21.8 26.8 26.2 22 26.2 C17.2 26.2 12.5 21.8 12.5 15.5 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M18.2 22.8 Q22 26.4 25.8 22.8 Q22 24.2 18.2 22.8 Z" fill="#F7F4EC"/><circle cx="17.3" cy="16.6" r="2.1" fill="#111111"/><circle cx="16.7" cy="15.9" r="0.7" fill="#FFFFFF"/><circle cx="26.7" cy="16.6" r="2.1" fill="#111111"/><circle cx="26.1" cy="15.9" r="0.7" fill="#FFFFFF"/><ellipse cx="22" cy="21.5" rx="2.3" ry="1.65" fill="#CE7E84"/><path d="M13 20.2 L5.5 19.2 M13 21.6 L6.2 22.2 M31 20.2 L38.5 19.2 M31 21.6 L37.8 22.2" stroke="#6E625F" stroke-width="0.9" stroke-linecap="round"/><ellipse cx="17.8" cy="29.5" rx="2.5" ry="1.6" transform="rotate(15 17.8 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/><ellipse cx="26.2" cy="29.5" rx="2.5" ry="1.6" transform="rotate(-15 26.2 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/></svg><span class="mimi-cap">点我返回</span></a>
     <a href="../../index.html">← 返回「世界漫步」主看板</a>
-    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="Click to switch backdrop"><span class="still-name">-</span><span class="still-hint">Click to switch</span></button>
   </div>
   <div class="nav-links"><a href="22_prague_8_27_8_29.html">← 上一段（更新）</a><a href="20_japan_7_18_8_1.html">下一段（更早） →</a></div>
 </nav>
@@ -576,9 +589,9 @@ body.folio-mode-scroll .spread-left { margin-bottom: 20px; }
     <footer class="folio-dock">
       <div class="folio-ch-pills" id="folio-ch-pills"></div>
       <div class="folio-nav-arrows">
-        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)" aria-label="上一页">←</button>
         <span id="folio-page-num">-</span>
-        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)" aria-label="下一页">→</button>
       </div>
     </footer>
   </div>
@@ -595,7 +608,7 @@ function openLb(src, cap) {
   document.getElementById('lightbox').style.display = 'flex';
 }
 window.__STILL_BTN_SUFFIX__ = "";
-window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "Mystery Train · Memphis"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "Night On Earth · Los Angeles"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "Mystery Train · Memphis"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "Night On Earth · New York"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "Mystery Train · Memphis"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "Mystery Train · Memphis"}];
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "Mystery Train · Memphis"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "Night On Earth · Los Angeles"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "Night On Earth · New York"}, {"src": "../../assets/img/ed/ed5e486f49f6.webp", "label": "Night On Earth · Paris"}, {"src": "../../assets/img/73/735ca9e52363.webp", "label": "Night On Earth · Rome"}, {"src": "../../assets/img/11/1198de6e24f9.webp", "label": "Night On Earth · Helsinki"}, {"src": "../../assets/img/00/009efeb0e4c3.webp", "label": "Ghost Dog · Jersey City"}, {"src": "../../assets/img/11/11884cd7930e.webp", "label": "Paris, Texas · Terlingua"}, {"src": "../../assets/img/4a/4af979dc42d0.webp", "label": "Paris, Texas · Houston"}, {"src": "../../assets/img/f5/f547449fea1a.webp", "label": "Paris, Texas · El Paso"}];
 
 // 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
 (function initFolioEngine() {
@@ -621,8 +634,9 @@ window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "
       bgImgEl.src = item.src;
     }
     if (stillBtnEl) {
-      const sfx = window.__STILL_BTN_SUFFIX__ || '';
-      stillBtnEl.textContent = sfx ? (item.label + ' ' + sfx) : item.label;
+      const nameEl = stillBtnEl.querySelector('.still-name');
+      if (nameEl) nameEl.textContent = item.label;
+      else stillBtnEl.innerHTML = `<span class="still-name">${item.label}</span><span class="still-hint">Click to switch</span>`;
     }
   };
 
@@ -674,7 +688,7 @@ window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "
     const chTitle = activeSheet.getAttribute('data-title') || '';
     const curStr = String(curIdx + 1).padStart(2, '0');
     const totStr = String(sheets.length).padStart(2, '0');
-    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (pageNumEl) pageNumEl.textContent = `${curStr} / ${totStr}`;
     if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
     window.setBackdropStill(curIdx);
     refreshLeafletMaps();

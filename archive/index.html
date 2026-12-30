@@ -34,11 +34,18 @@ a { color: inherit; text-decoration: none; }
 }
 .brand-title { font-size: 17px; font-weight: 500; letter-spacing: 0.04em; color: #141A20; }
 .still-credit-btn {
-  background: rgba(252, 250, 244, 0.86); border: 1px solid #1E2D3B; color: #1E2D3B;
-  padding: 5px 12px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
-  cursor: pointer; letter-spacing: 0.03em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(252, 250, 244, 0.68); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 12px; font-family: 'American Typewriter', 'Courier New', 'SF Mono', monospace; font-size: 12.5px;
+  cursor: pointer; letter-spacing: 0.02em; max-width: 100%; white-space: nowrap;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.still-credit-btn .still-hint {
+  border-left: 1px solid rgba(30, 45, 59, 0.35); padding-left: 8px;
+  font-size: 11px; opacity: 0.72;
 }
 .still-credit-btn:hover { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+.still-credit-btn:hover .still-hint { border-left-color: rgba(255,255,255,0.45); opacity: 0.95; }
 
 /* 中央单层半透明磨砂画册舞台（避免多层白底叠加遮死剧照） */
 main.wrap {
@@ -134,18 +141,17 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
 
 <header class="top-bar">
   <div class="brand-title">书影音游走 / 世界漫步 / 华为云历史影像</div>
-  <button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层电影与摄影原片">-</button>
+  <button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="Click to switch backdrop"><span class="still-name">-</span><span class="still-hint">Click to switch</span></button>
 </header>
 
 <main class="wrap">
   <section class="portal-stage">
     <div class="stage-head">
-      <span>DIGITAL SELF ARCHIVE // JARMUSCH &amp; ALEX WEBB EDITION</span>
-      <span>SELECT MODULE // 01 — 03</span>
+      <span>DIGITAL SELF ARCHIVE // JARMUSCH / WENDERS / ALEX WEBB</span>
+      <span>01 — 03</span>
     </div>
     <div class="stage-intro">
       <h1>个人精神与行旅数字门户</h1>
-      <p class="intro-sub">点击下方任一模块，直接进入对应交互式档案看板。</p>
     </div>
 
     <div class="portal-dual-grid">
@@ -249,7 +255,7 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
   </section>
 </main>
 
-<script type="application/json" id="portal-stills">[{"src": "../culture-walk/assets/stills/01_mystery_train_diner.webp", "short": "Mystery Train \u00b7 Memphis"}, {"src": "../culture-walk/assets/stills/02_noe_los_angeles.webp", "short": "Night On Earth \u00b7 Los Angeles"}, {"src": "../culture-walk/assets/stills/03_noe_new_york.webp", "short": "Night On Earth \u00b7 New York"}, {"src": "../culture-walk/assets/stills/04_noe_helsinki_taksi.webp", "short": "Night On Earth \u00b7 Helsinki"}, {"src": "../culture-walk/assets/stills/05_mystery_train_suitcase.webp", "short": "Mystery Train \u00b7 Memphis"}, {"src": "../culture-walk/assets/stills/06_noe_world_globe.webp", "short": "Night On Earth \u00b7 Five Cities"}, {"src": "../culture-walk/assets/stills/07_mystery_train_peabody.webp", "short": "Mystery Train \u00b7 Memphis"}, {"src": "../culture-walk/assets/stills/08_noe_paris.webp", "short": "Night On Earth \u00b7 Paris"}]</script>
+<script type="application/json" id="portal-stills">[{"src": "../culture-walk/assets/stills/01_mystery_train_diner.webp", "short": "Mystery Train \u00b7 Memphis"}, {"src": "../culture-walk/assets/stills/02_noe_los_angeles.webp", "short": "Night On Earth \u00b7 Los Angeles"}, {"src": "../culture-walk/assets/stills/03_noe_new_york.webp", "short": "Night On Earth \u00b7 New York"}, {"src": "../culture-walk/assets/stills/08_noe_paris.webp", "short": "Night On Earth \u00b7 Paris"}, {"src": "../culture-walk/assets/stills/09_noe_rome.webp", "short": "Night On Earth \u00b7 Rome"}, {"src": "../culture-walk/assets/stills/04_noe_helsinki_taksi.webp", "short": "Night On Earth \u00b7 Helsinki"}, {"src": "../culture-walk/assets/stills/10_ghost_dog_rooftop.webp", "short": "Ghost Dog \u00b7 Jersey City"}, {"src": "../culture-walk/assets/stills/11_paris_texas_terlingua.webp", "short": "Paris, Texas \u00b7 Terlingua"}, {"src": "../culture-walk/assets/stills/12_paris_texas_houston.webp", "short": "Paris, Texas \u00b7 Houston"}, {"src": "../culture-walk/assets/stills/13_paris_texas_el_paso.webp", "short": "Paris, Texas \u00b7 El Paso"}]</script>
 <script>
 (function() {
   var stills = JSON.parse(document.getElementById('portal-stills').textContent);
@@ -261,7 +267,11 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
     idx = (i + stills.length) % stills.length;
     var it = stills[idx];
     if (bg && bg.getAttribute('src') !== it.src) bg.src = it.src;
-    if (btn) btn.textContent = it.short;
+    if (btn) {
+      var nEl = btn.querySelector('.still-name');
+      if (nEl) nEl.textContent = it.short;
+      else btn.innerHTML = '<span class="still-name">' + it.short + '</span><span class="still-hint">Click to switch</span>';
+    }
   }
   window.cycleStill = function() { apply(idx + 1); };
   apply(0);

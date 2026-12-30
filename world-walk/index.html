@@ -107,29 +107,42 @@ th { background: #F6F6F3; font-weight: 500; }
 .folio-mode-btn.active { background: #1E2D3B; color: #F7F4EC; font-weight: 500; }
 
 .still-credit-btn {
-  background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
-  padding: 5px 12px; font-family: 'American Typewriter', 'Courier New', 'SF Mono', monospace; font-size: 12.5px;
-  cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(252,250,244,0.68); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 11px; font-family: 'American Typewriter', 'Courier New', 'SF Mono', monospace; font-size: 12.5px;
+  cursor: pointer; letter-spacing: 0.02em; white-space: nowrap;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.still-credit-btn .still-hint {
+  border-left: 1px solid rgba(30, 45, 59, 0.35); padding-left: 8px;
+  font-size: 11px; opacity: 0.72; letter-spacing: 0.03em;
 }
 .still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+.still-credit-btn:hover .still-hint { border-left-color: rgba(255,255,255,0.45); opacity: 0.95; }
 
-/* 顶栏最左侧 Mimi 真身花枝鼠（深黑棕背毛 + 飞象耳 + 白肚皮条纹 + 粉鼻粉爪）返回总门户图标 */
+/* 顶栏最左侧 Mimi 真身花枝鼠半透明返回徽章（图标正下方附「点我返回」注释） */
 .mimi-brand-wrap { display: inline-flex; align-items: center; gap: 11px; }
 a.mimi-home-link {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; padding: 2px;
-  background: rgba(252, 250, 244, 0.94) !important;
-  border: 1.5px solid #1E2D3B !important;
-  text-decoration: none !important;
-  cursor: pointer; flex-shrink: 0;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 3px 6px 2px; gap: 1px;
+  background: rgba(252, 250, 244, 0.44) !important;
+  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  border: 1.2px solid rgba(30, 45, 59, 0.72) !important;
+  text-decoration: none !important; color: #1E2D3B !important;
+  cursor: pointer; flex-shrink: 0; line-height: 1;
   transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
 }
 a.mimi-home-link:hover {
-  transform: translateY(-1.5px) scale(1.04);
+  transform: translateY(-1px);
   border-color: #A84A52 !important;
-  background: #FFFDF8 !important;
+  background: rgba(255, 253, 248, 0.72) !important;
+  color: #A84A52 !important;
 }
-a.mimi-home-link svg { display: block; width: 32px; height: 32px; }
+a.mimi-home-link svg { display: block; width: 28px; height: 28px; }
+a.mimi-home-link .mimi-cap {
+  font-size: 10px !important; line-height: 1.15 !important; letter-spacing: 0.04em !important;
+  white-space: nowrap; font-weight: 500 !important;
+}
 
 /* 原生 View Transition 平滑跨页动效 */
 ::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
@@ -419,11 +432,11 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 <body class="folio-mode-b ">
 <header class="top-bar">
   <div class="mimi-brand-wrap">
-    <a class="mimi-home-link" href="../archive/index.html" title="点击返回档案馆主看板" aria-label="点击返回档案馆主看板"><svg viewBox="0 0 44 44" width="32" height="32" role="img" aria-label="Mimi"><path d="M29 38 Q39 37 39 29 Q39 24 34 23" fill="none" stroke="#C8989A" stroke-width="2.3" stroke-linecap="round"/><ellipse cx="8.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(-18 8.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="8.8" cy="16.8" rx="4.0" ry="2.9" transform="rotate(-18 8.8 16.8)" fill="#D49EA2"/><ellipse cx="35.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(18 35.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="35.2" cy="16.8" rx="4.0" ry="2.9" transform="rotate(18 35.2 16.8)" fill="#D49EA2"/><path d="M12 24 C10.5 31 12.5 39.5 22 39.5 C31.5 39.5 33.5 31 32 24 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M17.2 26.5 Q22 24.8 26.8 26.5 L24.6 32.2 L23.1 38.2 L20.9 38.2 L19.4 32.2 Z" fill="#F7F4EC"/><path d="M12.5 15.5 C12.5 9.2 31.5 9.2 31.5 15.5 C31.5 21.8 26.8 26.2 22 26.2 C17.2 26.2 12.5 21.8 12.5 15.5 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M18.2 22.8 Q22 26.4 25.8 22.8 Q22 24.2 18.2 22.8 Z" fill="#F7F4EC"/><circle cx="17.3" cy="16.6" r="2.1" fill="#111111"/><circle cx="16.7" cy="15.9" r="0.7" fill="#FFFFFF"/><circle cx="26.7" cy="16.6" r="2.1" fill="#111111"/><circle cx="26.1" cy="15.9" r="0.7" fill="#FFFFFF"/><ellipse cx="22" cy="21.5" rx="2.3" ry="1.65" fill="#CE7E84"/><path d="M13 20.2 L5.5 19.2 M13 21.6 L6.2 22.2 M31 20.2 L38.5 19.2 M31 21.6 L37.8 22.2" stroke="#6E625F" stroke-width="0.9" stroke-linecap="round"/><ellipse cx="17.8" cy="29.5" rx="2.5" ry="1.6" transform="rotate(15 17.8 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/><ellipse cx="26.2" cy="29.5" rx="2.5" ry="1.6" transform="rotate(-15 26.2 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/></svg></a>
+    <a class="mimi-home-link" href="../archive/index.html" title="点我返回主看板" aria-label="点我返回主看板"><svg viewBox="0 0 44 44" width="32" height="32" role="img" aria-label="Mimi"><path d="M29 38 Q39 37 39 29 Q39 24 34 23" fill="none" stroke="#C8989A" stroke-width="2.3" stroke-linecap="round"/><ellipse cx="8.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(-18 8.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="8.8" cy="16.8" rx="4.0" ry="2.9" transform="rotate(-18 8.8 16.8)" fill="#D49EA2"/><ellipse cx="35.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(18 35.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="35.2" cy="16.8" rx="4.0" ry="2.9" transform="rotate(18 35.2 16.8)" fill="#D49EA2"/><path d="M12 24 C10.5 31 12.5 39.5 22 39.5 C31.5 39.5 33.5 31 32 24 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M17.2 26.5 Q22 24.8 26.8 26.5 L24.6 32.2 L23.1 38.2 L20.9 38.2 L19.4 32.2 Z" fill="#F7F4EC"/><path d="M12.5 15.5 C12.5 9.2 31.5 9.2 31.5 15.5 C31.5 21.8 26.8 26.2 22 26.2 C17.2 26.2 12.5 21.8 12.5 15.5 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M18.2 22.8 Q22 26.4 25.8 22.8 Q22 24.2 18.2 22.8 Z" fill="#F7F4EC"/><circle cx="17.3" cy="16.6" r="2.1" fill="#111111"/><circle cx="16.7" cy="15.9" r="0.7" fill="#FFFFFF"/><circle cx="26.7" cy="16.6" r="2.1" fill="#111111"/><circle cx="26.1" cy="15.9" r="0.7" fill="#FFFFFF"/><ellipse cx="22" cy="21.5" rx="2.3" ry="1.65" fill="#CE7E84"/><path d="M13 20.2 L5.5 19.2 M13 21.6 L6.2 22.2 M31 20.2 L38.5 19.2 M31 21.6 L37.8 22.2" stroke="#6E625F" stroke-width="0.9" stroke-linecap="round"/><ellipse cx="17.8" cy="29.5" rx="2.5" ry="1.6" transform="rotate(15 17.8 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/><ellipse cx="26.2" cy="29.5" rx="2.5" ry="1.6" transform="rotate(-15 26.2 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/></svg><span class="mimi-cap">点我返回</span></a>
     <div><strong>世界漫步</strong> | 全球行旅、美食图鉴与文化现场志</div>
   </div>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明 Alex Webb 南美洲摄影原作">-</button>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明 Alex Webb 南美洲摄影原作"><span class="still-name">-</span><span class="still-hint">Click to switch</span></button>
     <div id="portal-cross-nav" style="display:flex;gap:14px;align-items:center;font-size:14.5px;"><a href="../culture-walk/index.html">书影音游走</a><a href="../huawei-cloud/index.html">华为云历史影像</a></div>
     <span id="match-stat" style="font-size:14px;color:#333333;">已归档 54 段行程 | 地图标记 3763 处 | 美食 370 道</span>
   </div>
@@ -614,7 +627,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从雅典飞抵格鲁吉亚库塔伊西国际机场并在航站楼露台花园晒太阳候机，下午转乘哈萨克斯坦低成本航空飞越中亚荒原，傍晚降落阿拉木图吃铁板炖烤肉 (Quyrdaq) 并夜游阿拉木图老广场与托列巴耶夫街 (Tulebayev Street)。次日你在阿拉木图游览潘菲洛夫二十八勇士公园、升天主教座堂 (Ascension Cathedral) 与绿巴扎市场 (Green Bazaar)，品尝哈萨克手抓肉与马肉肠 (Beshbarmak &amp; Kazy) 及发酵马奶酒 (Qymyz)，逛本地文创小店并乘阿拉木图地铁赴机场，夜航飞抵首都阿斯塔纳中转。</p>
             <div class="food-line">代表饮食：中亚东干风味白芝麻彩椒嫩炒牛肉温沙拉 (Central Asian Warm Beef Salad / Tyopliy Salat)、哈萨克草原传统铸铁盘炖烤肉配土豆洋葱圈 (Kazakh Quyrdaq / Kuurdak)、阿拉木图绿色大巴扎天山原产鲜苹果 (Almaty Green Bazaar Local Apples)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/53_10_5_10_6_kazakhstan.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/53_10_5_10_6_kazakhstan.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -632,7 +645,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你凌晨飞抵雅典国际机场，清晨路过希腊议会大厦 (Hellenic Parliament) 入住休息后，下午依次游览希罗德阿提库斯剧场 (Odeon of Herodes Atticus)、雅典卫城山门 (Propylaea of the Acropolis)、雅典古市集遗址 (Ancient Agora of Athens) 并逛蒙纳斯提拉奇 (Monastiraki) 黑胶唱片店，傍晚登上利卡维多斯山山顶看爱琴海 (Aegean Sea) 方向日落，深夜在艺术酒吧听现场爵士乐 (Live Jazz)。次日你参观哈德良拱门 (Arch of Hadrian)、奥林匹亚宙斯神庙、雅典大学主楼与埃克萨奇亚 (Exarchia) 涂鸦街区，品尝希腊传统橄榄油炖菜 (Kotopoulo me Briam) 与鲜奶酸奶 (Traditional Greek Yogurt)，第三天清晨赴雅典机场乘机东飞。</p>
             <div class="food-line">代表饮食：圣托里尼传统黄豌豆泥配卡拉马塔黑橄榄酱与烤面包 (Greek Fava &amp; Kalamata Olive Tapenade)、希腊家常香草米饭酿番茄与酿青椒配烤土豆 (Greek Gemista)、希腊酒馆餐后齐普罗葡萄果渣蒸馏烈酒 (Greek Tsipouro Digestif)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/52_10_3_10_4_athens.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/52_10_3_10_4_athens.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -650,7 +663,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从北京大兴国际机场飞抵阿姆斯特丹史基浦机场重返荷兰，先回莱顿落脚聚餐，随后前往阿姆斯特丹逛中央车站水岸与阿姆斯特丹皇家动物园观看小熊猫和海狮。次日你在莱顿看解围节 (Leidens Ontzet) 前夕的运河游乐摊位，乘火车去海牙参观福林登现代美术馆 (Museum Voorlinden) 的泳池视觉装置与巨型耐候钢雕塑，晚上专程去斯洪霍芬探望两只宠物花枝鼠，最后回莱顿吃完意式生牛肉薄片 (Beef Carpaccio) 与鲜肉馄饨后赴史基浦机场夜航前往雅典。</p>
             <div class="food-line">代表饮食：荷属印尼风味咖喱四季豆时蔬姜黄香米饭 (Dutch-Indonesian Sajur Boontjes &amp; Nasi Kuning)、荷兰酒吧炸牛肉奶油丸与下酒炸物拼盘配披萨红酒 (Dutch Bitterballen &amp; Borrelplank)、荷兰国民快餐理发店烤肉盖炸薯条配腌菜沙拉 (Dutch Kapsalon)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/51_9_29_10_2_nl.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/51_9_29_10_2_nl.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -668,7 +681,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你飞抵斯洛伐克首都布拉迪斯拉发，先后游览倒金字塔造型的斯洛伐克广播大厦 (Slovak Radio Building)、米歇尔门 (Michael&#x27;s Gate)、守望者下水道工人铜像 (Čumil)、多瑙河 (Danube River) 大桥、布拉迪斯拉发城堡、圣伊丽莎白蓝色教堂 (Blue Church) 与总统府格拉苏尔科维奇宫 (Grassalkovich Palace)。随后你乘火车前往奥地利维也纳参观阿尔贝蒂娜博物馆 (Albertina Museum)、美景宫上宫 (Upper Belvedere) 古典油画与巴洛克花园、美景宫当代艺术馆 (Belvedere 21) 及维也纳大学社会学系，深夜折返布拉迪斯拉发搭早班机飞赴德国多特蒙德逛球场球迷店 (BVB FanWelt) 并吃早午餐，傍晚经埃因霍温返回荷兰住处。</p>
             <div class="food-line">代表饮食：炸洋葱酥时蔬牛肉炒饭配中式酸辣汤 (Crispy Shallot Beef Fried Rice &amp; Hot-and-Sour Soup)、百事太汽系列白桃乌龙味国风可乐 (Pepsi Oriental Series White Peach Oolong Cola)、多特蒙德俱乐部限定鲁尔方言榛子利口酒 (BVB 09 Borussen Bömsken Haselnusslikör)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/50_5_6_5_9_bratislava_vienna_dortmund.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/50_5_6_5_9_bratislava_vienna_dortmund.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -686,7 +699,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从荷兰马斯特里赫特亚琛机场乘机飞抵波黑图兹拉，游览图兹拉自由广场 (Trg Slobode)、中央公园 (Gradski Park) 与老城步行街 (Korzo) 彩色雨伞铜像后，乘城际大巴穿过山林抵达萨拉热窝。随后两天你在萨拉热窝参观南斯拉夫怀旧生活馆 (Sarajevo 80s Museum)、拉丁桥 (Latin Bridge)、萨拉热窝圣心主教座堂 (Sacred Heart Cathedral)、永恒之火 (Eternal Flame)、反人类罪与种族灭绝博物馆、科瓦奇烈士陵园 (Kovači Memorial Cemetery)、萨拉热窝市政厅 (Vijećnica) 与加齐胡斯雷夫贝格清真寺 (Gazi Husrev-beg Mosque)，最后回图兹拉乘机返抵马斯特里赫特并顺路逛了多米尼加教堂书店 (Boekhandel Dominicanen) 与马斯河 (Meuse River) 河畔。</p>
             <div class="food-line">代表饮食：图兹拉热牛骨肉汁浇淋炭烤肉夹圆饼 (Tuzlanski Ćevapi u Somunu sa Poljevom)、波黑超市热食柜自选四拼餐盒 (Bosnian Gotovo Toplo Jelo Deli Box)、手工铜壶波斯尼亚咖啡配软糖与方糖 (Bosanska Kahva u Džezvi sa Rahat-Lokumom)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/49_4_21_4_24_bosnia_herzegovina.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/49_4_21_4_24_bosnia_herzegovina.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -704,7 +717,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从斯科普里飞抵拉纳卡后，先游览了菲尼库德斯海滨大道 (Finikoudes Promenade)、拉纳卡中世纪城堡、圣拉撒路教堂 (Church of Saint Lazarus)、拉纳卡盐湖 (Larnaca Salt Lake) 与麦肯齐海滩 (Mackenzie Beach)。随后你乘城际大巴前往首都尼科西亚，步行穿过联合国缓冲区 (UN Buffer Zone) 进入北尼科西亚参观大驿站 (Büyük Han) 与塞利米耶清真寺 (Selimiye Mosque)，再从莱德拉街口岸 (Ledra Street Crossing) 返回南侧登上沙科拉斯塔 (Shacolas Tower) 俯瞰全城，最后回拉纳卡寄出明信片飞返阿姆斯特丹。</p>
             <div class="food-line">代表饮食：东地中海炭烤大虾串配三味蘸酱拼盘 (Grilled Prawns Souvlaki Platter)、黑橄榄鲜蔬马苏里拉厚底披萨配腌泡椒 (Mediterranean Pan Pizza with Pickled Pepper)、塞浦路斯旋转烤肉削片海景拼盘 (Cypriot Gyros Platter)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/48_2_22_2_25_cyprus.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/48_2_22_2_25_cyprus.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -722,7 +735,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你下午飞抵斯科普里国际机场，乘机场大巴到马其顿广场看骑马武士巨型铜像 (Warrior on a Horse) 夜景，吃完宫保鸡丁配蛋炒饭后坐红色双层公交入住公寓。次日你参观外墙挂钟停在大地震时刻的斯科普里城市博物馆、特蕾莎修女纪念馆与故居原址石碑、马其顿广场与菲利普二世广场 (Philip II Square) 群雕，走过瓦尔达尔河 (Vardar River) 进入奥斯曼风情的斯科普里旧巴扎及圣救主教堂 (Sveti Spas) 院内瞻仰民族英雄石棺墓，下午吃完巴尔干炭烤牛肉饼 (Pljeskavica) 配煎蛋后夜访奥赫里德圣克莱门特东正教主教座堂。第三天你再逛旧巴扎并登上卡莱城堡要塞远眺沃德诺山 (Mount Vodno) 山顶千禧十字架 (Millennium Cross)，晚间前往机场乘威兹航空飞赴塞浦路斯拉纳卡。</p>
             <div class="food-line">代表饮食：花生黄瓜宫保鸡丁配鸡蛋炒饭 (Kung Pao Chicken &amp; Egg Fried Rice)、巴尔干网格纹炭烤大牛肉饼配煎蛋 (Pljeskavica with Sunny-Side-Up Eggs)、斯科普里老巴扎炭烤肉条配黄瓜酸奶冷汤 (Skopski Kebapi with Tarator)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/47_2_20_2_21_skopje.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/47_2_20_2_21_skopje.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -740,7 +753,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你傍晚从的里雅斯特乘大巴抵达卢布尔雅那入住睡眠舱青旅，当晚夜游普雷舍伦广场并在卢布尔雅那河 (Ljubljanica River) 河畔传统餐厅吃斯洛文尼亚慢炖牛肉配奶酪面团卷 (Beef Goulash with Štruklji) 与巧克力可丽饼 (Palačinke)。次日晴天你先逛由旧军营改造的梅特尔科娃自治文化中心涂鸦雕塑艺术区，吃完巴尔干烤肉卷 (Ćevapi) 夹饼后依次游览龙桥、卢布尔雅那中央市场、屠夫桥 (Butchers&#x27; Bridge) 同心锁、圣尼古拉主教座堂青铜浮雕门与国会广场 (Congress Square)，下午登上卢布尔雅那城堡观看条纹城堡鼠雕塑并远眺北面连绵的卡姆尼克-萨维尼亚阿尔卑斯雪山 (Kamnik-Savinja Alps)。第三天中午你在细雨中漫步共和国广场 (Republic Square) 现代主义建筑群，随后赶赴卢布尔雅那机场冒雨飞往北马其顿斯科普里。</p>
             <div class="food-line">代表饮食：斯洛文尼亚慢炖牛肉汤配香煎干酪面团卷 (Goveji Golaž s Sirovimi Štruklji)、黑巧克力酱鲜奶油中欧蛋奶薄饼 (Palačinke s Čokolado in Smetano)、巴尔干炭烤牛肉卷夹传统大扁饼 (Ćevapčići v Lepinji)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/46_2_18_2_19_ljubljana.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/46_2_18_2_19_ljubljana.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -758,7 +771,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从的里雅斯特机场乘沿海大巴进入市区，首日品尝了青口贝海鳌虾海鲜扁意面与香草意式冰淇淋 (Vanilla Gelato)，游览意大利统一广场城市青铜模型、亚得里亚海 (Adriatic Sea) 奥达切码头栈桥以及亮灯的市政厅 (Palazzo del Municipio) 夜景。次日在晴朗蓝天下漫步海滨大道与意大利统一广场，逛特蕾西亚区与老城 (Città Vecchia) 古玩黑胶店，参观的里雅斯特古罗马剧场 (Roman Theatre of Trieste) 遗址，登上圣朱斯托山 (Colle di San Giusto) 游览圣朱斯托主教座堂 (Cattedrale di San Giusto) 与圣朱斯托城堡并俯瞰的里雅斯特湾 (Gulf of Trieste) 全景，下午吃完青口贝蛤蜊流心蛋海鲜披萨后前往圣萨巴碾米厂国家纪念馆 (Risiera di San Sabba) 参观，傍晚乘跨国大巴伴着晚霞前往斯洛文尼亚卢布尔雅那。</p>
             <div class="food-line">代表饮食：华夫脆饼香草意式手工冰淇淋 (Gelato Artigianale alla Vaniglia)、亚得里亚海青口贝海鳌虾海鲜扁意面 (Linguine allo Scoglio)、外带酥炸虾仁球配时蔬鸡蛋炒饭 (Crispy Fried Prawn Balls &amp; Egg Fried Rice)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/45_2_16_2_17_trieste.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/45_2_16_2_17_trieste.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -776,7 +789,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你清晨抵达柏林中央汽车站，上午前往波茨坦广场参加第 76 届柏林国际电影节评审团新闻发布会，近距离观看评审团主席与主创嘉宾亮相，晚上看柏林电影节宫 (Berlinale Palast) 开幕红毯灯光。随后几天你在柏林电影节多场展映与德国电影资料馆 (Deutsche Kinemathek) 映后交流之间，吃了兰州牛肉拉面配肉夹馍与番茄肉酱意大利面，并游览了柏林中央火车站、波茨坦广场柏林墙遗存段、德国国会大厦日落与勃兰登堡门夜景，最后从柏林勃兰登堡机场乘早班机飞往意大利的里雅斯特。</p>
             <div class="food-line">代表饮食：碎白奶酪土耳其旋转烤肉三角夹饼 (Berlin Döner Kebab mit Schafskäse)、融化芝士烤肉长条面包卷 (Cheese Kebab Somun Roll)、兰州清汤牛肉拉面配现烤腊汁肉夹馍 (Lanzhou Beef Noodles &amp; Roujiamo)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2026/44_2_12_2_15_berlin.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2026/44_2_12_2_15_berlin.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -794,7 +807,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你圣诞节下午从克拉科夫飞抵奥斯陆加勒穆恩机场，乘火车进入奥斯陆中央车站，在卡尔约翰大街 (Karl Johans gate) 吃完 MAX 脆皮鸡腿汉堡套餐后，逛了冬日仙境圣诞集市摩天轮、斯皮克苏帕露天溜冰场 (Spikersuppa Ice Rink) 与羊毛毡小老鼠摊位，并步行到奥斯陆市政厅看圣诞树与冬日微缩雪景橱窗。次日你前往北郊格雷夫森山滑雪坡 (Oslo Skisenter Grefsenkollen) 与结冰的特罗尔湖，穿过北马卡云杉森林 (Nordmarka Forest) 步道徒步，下午在格雷夫森山观景台 (Grefsenkollen Viewpoint) 观看俯瞰奥斯陆城区与奥斯陆峡湾 (Oslofjord) 的金色日落。</p>
             <div class="food-line">代表饮食：鸡肉汉堡配炸薯条与苹果汁 (MAX Chicken Burger with Fries and Apple Juice)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/43_oslo_12_26_12_28.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/43_oslo_12_26_12_28.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -812,7 +825,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你午夜飞抵克拉科夫后，首日逛了老克莱帕兹农贸集市 (Stary Kleparz)、普兰蒂公园 (Planty Park)、中央集市广场、圣母圣殿 (St. Mary&#x27;s Basilica) 木雕祭坛与辛德勒珐琅工厂博物馆，傍晚走过维斯瓦河 (Vistula River) 拱桥并在卡齐米日区 (Kazimierz) 吃中式炒肉盖饭。第二天你登上城西柯斯丘什科山丘 (Kościuszko Mound) 俯瞰全城，下午游览圣伯多禄圣保禄教堂、瓦维尔皇家城堡庭院、瓦维尔主教座堂 (Wawel Cathedral) 与瓦维尔喷火龙雕像 (Wawel Dragon)，傍晚在圣诞集市喝波兰热红酒 (Grzaniec Galicyjski)，平安夜深夜品尝波兰水果蒸馏烈酒试饮组。圣诞节上午你在维斯瓦河边看鸽群后前往克拉科夫机场飞赴挪威奥斯陆。</p>
             <div class="food-line">代表饮食：竹笼鲜肉蒸饺 (Steamed Pork Dumplings)、炒乌冬配肉块与花生碎 (Stir-fried Udon with Meat and Crushed Peanuts)、时蔬炒肉盖浇饭 (Stir-fried Meat and Vegetables with Rice)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/42_krakow_12_23_12_25.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/42_krakow_12_23_12_25.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -830,7 +843,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从巴塞尔中央火车站出发，游览了巴塞尔市政厅 (Basel Rathaus) 所在的集市广场 (Marktplatz)、莱茵河 (Rhine River) 渡船与巴塞尔大教堂圣诞集市 (Basler Münster Christmas Market)，下午步行跨过三国桥 (Dreiländerbrücke) 进入德国莱茵河畔魏尔，参观维特拉设计园区的维特拉馆藏库 (Vitra Schaudepot)、维特拉滑梯观景塔 (Vitra Slide Tower)、维特拉之家 (VitraHaus) 与维特拉消防站 (Vitra Fire Station)，当晚住进勒拉赫旅舍。次日你乘瑞士联邦铁路列车前往苏黎世，游览瑞士国家博物馆 (Swiss National Museum) 与歌唱圣诞树 (Singing Christmas Tree)，傍晚抵达温特图尔过夜。第三天你在温特图尔老城 (Winterthur Old Town) 散步后乘车前往德国博登湖 (Lake Constance) 岛城林道，观看湖岸风光与林道港口新灯塔 (New Lighthouse) 日落，最后赶赴梅明根机场乘夜班瑞安航空飞往波兰克拉科夫。</p>
             <div class="food-line">代表饮食：现烤小圆面包配风干肉肠条 (Bread Roll &amp; Dried Salami Sticks)、酱爆时蔬鸡肉盖饭 (Stir-Fried Chicken &amp; Vegetables with Rice)、凯撒鸡肉鸡蛋沙拉配面包及肉肠零食 (Chicken Caesar Salad with Bread &amp; Snack Sticks)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/41_swiss_germany_12_20_12_22.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/41_swiss_germany_12_20_12_22.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -848,7 +861,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你清晨抵达柏林长途汽车总站 (ZOB Berlin) 吃土耳其旋转烤肉夹饼后，白天逛了腓特烈大街 (Friedrichstraße) 的杜斯曼文化百货书店 (Dussmann das KulturKaufhaus) 与火车站广场，当晚进入柏林东站 (Berlin Ostbahnhof) 旁的优步体育馆 (Uber Arena) 现场观看英国摇滚乐队 Radiohead 四面环绕舞台演唱会。次日凌晨你在弗里德里希斯海因区 (Friedrichshain) 酒吧与同行朋友小聚，在街头偶遇柏林野生赤狐 (Red Fox) 并赴警局办妥书面证明手续，第三天在米特区 (Mitte) 漫步后吃过传统柏林咖喱香肠返程。</p>
             <div class="food-line">代表饮食：柏林土耳其旋转烤肉夹饼 (Döner Kebab)、德国瓶装啤酒 (German Bottled Beer)、番茄豆腐汤米粉 (Tomato Tofu Rice Noodle Soup)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/40_berlin_12_9_12_11.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/40_berlin_12_9_12_11.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -866,7 +879,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从荷兰埃因霍温机场飞抵罗马尼亚特兰西瓦尼亚 (Transylvania) 首府克卢日-纳波卡，先后游览米哈伊勇敢者广场 (Piața Mihai Viteazul) 骑马铜像、秋叶铺地的老城街巷与特兰西瓦尼亚蒸汽朋克奇幻博物馆 (Steampunk Transylvania Museum)，并登高俯瞰圣弥额尔教堂 (St. Michael&#x27;s Church) 日落与成群飞鸟归巢。第四天你在克卢日吃过烤肉酥皮角 (Baked Meat Pastries) 午餐后，前往西郊霍亚巴丘森林踏秋徒步并偶遇林间小狗，第五天中午赴克卢日国际机场飞返荷兰。</p>
             <div class="food-line">代表饮食：腰果鸡丁炒时蔬盖饭 (Cashew Chicken Stir-Fry Rice Bowl)、炭烤切片牛排配香料米饭、烤时蔬与鹰嘴豆泥 (Grilled Beef Steak with Rice, Roasted Vegetables and Hummus)、酱油炒饭配脆皮鸡块与香菇烧肉 (Fried Rice with Crispy Chicken and Mushroom Braised Meat)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/39_cluj_napoca_10_28_11_1.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/39_cluj_napoca_10_28_11_1.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -884,7 +897,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你与同行伙伴先抵达法国巴黎，连逛巴黎歌剧院 (Palais Garnier)、塞纳河 (River Seine)、奥赛博物馆 (Musée d&#x27;Orsay)、杜乐丽花园 (Tuileries Garden) 埃菲尔铁塔日落、卢浮宫、凯旋门与拉维莱特科学工业城。随后你们南飞蔚蓝海岸 (Côte d&#x27;Azur) 入住卡涅，游览尼斯英国人漫步大道 (Promenade des Anglais)、摩纳哥圣尼古拉大教堂 (Saint Nicholas Cathedral, Monaco) 与埃兹山顶植物园 (Jardin Exotique d&#x27;Èze)，再飞抵罗马夜游梵蒂冈圣彼得大教堂 (St. Peter&#x27;s Basilica) 与圣天使堡 (Castel Sant&#x27;Angelo)，并用一整天走遍纳沃纳广场 (Piazza Navona)、万神殿 (Pantheon)、特雷维喷泉 (Trevi Fountain)、罗马斗兽场 (Colosseum) 与威尼斯广场 (Piazza Venezia)。</p>
             <div class="food-line">代表饮食：中式牛肉油豆腐干拌米粉 (Wok de vermicelles au bœuf et tofu)、越式牛肉春卷拌米粉 (Bo Bun au bœuf et nems)、法式牛排薯条与勃艮第焗蜗牛 (Steak-frites et escargots de Bourgogne)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/38_france_italy_9_27_10_4.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/38_france_italy_9_27_10_4.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -902,7 +915,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你先在爱尔兰都柏林游览利菲河 (River Liffey) 畔的海关大楼 (The Custom House)、南郊海滨小镇邓莱里、圣三一学院老图书馆 (Trinity College Old Library) 蓝色地球装置、奥康奈尔街 (O&#x27;Connell Street) 尖塔与基督教会座堂 (Christ Church Cathedral)，并在当地酒吧看欧洲冠军联赛 (UEFA Champions League) 球赛、体验室内桌壶球 (Table Shuffleboard)。第四天清晨你从都柏林飞抵英国布里斯托，逛城堡公园、布里斯托座堂、市政厅 (Bristol City Hall) 与千禧广场 (Millennium Square) 银色镜面球天文馆，傍晚乘火车经罗姆西前往南安普顿机场乘机返程。</p>
             <div class="food-line">代表饮食：日式咖喱炸肉排盖饭 (Katsu Curry)、西安冰峰橙味汽水 (Ice Peak Orange Soda)、陕西油泼辣子宽面 (Biangbiang Noodles)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/37_dublin_bristol_9_16_9_19.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/37_dublin_bristol_9_16_9_19.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -920,7 +933,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你傍晚飞抵意大利贝加莫后前往威尼斯，在丽都岛 (Lido di Venezia) 领取威尼斯国际电影节证件开启连续多日的观影与红毯现场行程。观影间隙你乘水上巴士往返威尼斯本岛游览圣马可广场、里亚托桥、黄金宫美术馆 (Ca&#x27; d&#x27;Oro) 与叹息桥 (Bridge of Sighs)，并参观了绿园城堡 (Giardini) 和军械库 (Arsenale) 两大展区的威尼斯国际建筑双年展，最后一天西行至加尔达湖东岸欣赏湖畔日落。</p>
             <div class="food-line">代表饮食：番茄大虾意面配红酒 (Spaghetti ai Gamberoni)、海鲜炒饭 (Riso Saltato ai Frutti di Mare)、意式卡布奇诺配纸托小蛋糕 (Cappuccino e Tortino)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/36_venice_8_28_9_6.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/36_venice_8_28_9_6.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -938,7 +951,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你凌晨飞抵阿塞拜疆首都巴库后，先后游览了巴库老城 (Icherisheher)、里海海滨大道 (Baku Boulevard)、小威尼斯水道 (Little Venice)、少女塔 (Maiden Tower)、巴库书店 (Baku Book Center) 与阿塞拜疆国家图书馆 (National Library of Azerbaijan)。第三天你与同行伙伴前往南郊参观比比埃巴特清真寺 (Bibi-Heybat Mosque)、戈布斯坦史前岩画 (Gobustan Rock Art)、戈布斯坦泥火山群 (Gobustan Mud Volcanoes)、阿布歇隆火焰山 (Yanar Dag) 与巴库拜火教神庙 (Ateshgah Fire Temple)，第四天细逛希尔万沙宫殿 (Palace of the Shirvanshahs) 与高地公园后乘夜班机经乌鲁木齐转机回国。</p>
             <div class="food-line">代表饮食：袋装烘烤面包配瓶装可乐 (Baked Bread with Bottled Cola)、酱淋薄饼烤肉卷配烤蔬菜 (Lavash Meat Wrap with Grilled Vegetables)、阿塞拜疆干果炖肉抓饭配红汤 (Turshu Qovurma Plov with Red Soup)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/35_baku_8_5_8_8.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/35_baku_8_5_8_8.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -956,7 +969,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你在意大利米兰贝尔加莫机场周边酒店过夜中转后，下午乘瑞安航空飞抵匈牙利首都布达佩斯。在布达佩斯期间你逛了佩斯 (Pest) 老城区复古服装店、圣伊什特万圣殿 (St. Stephen&#x27;s Basilica)、自由广场 (Liberty Square) 与匈牙利国会大厦 (Hungarian Parliament Building)，傍晚跨过多瑙河 (Danube River) 登上布达城堡山 (Buda Castle Hill) 看塞切尼链桥 (Széchenyi Chain Bridge) 与晚霞，吃了正宗匈牙利红烩牛肉 (Beef Goulash)。最后一天你游览英雄广场 (Heroes&#x27; Square) 与沃伊达奇城堡 (Vajdahunyad Castle)，在塞切尼温泉浴场 (Széchenyi Thermal Bath) 泡汤，随后走上自由桥 (Liberty Bridge) 并登盖勒特山 (Gellért Hill) 俯瞰全城，夜间乘维兹航空航班离开布达佩斯。</p>
             <div class="food-line">代表饮食：意式巧克力小挞配饮用酸奶 (Chocolate Tartlet &amp; Drinking Yogurt)、混合果汁配鲜蓝莓与烘焙袋装点心 (Mixed Fruit Juice, Fresh Blueberries &amp; Bakery Pastry)、香酥炸丸子配菌菇酱泥 (Crispy Croquettes with Savory Puree)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/34_budapest_8_2_8_4.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/34_budapest_8_2_8_4.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -974,7 +987,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你清早先去荷兰与比利时交界的巴勒拿骚飞地小镇看穿过商店地板与砖石街面的跨国界线，随后经埃因霍温机场直飞摩洛哥古都非斯。在非斯三天里你住进摩洛哥传统庭院旅馆 (Moroccan Riad)，深入非斯麦地那老城 (Fes el-Bali Medina) 纵横窄巷逛香料铺、织布工坊、雪松木雕门廊与鲜榨果汁摊，登马里尼德北山 (Marinid Hill) 俯瞰白色墓园与全城，手持薄荷叶参观舒阿拉皮革染坊 (Chouara Tannery)，遇到许多晒太阳的小猫并吃了摩洛哥塔吉锅炖肉 (Moroccan Tagine)，最后乘凌晨早班机返程。</p>
             <div class="food-line">代表饮食：青红椒炒鸡块配米饭 (Stir-fried Chicken with Bell Peppers and Rice)、摩洛哥西梅炖肉塔吉锅 (Moroccan Beef Tagine with Prunes / Tajine aux Pruneaux)、摩洛哥白牛轧糖与芝麻坚果酥拼盘 (Moroccan Jabane Nougat and Sesame Brittle)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/33_fez_6_6_6_8.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/33_fez_6_6_6_8.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -992,7 +1005,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从荷兰埃因霍温飞抵伦敦，在东伦敦 (East London) 吃越南牛肉河粉 (Beef Pho)、泰晤士河南岸 (South Bank) 下国际象棋并走过千禧桥 (Millennium Bridge) 仰望圣保罗大教堂 (St. Paul&#x27;s Cathedral)。次日你乘城际大巴北上曼彻斯特重访母校曼彻斯特大学与曼彻斯特唐人街 (Manchester Chinatown)，周末两赴利物浦亲历安菲尔德球场 (Anfield Stadium) 英超联赛 (Premier League) 夺冠收官日盛况与次日冒雨庆典游行 (Liverpool FC Trophy Parade) 人潮，二十七岁生日当天回到曼彻斯特逛北角 (Northern Quarter) 旧货店并吃丰盛炭火烤肉大餐，最后从曼彻斯特机场飞返荷兰。</p>
             <div class="food-line">代表饮食：越南生熟牛肉河粉配煎荷包蛋 (Vietnamese Beef Pho with Fried Egg)、混合烤肉沙拉盒 (Mixed Doner &amp; Chicken Box)、红烧牛肉汤面 (Braised Beef Noodle Soup)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/32_uk_5_23_5_28.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/32_uk_5_23_5_28.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1010,7 +1023,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从荷兰埃因霍温乘城际大巴进入德国，先在科隆游览科隆大教堂与莱茵河 (Rhine River) 畔霍亨索伦桥 (Hohenzollern Bridge)，次日经巴登巴登飞抵保加利亚首都索非亚。在索非亚期间你探访国民议会广场 (Narodno Sabranie Square)、金顶辉煌的亚历山大·涅夫斯基大教堂 (St. Alexander Nevsky Cathedral)、前王宫国家美术馆与热闹的妇女市场 (Women&#x27;s Market)，远眺街巷尽头的维托沙雪山 (Vitosha Mountain)，品尝街头炭烤香肠薯条与保加利亚传统麦粒沙拉配果酒，最后乘早班机飞返埃因霍温。</p>
             <div class="food-line">代表饮食：土耳其番茄炖肉米饭拼盘配芝麻扁面包 (Et Sote with Pide)、时蔬蘑菇酱炒肉片配白米饭 (Stir-Fried Meat with Mushrooms and Vegetables)、外带豌豆胡萝卜蛋炒饭 (Takeaway Vegetable Egg Fried Rice)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/31_cologne_sofia_3_21_3_24.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/31_cologne_sofia_3_21_3_24.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1028,7 +1041,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你乘维兹航空飞抵阿尔巴尼亚首都地拉那，喝了本地拉格啤酒 (Birra Tirana) 后在斯坎德培广场 (Skanderbeg Square)、国家歌剧芭蕾舞剧院、东正教基督复活主教座堂、地拉那金字塔 (Pyramid of Tirana) 与冷战碉堡纪念碑 (Postbllok Memorial) 之间夜游。随后两天你逛了露天百货市集，参观埃特姆贝清真寺 (Et&#x27;hem Bey Mosque)、地下核掩体博物馆 (Bunk&#x27;Art 2) 与四座宣礼塔高耸的纳马兹加清真寺 (Namazgah Mosque)，沿途拍下小王子 (The Little Prince) 电箱彩绘、趣味交通牌与街头猫狗，最后清晨从地拉那国际机场返程。</p>
             <div class="food-line">代表饮食：纸杯热拿铁咖啡 (Caffè Latte)、地拉那皮尔森拉格啤酒 (Birra Tirana Pilsner Beer)、夹薯条脆皮肉排汉堡配脆豆零食 (Crispy Patty Burger with Fries)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/30_tirana_2_28_3_2.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/30_tirana_2_28_3_2.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1046,7 +1059,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你午夜从荷兰阿纳姆中央车站出发，清晨抵达白雪覆盖的柏林参加第75届柏林国际电影节。两天里你先后在柏林世界文化宫与波茨坦电影博物馆 (Filmmuseum Potsdam) 观看经典单元 (Berlinale Classics) 展映，冒雪探访贝尔瑙尔街柏林墙纪念遗址、阿尔科纳广场跳蚤市场 (Flohmarkt am Arkonaplatz)、锡安教堂 (Zionskirche) 与博物馆岛柏林大教堂，吃了泰式红咖喱饭和地道柏林咖喱香肠薯条，最后从柏林勃兰登堡机场乘早班机返程。</p>
             <div class="food-line">代表饮食：泰式红咖喱蔬菜汤配白米饭 (Thai Red Curry with Steamed Rice)、柏林咖喱香肠配炸薯条 (Currywurst mit Pommes)、泰式酸辣汤配蔬菜蛋炒饭 (Tom Yum Soup with Fried Rice)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/29_berlin_2_15_2_16.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/29_berlin_2_15_2_16.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1064,7 +1077,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你搭乘瑞安航空抵达西班牙加泰罗尼亚地区 (Catalonia) 的赫罗纳，先参观赫罗纳电影博物馆里丰富的早期光学玩具、手摇胶片机与老电影海报，傍晚在奥尼亚尔河 (Onyar River) 桥头看沿岸彩色房屋 (Cases de l&#x27;Onyar) 日落并吃西班牙海鲜饭。次日你步入赫罗纳老城 (Barri Vell) 与犹太区 (El Call) 石阶巷道，仰望赫罗纳主座教堂巴洛克立面，登上中世纪古城墙 (Passeig de la Muralla) 远眺全城，探访加利甘特圣伯多禄修道院并在老城吃炭烤厚切牛排，第三天清早乘早班机返程。</p>
             <div class="food-line">代表饮食：西班牙土豆蛋饼三明治 (Bocadillo de Tortilla de Patatas)、双球水果雪芭配坚果碎 (Sorbete de Frutas con Frutos Secos)、西班牙铁锅海鲜饭 (Paella de Marisco)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/28_girona_2_8_2_9.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/28_girona_2_8_2_9.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1082,7 +1095,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你清早从荷兰埃因霍温飞抵克罗地亚首都萨格勒布，第一天穿过兹里涅瓦茨公园 (Zrinjevac Park)，登上萨格勒布上城区 (Upper Town) 俯瞰全城红瓦屋顶，细致参观失恋博物馆 (Museum of Broken Relationships)、中世纪石门 (Stone Gate) 与耶拉契奇总督广场 (Ban Jelačić Square) 夜景。第二天你逛不列颠广场 (Britanski trg) 周日露天古董市集，吃中餐配青岛啤酒 (Tsingtao Beer)，傍晚步行登上米罗戈伊公墓 (Mirogoj Cemetery) 偶遇横跨绿色铜穹顶的雨后彩虹。第三天破晓前你经过萨格勒布中央火车站与托米斯拉夫国王广场 (King Tomislav Square)，乘早班机返程。</p>
             <div class="food-line">代表饮食：新鲜深红甜樱桃 (Fresh Dark Sweet Cherries)、溏心煎蛋鲜虾炒饭 (Shrimp Fried Rice with Fried Egg)、泡菜蛋炒饭配虾片 (Kimchi Fried Rice with Prawn Crackers)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/27_zagreb_1_25_1_27.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/27_zagreb_1_25_1_27.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1100,7 +1113,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你搭乘北欧大西洋航空夜班机降落纽约肯尼迪国际机场，首日趁时差清晨逛东河 (East River) 日出、华尔街铜牛 (Charging Bull)、九一一国家纪念池 (September 11 Memorial Pools)、纽约公共图书馆 (New York Public Library) 与哥伦比亚大学 (Columbia University) 旁晨边公园 (Morningside Park)，深夜在格林威治村 (Greenwich Village) 喜剧酒窖 (Comedy Cellar) 看脱口秀演出。随后两天你深度参观大都会艺术博物馆与惠特尼美国艺术博物馆，漫步中央公园与西村 (West Village) 爵士乐酒吧，最后一天游览第五大道 (Fifth Avenue) 圣帕特里克大教堂 (St. Patrick&#x27;s Cathedral)、高线公园 (The High Line) 与切尔西 (Chelsea) 街头涂鸦后前往肯尼迪国际机场返程。</p>
             <div class="food-line">代表饮食：美式芝麻牛肉汉堡配炸薯条 (Sesame Beef Burger with French Fries)、美式早餐松饼堡配薯饼与热咖啡 (Breakfast Muffin Sandwich, Hash Brown and Hot Coffee)、番茄鸡蛋扯面配肉夹馍 (Tomato Egg Hand-Ripped Noodles and Roujiamo)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/26_new_york_1_10_1_13.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/26_new_york_1_10_1_13.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1118,7 +1131,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你元旦上午降落华沙莫德林机场进入市区，乘华沙地铁二号线 (Warsaw Metro Line M2) 进城后品尝韩式拌饭与老城集市烟熏羊奶酪 (Oscypek)，夜间沿维斯瓦河 (Vistula River) 畔散步拍摄华沙美人鱼铜像 (Mermaid of Warsaw)。第二天你参观华沙起义博物馆 (Warsaw Rising Museum)，漫步城堡广场仰拍西吉斯蒙德圆柱 (Sigismund&#x27;s Column) 与皇家城堡夜景，晚餐吃波兰传统水饺与浓汤。第三天你游览三十字广场 (Three Crosses Square)、华沙国家博物馆 (National Museum in Warsaw) 设计展厅与新世界街 (Nowy Świat) 圣诞装饰，吃完中亚炒拉条子 (Lagman) 后在华沙西站 (Warszawa Zachodnia) 搭乘夜间长途巴士离开。</p>
             <div class="food-line">代表饮食：川味辣子鸡配清炒时蔬 (Chongqing Spicy Chicken with Stir-fried Greens)、草莓酱香草圣代 (Strawberry Sundae)、韩式石锅牛肉拌饭 (Dolsot Bibimbap with Beef)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2025/25_warsaw_1_1_1_3.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2025/25_warsaw_1_1_1_3.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1136,7 +1149,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你先飞抵丹麦哥本哈根游览克里斯钦自由城 (Freetown Christiania)、超级线性公园 (Superkilen)、丹麦设计博物馆 (Designmuseum Danmark) 与新国王广场圣诞集市 (Kongens Nytorv Christmas Market)，跨厄勒海峡 (Øresund) 到瑞典马尔默后再北上斯德哥尔摩逛市政厅 (Stockholm City Hall)、诺贝尔奖博物馆 (Nobel Prize Museum) 与斯堪森露天博物馆 (Skansen)。平安夜你乘夜船抵芬兰图尔库，转赴赫尔辛基飞进北极圈内的拉普兰伊瓦洛与伊纳里体验夜间雪地摩托篝火、哈士奇 (Husky) 雪场、伊纳里湖 (Lake Inari) 冰钓与驯鹿，随后返回赫尔辛基并往返爱沙尼亚塔林跨年。</p>
             <div class="food-line">代表饮食：丹麦球形松饼 (Æbleskiver)、川味水煮牛肉 (Sichuan Boiled Beef in Chili Oil)、日式鲜虾炒乌冬面配炸天妇罗虾 (Yaki Udon &amp; Ebi Tempura)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/24_nordic_12_19_1_3.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/24_nordic_12_19_1_3.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1154,7 +1167,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你夜间从荷兰埃因霍温机场乘瑞安航空飞抵立陶宛首都维尔纽斯，游览对岸共和国 (Užupis) 中文宪法墙、圣安妮教堂 (St. Anne&#x27;s Church) 与贝尔纳丁教堂以及占领与自由抗争博物馆 (KGB Museum)。次日你乘火车前往希奥利艾参访十字架山 (Hill of Crosses)，再北上拉脱维亚首都里加逛里加中央市场、圣彼得教堂 (St. Peter&#x27;s Church)、拉脱维亚占领博物馆、道加瓦河 (Daugava River) 晨雾与斯特拉金什医学史博物馆，最后飞往比利时布鲁塞尔参观艺术山 (Mont des Arts) 与欧洲议会大厦 (European Parliament)。</p>
             <div class="food-line">代表饮食：立陶宛土豆肉团 (Cepelinai)、泰式浓汤冬阴功配白饭 (Tom Yum Nam Khon with Rice)、可食面包杯浓汤 (Edible Bread Cone Soup)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/23_baltics_10_3_10_7.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/23_baltics_10_3_10_7.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1172,7 +1185,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你凌晨经德国汉诺威转车抵达布拉格，第一天依次游览老城广场、中世纪刑具博物馆、查理大桥、小城区 (Malá Strana) 魔鬼水道 (Čertovka)、列侬墙 (Lennon Wall)、布拉格城堡圣维特主教座堂 (St. Vitus Cathedral) 以及 DOX 当代艺术中心卡夫卡 (Franz Kafka) 主题特展。第二天你逛了跳舞的房子 (Dancing House)、伏尔塔瓦河畔水鸟、老城国家电影资料馆波尼卡影院 (Kino Ponrepo)、布拉格城堡夜景与佩特任山 (Petřín Hill) 脚下共产主义受难者纪念碑。第三天你乘地铁去布拉格瓦茨拉夫哈维尔国际机场飞抵瑞典哥德堡，晚间在瑞典会展中心 (Svenska Mässan) 换乘跨国夜大巴。</p>
             <div class="food-line">代表饮食：捷克烤猪肉酸菜配切片面包团子 (Vepřo knedlo zelo)、黄咖喱鸡肉炒时蔬饭配捷克黑啤 (Yellow Curry Chicken with Rice and Černé pivo)、什锦蛋炒饭配广式水晶虾饺 (Egg Fried Rice and Har Gow)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/22_prague_8_27_8_29.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/22_prague_8_27_8_29.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1190,7 +1203,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从西安咸阳国际机场飞抵昆明，次日乘高铁南下西双版纳景洪 (Jinghong) 办理老挝签证、夜游告庄西双景大金塔 (Gaozhuang Great Golden Pagoda)，并前往勐仑 (Menglun) 游览中科院西双版纳热带植物园 (Xishuangbanna Tropical Botanical Garden) 与热带雨林片区。随后你乘中老铁路 (China-Laos Railway) 国际列车从磨憨口岸 (Mohan Port) 与磨丁口岸 (Boten Crossing) 出境抵达琅勃拉邦，游览湄公河 (Mekong River) 畔、老挝未爆弹药访客中心 (UXO Lao Visitor Centre)、普西山 (Mount Phousi) 与王宫剧院 (Royal Ballet Theatre) 传统舞剧，再南下首都万象参观凯旋门 (Patuxai)、假肢康复访客中心 (COPE Visitor Centre) 与湄公河日落，最后从万象飞抵北京大兴国际机场。</p>
             <div class="food-line">代表饮食：番茄肥牛拉面 (Tomato Beef Ramen)、云南小锅米线配炸豆腐与米粑 (Yunnan Xiaoguo Mixian with Fried Tofu &amp; Rice Cake)、鲜食火参果 (Kiwano / Horned Melon)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/21_yunnan_and_laos_8_13_8_19.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/21_yunnan_and_laos_8_13_8_19.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1208,7 +1221,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从名古屋中部国际机场入境，游览名古屋城与大须商店街 (Osu Shopping Street)，随后前往静冈县富士宫朝雾高原露营地 (Fumotoppara Campground) 直面富士山扎营过夜。接着你到东京逛中野百老汇 (Nakano Broadway)、涩谷唱片行、东京国立近代美术馆与新宿歌舞伎町，再赴新潟县苗场滑雪场 (Naeba Ski Resort, Niigata) 连看四天四夜富士摇滚音乐节，最后飞抵大阪畅玩日本环球影城并从关西国际机场离境。</p>
             <div class="food-line">代表饮食：咖喱鲜虾蛋包饭便当 (Curry Omurice Bento / カレーオムライス弁当)、名古屋旨辛拉面配生鸡蛋 (Nagoya Umakara Ramen with Raw Egg / 名古屋辛麺)、台式鲜芋仙招牌仙草冻配花生 (Taiwanese Grass Jelly Dessert / 鮮芋仙シグネチャー)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/20_japan_7_18_8_1.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/20_japan_7_18_8_1.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1226,7 +1239,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你抵达奥地利蒂罗尔州首府因斯布鲁克后，乘北链山缆车 (Nordkettenbahnen) 登上北链山高山草甸俯瞰因河河谷 (Inn Valley) 并与放牧羊群互动，入住格岑斯山村。随后你乘火车进入齐勒河谷 (Zillertal) 迈尔霍芬，前往施莱盖斯水库沿奥尔佩勒山屋 (Olpererhütte) 碎石山径攀登远眺冰川雪峰，次日北上游览阿亨湖与达尔法茨瀑布 (Dalfazer Wasserfall)，在因斯布鲁克看完欧洲杯 (UEFA Euro 2024) 比赛后从因斯布鲁克机场返程。</p>
             <div class="food-line">代表饮食：牛肉鞑靼 (Beef Tartare / Rindertatar)、烤鹌鹑配煎土豆 (Roasted Quail / Gebratene Wachtel)、中式什锦炒鸡配米饭 (Stir-fried Chicken with Vegetables / Hühnerfleisch Chop Suey)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/19_austria_7_2_7_7.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/19_austria_7_2_7_7.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1244,7 +1257,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你深夜飞抵巴塞罗那埃尔普拉特机场，先住格拉西亚区 (Gràcia) 吃西班牙牛肉饼煎蛋组合餐 (Plato Combinado)，再搬到北郊蒙特卡达 (Montcada i Reixac) 品尝海鲜宽意面与西班牙铁锅海鲜饭。随后连续三个傍晚到深夜，你都在海滨论坛公园参加巴塞罗那春之声音乐节，现场看了 Yo La Tengo、PJ Harvey、American Football 与 Bikini Kill 等多组演出，最后乘早班机返程。</p>
             <div class="food-line">代表饮食：西班牙牛肉饼煎蛋组合盘 (Plato Combinado de Hamburguesas con Huevos y Patatas)、地中海海鲜烩宽面 (Tagliatelle con Mariscos)、西班牙海鲜铁锅饭 (Paella de Marisco)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/18_barcelona_5_29_6_1.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/18_barcelona_5_29_6_1.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1262,7 +1275,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从日内瓦机场乘机飞抵巴黎奥利机场后，逛了卢森堡公园、蒙马特街区 (Montmartre)、蓬皮杜国家艺术文化中心、塞纳河 (Seine) 夜景与东京宫当代艺术展。行程重头戏是在拉丁区淘完黑胶唱片与古董相机后，前往王子公园球场现场观看巴黎圣日耳曼 (Paris Saint-Germain) 对阵多特蒙德 (Borussia Dortmund) 的欧冠半决赛 (UEFA Champions League Semi-Final) 次回合比赛，最后游览加尼叶歌剧院 (Palais Garnier) 与法国国家图书馆黎塞留馆 (BnF Richelieu) 返程。</p>
             <div class="food-line">代表饮食：椰浆黄咖喱配芝麻米饭 (Yellow Coconut Curry with Rice)、法式可丽饼 (French Crêpe)、黎凡特烤鸡与双泥拼盘碗 (Levantine Chicken Shawarma &amp; Mezze Bowl)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/17_paris_5_4_5_8.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/17_paris_5_4_5_8.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1280,7 +1293,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你乘火车抵达柏林中央火车站，游览了柏林墙遗址、查理检查站，并在波茨坦广场围观柏林国际电影节开幕红毯，夜间去新克尔恩区 (Neukölln) 听现场爵士三重奏。随后几天你逛了克罗伊茨贝格 (Kreuzberg) 黑胶唱片行，前往世界文化宫参加柏林国际电影节展映并看主创团队谢幕，走完东边画廊彩绘墙面，最后游览勃兰登堡门与柏林大教堂后返程。</p>
             <div class="food-line">代表饮食：泰式红咖喱鸡肉饭 (Thai Red Curry / Kaeng Phet)、越式鸡肉拌米粉 (Bún Gà Trộn)、芝麻面包炸鸡汉堡 (Crispy Chicken Burger)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/16_berlin_2_15_2_18.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/16_berlin_2_15_2_18.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1298,7 +1311,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你飞抵冰岛凯夫拉维克国际机场租车自驾，先游览首都雷克雅未克的哈尔格林姆斯大教堂 (Hallgrímskirkja)、彩色铁皮木屋街区与托宁湖 (Tjörnin) 天鹅群。随后你沿黄金圈参观盖歇尔间歇泉地热区 (Geysir Geothermal Area) 与冰封黄金瀑布 (Gullfoss)，南下维克镇看雷尼斯黑沙滩 (Reynisfjara Black Sand Beach) 与斯科加瀑布 (Skógafoss)，并乘改装越野车深入瓦特纳冰川蓝冰洞、游览杰古沙龙冰河湖 (Jökulsárlón Glacier Lagoon) 与钻石冰沙滩，最后返回凯夫拉维克国际机场乘机离境。</p>
             <div class="food-line">代表饮食：亚洲风味鸡肉蔬菜炒面 (Asian Stir-Fried Noodles)、冰岛发酵鲨鱼肉配黑死酒 (Hákarl &amp; Brennivín)、冰岛慢炖羊小腿配传统羊肉汤 (Braised Lamb Shank &amp; Kjötsúpa)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/15_iceland_1_17_1_22.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/15_iceland_1_17_1_22.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1316,7 +1329,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从卢森堡飞抵米兰贝加莫机场，乘大巴与区域火车经贝加莫站 (Stazione di Bergamo) 和特雷维格奥站 (Stazione di Treviglio) 进城入住米兰大学城 (Città Studi) 青年旅舍，深夜喝卡布奇诺并吃白汁蛤蜊意面。次日你在米兰中央车站附近取租车自驾出行，傍晚步行游览米兰大教堂、埃马努埃莱二世拱廊、斯卡拉广场与斯福尔扎城堡夜景，晚餐吃双耳锅番茄鲜虾宽意面，第三天还车喝完冰牛奶特调饮品后从米兰马尔彭萨机场飞往英国。</p>
             <div class="food-line">代表饮食：意式卡布奇诺咖啡 (Cappuccino)、白汁蛤蜊意面配佛卡夏薄饼 (Spaghetti alle Vongole con Focaccia)、米兰切块蘑菇披萨 (Pizza al Trancio ai Funghi)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/14_milan_1_15_1_17.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/14_milan_1_15_1_17.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1334,7 +1347,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从杜塞尔多夫乘长途大巴穿过比利时阿登高原 (Belgian Ardennes) 雾林中午抵达卢森堡市，先看宪法广场 (Place de la Constitution) 金色少女纪念碑 (Gëlle Fra) 并入住石拱高架桥下的卢森堡市青年旅舍，傍晚沿康尼什走廊俯瞰阿尔泽特河谷与格伦德低城区 (Grund)，夜游威廉二世广场 (Place Guillaume II) 与老城石板巷。次日清晨一场冬雪覆盖全城，你踏雪游览普法芬塔尔高架桥 (Pfaffenthal Viaduct)、新明斯特修道院 (Neimenster) 雪景、火车站商圈与阿道夫大桥，下午乘免费公交前往卢森堡芬德尔机场飞赴意大利米兰。</p>
             <div class="food-line">代表饮食：鲜食红黄苹果 (Fresh Apple / Pomme)、中式卤牛肉汤面 (Chinese Braised Beef Noodle Soup)、奶油热巧克力 (Hot Chocolate with Whipped Cream)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/13_lux_1_14.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/13_lux_1_14.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1352,7 +1365,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从荷兰埃因霍温乘火车经边境小城芬洛进入德国杜塞尔多夫，吃完沙爹烤鸡肉串饭后入住杜塞尔多夫背包客青年旅舍，入夜逛伊默曼大街 (Immermannstraße) 周边中餐街区、吃中东烤肉卷饼并到莱茵河 (Rhine River) 畔看奥伯卡塞尔大桥 (Oberkasseler Brücke) 夜景。次日你参观杜塞尔多夫 K21 现代艺术博物馆的多组当代装置作品，随后沿着结冰的凯泽池塘 (Kaiserteich) 走到莱茵河滨河大道 (Rheinuferpromenade) 远眺莱茵塔 (Rheinturm) 并夜游老城 (Altstadt) 酒吧街，第三天清晨在杜塞尔多夫中央车站长途大巴站乘车前往卢森堡。</p>
             <div class="food-line">代表饮食：酱烤鸡肉串盖饭配热咖啡 (Grilled Chicken Skewers with Rice and Coffee)、蒜香白酱烤肉卷饼 (Dürüm Döner with Garlic Sauce)、甜辣酱炒牛肉时蔬配米饭 (Stir-fried Beef with Vegetables and Rice)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2024/12_dusseldorf_1_12_1_13.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2024/12_dusseldorf_1_12_1_13.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1370,7 +1383,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从荷兰马斯特里赫特亚琛机场乘机飞抵波尔图，先住加亚新城，次日跨过路易一世大桥上层漫步波尔图老城，参观蓝白瓷砖 (Azulejos) 装饰的圣灵教堂 (Capela das Almas)、吃葡式海鲜泡饭 (Arroz de Marisco) 并在杜罗河 (Douro River) 岸仰望路易一世大桥。第三天你品尝葡萄牙酸樱桃利口酒 (Ginjinha) 后南下首都里斯本，夜游自由大道 (Avenida da Liberdade)、商业广场巨型圣诞树、奥古斯塔街凯旋门 (Arco da Rua Augusta) 与庞巴尔侯爵广场圣诞乐园，最后北返波尔图飞回荷兰。</p>
             <div class="food-line">代表饮食：麻婆豆腐 (Mapo Tofu)、芝麻面包牛肉芝士菠菜汉堡 (Beef, Cheese and Spinach Sesame Burger)、葡式海鲜泡饭配炭烤海鲜 (Arroz de Marisco and Grilled Seafood)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/11_portugal_12_26_12_30.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/11_portugal_12_26_12_30.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1388,7 +1401,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你在圣诞节当天从荷兰乘火车冒雨抵达比利时安特卫普，吃完泰式炒面简餐后沿梅尔大街 (Meir) 逛到安特卫普圣母大教堂 (Cathedral of Our Lady)、斯海尔德河 (Scheldt River) 畔斯滕城堡与安特卫普大广场 (Grote Markt) 圣诞市集，和同行伙伴碰杯喝圣诞甜利口酒并看尼洛与义犬石雕 (Nello &amp; Patrasche Statue)。次日中午你参观安特卫普中央车站古典穹顶大厅，乘火车南下经停列日吉耶曼车站 (Liège-Guillemins Station)，转赴机场开启葡萄牙行程。</p>
             <div class="food-line">代表饮食：泰式炒面外卖盒 (Thai Wok / Stir-fried Noodles)、比利时风味甜杜松子利口酒 (Sweet Jenever Shots)、市集现烤热汉堡 (Christmas Market Grilled Burger)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/10_antwerp_12_25.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/10_antwerp_12_25.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1406,7 +1419,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你飞抵巴塞罗那埃尔普拉特机场买交通卡进城，首晚夜游格拉西亚大道 (Passeig de Gràcia)、哥特区 (Gothic Quarter) 与旧港 (Port Vell) 棕榈步道。接下来三天你依次游览巴塞罗那凯旋门、城堡公园 (Parc de la Ciutadella)、巴塞罗那塔海滩，买票进入圣家堂内部仰望彩色玻璃花窗与分枝石柱，逛拉瓦尔区 (El Raval) 黑胶唱片店与波布塞克区 (El Poble-sec) 小吃街，并在最后一天清晨登上卡梅尔堡垒山顶看日出，随后参观巴塞罗那当代艺术博物馆 (MACBA) 与哥特区马赛克吻墙后返程。</p>
             <div class="food-line">代表饮食：西班牙桑格利亚果酒 (Sangría)、西班牙墨鱼汁海鲜饭 (Arroz Negro)、菠菜蛋卷配烟熏三文鱼早午餐 (Spinach Omelette Brunch with Smoked Salmon)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/09_barcelona_11_13_11_16.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/09_barcelona_11_13_11_16.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1424,7 +1437,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你抵达柏林勃兰登堡机场后先买热美式咖啡进城，沿施普雷河 (Spree River) 畔步行游览东边画廊柏林墙涂鸦、梅赛德斯奔驰体育馆 (Mercedes-Benz Arena) 外广场、查理检查站与柏林画廊 (Berlinische Galerie) 现代艺术展。次日你参观立柱刚被喷涂橙色油漆的勃兰登堡门、欧洲被害犹太人纪念碑、国会大厦 (Reichstag) 河岸与柏林未来博物馆，夜间在米特区 (Mitte) 看柏林电视塔 (Berlin TV Tower) 夜景并品尝当地啤酒，第三天清晨在柏林中央车站吃完三明治后乘机返程。</p>
             <div class="food-line">代表饮食：美式咖啡 (Americano)、双层牛肉芝士生菜汉堡 (Double Beef Cheeseburger)、烤鸡胸肉红薯藜麦轻食碗 (Grilled Chicken &amp; Quinoa Bowl)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/08_berlin_9_16_9_18.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/08_berlin_9_16_9_18.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1442,7 +1455,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你在前往荷兰莱顿大学开启硕士求学途中，从北京大兴国际机场搭乘阿提哈德航空飞抵阿布扎比国际机场中转。凌晨在机场短暂休整后，你趁破晓搭乘 A2 路公交巴士前往谢赫扎耶德大清真寺欣赏朝霞下的纯白大理石穹顶与宣礼塔，随后返回机场乘 EY077 航班飞抵阿姆斯特丹史基浦机场。</p>
             <div class="food-line">代表饮食：火鸡芝士可颂三明治 (Turkey and Cheese Croissant Sandwich)、中东鸡肉沙威玛卷饼 (Chicken Shawarma Wrap)、红椒烩鸡肉配米饭飞机餐 (Braised Chili Chicken with Rice Inflight Meal)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/07_abu_dhabi_8_28_8_29.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/07_abu_dhabi_8_28_8_29.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1460,7 +1473,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从新加坡飞抵越南胡志明市新山一国际机场后，当晚直接转乘越南国内航班前往海滨城市芽庄，在芽庄海滩、沉香塔 (Tram Huong Tower) 与海景咖啡店度过两天。随后你搭乘越南长途通宵卧铺大巴返回胡志明市第一郡 (District 1)，参观战争遗迹博物馆、逛范五老街与九二三公园 (September 23 Park)，最后飞往河内内排国际机场选购纪念徽章并于凌晨乘机返程。</p>
             <div class="food-line">代表饮食：越式牛肉河粉配冰奶咖啡 (Phở Bò &amp; Cà Phê Sữa Đá)、越式菠萝海鲜炒饭配椰奶冰沙 (Cơm Chiên Hải Sản Trái Thơm &amp; Sinh Tố Dừa)、越南红毛丹 (Chôm Chôm)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/06_vietnam_8_8_8_13.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/06_vietnam_8_8_8_13.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1478,7 +1491,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你深夜飞抵新加坡樟宜机场，入住惹兰勿刹 (Jalan Besar) 一带旅舍。随后几天你搭乘双层巴士游览乌节路，夜晚在滨海湾 (Marina Bay) 远眺滨海湾金沙酒店并到鱼尾狮公园合影，白天逛武吉士 (Bugis) 利物浦足球俱乐部官方商店 (Liverpool FC Official Store)、新加坡国家图书馆 (National Library Singapore) 和新达城 (Suntec City) 动漫店，还在黄金坊独立影院观看电影《怪物》 (Monster) 并夜游芽笼 (Geylang) 街区，最后从樟宜机场乘机飞往越南胡志明市。</p>
             <div class="food-line">代表饮食：自制薏米水 (Homemade Barley Water)、蟹肉蛋炒饭 (Crab Meat Egg Fried Rice)、南洋香料饭配咖喱肉 (Nasi Briyani with Curry)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/05_singapore_8_4_8_8.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/05_singapore_8_4_8_8.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1496,7 +1509,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从天津滨海机场夜航飞抵东京羽田机场，先后逛了新宿歌舞伎町、浅草寺、秋叶原唱片行、六本木之丘展望台 (Roppongi Hills Observatory)、涩谷黑胶酒吧与镰仓海滨。随后你北上新潟县柏崎 (Kashiwazaki, Niigata) 看海之大花火大会 (Kashiwazaki Sea Fireworks Festival)，绕道长野善光寺 (Zenko-ji, Nagano) 后前往苗场滑雪场 (Naeba Ski Resort) 参加富士摇滚音乐节，再乘夜行巴士南下大阪游览阿倍野展望台 (Abeno Harukas 300) 与道顿堀，最后在京都逛伏见稻荷大社 (Fushimi Inari Taisha)、金阁寺、二条城 (Nijo Castle) 与清水寺后从关西国际机场经吉隆坡转机飞往新加坡。</p>
             <div class="food-line">代表饮食：葱玉牛丼套餐 (Negitama Gyudon Set)、冰抹茶漂浮拿铁 (Iced Matcha Float)、黑松仙酿浊酒 (Kuromatsu Senjo Doburoku)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/04_japan_7_21_8_4.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/04_japan_7_21_8_4.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1514,7 +1527,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从昆明长水机场飞抵泰国清迈，在清迈古城 (Chiang Mai Old City)、宁曼路 (Nimmanhaemin Road) 共享办公空间、清迈大学 (Chiang Mai University) 统计系与素贴山双龙寺旅居一周。随后你南下飞赴普吉岛体验山林骑大象、全地形越野车与夜间歌舞秀，最后飞抵曼谷游览河滨夜市、乔德夜市、河城艺术中心、帕空鲜花市场 (Pak Khlong Talat) 与暹罗商圈 (Siam) 后乘机返程。</p>
             <div class="food-line">代表饮食：泰国青椰 (Fresh Young Green Coconut / Maprao Nam Hom)、泰北咖喱牛肉面与草本冰饮 (Khao Soi Neua &amp; Herbal Iced Drink)、泰式鸡肉盖饭与辣炒长豆角饭 (Thai Chicken Rice &amp; Stir-fried Long Beans)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/03_thai_4_23_5_5.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/03_thai_4_23_5_5.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1532,7 +1545,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你先乘火车抵达天津游览意式风情区与和平区街巷，当晚从天津滨海机场飞抵长春。随后你南下抚松与二道白河镇登上长白山北坡观赏冰封长白山天池与谷底森林，接着乘高铁前往延吉和图们口岸隔图们江眺望朝鲜南阳镇，最后返回长春换乘列车经锦州返程。</p>
             <div class="food-line">代表饮食：铁板煎焖子拼鱿鱼 (Pan-fried Starch Jelly and Squid)、天津熟梨糕 (Tianjin Shuligao Steamed Rice Cake)、天津麻酱面皮 (Tianjin Sesame Paste Mianpi Noodles)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/02_tianjin_jilin_4_1_4_6.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/02_tianjin_jilin_4_1_4_6.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1550,7 +1563,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">你从福州长乐国际机场飞抵香港，入住尖沙咀弥敦道一带旅舍，下午到晚上依次逛了油麻地独立书店、深水埗大南街与独立唱片行、维多利亚港夜景和前九广铁路钟楼。第二天你前往西九文化区参观 M+ 博物馆，经旺角二手唱片店转赴中环海滨观看 Clockenflap 音乐节演出，第三天上午路过九龙公园后乘港铁去香港国际机场飞返内地。</p>
             <div class="food-line">代表饮食：冰火菠萝油配港式咖喱饭 (Pineapple Bun with Butter and Hong Kong Curry Rice)、沙爹牛肉公仔面配煎蛋吐司与冻奶茶 (Satay Beef Instant Noodles with Egg, Toast, and Iced Milk Tea)、港式鸡蛋仔配咖喱鱼蛋 (Hong Kong Egg Waffle and Curry Fish Balls)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/01_hk_3_4_3_6.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/01_hk_3_4_3_6.html">看板 →</a>
               </div>
           </div>
         </article>
@@ -1568,7 +1581,7 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
             <p class="trip-sum">2023 年农历春节期间自南宁启程直抵金边，完整走通“金边初抵 -&gt; 暹粒吴哥大圈、外圈女王宫与小圈日出日落 -&gt; 吴哥国家博物馆 -&gt; 西哈努克港渡船登高龙撒冷岛撒拉森湾 -&gt; 返抵金边”七日全境经典动线。全行程实拍归档 353 项影像与 180 个 GPS 定位点，并经逐帧视觉核验完整收录 13 道本地实拍餐食与海岛碳烤海鲜。</p>
             <div class="food-line">代表饮食：蒸水晶虾饺 (Har Gow)、高棉与泰式冬阴功鲜虾酸辣汤配香米饭 (Tom Yum / Samlor Machu)、真露青葡萄味烧酒 (Jinro Green Grape Soju)</div>
             <div class="trip-links">
-              <a class="btn-link" href="trips/2023/00_cambodia_1_19_1_26.html">打开图文看板 →</a>
+              <a class="btn-link" href="trips/2023/00_cambodia_1_19_1_26.html">看板 →</a>
               </div>
           </div>
         </article></div>
@@ -1636,11 +1649,9 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
       <span id="food-stat" style="font-size:14.5px;color:#555555;white-space:nowrap;">当前展示：370 道美食</span>
     </div>
     <div class="filter-bar" style="margin-bottom:12px;gap:8px;">
-      <span style="font-size:14px;color:#555555;">按年份：</span>
       <button type="button" class="yr-btn active" onclick="setFoodYr('ALL', this)">全部年份 370</button><button type="button" class="yr-btn" onclick="setFoodYr('2026', this)">2026 年 55</button><button type="button" class="yr-btn" onclick="setFoodYr('2025', this)">2025 年 120</button><button type="button" class="yr-btn" onclick="setFoodYr('2024', this)">2024 年 94</button><button type="button" class="yr-btn" onclick="setFoodYr('2023', this)">2023 年 101</button>
     </div>
     <div class="filter-bar" style="margin-bottom:24px;gap:8px;">
-      <span style="font-size:14px;color:#555555;">按品类：</span>
       <button type="button" class="yr-btn active" onclick="setFoodCat('ALL', this)">全部品类</button><button type="button" class="yr-btn" onclick="setFoodCat('街头快餐与熟食', this)">街头快餐与熟食 79</button><button type="button" class="yr-btn" onclick="setFoodCat('海外中餐与亚洲热食', this)">海外中餐与亚洲热食 78</button><button type="button" class="yr-btn" onclick="setFoodCat('面食与地方主食', this)">面食与地方主食 62</button><button type="button" class="yr-btn" onclick="setFoodCat('咖啡茶酒与特色饮品', this)">咖啡茶酒与特色饮品 51</button><button type="button" class="yr-btn" onclick="setFoodCat('炭烤与传统肉食', this)">炭烤与传统肉食 47</button><button type="button" class="yr-btn" onclick="setFoodCat('传统甜点与乳品', this)">传统甜点与乳品 28</button><button type="button" class="yr-btn" onclick="setFoodCat('海鲜与地中海风味', this)">海鲜与地中海风味 25</button>
     </div>
 
@@ -8628,9 +8639,8 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
       <span id="jv-stat" style="font-size:14.5px;color:#555555;white-space:nowrap;">当前匹配：219 处</span>
     </div>
     <div class="filter-bar" style="margin-bottom:10px;gap:8px;">
-      <span style="font-size:14px;color:#555555;">按业态：</span>
-      <button type="button" class="yr-btn active" onclick="setJvCat('ALL', this)">全部场所 219</button>
-      <button type="button" class="yr-btn" onclick="setJvCat('CORE', this)">核心：Jazz + 唱片店 + 听音吧 124</button>
+      <button type="button" class="yr-btn active" onclick="setJvCat('ALL', this)">全部 219</button>
+      <button type="button" class="yr-btn" onclick="setJvCat('CORE', this)">Jazz + 唱片店 + 听音吧 124</button>
       <button type="button" class="yr-btn" onclick="setJvCat('黑胶唱片店', this)">黑胶唱片店 82</button>
       <button type="button" class="yr-btn" onclick="setJvCat('Jazz Bar 与爵士喫茶', this)">Jazz Bar 与爵士喫茶 34</button>
       <button type="button" class="yr-btn" onclick="setJvCat('黑胶听音与音乐吧', this)">黑胶听音与音乐吧 8</button>
@@ -8638,7 +8648,6 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
       <button type="button" class="yr-btn" onclick="setJvCat('音乐节与音乐厅', this)">音乐节与音乐厅 39</button>
     </div>
     <div class="filter-bar" style="margin-bottom:24px;gap:8px;">
-      <span style="font-size:14px;color:#555555;">按到访印证：</span>
       <button type="button" class="yr-btn active" onclick="setJvStatus('ALL', this)">全部状态 219</button>
       <button type="button" class="yr-btn" onclick="setJvStatus('实拍亲历', this)">实拍亲历 31</button>
       <button type="button" class="yr-btn" onclick="setJvStatus('GPS 足迹到访', this)">GPS 足迹到访 112</button>
@@ -9777,9 +9786,9 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
     <footer class="folio-dock">
       <div class="folio-ch-pills" id="folio-ch-pills"></div>
       <div class="folio-nav-arrows">
-        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)">← 上一页</button>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(-1)" aria-label="上一页">←</button>
         <span id="folio-page-num">-</span>
-        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)">下一页 →</button>
+        <button type="button" class="folio-arrow-btn" onclick="stepSpread(1)" aria-label="下一页">→</button>
       </div>
     </footer>
   </div>
@@ -9941,8 +9950,9 @@ window.__JARMUSCH_STILLS__ = [{"src": "assets/img/80/80b6eb7662fa.webp", "label"
       bgImgEl.src = item.src;
     }
     if (stillBtnEl) {
-      const sfx = window.__STILL_BTN_SUFFIX__ || '';
-      stillBtnEl.textContent = sfx ? (item.label + ' ' + sfx) : item.label;
+      const nameEl = stillBtnEl.querySelector('.still-name');
+      if (nameEl) nameEl.textContent = item.label;
+      else stillBtnEl.innerHTML = `<span class="still-name">${item.label}</span><span class="still-hint">Click to switch</span>`;
     }
   };
 
@@ -9994,7 +10004,7 @@ window.__JARMUSCH_STILLS__ = [{"src": "assets/img/80/80b6eb7662fa.webp", "label"
     const chTitle = activeSheet.getAttribute('data-title') || '';
     const curStr = String(curIdx + 1).padStart(2, '0');
     const totStr = String(sheets.length).padStart(2, '0');
-    if (pageNumEl) pageNumEl.textContent = `SPREAD ${curStr} / ${totStr}`;
+    if (pageNumEl) pageNumEl.textContent = `${curStr} / ${totStr}`;
     if (headTitleEl) headTitleEl.textContent = `${curStr} — ${chTitle}`;
     window.setBackdropStill(curIdx);
     refreshLeafletMaps();
