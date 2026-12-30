@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>豆瓣书影音深度分析档案报告 - HybriTed</title>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', -apple-system, sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.75; letter-spacing: 0.02em;
+}
+a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+.top-bar {
+  position: sticky; top: 0; z-index: 60; background: #FFFFFF; border-bottom: 2px solid #111111;
+  padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.nav-links { display: flex; gap: 18px; font-size: 15px; flex-wrap: wrap; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 80px; }
+.hero-panel {
+  background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 24px;
+  display: grid; grid-template-columns: 8fr 4fr; gap: 28px; align-items: center;
+}
+h1 { margin: 0 0 8px; font-size: 30px; font-weight: 500; color: #111111; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; }
+h3 { margin: 0 0 12px; font-size: 17.5px; font-weight: 500; }
+.sub-note { margin: 0; color: #444444; font-size: 16px; font-weight: 300; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+.kpi-panel { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
+.kpi-lbl { font-size: 14px; color: #555555; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-size: 30px; font-weight: 500; white-space: nowrap; margin: 4px 0; }
+.kpi-val.brick { color: #A84A52; }
+.kpi-val.blue { color: #52729C; }
+.kpi-val.sage { color: #528771; }
+.kpi-val.ochre { color: #A8824A; }
+.kpi-foot { font-size: 14.5px; color: #555555; font-weight: 300; }
+.sec { margin-bottom: 48px; }
+.sec-hd {
+  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+}
+.sec-idx { color: #A84A52; font-weight: 500; margin-right: 10px; }
+.sec-desc { font-size: 15px; color: #555555; margin: 0; }
+.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
+.grid-6-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.panel { background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; min-width: 0; }
+.tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #111111; background: #FFFFFF; }
+.tbl-wrap table { border: none; min-width: 580px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; background: #FFFFFF; border: 1px solid #111111; }
+th, td { border: 1px solid #111111; padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: #F6F6F3; font-weight: 400; cursor: help; }
+.nw { white-space: nowrap; }
+.pos { color: #528771; font-weight: 500; white-space: nowrap; }
+.neg { color: #A84A52; font-weight: 500; white-space: nowrap; }
+.filter-strip {
+  background: #FFFFFF; border: 1px solid #111111; padding: 16px 20px; margin-bottom: 16px;
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+#mark-q {
+  flex: 1; min-width: 240px; padding: 9px 14px; font-size: 15.5px;
+  border: 1px solid #111111; background: #F6F6F3; outline: none;
+}
+.f-btn {
+  padding: 8px 14px; font-size: 14.5px; border: 1px solid #111111; background: #FFFFFF; cursor: pointer; color: #111111;
+}
+.f-btn.active { background: #52729C; color: #FFFFFF; border-color: #52729C; }
+.pager-strip { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 15px; }
+.rev-toggle { background: none; border: 1px solid #111111; padding: 4px 10px; font-size: 14px; cursor: pointer; }
+.rev-body { background: #F6F6F3; padding: 16px 20px; white-space: pre-wrap; font-size: 15.5px; line-height: 1.8; border-top: 1px solid #111111; }
+.todo-box { background: #FFFFFF; border: 2px solid #111111; padding: 24px 28px; }
+.todo-list { margin: 10px 0 0; padding-left: 20px; }
+.todo-list li { margin-bottom: 10px; }
+@media (max-width: 980px) {
+  .hero-panel, .grid-5-7, .grid-6-6, .grid-3 { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .wrap { padding: 24px 16px 60px; }
+  .top-bar { padding: 12px 16px; }
+}
+
+.doc-panel { background:#FFFFFF; border:1px solid #111111; padding:28px 34px; margin-bottom:28px; }
+.doc-panel ul, .doc-panel ol { margin:10px 0 0; padding-left:22px; }
+.doc-panel li { margin-bottom:9px; }
+</style>
+<style id="swiss-spacious-layout-css">
+/* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
+:root{--red:#A84A52!important;--accent:#A84A52!important;--green:#528771!important;--blue:#52729C!important;--warn:#A8824A!important;}
+body{font-family:"Helvetica Neue","Inter","PingFang SC-Light","PingFang SC",-apple-system,sans-serif!important;font-weight:300!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;font-size:16.5px!important;line-height:1.82!important;letter-spacing:0.035em!important;}
+p,li,td,.kpi-sub,.car-sub,.int-val,.sec-note,.row-desc,.g-def,.masthead-sub,.subtitle,.sub-head{font-weight:300!important;}
+th,button,select,input,label,.kpi-lbl,.kpi-label,.car-lbl,.int-lbl,.plan-metric,.plan-badge,.v-mem-name,.r-btn,.f-btn,.map-btn,.filter-btn,.lang-btn,.vote-box-head,.vote-score-pill,svg text,svg tspan{font-weight:400!important;}
+h1,h2,h3,h4,strong,b,.kpi-val,.kpi-num,.car-val,.metric-val,.sum-val,.sec-num,.sec-title,.sec-title-zh,.sec-title-en,.panel-title,.chart-title,.member-name{font-weight:500!important;}
+.swiss-container,.container,.main-wrap,.page-wrap,.wrap{max-width:1440px!important;}
+.grid-12>.col-3,.sec-left{padding:40px 32px 40px 0!important;}
+.grid-12>.col-9,.sec-right{padding:40px 0 40px 36px!important;}
+.masthead,header.swiss-header{padding:32px 0 36px!important;margin-bottom:12px!important;}
+.metric-cell,.sum-cell,.kpi-cell,.kpi-box,.stat-cell{padding:28px 30px!important;}
+.stage-grid{margin-top:20px!important;}
+.stage-cell,.swiss-card,.card-cell,.mod-card{padding:28px 32px!important;}
+.check-row,.task-row{padding:20px 24px!important;gap:18px!important;}
+.glossary-pane{padding:30px 34px!important;}
+.g-item{padding:16px 0!important;line-height:1.85!important;font-size:15.5px!important;}
+.swiss-nav-btn{padding:15px 18px 14px 20px!important;}
+h1{font-size:38px!important;line-height:1.22!important;letter-spacing:0.01em!important;margin-bottom:10px!important;color:#111111!important;}
+.masthead-sub,.subtitle,.sub-head{font-size:16px!important;line-height:1.8!important;letter-spacing:0.035em!important;margin-top:10px!important;}
+.kicker,.metric-idx,.sum-idx{font-size:13px!important;letter-spacing:0.15em!important;margin-bottom:8px!important;color:#A84A52!important;}
+.metric-val,.sum-val,.kpi-val{font-size:36px!important;margin:10px 0 8px!important;}
+.metric-label,.sum-label,.metric-delta,.sum-sub{font-size:14.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.sec-num{font-size:54px!important;margin-bottom:14px!important;}
+.sec-num span{color:#A84A52!important;}
+.sec-title{font-size:20px!important;margin-bottom:10px!important;letter-spacing:0.02em!important;}
+.sec-note{font-size:14.5px!important;line-height:1.8!important;letter-spacing:0.03em!important;}
+.stage-cell h3,.card h3,.glossary-pane h3{font-size:18px!important;margin-bottom:12px!important;letter-spacing:0.02em!important;}
+.stage-cell p,.card p{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-bottom:12px!important;}
+.row-title{font-size:16.5px!important;line-height:1.65!important;letter-spacing:0.03em!important;}
+.row-desc{font-size:15px!important;line-height:1.85!important;letter-spacing:0.035em!important;margin-top:8px!important;}
+.badge-stage,.badge-cat,.badge-prio,.stage-code{font-size:12.5px!important;padding:4px 10px!important;letter-spacing:0.05em!important;}
+.stage-code.red,.badge-cat.confirm,.badge-prio.high,.progress-bar,.add-form button,.sw-btn{background:#A84A52!important;border-color:#A84A52!important;}
+.progress-big,.metric-delta b,.g-term span,.swiss-nav-btn .nav-idx{color:#A84A52!important;}
+.swiss-nav-btn.active{box-shadow:inset 0 -4px 0 #A84A52!important;}
+.g-term{font-size:16.5px!important;margin-bottom:6px!important;letter-spacing:0.03em!important;}
+.g-def{font-size:15.5px!important;line-height:1.85!important;letter-spacing:0.035em!important;}
+.swiss-nav-btn .nav-idx{font-size:12px!important;margin-bottom:4px!important;}
+.swiss-nav-btn .nav-label{font-size:15px!important;letter-spacing:0.02em!important;}
+table th,table td{font-size:15px!important;padding:14px 18px!important;line-height:1.75!important;letter-spacing:0.03em!important;}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="豆瓣书影音深度分析档案报告 - HybriTed">
+<meta property="og:description" content="豆瓣书影音深度分析档案报告 - HybriTed · 世界漫步全球行旅与文化现场独立网页。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top-bar">
+  <div><strong>个人数字档案馆 / 豆瓣书影音深度分析档案报告</strong></div>
+  <nav class="nav-links">
+    <a href="index.html">返回书影音看板</a>
+    <a href="reviews.html">16篇长评原文</a>
+    <a href="../archive/index.html">← 返回主页面</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero-panel">
+    <div>
+      <h1>豆瓣书影音深度分析档案报告（HybriTed / UID 174002920）</h1>
+      <p class="sub-note">生成时间：2026-12-27 19:30:10。全部结论与指标由本地归档数据库实时计算，确信度为高。</p>
+    </div>
+    <table>
+      <tr><th title="最早标记至最新标记天数">覆盖跨度</th><td class="nw">2,697 天</td></tr>
+      <tr><th title="公开可读条目/服务端总槽位">可读覆盖</th><td class="nw">3,783 vs 3,828</td></tr>
+      <tr><th title="长评总字数与短评总字数">评论沉淀</th><td class="nw">长评 16 篇 / 短评 1215 条</td></tr>
+    </table>
+  </section>
+
+  </main>
+<script type="application/json" id="rep-data">{"niche": [{"title": "Private", "creators": "Speedometer", "year": 2002, "genre": "\u7235\u58eb", "votes": 0, "douban_score": null, "mark_date": "2026-08-04", "comment": ""}, {"title": "Road to Nowhere", "creators": "CT57", "year": 2024, "genre": "\u7535\u5b50", "votes": 0, "douban_score": null, "mark_date": "2026-06-08", "comment": "\u5230\u73b0\u5728\u624d\u771f\u6b63\u610f\u4e49\u4e0a\u5b8c\u6574\u542c\u4e00\u5f20\u4fe1\u53f7\u6ce2 \u6c89\u6d78\u5f0fLARP\u4e86\u7f8e\u56fd\u6df1\u591c\u957f\u9014\u5361\u8f66\u53f8\u673a \u6216\u8bb8\u8fd9\u5c31\u662f\u6211\u7684\u68a6\u60f3\u804c\u4e1a\u5427"}, {"title": "Catskills", "creators": "Kitty Craft", "year": 2000, "genre": "", "votes": 0, "douban_score": null, "mark_date": "2026-05-28", "comment": ""}, {"title": "Strange Meridians", "creators": "upsammy", "year": 2024, "genre": "\u7535\u5b50", "votes": 0, "douban_score": null, "mark_date": "2026-05-23", "comment": ""}, {"title": "Have You Smiled Today?", "creators": "Eriko Toyoda", "year": 2011, "genre": "\u7235\u58eb", "votes": 0, "douban_score": null, "mark_date": "2026-02-10", "comment": "\u65e5\u672c\u7684\u5f88\u591aglitch pop\u603b\u4f1a\u6709\u79cd\u72ec\u7279\u7684\u6e05\u6f88"}, {"title": "Journey EP", "creators": "Fellsius", "year": 2021, "genre": "\u7535\u5b50", "votes": 0, "douban_score": null, "mark_date": "2025-10-24", "comment": ""}, {"title": "1 Side Rd", "creators": "what is your name?", "year": 2022, "genre": "\u6447\u6eda", "votes": 0, "douban_score": null, "mark_date": "2025-04-22", "comment": ""}, {"title": "On The Turning Ground", "creators": "Tara Clerkin Trio", "year": 2023, "genre": "", "votes": 0, "douban_score": null, "mark_date": "2024-03-29", "comment": ""}], "prefer": [{"category": "music", "category_cn": "\u97f3\u4e50", "title": "\u6211\u7684\u5bc2\u5bde\u50cf\u4e00\u6761\u86c7", "creators": "\u5218\u8238", "release_year": 2024, "mark_date": "2024-11-07", "my_stars": 5, "my_score_10": 10, "douban_score": 6.7, "douban_votes": 167, "diff": 3.3, "comment": ""}, {"category": "music", "category_cn": "\u97f3\u4e50", "title": "\u4e0e\u4e16\u754c\u6e29\u6696\u76f8\u62e5", "creators": "\u76d8\u5c3c\u897f\u6797", "release_year": 2017, "mark_date": "2020-10-10", "my_stars": 5, "my_score_10": 10, "douban_score": 7.3, "douban_votes": 5129, "diff": 2.7, "comment": "\u4eca\u591c\u7684\u66fc\u57ce\u771f\u7684\u5728\u4e0b\u96e8\uff0c\u6240\u4ee5\u6211\u7ed9\u4e94\u661f\u5c31\u522b\u9a82\u4e86\u5427\uff1f"}, {"category": "music", "category_cn": "\u97f3\u4e50", "title": "\u897f\u6587\u8857\u5341\u6708\u4e8c\u5341\u516d", "creators": "\u660e\u5929\u7684\u76d0", "release_year": 2019, "mark_date": "2019-12-20", "my_stars": 5, "my_score_10": 10, "douban_score": 7.3, "douban_votes": 697, "diff": 2.7, "comment": "\u5728\u6ca1\u6709\u68a6\u7684\u591c\u91cc\u9192\u6765"}, {"category": "music", "category_cn": "\u97f3\u4e50", "title": "After The Magic", "creators": "Parannoul", "release_year": 2023, "mark_date": "2023-11-30", "my_stars": 5, "my_score_10": 10, "douban_score": 7.5, "douban_votes": 1221, "diff": 2.5, "comment": ""}, {"category": "movie", "category_cn": "\u5f71\u89c6", "title": "\u7236\u6bcd\u59d0\u5f1f", "creators": "\u5409\u59c6\u00b7\u8d3e\u6728\u8bb8", "release_year": 2025, "mark_date": "2025-09-03", "my_stars": 5, "my_score_10": 10, "douban_score": 6.6, "douban_votes": 6230, "diff": 3.4, "comment": ""}, {"category": "movie", "category_cn": "\u5f71\u89c6", "title": "\u559c\u7f8a\u7f8a\u4e0e\u7070\u592a\u72fc\u4e4b\u7b50\u51fa\u672a\u6765", "creators": "\u9ec4\u4f1f\u660e", "release_year": 2022, "mark_date": "2022-02-04", "my_stars": 5, "my_score_10": 10, "douban_score": 6.7, "douban_votes": 52070, "diff": 3.3, "comment": "\u4f2a\u7bee\u7403\u8ff7\u72c2\u559c \u7ecf\u5178\u6897\u592a\u591a\u4e86\u2026\u2026\u683c\u6797\u516c\u5f0f MJ\u7a7a\u4e2d\u62c9\u6746\u6362\u624b \u5927\u68a6\u68a6\u5e7b\u811a\u6b65 \u8fd8\u6709\u8001\u8a79\u7684\"the Block\" \u864e\u7ffc\u7684crossover\u662f\u827e\u5f17\u68ee\u672c\u4eba\u6765\u62531v1\u811a\u8e1d\u4e5f\u8981\u5148\u88ab\u7ec8\u7ed3\u7684\u6c34\u5e73"}, {"category": "movie", "category_cn": "\u5f71\u89c6", "title": "\u6cf0\u8fea\u718a2", "creators": "\u585e\u601d\u00b7\u9ea6\u514b\u6cd5\u5170", "release_year": 2015, "mark_date": "2020-02-28", "my_stars": 5, "my_score_10": 10, "douban_score": 6.8, "douban_votes": 113898, "diff": 3.2, "comment": ""}, {"category": "movie", "category_cn": "\u5f71\u89c6", "title": "\u5fae\u7b11", "creators": "\u77f3\u4e95\u5eb7\u6674 / \u576a\u4e95\u654f\u96c4", "release_year": 2009, "mark_date": "2020-02-09", "my_stars": 5, "my_score_10": 10, "douban_score": 7.0, "douban_votes": 4731, "diff": 3.0, "comment": "\u4e94\u661f\u9664\u4e86\u56e0\u4e3aGakki\uff0c\u8fd8\u6709\u4e00\u4e2a\u539f\u56e0\uff1a\u8fd9\u90e8\u5267\u8ba9\u6211\u4ece\u6b64\u8ba4\u8bc6\u4e86\u6797\u6a8e\u963f\u59e8"}], "strict": [{"category": "music", "category_cn": "\u97f3\u4e50", "title": "Shape of You", "creators": "Ed Sheeran", "release_year": 2017, "mark_date": "2026-09-20", "my_stars": 1, "my_score_10": 2, "douban_score": 8.4, "douban_votes": 13207, "diff": -6.4, "comment": "\u8363\u83b7Fantano\u6700\u60f3\u4ece\u4e16\u754c\u5f7b\u5e95\u5220\u9664\u7684\u4e00\u9996\u6b4c \u6700\u652f\u6301Fantano\u7684\u4e00\u96c6 Ed you spineless dick"}, {"category": "music", "category_cn": "\u97f3\u4e50", "title": "\u5df4\u9ece\u5fb7\u5dde", "creators": "\u6905\u5b50\u4e50\u56e2 The Chairs", "release_year": 2020, "mark_date": "2020-08-09", "my_stars": 1, "my_score_10": 2, "douban_score": 7.7, "douban_votes": 1057, "diff": -5.7, "comment": "\u201c\u5c06\u5fb7\u5dde\u5143\u7d20\u878d\u5408\u5230\u4f18\u96c5\u7684\u5df4\u9ece\u6c14\u6c1b\u201d\u8fd9\u53e5\u8bdd\u771f\u7684\u662f\u5404\u65b9\u9762\u7684\u4e0d\u80fd\u5fcd\u2026"}, {"category": "music", "category_cn": "\u97f3\u4e50", "title": "Discovery", "creators": "Daft Punk", "release_year": 2001, "mark_date": "2024-05-25", "my_stars": 2, "my_score_10": 4, "douban_score": 9.0, "douban_votes": 9070, "diff": -5.0, "comment": ""}, {"category": "music", "category_cn": "\u97f3\u4e50", "title": "\u6551\u6e08\u306e\u6280\u6cd5", "creators": "\u5e73\u6ca2\u9032", "release_year": 1998, "mark_date": "2025-11-15", "my_stars": 2, "my_score_10": 4, "douban_score": 9.0, "douban_votes": 1864, "diff": -5.0, "comment": "\u65e0\u6cd5\u7406\u89e3"}, {"category": "movie", "category_cn": "\u5f71\u89c6", "title": "\u5f17\u5170\u80af\u65af\u5766", "creators": "\u5409\u5c14\u83ab\u00b7\u5fb7\u5c14\u00b7\u6258\u7f57", "release_year": 2025, "mark_date": "2025-09-04", "my_stars": 1, "my_score_10": 2, "douban_score": 7.4, "douban_votes": 76050, "diff": -5.4, "comment": "\u4e4b\u540e\u5e94\u8be5\u4f1a\u5b8c\u5168\u907f\u5f00\u8fd9\u4e2a\u5bfc\u6f14\uff0c\u89c6\u89c9\u98ce\u683c\u50cf\u6c99\u4e182\u4e00\u6837\u5230\u5904\u8e29\u5728\u6211\u96f7\u70b9\u4e0a\uff1a\u6781\u7e41\u800c\u5bc6\u4e0d\u900f\u98ce\u7684\u573a\u666f\u5e03\u7f6e \u5bf9\u8eaf\u4f53\u7684\u5f02\u5f62\u7684\u8fc7\u5ea6\u5c55\u73b0 \u9634\u90c1\u6f6e\u6e7f\u7684\u73af\u5883 \u4eae\u5ea6\u4f4e\u4f46\u9971\u548c\u5ea6\u9ad8\u7684\u8272\u8c03\u2026\u5df2\u7ecf\u4e0d\u662f\u75b2\u52b3\u800c\u662f\u538b\u8feb\u4e0e\u4e0d\u9002\u3002 \u540c\u65f6\u4e0d\u559c\u6b22\u79d1\u5e7b\u7247\u4e2d\u660e\u663e\u8131\u79bb\u7269\u7406\u6216\u8005\u751f\u7269\u5b66\u6846\u67b6\u7684\u8bbe\u5b9a\uff0c\u5982\u679cFrankstein\u662f\u5177\u6709\u9ad8\u7ea7\u60c5\u611f/\u601d\u7ef4\u667a\u6167\u7684\u673a\u5668\u4eba\uff0c\u90a3\u8bbe\u5b9aTA\u6709\u65e0\u4f24\u4fee\u590d\u81f4\u547d\u6027\u521b\u4f24\u7684\u80fd\u529b\u6211\u53ef\u4ee5\u5b8c\u5168\u7406\u89e3\uff0c\u56e0\u4e3a\u8fd9\u662f\u5b8c\u5168\u8d85\u6a21\u4e8e\u73b0\u5b9e\u751f\u547d\u5f62\u6001\u7684\u751f\u7269\uff0c\u53ef\u4ee5\u8d85\u8131\u4efb\u4f55\u751f\u7269\u5b66\u7ea6\u675f\u3002\u4f46\u5982\u679c\u4f60\u662f\u4e00\u4e2a\u5168\u8eab\u957f\u6ee1\u4e86flesh and bones\u7684\u78b3\u57fa\u751f\u7269\uff0c\u88ab\u8fde\u7eed\u67aa\u51fb\u4e4b\u540e\u9a6c\u4e0a\u8ddf\u6ca1\u4e8b\u4eba\uff08\u4e5f\u8bb8\u4e0d\u80fd\u79f0\u4e3a\u201c\u4eba\u201d\uff0c\u6bd5\u7adfTA\u662fFrankstein\uff09\uff0c\u53ea\u80fd\u8bf4\u540c\u4e3a\u78b3\u57fa\u751f\u7269\u2026\u6211\u8981\u4e3e\u62a5\u4f60\u5f00\u6302\u3002\u4ee5\u53ca2025\u5e74\u4e86 \u5f71\u89c6\u5316\u8fd9\u79cd\u5973\u6027\u89d2\u8272\u90fd\u662f\u82b1\u74f6/\u5de5\u5177\u4eba\uff0c\u53ea\u4e3a\u70b9\u7f00\u4e00\u4e2a\u7684\u7236\u5b50\uff08\u4e3b\u4ec6\uff09\u7f81\u7eca\u7684\u6545\u4e8b\uff0c\u5b83\u7684\u610f\u4e49\u5728\u2026\u2026"}, {"category": "movie", "category_cn": "\u5f71\u89c6", "title": "\u6d77\u8482\u548c\u7237\u7237", "creators": "\u963f\u5170\u00b7\u845b\u65af\u5f6d\u7eb3", "release_year": 2015, "mark_date": "2024-07-03", "my_stars": 2, "my_score_10": 4, "douban_score": 9.3, "douban_votes": 814925, "diff": -5.3, "comment": ""}, {"category": "movie", "category_cn": "\u5f71\u89c6", "title": "\u4ece21\u4e16\u7eaa\u5b89\u5168\u64a4\u79bb", "creators": "\u674e\u9633", "release_year": 2024, "mark_date": "2024-08-20", "my_stars": 1, "my_score_10": 2, "douban_score": 7.3, "douban_votes": 303700, "diff": -5.3, "comment": "\u5bfc\u6f14\u8fd8\u662f\u7a7f\u56de\u4e8c\u5341\u5e74\u524d\u53bb\u62cd\u7537\u4eba\u7684\u9752\u6625\u6545\u4e8b\u5427 \u90a3\u6837\u53ef\u80fd\u98ce\u8bc4\u66f4\u597d \u4f60\u53ef\u80fd\u786e\u5b9e\u670921\u4e16\u7eaa\u4e0d\u9002\u75c7 \uff08\u57fa\u672c\u8981\u7d20\u80fd\u9f50\u7684\u90fd\u9f50\u4e86 \u521d\u604b\u5973\u795e\u7231\u4e0a\u6211 \u7231\u60c5\u6b7b\u4e86\u6211\u5fc5\u987b\u5f97\u529b\u633d\u72c2\u6f9c \u4e16\u754c\u4e71\u4e86\u6211\u6ce8\u5b9a\u8981\u5f53\u82f1\u96c4 \u5973\u4e8c\u6b66\u529b\u9ad8\u5f3a\u4f46\u56fd\u5916\u7537\u53cb\u5c31\u662f\u5979\u7684\u4e00\u5207 \u5feb\u6b7b\u4e86\u9700\u8981\u88ab\u7537\u7684\u62ef\u6551\u8fd9\u6837\u5c31\u6709\u673a\u4f1a\u5173\u7cfb\u201c\u66f4\u8fdb\u4e00\u6b65\u201d\u4e86 \u6211\u4e0d\u662f\u8fc7\u53bb\u5f31\u5c0f\u7684\u81ea\u5df1\u4e86\u6240\u4ee5\u73b0\u5728\u8981\u8ddf\u4f60\u62a2\u5973\u4eba \u5bf9\u5973\u7684\u52a8\u624b\u7b97\u4ec0\u4e48\u7537\u5b50\u6c49 \u5230\u5e95\u54ea\u91cc\u50cf\u90a3\u4e9b\u535a\u4e3b\u8bf4\u7684\u90a3\u6837\u7537\u5473\u53ef\u63a5\u53d7\u4e86\uff09"}, {"category": "movie", "category_cn": "\u5f71\u89c6", "title": "\u8bf7\u8bb2\u666e\u901a\u8bdd \u7b2c\u4e00\u5b63", "creators": "\u65af\u56fe\u4e9a\u7279\u00b7\u827e\u4f26", "release_year": 1977, "mark_date": "2020-02-26", "my_stars": 2, "my_score_10": 4, "douban_score": 9.3, "douban_votes": 11070, "diff": -5.3, "comment": "\u770b\u4e24\u96c6\u5f03\u4e86 Is this real humor\uff1f Or it is just stereotype\uff1f"}]}</script>
+<script>
+(function() {
+  var D = JSON.parse(document.getElementById('rep-data').textContent);
+  function escH(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  document.getElementById('niche-ul').innerHTML = D.niche.map(function(x) {
+    var c = x.comment ? ' — 短评：「' + escH(x.comment) + '」' : '';
+    return '<li><code>' + escH(x.mark_date) + '</code> <strong>' + escH(x.creators) + '《' + escH(x.title) + '》</strong>（' + (x.year || '-') + '）' + c + '</li>';
+  }).join('');
+  function fillDiv(id, arr) {
+    document.getElementById(id).innerHTML = arr.map(function(x) {
+      var sg = x.diff > 0 ? '+' + x.diff.toFixed(1) : x.diff.toFixed(1);
+      return '<li><strong>[' + escH(x.category_cn) + ']《' + escH(x.title) + '》</strong>（' + escH(x.creators) + '）：个人 ' + x.my_score_10 + ' 分 vs 豆瓣 ' + x.douban_score.toFixed(1) + ' 分（差值 ' + sg + ' 分）。</li>';
+    }).join('');
+  }
+  fillDiv('prefer-ul', D.prefer);
+  fillDiv('strict-ul', D.strict);
+})();
+</script>
+
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>

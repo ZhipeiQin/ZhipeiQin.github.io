@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>书影音游走 &amp; 世界漫步 — 个人精神与行旅档案门户</title>
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+html, body {
+  margin: 0; padding: 0; min-height: 100vh; color: #141A20; overflow-x: hidden;
+  font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', -apple-system, sans-serif;
+  font-size: 16.5px; font-weight: 300; line-height: 1.75; letter-spacing: 0.025em;
+  background: transparent;
+}
+a { color: inherit; text-decoration: none; }
+
+/* 底层 100% 不透明高清贾木许原片剧照背景 */
+#jarmusch-bg-stage {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #12171C;
+}
+#jarmusch-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 38%;
+  display: block; filter: saturate(1.02) contrast(1.03);
+}
+
+/* 顶部极简磨砂导航栏 */
+.top-bar {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(250, 248, 242, 0.78);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 2px solid #1E2D3B; padding: 11px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.brand-title { font-size: 17px; font-weight: 500; letter-spacing: 0.04em; color: #141A20; }
+.still-credit-btn {
+  background: rgba(252, 250, 244, 0.86); border: 1px solid #1E2D3B; color: #1E2D3B;
+  padding: 5px 12px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  cursor: pointer; letter-spacing: 0.03em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.still-credit-btn:hover { background: #A84A52; color: #FFFFFF; border-color: #A84A52; }
+
+/* 中央单层半透明磨砂画册舞台（避免多层白底叠加遮死剧照） */
+main.wrap {
+  position: relative; z-index: 2; max-width: 1360px; margin: 0 auto;
+  padding: 18px 36px 26px; min-height: calc(100vh - 54px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.portal-stage {
+  background: rgba(250, 247, 240, 0.64);
+  backdrop-filter: blur(8px) saturate(1.08); -webkit-backdrop-filter: blur(8px) saturate(1.08);
+  border: 2px solid #1E2D3B;
+  box-shadow: 0 20px 46px rgba(10, 16, 22, 0.36);
+}
+.stage-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 28px; border-bottom: 1px solid rgba(30, 45, 59, 0.78);
+  background: linear-gradient(108deg, rgba(246,242,231,0.74) 0%, rgba(246,242,231,0.68) 56%, rgba(226,219,203,0.70) 56.2%, rgba(238,234,224,0.74) 100%);
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #182430; letter-spacing: 0.06em;
+}
+.stage-intro {
+  padding: 16px 28px 14px; border-bottom: 1px solid rgba(30, 45, 59, 0.65);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+}
+h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacing: 0.02em; }
+.intro-sub { margin: 0; font-size: 15px; color: #26313B; font-weight: 300; }
+
+/* 双模块对开门户网格（左右书页脊线分隔） */
+.portal-dual-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.portal-pane {
+  display: flex; flex-direction: column; padding: 18px 28px 20px;
+  transition: background 0.22s ease; cursor: pointer;
+}
+.portal-pane:first-child { border-right: 1px solid rgba(30, 45, 59, 0.82); }
+.portal-pane:hover { background: rgba(255, 253, 248, 0.36); }
+
+.mod-kicker {
+  font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px; color: #A84A52;
+  letter-spacing: 0.10em; margin-bottom: 6px; font-weight: 400;
+}
+.portal-pane.world .mod-kicker { color: #52729C; }
+
+.cover-frame {
+  background: rgba(24, 33, 42, 0.86); border: 1px solid #1E2D3B; padding: 6px; margin-bottom: 12px;
+}
+.cover-img-wrap { width: 100%; aspect-ratio: 21/10; overflow: hidden; border: 1px solid #3A4B5C; }
+.cover-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+.portal-pane:hover .cover-img { transform: scale(1.025); }
+.cover-cap {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 5px 4px 1px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 11.5px; color: #D8D2C5;
+}
+
+.mod-title { margin: 0 0 4px; font-size: 24px; font-weight: 500; color: #111111; }
+.mod-desc { margin: 0 0 12px; font-size: 14.5px; color: #26313B; font-weight: 300; line-height: 1.6; }
+
+.stat-matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; flex: 1; }
+.stat-box {
+  background: rgba(255, 253, 248, 0.44); border: 1px solid #1E2D3B; padding: 10px 14px;
+}
+.stat-lbl { font-size: 12.5px; color: #3A4754; font-weight: 400; }
+.stat-num { font-size: 21px; font-weight: 500; margin: 2px 0; white-space: nowrap; }
+.stat-num.brick { color: #A84A52; }
+.stat-num.blue { color: #52729C; }
+.stat-num.sage { color: #528771; }
+.stat-num.ochre { color: #A8824A; }
+.stat-foot { font-size: 12.5px; color: #3A4754; font-weight: 300; }
+
+.enter-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; border: 1px solid #1E2D3B; background: #1E2D3B; color: #F7F4EC;
+  font-size: 14.5px; font-weight: 400; letter-spacing: 0.04em; transition: background 0.18s ease, border-color 0.18s ease;
+}
+.portal-pane:hover .enter-bar { background: #A84A52; border-color: #A84A52; }
+.portal-pane.world:hover .enter-bar { background: #52729C; border-color: #52729C; }
+
+@media (max-width: 920px) {
+  .portal-dual-grid { grid-template-columns: 1fr; }
+  .portal-pane:first-child { border-right: none; border-bottom: 1px solid rgba(30, 45, 59, 0.82); }
+  main.wrap { padding: 16px 14px 48px; }
+  .top-bar { padding: 10px 14px; }
+  .stage-intro, .portal-pane { padding: 18px 16px; }
+}
+@media (max-width: 560px) {
+  .stat-matrix { grid-template-columns: 1fr; }
+}
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111111%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%23F6F6F3%27 stroke-width=%272%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%278%27 height=%278%27 fill=%27%23A84A52%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="书影音游走 & 世界漫步 — 个人精神与行旅档案门户">
+<meta property="og:description" content="吉姆·贾木许与爱德华·霍普美学门户：书影音游走（3,783 条标记与 16 篇长评）× 世界漫步（48 国 54 段旅途与 370 道美食考据）。">
+</head>
+<body>
+<div id="jarmusch-bg-stage" aria-hidden="true">
+  <img id="jarmusch-bg-img" src="../culture-walk/assets/stills/01_mystery_train_diner.webp" alt=""/>
+</div>
+
+<header class="top-bar">
+  <div class="brand-title">书影音游走 / 世界漫步</div>
+  <button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层贾木许电影剧照">-</button>
+</header>
+
+<main class="wrap">
+  <section class="portal-stage">
+    <div class="stage-head">
+      <span>JIM JARMUSCH &amp; EDWARD HOPPER EDITION</span>
+      <span>SELECT MODULE // 01 — 02</span>
+    </div>
+    <div class="stage-intro">
+      <h1>个人精神与行旅数字门户</h1>
+      <p class="intro-sub">点击下方任一模块，直接进入对应交互式档案看板。</p>
+    </div>
+
+    <div class="portal-dual-grid">
+      <a class="portal-pane" href="../culture-walk/index.html">
+        <div class="mod-kicker">MODULE 01 // BOOKS, CINEMA &amp; VINYL</div>
+        <div class="cover-frame">
+          <div class="cover-img-wrap"><img class="cover-img" src="../culture-walk/assets/stills/02_noe_los_angeles.webp" alt="书影音游走"/></div>
+          <div class="cover-cap"><span>NIGHT ON EARTH (1991) // JIM JARMUSCH</span><span>LOS ANGELES 19:07</span></div>
+        </div>
+        <h2 class="mod-title">书影音游走</h2>
+        <p class="mod-desc">收录 2019-08 至 2026-12 全量豆瓣书影音游剧标记、评分统计检验、凌晨夜行节律与长评原文。</p>
+        <div class="stat-matrix">
+          <div class="stat-box">
+            <div class="stat-lbl">公开可读总标记</div>
+            <div class="stat-num brick">3,783</div>
+            <div class="stat-foot">附个人短评 1,215 条</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">唱片与影视馆藏</div>
+            <div class="stat-num blue">2,307 张 / 1,320 部</div>
+            <div class="stat-foot">已读图书与剧游 155 项</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">凌晨 00-05时 记录</div>
+            <div class="stat-num ochre">815 条</div>
+            <div class="stat-foot">贾木许 19 部，考里斯马基 18 部</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">长篇评论原文</div>
+            <div class="stat-num sage">16 篇</div>
+            <div class="stat-foot">累计沉淀 12,579 字</div>
+          </div>
+        </div>
+        <div class="enter-bar"><span>进入「书影音游走」看板</span><span>→</span></div>
+      </a>
+
+      <a class="portal-pane world" href="../world-walk/index.html">
+        <div class="mod-kicker">MODULE 02 // GLOBAL FOOTPRINTS &amp; GASTRONOMY</div>
+        <div class="cover-frame">
+          <div class="cover-img-wrap"><img class="cover-img" src="../culture-walk/assets/stills/06_noe_world_globe.webp" alt="世界漫步"/></div>
+          <div class="cover-cap"><span>NIGHT ON EARTH (1991) // FIVE TIME ZONES</span><span>WORLD WALK 2023—2026</span></div>
+        </div>
+        <h2 class="mod-title">世界漫步</h2>
+        <p class="mod-desc">收录 2023 至 2026 跨国实拍行程看板、全量美食食材典故考据、爵士黑胶现场与全球地图收藏。</p>
+        <div class="stat-matrix">
+          <div class="stat-box">
+            <div class="stat-lbl">全球实拍行程</div>
+            <div class="stat-num blue">48 国 / 54 段</div>
+            <div class="stat-foot">航旅纵横飞行轨迹 135 趟</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">四年实拍美食考据</div>
+            <div class="stat-num brick">370 道</div>
+            <div class="stat-foot">覆盖 45 个国家与地区</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">Jazz Bar 与黑胶唱片</div>
+            <div class="stat-num sage">219 处</div>
+            <div class="stat-foot">黑胶店 82 家，爵士现场 34 处</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">Google Maps 收藏库</div>
+            <div class="stat-num ochre">3,763 处</div>
+            <div class="stat-foot">支持全球坐标联动检索</div>
+          </div>
+        </div>
+        <div class="enter-bar"><span>进入「世界漫步」看板</span><span>→</span></div>
+      </a>
+    </div>
+    
+  </section>
+</main>
+
+<script type="application/json" id="portal-stills">[{"src": "../culture-walk/assets/stills/01_mystery_train_diner.webp", "short": "\u795e\u79d8\u5217\u8f66 1989 \u5b5f\u83f2\u65af\u6df1\u591c\u9910\u5385"}, {"src": "../culture-walk/assets/stills/02_noe_los_angeles.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u6d1b\u6749\u77f6\u591c\u8f66"}, {"src": "../culture-walk/assets/stills/03_noe_new_york.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u7ebd\u7ea6\u51fa\u79df\u8f66"}, {"src": "../culture-walk/assets/stills/04_noe_helsinki_taksi.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u8d6b\u5c14\u8f9b\u57fa\u7834\u6653"}, {"src": "../culture-walk/assets/stills/05_mystery_train_suitcase.webp", "short": "\u795e\u79d8\u5217\u8f66 1989 \u7ea2\u76ae\u7bb1\u65c5\u4eba"}, {"src": "../culture-walk/assets/stills/06_noe_world_globe.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u4e16\u754c\u65f6\u533a\u5730\u7403\u4eea"}, {"src": "../culture-walk/assets/stills/07_mystery_train_peabody.webp", "short": "\u795e\u79d8\u5217\u8f66 1989 \u5b5f\u83f2\u65af\u66ae\u8272"}, {"src": "../culture-walk/assets/stills/08_noe_paris.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u5df4\u9ece\u51cc\u6668\u591c\u8f66"}]</script>
+<script>
+(function() {
+  var stills = JSON.parse(document.getElementById('portal-stills').textContent);
+  var idx = 0;
+  var bg = document.getElementById('jarmusch-bg-img');
+  var btn = document.getElementById('still-switch-btn');
+  function apply(i) {
+    if (!stills.length) return;
+    idx = (i + stills.length) % stills.length;
+    var it = stills[idx];
+    if (bg && bg.getAttribute('src') !== it.src) bg.src = it.src;
+    if (btn) btn.textContent = it.short + ' [换剧照]';
+  }
+  window.cycleStill = function() { apply(idx + 1); };
+  apply(0);
+})();
+</script>
+
+<style id="ww-share-style">
+.ww-share-btn{position:fixed;right:18px;bottom:18px;z-index:9990;background:#111111;color:#F6F6F3;border:1px solid #111111;padding:8px 14px;font:500 13px/1 'Helvetica Neue',Inter,'PingFang SC',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .15s,color .15s}
+.ww-share-btn:hover{background:#A84A52;border-color:#A84A52;color:#FFFFFF}
+@media print{.ww-share-btn{display:none!important}}
+@media (max-width:640px){.ww-share-btn{right:12px;bottom:12px;padding:7px 11px;font-size:12px}}
+</style>
+<button class="ww-share-btn" id="wwShareBtn" type="button" aria-label="复制当前页面分享链接">复制分享链接</button>
+<script id="ww-share-js">
+(function(){
+  var btn=document.getElementById('wwShareBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){btn.textContent='已复制链接';setTimeout(function(){btn.textContent='复制分享链接';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt('复制此链接分享给朋友：',url);});
+    }else{window.prompt('复制此链接分享给朋友：',url);}
+  });
+})();
+</script>
+
+</body>
+</html>
