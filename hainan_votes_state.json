@@ -15,16 +15,16 @@
     "jan2": {
       "ver": "1797595823985",
       "jsUrl": "https://dpaste.com/EEVC2K3FR.txt",
-      "ts": 1798646688000,
-      "cdnUrl": "https://ntfy.sh/file/YmwrIpb6uKpt.txt",
+      "ts": 1798651173000,
+      "cdnUrl": "https://ntfy.sh/file/9TpeVgOdVjll.txt",
       "cdnUploadedAt": 1798646688
     },
     "jan3": {
       "ver": "1798607446611",
       "jsUrl": "https://dpaste.com/C9WMKKQPF.txt",
-      "cdnUrl": "https://ntfy.sh/file/kn23iHsFhwI0.txt",
+      "cdnUrl": "https://ntfy.sh/file/rUTV0dduB2Ch.txt",
       "cdnUploadedAt": 1798646688,
-      "ts": 1798646688000
+      "ts": 1798651192000
     }
   },
   "jan1": {
@@ -180,5 +180,5 @@
     "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/YE8q31V5QLzP.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()",
     "patchVer": 1798513121512
   },
-  "updatedAt": "2026-12-31 01:18:43 CST"
+  "updatedAt": "2026-12-31 01:32:17 CST"
 }
