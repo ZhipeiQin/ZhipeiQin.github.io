@@ -3,9 +3,9 @@
     "main": {
       "patchVer": 1798513121512,
       "bundleUrl": "https://dpaste.com/9LLRCZWQE.txt",
-      "cdnUrl": "https://ntfy.sh/file/ZwUX9eptlvGb.txt",
-      "cdnUploadedAt": 1798627689,
-      "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/ZwUX9eptlvGb.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()"
+      "cdnUrl": "https://ntfy.sh/file/Q6FQM99W4hQ9.txt",
+      "cdnUploadedAt": 1798633871,
+      "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/Q6FQM99W4hQ9.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()"
     },
     "jan1": {
       "ver": "1796695980468",
@@ -15,16 +15,16 @@
     "jan2": {
       "ver": "1797595823985",
       "jsUrl": "https://dpaste.com/EEVC2K3FR.txt",
-      "ts": 1798629269000,
-      "cdnUrl": "https://ntfy.sh/file/xPvv0mvJKVPB.txt",
-      "cdnUploadedAt": 1798627689
+      "ts": 1798633837000,
+      "cdnUrl": "https://ntfy.sh/file/g7V5exI0FN2J.txt",
+      "cdnUploadedAt": 1798633871
     },
     "jan3": {
       "ver": "1798607446611",
       "jsUrl": "https://dpaste.com/C9WMKKQPF.txt",
-      "cdnUrl": "https://ntfy.sh/file/9ozSsKrnCVLE.txt",
-      "cdnUploadedAt": 1798627689,
-      "ts": 1798629288000
+      "cdnUrl": "https://ntfy.sh/file/C6yMjZKxMRLa.txt",
+      "cdnUploadedAt": 1798633871,
+      "ts": 1798633837000
     }
   },
   "jan1": {
@@ -177,8 +177,8 @@
     },
     "by": "KeepAlive",
     "ts": 1798629227588,
-    "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/ZwUX9eptlvGb.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()",
+    "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/Q6FQM99W4hQ9.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()",
     "patchVer": 1798513121512
   },
-  "updatedAt": "2026-12-30 20:17:12 CST"
+  "updatedAt": "2026-12-30 20:31:11 CST"
 }
