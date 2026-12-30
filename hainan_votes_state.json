@@ -15,16 +15,16 @@
     "jan2": {
       "ver": "1797595823985",
       "jsUrl": "https://dpaste.com/EEVC2K3FR.txt",
-      "ts": 1798653378000,
-      "cdnUrl": "https://ntfy.sh/file/HheJc8d6k0be.txt",
+      "ts": 1798658483000,
+      "cdnUrl": "https://ntfy.sh/file/aZJuA2wVAHMh.txt",
       "cdnUploadedAt": 1798653378
     },
     "jan3": {
       "ver": "1798607446611",
       "jsUrl": "https://dpaste.com/C9WMKKQPF.txt",
-      "cdnUrl": "https://ntfy.sh/file/0vZz7dTcTqoQ.txt",
+      "cdnUrl": "https://ntfy.sh/file/KRRfNn4srMeZ.txt",
       "cdnUploadedAt": 1798653378,
-      "ts": 1798653378000
+      "ts": 1798658502000
     }
   },
   "jan1": {
@@ -176,9 +176,9 @@
       "en": "1. Jan 2 Option 2 synced to main board: Day 3 runs from Gaolong Base to Wenchang Rocket Site, Tongguling, Fengjia Coast Road and Tanmen Port, returning for Gaolong inner-bay SUP; 2. Day 2 covers Yeshu Shiziling, Leiqiong Crater, Puqian and Mulan Bay coastal highway, and Day 4 visits Bo'ao Coast, Shanqin Bay and Shimei Bay South; 3. Only 1 hotel switch across 4 nights (1N Haikou Base Stay + 3N Gaolong Baijin Ph2)."
     },
     "by": "KeepAlive",
-    "ts": 1798651131554,
+    "ts": 1798658441725,
     "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/HMM0zku7p493.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()",
     "patchVer": 1798513121512
   },
-  "updatedAt": "2026-12-31 03:16:40 CST"
+  "updatedAt": "2026-12-31 03:22:47 CST"
 }
