@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pm_live_bundle.json pm_live_bundle.js live_bundle.json stock_live_bundle.js 2>/dev/null || true
+          git add pm_live_bundle.json pm_live_bundle.js live_bundle.json stock_live_bundle.js hainan_votes_state.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             TS_BJ=$(TZ="Asia/Shanghai" date "+%Y-%m-%d %H:%M")
             git commit -m "chore(live-sync): cloud auto-refresh bundles (${TS_BJ} CST)"

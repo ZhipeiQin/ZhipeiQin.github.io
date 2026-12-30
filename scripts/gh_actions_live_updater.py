@@ -58,6 +58,12 @@ def build_openers():
             urllib.request.HTTPSHandler(context=SSL_CTX),
         )
     )
+    # 若处于仅允许走环境变量 HTTP_PROXY/HTTPS_PROXY 的沙盒容器内，追加默认环境代理通道兜底
+    openers.append(
+        urllib.request.build_opener(
+            urllib.request.HTTPSHandler(context=SSL_CTX),
+        )
+    )
     return openers
 
 
@@ -1028,8 +1034,277 @@ def update_stock_bundle(repo_dir, openers, fx_info, now_bj):
     return True
 
 
+# =====================================================================
+# 第五块：海南四人元旦自驾四看板投票永久快照与双通道免电脑保活
+# 为什么写这一块：浏览器因跨域限制只能向 ntfy.envs.net 写入投票，且 ntfy 消息满 12 小时会自动清除；
+# 由 GitHub Actions 每 20 分钟在云端拉取 ntfy.envs.net 与 ntfy.sh，按每人最新时间戳无损合并至仓库
+# hainan_votes_state.json（永久存入 Git 永不过期），并双向续期回推至 ntfy.sh 与 ntfy.envs.net。
+# =====================================================================
+HAINAN_RO_HOST = "https://ntfy.sh"
+HAINAN_RW_HOST = "https://ntfy.envs.net"
+HAINAN_MEMBERS = ("Vincent", "Ziqi", "Gavin", "Nacy")
+HAINAN_OPT_IDS = ("OPT1", "OPT2", "OPT3", "OPT4", "OPT5", "OPT6", "OPT7")
+HAINAN_BRANCHES = (
+    ("jan1", "hainan_trip_vzgn_2027_jan1_votes_v1", "hainan_trip_vzgn_2027_jan1_patch_v1"),
+    ("jan2", "hainan_trip_vzgn_2027_jan2_votes_v1", "hainan_trip_vzgn_2027_jan2_patch_v1"),
+    ("jan3", "hainan_trip_vzgn_2027_jan3_votes_v1", "hainan_trip_vzgn_2027_jan3_patch_v1"),
+)
+HAINAN_MAIN_TOPIC = "hainan_trip_vzgn_2027_sync_v7"
+
+
+def _http_raw(url, openers, data_bytes=None, headers=None, method=None, timeout=14):
+    """发送原始 HTTP 请求并返回字节串，支持 GET/POST/PUT 与本机代理或云端直连自动切换。"""
+    req_headers = {"User-Agent": BROWSER_UA}
+    if headers:
+        req_headers.update(headers)
+    last_err = None
+    for op in openers:
+        try:
+            req = urllib.request.Request(url, data=data_bytes, headers=req_headers, method=method)
+            with op.open(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"raw request failed for {url}: {last_err}")
+
+
+def _merge_branch_vote_msg(mv, d, ev_sec):
+    """按成员独立比较毫秒时间戳合并顺位投票，禁止无显式取消标记的空票覆盖已有投票。"""
+    if not isinstance(d, dict):
+        return
+    msg_ts = int(d.get("ts") or (ev_sec * 1000 if ev_sec else 0))
+    if d.get("member") in HAINAN_MEMBERS and isinstance(d.get("ranks"), dict):
+        m = d["member"]
+        cur_ts = int((mv.get(m) or {}).get("ts") or 0)
+        if len(d["ranks"]) > 0 and msg_ts >= cur_ts:
+            mv[m] = {"ranks": d["ranks"], "ts": msg_ts}
+        elif len(d["ranks"]) == 0 and d.get("explicitClear") and msg_ts > cur_ts:
+            mv[m] = {"ranks": {}, "ts": msg_ts, "explicitClear": True}
+    elif isinstance(d.get("memberVotes"), dict):
+        for m in HAINAN_MEMBERS:
+            item = d["memberVotes"].get(m) or {}
+            its = int(item.get("ts") or 0)
+            iranks = item.get("ranks") if isinstance(item.get("ranks"), dict) else {}
+            cur_ts = int((mv.get(m) or {}).get("ts") or 0)
+            if len(iranks) > 0 and its >= cur_ts:
+                mv[m] = {"ranks": iranks, "ts": its}
+            elif len(iranks) == 0 and item.get("explicitClear") and its > cur_ts:
+                mv[m] = {"ranks": {}, "ts": its, "explicitClear": True}
+    elif isinstance(d.get("rankState"), dict):
+        is_ka = d.get("by") in ("KeepAlive", "ManualBackup")
+        for m in HAINAN_MEMBERS:
+            mr = {}
+            for oid in HAINAN_OPT_IDS:
+                val = (d["rankState"].get(oid) or {}).get(m)
+                if val:
+                    mr[oid] = val
+            cur_ts = int((mv.get(m) or {}).get("ts") or 0)
+            if mr and ((not is_ka and msg_ts > cur_ts) or (is_ka and cur_ts == 0)):
+                mv[m] = {"ranks": mr, "ts": cur_ts or msg_ts}
+
+
+def _refresh_ntfy_cdn_from_dpaste(js_url, filename, openers):
+    """从 365 天有效的 dpaste 脚本地址拉取热更新包并转存为 ntfy 零限流附件，脱离本机磁盘也能续期。"""
+    js_bytes = _http_raw(js_url, openers, timeout=18)
+    if len(js_bytes) < 512 or b"<html" in js_bytes[:200].lower():
+        raise RuntimeError(f"invalid js bundle from {js_url}")
+    resp_raw = _http_raw(
+        f"{HAINAN_RO_HOST}/hainan_vzgn_assets_v8",
+        openers,
+        data_bytes=js_bytes,
+        headers={"Filename": filename},
+        method="PUT",
+        timeout=22,
+    )
+    return json.loads(resp_raw.decode("utf-8"))["attachment"]["url"]
+
+
+def update_hainan_cloud_sync(repo_dir, openers, now_bj):
+    """同步海南四看板双源投票与热更新指针至永久 JSON 快照，并双向续期 ntfy.sh 与 ntfy.envs.net。"""
+    import subprocess
+    import time
+
+    snap_path = os.path.join(repo_dir, "hainan_votes_state.json")
+    snap = {}
+    if os.path.exists(snap_path):
+        try:
+            with open(snap_path, "r", encoding="utf-8") as f:
+                snap = json.load(f)
+        except Exception:
+            snap = {}
+
+    before_votes_sig = json.dumps({k: snap.get(k) for k in ("jan1", "jan2", "jan3", "mainState")}, sort_keys=True)
+    now_sec = int(time.time())
+    patches = snap.setdefault("patches", {})
+
+    # 1) 同步 1/1、1/2、1/3 三个分支看板的顺位投票与热更新补丁指针
+    for key, vote_topic, patch_topic in HAINAN_BRANCHES:
+        mv = snap.get(key) if isinstance(snap.get(key), dict) else {}
+        for m in HAINAN_MEMBERS:
+            if not isinstance(mv.get(m), dict) or not isinstance(mv[m].get("ranks"), dict):
+                mv[m] = {"ranks": {}, "ts": 0}
+
+        ro_age_ts, rw_age_ts = 0, 0
+        ro_full, rw_full = False, False
+        for host, is_ro in ((HAINAN_RO_HOST, True), (HAINAN_RW_HOST, False)):
+            try:
+                txt = _http_raw(f"{host}/{vote_topic}/json?poll=1&since=all", openers, timeout=12).decode("utf-8", errors="ignore").strip()
+                for ln in txt.splitlines():
+                    if not ln.strip():
+                        continue
+                    ev = json.loads(ln)
+                    if ev.get("event") == "message" and ev.get("message"):
+                        ev_t = int(ev.get("time") or 0)
+                        d = json.loads(ev["message"])
+                        has_mv = isinstance(d, dict) and isinstance(d.get("memberVotes"), dict)
+                        if is_ro:
+                            ro_age_ts, ro_full = max(ro_age_ts, ev_t), has_mv
+                        else:
+                            rw_age_ts, rw_full = max(rw_age_ts, ev_t), has_mv
+                        _merge_branch_vote_msg(mv, d, ev_t)
+            except Exception as exc:
+                print(f"[HAINAN-WARN] {key} vote poll ({host}): {exc}")
+
+        snap[key] = mv
+        has_any = any(bool((mv.get(m) or {}).get("ranks")) for m in HAINAN_MEMBERS)
+        if has_any:
+            rs = {oid: {} for oid in HAINAN_OPT_IDS}
+            max_ts = max(int((mv.get(m) or {}).get("ts") or 0) for m in HAINAN_MEMBERS)
+            for m in HAINAN_MEMBERS:
+                for oid, rk in ((mv.get(m) or {}).get("ranks") or {}).items():
+                    if oid in rs and rk:
+                        rs[oid][m] = rk
+            pub_bytes = json.dumps({"rankState": rs, "memberVotes": mv, "ts": max_ts, "by": "KeepAlive"}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            if not ro_full or (now_sec - ro_age_ts > 5400):
+                try:
+                    _http_raw(f"{HAINAN_RO_HOST}/{vote_topic}", openers, data_bytes=pub_bytes, method="POST", timeout=12)
+                except Exception as exc:
+                    print(f"[HAINAN-WARN] {key} vote pub RO: {exc}")
+            if not rw_full or (now_sec - rw_age_ts > 5400):
+                try:
+                    _http_raw(f"{HAINAN_RW_HOST}/{vote_topic}", openers, data_bytes=pub_bytes, method="POST", timeout=12)
+                except Exception as exc:
+                    print(f"[HAINAN-WARN] {key} vote pub RW: {exc}")
+
+        # 分支看板热补丁指针续期与零限流 CDN 刷新
+        pinfo = patches.get(key) if isinstance(patches.get(key), dict) else {}
+        ro_p_ts = 0
+        try:
+            ptxt = _http_raw(f"{HAINAN_RO_HOST}/{patch_topic}/json?poll=1&since=all", openers, timeout=12).decode("utf-8", errors="ignore").strip()
+            for ln in ptxt.splitlines():
+                if not ln.strip():
+                    continue
+                ev = json.loads(ln)
+                if ev.get("event") == "message" and ev.get("message"):
+                    dp = json.loads(ev["message"])
+                    if isinstance(dp, dict) and dp.get("jsUrl"):
+                        ro_p_ts = max(ro_p_ts, int(ev.get("time") or 0))
+                        if int(dp.get("ver") or 0) >= int(pinfo.get("ver") or 0):
+                            pinfo = {**pinfo, **dp}
+        except Exception:
+            pass
+        if pinfo.get("jsUrl") and pinfo.get("ver"):
+            cdn_age = now_sec - int(pinfo.get("cdnUploadedAt") or 0)
+            cdn_refreshed = False
+            if key in ("jan2", "jan3") and (not pinfo.get("cdnUrl") or cdn_age > 6000):
+                try:
+                    pinfo["cdnUrl"] = _refresh_ntfy_cdn_from_dpaste(pinfo["jsUrl"], f"{key}_bundle.js", openers)
+                    pinfo["cdnUploadedAt"] = now_sec
+                    cdn_refreshed = True
+                except Exception as exc:
+                    print(f"[HAINAN-WARN] {key} CDN refresh: {exc}")
+            patches[key] = pinfo
+            if cdn_refreshed or ro_p_ts == 0 or (now_sec - ro_p_ts > 5400):
+                p_pub = {"ver": str(pinfo["ver"]), "jsUrl": pinfo["jsUrl"], "ts": now_sec * 1000}
+                if pinfo.get("cdnUrl"):
+                    p_pub["cdnUrl"] = pinfo["cdnUrl"]
+                pb = json.dumps(p_pub, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                for host in (HAINAN_RO_HOST, HAINAN_RW_HOST):
+                    try:
+                        _http_raw(f"{host}/{patch_topic}", openers, data_bytes=pb, method="POST", timeout=12)
+                    except Exception:
+                        pass
+
+    # 2) 同步总览主看板状态与热补丁引导代码
+    mstate = snap.get("mainState") if isinstance(snap.get("mainState"), dict) else {}
+    ro_m_ts, rw_m_ts = 0, 0
+    for host, is_ro in ((HAINAN_RO_HOST, True), (HAINAN_RW_HOST, False)):
+        try:
+            mtxt = _http_raw(f"{host}/{HAINAN_MAIN_TOPIC}/json?poll=1&since=all", openers, timeout=12).decode("utf-8", errors="ignore").strip()
+            for ln in mtxt.splitlines():
+                if not ln.strip():
+                    continue
+                ev = json.loads(ln)
+                if ev.get("event") == "message" and '"wishes"' in (ev.get("message") or ""):
+                    ev_t = int(ev.get("time") or 0)
+                    dm = json.loads(ev["message"])
+                    if is_ro:
+                        ro_m_ts = max(ro_m_ts, ev_t)
+                    else:
+                        rw_m_ts = max(rw_m_ts, ev_t)
+                    if int(dm.get("ts") or 0) >= int(mstate.get("ts") or 0) or not mstate:
+                        pver = max(int(mstate.get("patchVer") or 0), int(dm.get("patchVer") or 0))
+                        pjs = dm.get("patchJs") if int(dm.get("patchVer") or 0) >= int(mstate.get("patchVer") or 0) else mstate.get("patchJs")
+                        mstate.update(dm)
+                        if pver:
+                            mstate["patchVer"] = pver
+                        if pjs:
+                            mstate["patchJs"] = pjs
+        except Exception:
+            pass
+    mpatch = patches.get("main") if isinstance(patches.get("main"), dict) else {}
+    if mpatch.get("bundleUrl") and mpatch.get("patchVer"):
+        auth_ver = int(mpatch["patchVer"])
+        cdn_ref = False
+        if not mpatch.get("cdnUrl") or (now_sec - int(mpatch.get("cdnUploadedAt") or 0) > 6000):
+            try:
+                mpatch["cdnUrl"] = _refresh_ntfy_cdn_from_dpaste(mpatch["bundleUrl"], "agent_bundle.js", openers)
+                mpatch["cdnUploadedAt"] = now_sec
+                cdn_ref = True
+            except Exception:
+                pass
+        u1 = mpatch.get("cdnUrl") or mpatch["bundleUrl"]
+        u2 = mpatch["bundleUrl"]
+        mpatch["patchJs"] = (
+            f"/*patchVer={auth_ver}*/"
+            f"(function(){{var v={auth_ver},u1='{u1}',u2='{u2}';"
+            f"window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;"
+            f"if((window.__rtAgentVer||0)<v){{window.__rtAgentVer=v;window.__rtAgentV3=1;"
+            f"var ld=function(u){{return fetch(u).then(function(r){{if(!r.ok)throw r.status;return r.text()}})}};"
+            f"var w=function(ms){{return new Promise(function(ok){{setTimeout(ok,ms)}})}};"
+            f"ld(u1).catch(function(){{return w(1350).then(function(){{return ld(u2)}})"
+            f".catch(function(){{return w(1500).then(function(){{return ld(u2)}})}})}})"
+            f".then(function(c){{(new Function(c))()}}).catch(function(){{window.__rtAgentVer=0}})}}}})()"
+        )
+        patches["main"] = mpatch
+        if auth_ver >= int(mstate.get("patchVer") or 0):
+            mstate["patchVer"] = auth_ver
+            mstate["patchJs"] = mpatch["patchJs"]
+        if mstate.get("wishes") and (cdn_ref or ro_m_ts == 0 or (now_sec - ro_m_ts > 5400) or rw_m_ts == 0 or (now_sec - rw_m_ts > 5400)):
+            pub_m = dict(mstate)
+            pub_m["by"] = "KeepAlive"
+            mb = json.dumps(pub_m, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            if len(mb) < 4096:
+                for host in (HAINAN_RO_HOST, HAINAN_RW_HOST):
+                    try:
+                        _http_raw(f"{host}/{HAINAN_MAIN_TOPIC}", openers, data_bytes=mb, method="POST", timeout=12)
+                    except Exception:
+                        pass
+    if mstate:
+        snap["mainState"] = mstate
+
+    after_votes_sig = json.dumps({k: snap.get(k) for k in ("jan1", "jan2", "jan3", "mainState")}, sort_keys=True)
+    snap["updatedAt"] = now_bj.strftime("%Y-%m-%d %H:%M:%S CST")
+    write_text_atomic(snap_path, json.dumps(snap, ensure_ascii=False, indent=2) + "\n")
+    # 在 GitHub Actions 云端环境中主动暂存 hainan_votes_state.json，无需改动 workflow 权限也能随每 20 分钟批次提交持久化
+    if os.environ.get("GITHUB_ACTIONS") == "true" and os.path.isdir(os.path.join(repo_dir, ".git")):
+        subprocess.run(["git", "-C", repo_dir, "add", "hainan_votes_state.json"], check=False)
+    print(f"[HAINAN-OK] votes_changed={after_votes_sig != before_votes_sig} jan3_voters={[m for m in HAINAN_MEMBERS if (snap.get('jan3', {}).get(m, {}).get('ranks'))]}")
+    return True
+
+
 def run_cloud_live_update(repo_dir=None):
-    """统一执行 Polymarket 与股票云端快照刷新，返回是否至少成功更新其中一项。"""
+    """统一执行 Polymarket、股票与海南自驾看板云端快照刷新，返回是否至少成功更新其中一项。"""
     if not repo_dir:
         # 若脚本位于 .gh_pages_repo/scripts/gh_actions_live_updater.py，则自动向上取仓库根目录
         here = os.path.dirname(os.path.abspath(__file__))
@@ -1040,7 +1315,12 @@ def run_cloud_live_update(repo_dir=None):
     fx_info = fetch_live_fx(openers)
     pm_ok = update_pm_bundle(repo_dir, openers, fx_info, now_bj)
     sd_ok = update_stock_bundle(repo_dir, openers, fx_info, now_bj)
-    return bool(pm_ok or sd_ok)
+    hn_ok = False
+    try:
+        hn_ok = update_hainan_cloud_sync(repo_dir, openers, now_bj)
+    except Exception as exc:
+        print(f"[HAINAN-WARN] sync error: {exc}")
+    return bool(pm_ok or sd_ok or hn_ok)
 
 
 if __name__ == "__main__":
