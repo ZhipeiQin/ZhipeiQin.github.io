@@ -6,83 +6,133 @@
 <title>豆瓣书影音深度分析档案报告 - HybriTed</title>
 <style>
 * { box-sizing: border-box; border-radius: 0 !important; }
-body {
-  margin: 0; padding: 0; background: #F6F6F3; color: #111111;
+html, body {
+  margin: 0; padding: 0; min-height: 100vh; color: #141A20; overflow-x: hidden;
   font-family: 'Helvetica Neue', 'Inter', 'PingFang SC-Light', 'PingFang SC', -apple-system, sans-serif;
-  font-size: 16.5px; font-weight: 300; line-height: 1.75; letter-spacing: 0.02em;
+  font-size: 16.5px; font-weight: 300; line-height: 1.78; letter-spacing: 0.025em;
 }
-a { color: #111111; text-decoration: none; border-bottom: 1px solid #111111; }
+.still-credit-btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+a { color: #141A20; text-decoration: none; border-bottom: 1px solid #4A5B6B; }
 a:hover { color: #A84A52; border-bottom-color: #A84A52; }
+
+/* 顶部极简导航条（与全馆方案 B 定稿版一致） */
 .top-bar {
-  position: sticky; top: 0; z-index: 60; background: #FFFFFF; border-bottom: 2px solid #111111;
-  padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 60;
+  border-bottom: 2px solid #1E2D3B; padding: 11px 28px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
 }
-.nav-links { display: flex; gap: 18px; font-size: 15px; flex-wrap: wrap; }
-.wrap { max-width: 1440px; margin: 0 auto; padding: 36px 32px 80px; }
-.hero-panel {
-  background: #FFFFFF; border: 2px solid #111111; padding: 28px 32px; margin-bottom: 24px;
-  display: grid; grid-template-columns: 8fr 4fr; gap: 28px; align-items: center;
+.brand-title { font-size: 16.5px; font-weight: 500; letter-spacing: 0.03em; color: #141A20; }
+.nav-links { display: flex; gap: 14px; font-size: 14.5px; flex-wrap: wrap; align-items: center; }
+
+main.wrap { max-width: 1420px; margin: 0 auto; padding: 20px 44px 28px; }
+h1 { margin: 0 0 8px; font-size: 32px; font-weight: 500; color: #111111; }
+h2 { margin: 0; font-size: 20px; font-weight: 500; color: #141A20; }
+h3 { margin: 0 0 10px; font-size: 17px; font-weight: 500; color: #141A20; }
+.sub-note { margin: 0; color: #26303A; font-size: 15.5px; font-weight: 300; }
+
+/* 内部卡片统一遵循 0.42 轻薄透光底，避免多层白底累加遮死底层贾木许剧照 */
+.hero-card {
+  background: rgba(255, 253, 248, 0.42); border: 1px solid #1E2D3B;
+  border-left: 4px solid #A84A52; padding: 16px 20px; margin-bottom: 14px;
 }
-h1 { margin: 0 0 8px; font-size: 30px; font-weight: 500; color: #111111; }
-h2 { margin: 0; font-size: 21px; font-weight: 500; }
-h3 { margin: 0 0 12px; font-size: 17.5px; font-weight: 500; }
-.sub-note { margin: 0; color: #444444; font-size: 16px; font-weight: 300; }
-.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
-.kpi-panel { background: #FFFFFF; border: 1px solid #111111; padding: 18px 22px; }
-.kpi-lbl { font-size: 14px; color: #555555; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; }
-.kpi-val { font-size: 30px; font-weight: 500; white-space: nowrap; margin: 4px 0; }
+.kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+.kpi-panel { background: rgba(255, 253, 248, 0.42); border: 1px solid #1E2D3B; padding: 14px 18px; min-width: 0; }
+.kpi-lbl { font-size: 13px; color: #34414E; font-weight: 400; letter-spacing: 0.05em; }
+.kpi-val { font-size: 28px; font-weight: 500; white-space: nowrap; margin: 4px 0; }
 .kpi-val.brick { color: #A84A52; }
 .kpi-val.blue { color: #52729C; }
 .kpi-val.sage { color: #528771; }
 .kpi-val.ochre { color: #A8824A; }
-.kpi-foot { font-size: 14.5px; color: #555555; font-weight: 300; }
-.sec { margin-bottom: 48px; }
+.kpi-foot { font-size: 13.5px; color: #34414E; font-weight: 300; }
+
 .sec-hd {
-  border-top: 2px solid #111111; padding-top: 14px; margin-bottom: 20px;
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  border-top: 2px solid #1E2D3B; padding-top: 10px; margin-bottom: 14px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
 }
-.sec-idx { color: #A84A52; font-weight: 500; margin-right: 10px; }
-.sec-desc { font-size: 15px; color: #555555; margin: 0; }
-.grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start; }
-.grid-6-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
-.panel { background: #FFFFFF; border: 1px solid #111111; padding: 22px 24px; min-width: 0; }
-.tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #111111; background: #FFFFFF; }
-.tbl-wrap table { border: none; min-width: 580px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; background: #FFFFFF; border: 1px solid #111111; }
-th, td { border: 1px solid #111111; padding: 9px 12px; text-align: left; vertical-align: top; }
-th { background: #F6F6F3; font-weight: 400; cursor: help; }
+.sec-idx { font-family: 'SF Mono', 'Menlo', monospace; color: #A84A52; font-weight: 500; margin-right: 8px; }
+.panel { background: rgba(255, 253, 248, 0.42); border: 1px solid #1E2D3B; padding: 16px 20px; min-width: 0; margin-bottom: 14px; }
+
+/* 贾木许宽银幕剧照视窗与 8 帧胶片切换条（文德斯相纸微透装裱） */
+.cinema-frame-box {
+  background: rgba(24, 33, 42, 0.84); border: 1px solid #1E2D3B; padding: 8px; margin-bottom: 14px; color: #F4F0E6;
+}
+.cinema-main-wrap { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border: 1px solid #3A4B5C; cursor: zoom-in; }
+.cinema-main-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cinema-caption-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 6px 6px; font-size: 13.5px; border-bottom: 1px solid rgba(255,255,255,0.16); margin-bottom: 8px;
+}
+.cinema-tc { font-family: 'SF Mono', 'Menlo', monospace; color: #C49652; font-size: 12px; letter-spacing: 0.06em; }
+.filmstrip-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.still-thumb-btn {
+  padding: 0; border: 1px solid #455666; background: #0E141B; cursor: pointer; position: relative; aspect-ratio: 16/10; overflow: hidden;
+}
+.still-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.68; transition: opacity 0.2s; }
+.still-thumb-btn:hover img, .still-thumb-btn.active img { opacity: 1; }
+.still-thumb-btn.active { border: 2px solid #C49652; }
+
+/* 表格与筛选控件（单层轻薄透光，紧凑内边距避免宽屏出现多余横向滚动） */
+.tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #1E2D3B; background: rgba(255, 253, 248, 0.42); margin-bottom: 14px; }
+table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 14.5px; background: transparent !important; }
+#marks-table { min-width: 680px; }
+.folio-book-stage table th, .folio-book-stage table td { padding: 9px 11px !important; font-size: 14px !important; line-height: 1.6 !important; }
+.cm-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.cm-clamp.expanded { display: block; -webkit-line-clamp: unset; }
+th, td { border: 1px solid rgba(30, 45, 59, 0.32); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: rgba(242, 238, 228, 0.56); color: #18222C; font-weight: 400; cursor: help; }
 .nw { white-space: nowrap; }
-.pos { color: #528771; font-weight: 500; white-space: nowrap; }
+.pos { color: #3D705B; font-weight: 500; white-space: nowrap; }
 .neg { color: #A84A52; font-weight: 500; white-space: nowrap; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+
 .filter-strip {
-  background: #FFFFFF; border: 1px solid #111111; padding: 16px 20px; margin-bottom: 16px;
-  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  background: rgba(255, 253, 248, 0.42); border: 1px solid #1E2D3B; padding: 12px 14px; margin-bottom: 12px;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
 }
-#mark-q {
-  flex: 1; min-width: 240px; padding: 9px 14px; font-size: 15.5px;
-  border: 1px solid #111111; background: #F6F6F3; outline: none;
+.q-input, .q-select {
+  padding: 7px 11px; font-size: 14.5px; border: 1px solid #1E2D3B; background: rgba(255, 253, 248, 0.78); color: #141A20; outline: none;
 }
+.q-input { flex: 1; min-width: 210px; }
 .f-btn {
-  padding: 8px 14px; font-size: 14.5px; border: 1px solid #111111; background: #FFFFFF; cursor: pointer; color: #111111;
+  padding: 6px 12px; font-size: 13.5px; border: 1px solid #1E2D3B; background: rgba(255, 253, 248, 0.72); cursor: pointer; color: #141A20;
 }
-.f-btn.active { background: #52729C; color: #FFFFFF; border-color: #52729C; }
-.pager-strip { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 15px; }
-.rev-toggle { background: none; border: 1px solid #111111; padding: 4px 10px; font-size: 14px; cursor: pointer; }
-.rev-body { background: #F6F6F3; padding: 16px 20px; white-space: pre-wrap; font-size: 15.5px; line-height: 1.8; border-top: 1px solid #111111; }
-.todo-box { background: #FFFFFF; border: 2px solid #111111; padding: 24px 28px; }
-.todo-list { margin: 10px 0 0; padding-left: 20px; }
-.todo-list li { margin-bottom: 10px; }
-@media (max-width: 980px) {
-  .hero-panel, .grid-5-7, .grid-6-6, .grid-3 { grid-template-columns: 1fr; }
-  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-  .wrap { padding: 24px 16px 60px; }
-  .top-bar { padding: 12px 16px; }
+.f-btn.active { background: #1E2D3B; color: #F7F4EC; border-color: #1E2D3B; }
+.pager-strip { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; }
+
+.rev-reader-box {
+  background: rgba(255, 253, 248, 0.48); border: 1px solid #1E2D3B; border-top: 3px solid #A84A52; padding: 20px 24px;
+}
+.rev-reader-meta { font-size: 13.5px; color: #34414E; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(30,45,59,0.28); }
+.rev-reader-body { white-space: pre-wrap; font-size: 15.5px; line-height: 1.86; color: #141A20; max-height: 540px; overflow-y: auto; }
+.rev-pick-tr { cursor: pointer; }
+.rev-pick-tr.active td { background: rgba(168, 130, 74, 0.24); }
+.todo-box { background: rgba(255, 253, 248, 0.42); border: 2px solid #1E2D3B; padding: 16px 20px; }
+.todo-list { margin: 8px 0 0; padding-left: 20px; }
+.todo-list li { margin-bottom: 8px; }
+
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(11, 15, 20, 0.94); z-index: 999;
+  justify-content: center; align-items: center; flex-direction: column; padding: 24px;
+}
+#lightbox img { max-width: 92vw; max-height: 80vh; border: 2px solid #C49652; }
+#jm-lb-cap { color: #EAE4D7; margin-top: 12px; font-size: 15px; text-align: center; }
+.lb-btns { display: flex; gap: 10px; margin-top: 12px; }
+.lb-btn { padding: 6px 16px; font-size: 14px; border: 1px solid #C49652; background: #141C24; color: #EAE4D7; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .filmstrip-grid { grid-template-columns: repeat(4, 1fr); }
+  main.wrap { padding: 16px 14px 48px; }
+  .top-bar { padding: 10px 14px; }
 }
 
 .doc-panel { background:#FFFFFF; border:1px solid #111111; padding:28px 34px; margin-bottom:28px; }
 .doc-panel ul, .doc-panel ol { margin:10px 0 0; padding-left:22px; }
 .doc-panel li { margin-bottom:9px; }
+.mimi-brand-wrap { display:inline-flex; align-items:center; gap:11px; }
+a.mimi-home-link { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; padding:2px; background:#FCFBF7; border:1.5px solid #1E2D3B !important; cursor:pointer; flex-shrink:0; }
+a.mimi-home-link:hover { border-color:#A84A52 !important; transform:translateY(-1.5px); }
+a.mimi-home-link svg { display:block; width:32px; height:32px; }
 </style>
 <style id="swiss-spacious-layout-css">
 /* 2026-11-17 全局瑞士看板/Studio看板空旷舒展大空间、纤细字重、大字号、宽字距与 50% 低饱和配色系统级规范 */
@@ -134,11 +184,13 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 </head>
 <body>
 <header class="top-bar">
-  <div><strong>个人数字档案馆 / 豆瓣书影音深度分析档案报告</strong></div>
+  <div class="mimi-brand-wrap">
+    <a class="mimi-home-link" href="../archive/index.html" title="点击返回档案馆主看板" aria-label="点击返回档案馆主看板"><svg viewBox="0 0 44 44" width="32" height="32" role="img" aria-label="Mimi"><path d="M29 38 Q39 37 39 29 Q39 24 34 23" fill="none" stroke="#C8989A" stroke-width="2.3" stroke-linecap="round"/><ellipse cx="8.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(-18 8.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="8.8" cy="16.8" rx="4.0" ry="2.9" transform="rotate(-18 8.8 16.8)" fill="#D49EA2"/><ellipse cx="35.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(18 35.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="35.2" cy="16.8" rx="4.0" ry="2.9" transform="rotate(18 35.2 16.8)" fill="#D49EA2"/><path d="M12 24 C10.5 31 12.5 39.5 22 39.5 C31.5 39.5 33.5 31 32 24 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M17.2 26.5 Q22 24.8 26.8 26.5 L24.6 32.2 L23.1 38.2 L20.9 38.2 L19.4 32.2 Z" fill="#F7F4EC"/><path d="M12.5 15.5 C12.5 9.2 31.5 9.2 31.5 15.5 C31.5 21.8 26.8 26.2 22 26.2 C17.2 26.2 12.5 21.8 12.5 15.5 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M18.2 22.8 Q22 26.4 25.8 22.8 Q22 24.2 18.2 22.8 Z" fill="#F7F4EC"/><circle cx="17.3" cy="16.6" r="2.1" fill="#111111"/><circle cx="16.7" cy="15.9" r="0.7" fill="#FFFFFF"/><circle cx="26.7" cy="16.6" r="2.1" fill="#111111"/><circle cx="26.1" cy="15.9" r="0.7" fill="#FFFFFF"/><ellipse cx="22" cy="21.5" rx="2.3" ry="1.65" fill="#CE7E84"/><path d="M13 20.2 L5.5 19.2 M13 21.6 L6.2 22.2 M31 20.2 L38.5 19.2 M31 21.6 L37.8 22.2" stroke="#6E625F" stroke-width="0.9" stroke-linecap="round"/><ellipse cx="17.8" cy="29.5" rx="2.5" ry="1.6" transform="rotate(15 17.8 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/><ellipse cx="26.2" cy="29.5" rx="2.5" ry="1.6" transform="rotate(-15 26.2 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/></svg></a>
+    <strong>个人数字档案馆 / 豆瓣书影音深度分析档案报告</strong>
+  </div>
   <nav class="nav-links">
     <a href="index.html">返回书影音看板</a>
     <a href="reviews.html">16篇长评原文</a>
-    <a href="../archive/index.html">← 返回主页面</a>
   </nav>
 </header>
 <main class="wrap">

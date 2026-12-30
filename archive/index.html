@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>书影音游走 &amp; 世界漫步 — 个人精神与行旅档案门户</title>
+<title>书影音游走 / 世界漫步 / 华为云历史影像 — 个人数字档案馆</title>
 <style>
 * { box-sizing: border-box; border-radius: 0 !important; }
 html, body {
@@ -107,15 +107,7 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
 .stat-num.sage { color: #528771; }
 .stat-num.ochre { color: #A8824A; }
 .stat-foot { font-size: 12.5px; color: #3A4754; font-weight: 300; }
-
-.enter-bar {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 16px; border: 1px solid #1E2D3B; background: #1E2D3B; color: #F7F4EC;
-  font-size: 14.5px; font-weight: 400; letter-spacing: 0.04em; transition: background 0.18s ease, border-color 0.18s ease;
-}
-.portal-pane:hover .enter-bar { background: #A84A52; border-color: #A84A52; }
-.portal-pane.world:hover .enter-bar { background: #52729C; border-color: #52729C; }
-.portal-pane.huawei:hover .enter-bar { background: #528771; border-color: #528771; }
+.stat-matrix { margin-bottom: 4px; }
 
 @media (max-width: 1080px) {
   .portal-dual-grid { grid-template-columns: 1fr; }
@@ -187,7 +179,6 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
             <div class="stat-foot">累计沉淀 12,579 字</div>
           </div>
         </div>
-        <div class="enter-bar"><span>进入「书影音游走」看板</span><span>→</span></div>
       </a>
 
       <a class="portal-pane world" href="../world-walk/index.html">
@@ -220,7 +211,6 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
             <div class="stat-foot">支持全球坐标联动检索</div>
           </div>
         </div>
-        <div class="enter-bar"><span>进入「世界漫步」看板</span><span>→</span></div>
       </a>
 
       <a class="portal-pane huawei" href="../huawei-cloud/index.html">
@@ -253,14 +243,13 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
             <div class="stat-foot">仅限原图所在当前设备密码解锁</div>
           </div>
         </div>
-        <div class="enter-bar"><span>进入「华为云历史影像」看板</span><span>→</span></div>
       </a>
     </div>
     
   </section>
 </main>
 
-<script type="application/json" id="portal-stills">[{"src": "../culture-walk/assets/stills/01_mystery_train_diner.webp", "short": "\u795e\u79d8\u5217\u8f66 1989 \u5b5f\u83f2\u65af\u6df1\u591c\u9910\u5385"}, {"src": "../culture-walk/assets/stills/02_noe_los_angeles.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u6d1b\u6749\u77f6\u591c\u8f66"}, {"src": "../culture-walk/assets/stills/03_noe_new_york.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u7ebd\u7ea6\u51fa\u79df\u8f66"}, {"src": "../culture-walk/assets/stills/04_noe_helsinki_taksi.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u8d6b\u5c14\u8f9b\u57fa\u7834\u6653"}, {"src": "../culture-walk/assets/stills/05_mystery_train_suitcase.webp", "short": "\u795e\u79d8\u5217\u8f66 1989 \u7ea2\u76ae\u7bb1\u65c5\u4eba"}, {"src": "../culture-walk/assets/stills/06_noe_world_globe.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u4e16\u754c\u65f6\u533a\u5730\u7403\u4eea"}, {"src": "../culture-walk/assets/stills/07_mystery_train_peabody.webp", "short": "\u795e\u79d8\u5217\u8f66 1989 \u5b5f\u83f2\u65af\u66ae\u8272"}, {"src": "../culture-walk/assets/stills/08_noe_paris.webp", "short": "\u5730\u7403\u4e4b\u591c 1991 \u5df4\u9ece\u51cc\u6668\u591c\u8f66"}]</script>
+<script type="application/json" id="portal-stills">[{"src": "../culture-walk/assets/stills/01_mystery_train_diner.webp", "short": "Mystery Train \u00b7 Memphis"}, {"src": "../culture-walk/assets/stills/02_noe_los_angeles.webp", "short": "Night On Earth \u00b7 Los Angeles"}, {"src": "../culture-walk/assets/stills/03_noe_new_york.webp", "short": "Night On Earth \u00b7 New York"}, {"src": "../culture-walk/assets/stills/04_noe_helsinki_taksi.webp", "short": "Night On Earth \u00b7 Helsinki"}, {"src": "../culture-walk/assets/stills/05_mystery_train_suitcase.webp", "short": "Mystery Train \u00b7 Memphis"}, {"src": "../culture-walk/assets/stills/06_noe_world_globe.webp", "short": "Night On Earth \u00b7 Five Cities"}, {"src": "../culture-walk/assets/stills/07_mystery_train_peabody.webp", "short": "Mystery Train \u00b7 Memphis"}, {"src": "../culture-walk/assets/stills/08_noe_paris.webp", "short": "Night On Earth \u00b7 Paris"}]</script>
 <script>
 (function() {
   var stills = JSON.parse(document.getElementById('portal-stills').textContent);
@@ -272,7 +261,7 @@ h1 { margin: 0; font-size: 30px; font-weight: 500; color: #111111; letter-spacin
     idx = (i + stills.length) % stills.length;
     var it = stills[idx];
     if (bg && bg.getAttribute('src') !== it.src) bg.src = it.src;
-    if (btn) btn.textContent = it.short + ' [换剧照]';
+    if (btn) btn.textContent = it.short;
   }
   window.cycleStill = function() { apply(idx + 1); };
   apply(0);

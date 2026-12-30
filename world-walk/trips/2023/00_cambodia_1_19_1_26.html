@@ -113,10 +113,28 @@ h3 { margin: 0 0 8px; font-size: 17.5px; font-weight: 500; color: #111111; }
 
 .still-credit-btn {
   background: rgba(252,250,244,0.85); border: 1px solid #1E2D3B; color: #1E2D3B;
-  padding: 5px 11px; font-family: 'SF Mono', 'Menlo', monospace; font-size: 12px;
+  padding: 5px 12px; font-family: 'American Typewriter', 'Courier New', 'SF Mono', monospace; font-size: 12.5px;
   cursor: pointer; letter-spacing: 0.03em; white-space: nowrap;
 }
 .still-credit-btn:hover { background: #9E4747; color: #FFFFFF; border-color: #9E4747; }
+
+/* 顶栏最左侧 Mimi 真身花枝鼠（深黑棕背毛 + 飞象耳 + 白肚皮条纹 + 粉鼻粉爪）返回总门户图标 */
+.mimi-brand-wrap { display: inline-flex; align-items: center; gap: 11px; }
+a.mimi-home-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 2px;
+  background: rgba(252, 250, 244, 0.94) !important;
+  border: 1.5px solid #1E2D3B !important;
+  text-decoration: none !important;
+  cursor: pointer; flex-shrink: 0;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+a.mimi-home-link:hover {
+  transform: translateY(-1.5px) scale(1.04);
+  border-color: #A84A52 !important;
+  background: #FFFDF8 !important;
+}
+a.mimi-home-link svg { display: block; width: 32px; height: 32px; }
 
 /* 原生 View Transition 平滑跨页动效 */
 ::view-transition-old(root) { animation: vtFadeOut 0.2s ease-out both; }
@@ -194,22 +212,46 @@ body.folio-mode-b .spread-right {
 /* 内部卡片采用轻薄透光底（0.38~0.46），不再把主模块叠成不透明白块 */
 body.folio-mode-b .panel,
 body.folio-mode-b .panel-box,
+body.folio-mode-b .hero,
 body.folio-mode-b .hero-panel,
 body.folio-mode-b .hero-box,
+body.folio-mode-b .box,
 body.folio-mode-b .kpi-panel,
 body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi,
+body.folio-mode-b .tk-cell,
+body.folio-mode-b .trip-box,
+body.folio-mode-b .gastro-box,
 body.folio-mode-b .day-block,
 body.folio-mode-b .hl-entry,
 body.folio-mode-b .rev-box,
 body.folio-mode-b .verdict-box,
+body.folio-mode-b .empty-note,
 body.folio-mode-b .todo-box,
 body.folio-mode-b .hero-meta-box,
 body.folio-mode-b .filter-strip,
+body.folio-mode-b .filter-bar,
 body.folio-mode-b .scr-pager,
 body.folio-mode-b .scr-card,
+body.folio-mode-b .scr-lock-box,
+body.folio-mode-b .city-hall-card,
+body.folio-mode-b .chron-card,
 body.folio-mode-b .tbl-wrap,
 body.folio-mode-b table {
   background: rgba(255, 253, 248, 0.42) !important;
+}
+body.folio-mode-b .g-story {
+  background: rgba(246, 243, 234, 0.48) !important;
+}
+body.folio-mode-b .yr-btn:not(.active),
+body.folio-mode-b .f-btn:not(.active),
+body.folio-mode-b input[type="text"],
+body.folio-mode-b input[type="password"],
+body.folio-mode-b select {
+  background: rgba(255, 253, 248, 0.68) !important;
+}
+body.folio-mode-b .mod-bar {
+  display: none !important;
 }
 body.folio-mode-b th {
   background: rgba(242, 238, 228, 0.56) !important;
@@ -247,13 +289,30 @@ body.folio-mode-b .folio-dock {
 
 body.folio-mode-b .sec,
 body.folio-mode-b .sec-block { margin-bottom: 18px !important; }
+body.folio-mode-b .hero,
 body.folio-mode-b .hero-panel,
 body.folio-mode-b .hero-box { margin-bottom: 16px !important; padding: 18px 20px !important; grid-template-columns: 1fr !important; }
-body.folio-mode-b .kpi-strip { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
+body.folio-mode-b .kpi-strip,
+body.folio-mode-b .kpi-grid,
+body.folio-mode-b .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px !important; }
 body.folio-mode-b .kpi-panel,
-body.folio-mode-b .kpi-box { padding: 12px 16px !important; }
+body.folio-mode-b .kpi-box,
+body.folio-mode-b .kpi { padding: 12px 16px !important; }
+body.folio-mode-b .day-block { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px 18px !important; }
+body.folio-mode-b .g-3,
+body.folio-mode-b .g-2 { grid-template-columns: 1fr !important; gap: 12px !important; }
+body.folio-mode-b .pref-grid,
+body.folio-mode-b .spread-left .grid-2,
+body.folio-mode-b .spread-left .grid-equal-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+body.folio-mode-b .trip-grid,
+body.folio-mode-b .gastro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
 body.folio-mode-b #hw-map,
-body.folio-mode-b #kh-map { height: 330px !important; }
+body.folio-mode-b #kh-map,
+body.folio-mode-b #trip-gmap,
+body.folio-mode-b [id^="flmap-"],
+body.folio-mode-b #global-gmap,
+body.folio-mode-b #jazz-vinyl-map,
+body.folio-mode-b #gmaps-saved-map { height: 330px !important; }
 body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
 
 /* 桌面宽屏四周留出电影画框边距，直接露出底层 100% 不透明高清剧照 */
@@ -274,11 +333,12 @@ body.folio-mode-b .gal-grid { grid-template-columns: repeat(3, 1fr) !important; 
 }
 @media (max-width: 900px) {
   body.folio-mode-b main.wrap,
-  body.folio-mode-b main.page-wrap { padding: 16px 14px 48px !important; }
+  body.folio-mode-b main.page-wrap { padding: 16px 14px 68px !important; }
   body.folio-mode-b .spread-sheet.active { grid-template-columns: 1fr; }
   body.folio-mode-b .spread-left { border-right: none; border-bottom: 1px solid rgba(30,45,59,0.75); padding: 18px 16px; }
   body.folio-mode-b .spread-right { padding: 18px 16px; }
   body.folio-mode-b .gal-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  body.folio-mode-b .folio-dock { justify-content: flex-end; }
 }
 
 /* 长卷通览模式同样保持底层剧照不透明 + 主模块半透明 */
@@ -290,10 +350,16 @@ body.folio-mode-scroll .folio-book-stage {
 }
 body.folio-mode-scroll .panel,
 body.folio-mode-scroll .panel-box,
+body.folio-mode-scroll .hero,
 body.folio-mode-scroll .hero-panel,
 body.folio-mode-scroll .hero-box,
+body.folio-mode-scroll .box,
 body.folio-mode-scroll .kpi-panel,
 body.folio-mode-scroll .kpi-box,
+body.folio-mode-scroll .tk-cell,
+body.folio-mode-scroll .trip-box,
+body.folio-mode-scroll .gastro-box,
+body.folio-mode-scroll .filter-bar,
 body.folio-mode-scroll .day-block,
 body.folio-mode-scroll .hl-entry,
 body.folio-mode-scroll .rev-box,
@@ -357,12 +423,13 @@ table th,table td{font-size:15px!important;padding:14px 18px!important;line-heig
 </head>
 <body class="folio-mode-b ">
 <nav class="top-nav">
-  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+  <div class="mimi-brand-wrap" style="gap:14px;flex-wrap:wrap;">
+    <a class="mimi-home-link" href="../../../archive/index.html" title="点击返回档案馆主看板" aria-label="点击返回档案馆主看板"><svg viewBox="0 0 44 44" width="32" height="32" role="img" aria-label="Mimi"><path d="M29 38 Q39 37 39 29 Q39 24 34 23" fill="none" stroke="#C8989A" stroke-width="2.3" stroke-linecap="round"/><ellipse cx="8.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(-18 8.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="8.8" cy="16.8" rx="4.0" ry="2.9" transform="rotate(-18 8.8 16.8)" fill="#D49EA2"/><ellipse cx="35.5" cy="16.5" rx="6.2" ry="4.8" transform="rotate(18 35.5 16.5)" fill="#3B302D" stroke="#181413" stroke-width="1.2"/><ellipse cx="35.2" cy="16.8" rx="4.0" ry="2.9" transform="rotate(18 35.2 16.8)" fill="#D49EA2"/><path d="M12 24 C10.5 31 12.5 39.5 22 39.5 C31.5 39.5 33.5 31 32 24 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M17.2 26.5 Q22 24.8 26.8 26.5 L24.6 32.2 L23.1 38.2 L20.9 38.2 L19.4 32.2 Z" fill="#F7F4EC"/><path d="M12.5 15.5 C12.5 9.2 31.5 9.2 31.5 15.5 C31.5 21.8 26.8 26.2 22 26.2 C17.2 26.2 12.5 21.8 12.5 15.5 Z" fill="#2B2321" stroke="#181413" stroke-width="1.2"/><path d="M18.2 22.8 Q22 26.4 25.8 22.8 Q22 24.2 18.2 22.8 Z" fill="#F7F4EC"/><circle cx="17.3" cy="16.6" r="2.1" fill="#111111"/><circle cx="16.7" cy="15.9" r="0.7" fill="#FFFFFF"/><circle cx="26.7" cy="16.6" r="2.1" fill="#111111"/><circle cx="26.1" cy="15.9" r="0.7" fill="#FFFFFF"/><ellipse cx="22" cy="21.5" rx="2.3" ry="1.65" fill="#CE7E84"/><path d="M13 20.2 L5.5 19.2 M13 21.6 L6.2 22.2 M31 20.2 L38.5 19.2 M31 21.6 L37.8 22.2" stroke="#6E625F" stroke-width="0.9" stroke-linecap="round"/><ellipse cx="17.8" cy="29.5" rx="2.5" ry="1.6" transform="rotate(15 17.8 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/><ellipse cx="26.2" cy="29.5" rx="2.5" ry="1.6" transform="rotate(-15 26.2 29.5)" fill="#E3B0B4" stroke="#2B2321" stroke-width="0.8"/></svg></a>
     <a href="../../annual/2023.html">← 返回 2023 年度看板</a>
     <a href="../../index.html">「世界漫步」主看板</a>
   </div>
   <div class="nav-links" style="align-items:center;">
-    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明贾木许剧照">-</button>
+    <div class="folio-switcher" role="group" aria-label="视图切换"><button type="button" class="folio-mode-btn active" data-mode="b" onclick="setFolioMode('b')">画册跨页</button><button type="button" class="folio-mode-btn" data-mode="scroll" onclick="setFolioMode('scroll')">长卷通览</button></div><button type="button" class="still-credit-btn" id="still-switch-btn" onclick="cycleStill()" title="点击切换底层不透明背景图像">-</button>
     <a href="01_hk_3_4_3_6.html">下一段：香港 (2023-03) →</a>
   </div>
 </nav>
@@ -552,7 +619,8 @@ function openLb(src, cap) {
   window.__LEAFLET_MAPS__ = window.__LEAFLET_MAPS__ || [];
   window.__LEAFLET_MAPS__.push(map);
 })();
-window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "神秘列车 1989 孟菲斯街角"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "地球之夜 1991 洛杉矶夜车"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "神秘列车 1989 深夜餐车"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "地球之夜 1991 纽约出租车"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "神秘列车 1989 旅馆前台"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "神秘列车 1989 横滨旅人"}];
+window.__STILL_BTN_SUFFIX__ = "";
+window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "label": "Mystery Train · Memphis"}, {"src": "../../assets/img/48/48db11edd6c1.webp", "label": "Night On Earth · Los Angeles"}, {"src": "../../assets/img/a3/a398eb4e4fee.webp", "label": "Mystery Train · Memphis"}, {"src": "../../assets/img/39/39e20d739be5.webp", "label": "Night On Earth · New York"}, {"src": "../../assets/img/2a/2a579880325d.webp", "label": "Mystery Train · Memphis"}, {"src": "../../assets/img/2d/2de061aca247.webp", "label": "Mystery Train · Memphis"}];
 
 // 摄影集左右对开跨页（方案 B 唯一标准）与不透明电影剧照背景控制器
 (function initFolioEngine() {
@@ -578,7 +646,8 @@ window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "
       bgImgEl.src = item.src;
     }
     if (stillBtnEl) {
-      stillBtnEl.textContent = item.label + ' [换剧照]';
+      const sfx = window.__STILL_BTN_SUFFIX__ || '';
+      stillBtnEl.textContent = sfx ? (item.label + ' ' + sfx) : item.label;
     }
   };
 
@@ -606,6 +675,8 @@ window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "
           } catch (_) {}
         });
       }
+      if (window.invalidateSavedGmap) { try { window.invalidateSavedGmap(); } catch (_) {} }
+      if (window.invalidateJazzMap) { try { window.invalidateJazzMap(); } catch (_) {} }
       window.dispatchEvent(new Event('resize'));
     }, 85);
   }
@@ -667,8 +738,10 @@ window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "
     if (curMode === 'scroll') return;
     const tag = (e.target && e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
-    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox');
+    const lb = document.getElementById('hw-lb') || document.getElementById('lightbox') || document.getElementById('portal-lb');
     if (lb && lb.style.display === 'flex') return;
+    const cm = document.getElementById('city-hall-modal');
+    if (cm && cm.style.display === 'flex') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') {
       e.preventDefault();
       window.stepSpread(1);
@@ -709,6 +782,13 @@ window.__JARMUSCH_STILLS__ = [{"src": "../../assets/img/c4/c4c39c231952.webp", "
   const urlMode = new URLSearchParams(location.search).get('mode');
   window.setBackdropStill(0);
   window.setFolioMode(urlMode === 'scroll' ? 'scroll' : 'b');
+  if (location.hash && curMode === 'b') {
+    const hEl = document.getElementById(location.hash.slice(1));
+    if (hEl) {
+      const hIdx = sheets.findIndex(s => s.contains(hEl));
+      if (hIdx >= 0) applySpreadDOM(hIdx);
+    }
+  }
 })();
 
 </script>
