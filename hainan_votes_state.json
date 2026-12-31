@@ -10,21 +10,21 @@
     "jan1": {
       "ver": "1796695980468",
       "jsUrl": "https://dpaste.com/3ZN5Y9W6W.txt",
-      "ts": 1798702297000
+      "ts": 1798731568000
     },
     "jan2": {
       "ver": "1797595823985",
       "jsUrl": "https://dpaste.com/EEVC2K3FR.txt",
-      "ts": 1798702315000,
-      "cdnUrl": "https://ntfy.sh/file/2ZUcyoctGuDT.txt",
+      "ts": 1798731586000,
+      "cdnUrl": "https://ntfy.sh/file/6ks4C82yU9d5.txt",
       "cdnUploadedAt": 1798704085
     },
     "jan3": {
       "ver": "1798607446611",
       "jsUrl": "https://dpaste.com/C9WMKKQPF.txt",
-      "cdnUrl": "https://ntfy.sh/file/NgVufuVpNK39.txt",
+      "cdnUrl": "https://ntfy.sh/file/EBq6S2euON9n.txt",
       "cdnUploadedAt": 1798704085,
-      "ts": 1798702334000
+      "ts": 1798724304000
     }
   },
   "jan1": {
@@ -176,9 +176,9 @@
       "en": "1. Jan 2 Option 2 synced to main board: Day 3 runs from Gaolong Base to Wenchang Rocket Site, Tongguling, Fengjia Coast Road and Tanmen Port, returning for Gaolong inner-bay SUP; 2. Day 2 covers Yeshu Shiziling, Leiqiong Crater, Puqian and Mulan Bay coastal highway, and Day 4 visits Bo'ao Coast, Shanqin Bay and Shimei Bay South; 3. Only 1 hotel switch across 4 nights (1N Haikou Base Stay + 3N Gaolong Baijin Ph2)."
     },
     "by": "KeepAlive",
-    "ts": 1798702271486,
+    "ts": 1798731542655,
     "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/UfYexCWFAd0Z.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()",
     "patchVer": 1798513121512
   },
-  "updatedAt": "2026-12-31 16:01:21 CST"
+  "updatedAt": "2027-01-01 00:31:35 CST"
 }
