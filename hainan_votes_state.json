@@ -3,9 +3,9 @@
     "main": {
       "patchVer": 1798513121512,
       "bundleUrl": "https://dpaste.com/9LLRCZWQE.txt",
-      "cdnUrl": "https://ntfy.sh/file/repQ6lcgRX2A.txt",
-      "cdnUploadedAt": 1798674358,
-      "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/repQ6lcgRX2A.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()"
+      "cdnUrl": "https://ntfy.sh/file/lfr5hNPLYLr4.txt",
+      "cdnUploadedAt": 1798681143,
+      "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/lfr5hNPLYLr4.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()"
     },
     "jan1": {
       "ver": "1796695980468",
@@ -15,16 +15,16 @@
     "jan2": {
       "ver": "1797595823985",
       "jsUrl": "https://dpaste.com/EEVC2K3FR.txt",
-      "ts": 1798674358000,
-      "cdnUrl": "https://ntfy.sh/file/jHzU5dqdhoQo.txt",
-      "cdnUploadedAt": 1798674358
+      "ts": 1798681083000,
+      "cdnUrl": "https://ntfy.sh/file/Cq7uwLfE1Edr.txt",
+      "cdnUploadedAt": 1798681143
     },
     "jan3": {
       "ver": "1798607446611",
       "jsUrl": "https://dpaste.com/C9WMKKQPF.txt",
-      "cdnUrl": "https://ntfy.sh/file/3bI2Ge5sDE8H.txt",
-      "cdnUploadedAt": 1798674358,
-      "ts": 1798674358000
+      "cdnUrl": "https://ntfy.sh/file/kXj7IubuKFRX.txt",
+      "cdnUploadedAt": 1798681143,
+      "ts": 1798681083000
     }
   },
   "jan1": {
@@ -176,9 +176,9 @@
       "en": "1. Jan 2 Option 2 synced to main board: Day 3 runs from Gaolong Base to Wenchang Rocket Site, Tongguling, Fengjia Coast Road and Tanmen Port, returning for Gaolong inner-bay SUP; 2. Day 2 covers Yeshu Shiziling, Leiqiong Crater, Puqian and Mulan Bay coastal highway, and Day 4 visits Bo'ao Coast, Shanqin Bay and Shimei Bay South; 3. Only 1 hotel switch across 4 nights (1N Haikou Base Stay + 3N Gaolong Baijin Ph2)."
     },
     "by": "KeepAlive",
-    "ts": 1798673040152,
-    "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/repQ6lcgRX2A.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()",
+    "ts": 1798680341635,
+    "patchJs": "/*patchVer=1798513121512*/(function(){var v=1798513121512,u1='https://ntfy.sh/file/lfr5hNPLYLr4.txt',u2='https://dpaste.com/9LLRCZWQE.txt';window.__AGENT_PATCH_VER__=v;window.__AGENT_BUNDLE_URL__=u2;if((window.__rtAgentVer||0)<v){window.__rtAgentVer=v;window.__rtAgentV3=1;var ld=function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})};var w=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};ld(u1).catch(function(){return w(1350).then(function(){return ld(u2)}).catch(function(){return w(1500).then(function(){return ld(u2)})})}).then(function(c){(new Function(c))()}).catch(function(){window.__rtAgentVer=0})}})()",
     "patchVer": 1798513121512
   },
-  "updatedAt": "2026-12-31 09:09:36 CST"
+  "updatedAt": "2026-12-31 09:39:03 CST"
 }
